@@ -41,9 +41,9 @@ Files:
   rebate, hoops, hanging birdcages, pulley and spotlight positions.
 
 Cameras:
-- hero (18 mm): stands at the entrance, looks down the aisle to the stage.
-- back (22 mm): stands in front of the stage, looks to the loading doors.
-- side_right (19 mm) and side_left (19 mm): look across at the two side walls.
+- hero (26 mm): stands at the entrance, looks down the aisle to the stage.
+- back (26 mm): stands in front of the stage, looks to the loading doors.
+- side_right (24 mm) and side_left (24 mm): look across at the two side walls.
 - top_plan: orthographic plan, roof hidden.
 - cutaway: elevated three-quarter with the roof hidden.
 

@@ -57,8 +57,11 @@ Painted-perspective and generation cheats recorded: vb rearranges the
 foreground clusters and is not a literal reverse projection; swl shows the stage at the right edge in the midground and invents some
 wall depth; the hero family is the
 master for the overall balance. Mock-up render cameras (separate from concept
-cameras): hero (0, 13.45, 1.65) target (0, -9.0, 2.55) 18 mm; back
-(0, -8.9, 1.7) target (0, 13.5, 2.5) 22 mm; side right/left 19 mm.
+cameras): hero (0, 13.45, 1.65) target (0, -9.0, 2.55) 26 mm; back
+(0, -8.9, 1.7) target (0, 13.5, 2.5) 26 mm; side right/left 24 mm.
+The earlier 18/22/19 mm mock-up lenses were wider than this recovery and
+made the hall and openings read wider than the concepts; 26/26/24 mm match
+the concept framing (main cross beam ~62-64% of frame, stage curtain ~20%).
 
 ### Picture sections and what they show
 
