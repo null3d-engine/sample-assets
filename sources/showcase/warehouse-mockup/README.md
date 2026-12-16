@@ -14,6 +14,10 @@ Files:
 - `spec.md`, `brief.md`, `lighting-plan.md`, `accepted.md`, `reuse.md` — the
   scene spec, concept brief, light plan, accepted concept record and the
   list of existing sample assets reused by the scene.
+- `reviews/` — the independent adversarial reviews that compared the mock-up
+  with the accepted concepts: round 1 failed it on two blockers and eleven
+  major placement faults, round 2 found two remaining wall-panel orientation
+  faults, and round 3 passed it with no blocker or major left open.
 
 Cameras:
 - hero (18 mm): stands at the entrance, looks down the aisle to the stage.

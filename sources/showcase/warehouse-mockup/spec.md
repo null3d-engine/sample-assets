@@ -21,8 +21,8 @@ signed.
 | Ridge | 10.2 m |
 | Roof pitch | about 35.5 degrees each side |
 | Timber trusses | 6 king-post trusses, 5 bays of 5.6 m; wall posts, knee braces, purlins, plank roof deck |
-| High arched roof windows | 1 per bay per slope = 5 per side, round-arched, iron glazing bars, set into the roof slope, 1.2 m wide x 2.2 m tall |
-| Gable windows | 3 round-arched windows in the stage gable above the curtain; 2 above the entrance doors |
+| High arched roof windows | 1 per bay per slope = 5 per side, tall round-arched lights with iron glazing bars, set into the roof slope, 1.2 m wide x 2.2 m tall (mock-up stand-ins are rectangular) |
+| Gable windows | none; both gables are plain brick as the accepted concept pictures draw them |
 | Side walls | brick, with brick arched recesses at floor level behind clusters |
 | Stage | raised timber platform 7.4 m wide x 4.25 m deep x 0.55 m high, 3 steps centre front |
 | Entrance wall | 2 round-arched timber loading doors, each 2.2 m wide x 3.4 m tall, iron straps |
@@ -58,7 +58,7 @@ Background = card, relief or no model.
 
 | # | Item | Count | Tier | Size (m) | Route | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hall shell: floor, brick walls, roof deck, trusses, roof windows, gable windows, stage, doors | 1 | Shell | table above | Blender, tiling material sets | Not Tripo3D |
+| 1 | Hall shell: floor, brick walls, roof deck, trusses, roof windows, stage, doors | 1 | Shell | table above | Blender, tiling material sets | Not Tripo3D |
 | 2 | Stage curtains: back, sides, valance | 3 | Shell | 8 w x 0.6-5 h | Blender cloth panels | Deep red velvet, dusty |
 | 3 | Victorian tufted armchair | 1 | Hero | 0.9 x 0.85 x 1.35 | Own run | Red velvet, carved dark wood, on stage |
 | 4 | Levitation box on low trestle | 1 | Hero | 1.8 x 0.6 x 0.75 | Own run | Wooden trunk, brass fittings, on stage |
@@ -72,17 +72,25 @@ Background = card, relief or no model.
 | 12 | Workbench (left and right) | 2 | Standard + repeat | 2.2 x 0.8 x 0.9 | One run, placed twice | Props and clutter on top separate |
 | 13 | Cape and top-hat rack on stand | 1 | Hero | 0.9 x 0.9 x 1.9 | Own run | 2 top hats, 2-3 long black capes |
 | 14 | Rolled painted backdrops bundle | 1 | Hero | 0.9 x 0.7 x 2.7 | Own run | 5 canvas rolls, painted bands |
-| 15 | Painted / leather trunks and suitcases | 2 designs, 7 copies | Standard + repeat | 0.8 x 0.5 x 0.45 and 0.6 x 0.4 x 0.3 | 2 runs, copies | Left foreground stack, right stack, stage side |
+| 15 | Painted / leather trunks and suitcases | 4 designs, 11 copies | Standard + repeat | 0.85 x 0.55 x 0.48, 0.78 x 0.5 x 0.42, 0.7 x 0.44 x 0.36, 0.62 x 0.4 x 0.2 | 4 runs, copies | Left foreground stack of 3 plus suitcase; dark trunk under resting cage at left entrance; right entrance stack of 2 plus suitcase; stage-right trunk and suitcase |
 | 16 | Wooden crate | 1 design, 4 copies | Standard + repeat | 0.65 x 0.5 x 0.5 | One run, copies | Right centre, left wall, back |
-| 17 | Hanging birdcage | 1 design, 4 copies | Standard + repeat | 0.4 diameter x 0.6 tall | One run, copies | Hanging wire in Blender |
+| 17 | Birdcage | 1 design, 5 copies (4 hanging, 1 resting) | Standard + repeat | 0.4 diameter x 0.6 tall | One run, copies | Four hang near the walls; one rests on the dark trunk at the left entrance |
 | 18 | Leaning wooden ladder | 2 | Blender | 2.4 tall | Blender planks | Left behind workbench, right wall |
 | 19 | Glass-fronted cabinet shelves, small props inside | 1 set | Background | within cabinet | Simple Blender shapes or painted card | Seen through glass |
 | 20 | Chains and padlocks on wall hooks / bench | several | Blender | 0.3-1.0 | Blender links + instancing | Repeats in clusters |
 | 21 | Tarot / playing cards on table | 8-12 | Blender | 0.06 x 0.09 | One card atlas, planes | Scattered on fortune table |
 | 22 | Leaning frames and blank panels | 4-5 | Standard + repeat or Blender | 0.6-1.4 tall | One panel run or Blender | Left and right wall clusters |
-| 23 | Wall hooks, iron rings / hoops | 4 | Blender | 0.35-0.5 | Torus rings, hooks | On brick walls |
+| 23 | Wall hooks, iron rings / hoops | 2 hoops + 2 chain rails | Blender | 0.5 hoops; 1.3-1.4 rails | Torus rings, hooks | Right wall above workbench and near entrance; chain rails on left behind cape rack and right entrance |
 | 24 | Stage steps, floor dust marks, roof dust beams | as drawn | Shell / Blender | | Blender | |
 | 25 | Light-shaft haze | 2 states | Engine effect | room volume | null3D light-shaft / particle effect | Thin haze in window beams only |
+| 26 | Diamond-window magic box on tall stand | 1 | Background | 0.5 x 0.4 x 1.5 | Blender stand-in | Stage-right corner, front-right of the stage |
+| 27 | Side table with chest and papers beside magic box | 1 | Background | 0.6 x 1.2 x 0.8 | Blender stand-in | Against the right wall at the stage corner |
+| 28 | Left second prop table with arch-top lantern and chair | 1 set | Background | table 0.6 x 1.4 x 0.85; lantern 0.4 x 0.3 x 0.55; chair 0.5 x 0.5 x 0.95 | Blender stand-ins | Left wall bay between posts -8.4 and -2.8, behind the workbench toward the stage |
+| 29 | Wall shelving units | 3 | Background | 0.45 x 1.3-1.5 x 2.1-2.2 | Blender stand-ins | Left entrance corner, behind left workbench, right wall entrance side of backdrops post |
+| 30 | Rope coils | 3 | Blender | 0.36 across | Torus coils | On right crate in front of backdrops, on low crate by left second table, hanging on right post by cabinet |
+| 31 | Stools and small chairs | 3 | Background | 0.42 x 0.42 x 0.5; chair 0.5 x 0.5 x 0.95 | Blender stand-ins | One chair at left second table; stools by cabinet and right workbench |
+| 32 | Entrance chest table and square box on stand | 1 set | Background | 0.5 x 0.95 x 0.85 | Blender stand-in | Right entrance wall |
+| 33 | Floor lantern by right post | 1 | Standard + repeat | 0.3 x 0.3 x 0.42 | Reuses oil lantern model | At the base of the right backdrops post |
 
 Not included because no accepted concept shows them: the stage guillotine,
 sawing box, doves and any loose floor clutter beyond the listed cards.
