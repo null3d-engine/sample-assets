@@ -315,6 +315,8 @@ def build_shell():
                 mb.beam((sx * hw, y, E), (0, y, R), 0.11, 0.14, MATS["timber"])
     # wall plates close the eaves junction; post-line plates link frame heads along the hall
     for sx in (-1, 1):
+        # eaves closure strip seals the roof deck edge onto the brick wall top
+        mb.box((sx * 7.00, 0, 2.93), (0.30, L, 0.14), MATS["timber"])
         # S04 wall plate lower chord, half let into the brick face rebate
         mb.box((sx * 7.00, 0, 2.59), (0.26, L, 0.26), MATS["timber"])
         # S22 post-line plate, top flush under tie beams
@@ -498,7 +500,7 @@ def build_item(it):
         mb.box((0, 0, 0.28), (0.72, 1.9, 0.05), M["wood_furn"])
         # bench-top and lower-shelf clutter: boxes, cases, bottles, jars, cups
         mb.box((0.05, -0.58, top + 0.11), (0.45, 0.5, 0.22), M["trunk_red"])
-        mb.box((-0.08, 0.28, top + 0.09), (0.4, 0.55, 0.18), M["wood_furn"])
+        mb.box((-0.08, 0.43, top + 0.09), (0.4, 0.52, 0.18), M["wood_furn"])
         mb.box((0.12, 0.82, top + 0.07), (0.32, 0.28, 0.14), M["leather"])
         mb.torus((0.0, -0.05, top + 0.03), 0.16, 0.025, M["canvas"], axis='z')
         for (bx, by_, bz, br, bh, bm) in [(-0.22, 0.72, top + 0.13, 0.035, 0.2, "brass"),
@@ -546,9 +548,9 @@ def build_item(it):
     elif name == "backdrops_bundle":
         cols = ["canvas", "canvas_red", "canvas_blue", "canvas_green", "canvas"]
         specs = [(-0.28, 0.0, 0.11, 2.62, 0.10), (-0.13, 0.08, 0.10, 2.72, 0.06), (0.02, 0.03, 0.115, 2.66, 0.0),
-                 (0.17, 0.1, 0.10, 2.55, 0.08), (0.3, 0.02, 0.09, 2.45, 0.12)]
+                 (0.17, 0.08, 0.10, 2.55, 0.08), (0.3, 0.02, 0.09, 2.45, 0.12)]
         for (x, y, r, h, lean) in specs:
-            top = (x + lean * 0.4, y - 0.52, h)
+            top = (x + lean * 0.4, y - h * sin(radians(11)), h)
             mb.beam((x, y, 0.0), top, r * 2, r * 2, M[cols[specs.index((x, y, r, h, lean)) % len(cols)]])
         mb.finish(pos, yaw)
     elif name == "fortune_table":
@@ -693,7 +695,7 @@ def build_item(it):
         mb.beam((0, 0, 0.03), (0, 0.02, 0.26), 0.025, 0.025, M["brass"])
         mb.beam((0, 0.02, 0.26), (0, 0.18, 0.24), 0.025, 0.025, M["brass"])
         mb.cyl((0, 0.2, 0.21), 0.11, 0.1, M["brass"], segs=12, r2=0.04)
-        mb.sphere((0, 0.2, 0.17), 0.03, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8, rings=5)
+        mb.sphere((0, 0.2, 0.15), 0.032, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8, rings=5)
         mb.finish(pos, yaw)
     elif name.startswith("hanging_lantern") or name.startswith("door_lantern"):
         drop = it.get("drop", 0.0)
@@ -887,26 +889,27 @@ def setup_world(state):
 
 def build_lights(state):
     if state == "afternoon":
-        add_sun("sun", (-0.62, -0.18, -0.76), 9.0, (1.0, 0.95, 0.86), 1.2)
+        add_sun("sun", (-0.82, 0.15, -0.51), 10.0, (1.0, 0.95, 0.86), 1.2)
     else:
         add_sun("sun", (0.74, 0.12, -0.48), 0.65, (1.0, 0.40, 0.12), 1.5)
         warm = (1.0, 0.68, 0.36)
         # stage spots
-        add_spot("spot_stage_left", (2.23, -10.18, 1.97), (0.5, -11.0, 1.6), 5500, (1.0, 0.78, 0.52), 34, 0.45, 0.06)
-        add_spot("spot_stage_right", (-2.23, -10.18, 1.97), (-0.5, -11.0, 1.6), 5500, (1.0, 0.78, 0.52), 34, 0.45, 0.06)
+        add_spot("spot_stage_left", (2.23, -10.18, 1.97), (1.1, -13.0, 1.45), 800, (1.0, 0.78, 0.52), 32, 0.45, 0.06)
+        add_spot("spot_stage_right", (-2.23, -10.18, 1.97), (-1.1, -13.0, 1.45), 800, (1.0, 0.78, 0.52), 32, 0.45, 0.06)
         # hanging lanterns
-        add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.33), 420, warm, 0.06)
+        add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.33), 240, warm, 0.06)
         add_point("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.33), 500, warm, 0.06)
         add_point("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.33), 500, warm, 0.06)
         add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.33), 420, warm, 0.06)
         # fortune table
-        add_point("lamp_candle_a", (-3.10, 10.20, 0.78 + 0.44), 25, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_candle_b", (-2.42, 10.22, 0.78 + 0.44), 25, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_candle_c", (-2.5, 9.98, 0.78 + 0.44), 25, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_table_lantern", (-2.48, 10.52, 0.78 + 0.16), 200, warm, 0.05)
-        # pier lantern and work lamp
+        add_point("lamp_candle_a", (-3.10, 9.40, 0.78 + 0.44), 25, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_b", (-2.42, 9.42, 0.78 + 0.44), 25, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_c", (-2.5, 9.18, 0.78 + 0.44), 25, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_table_lantern", (-2.48, 9.72, 0.78 + 0.16), 200, warm, 0.05)
+        # pier lantern, floor lantern and work lamp
         add_point("lamp_pier", (4.47, 2.8, 2.55), 220, warm, 0.05)
-        add_spot("lamp_workbench", (-6.05, 0.24, 1.13), (-5.85, 0.04, 0.92), 420, (1.0, 0.8, 0.56), 70, 0.6, 0.04)
+        add_point("lamp_floor_lantern", (-6.05, 2.95, 0.25), 70, warm, 0.05)
+        add_point("lamp_workbench", (-6.05, 0.24, 1.02), 30, (1.0, 0.85, 0.65), 0.04)
         # door lanterns
         add_point("lamp_door_left", (3.3, 13.7, 2.5), 140, warm, 0.05)
         add_point("lamp_door_right", (-3.3, 13.7, 2.5), 140, warm, 0.05)
@@ -981,6 +984,8 @@ def build_scene(state):
     state_mats(state)
     build_shell()
     build_items()
+    fig = bpy.data.objects.get("human_scale_figure")
+    if fig: fig.hide_render = True  # scale aid shown in the grey pass only
     setup_world(state)
     build_lights(state)
     setup_render()
@@ -989,7 +994,7 @@ def main():
     for state in STATES:
         build_scene(state)
         sc = bpy.context.scene
-        sc.view_settings.exposure = 2.85 if state == "afternoon" else 1.85
+        sc.view_settings.exposure = 3.55 if state == "afternoon" else 2.55
         cams = {k: make_camera(k, v["pos"], v["target"], v["lens"]) for k, v in LAYOUT["cameras"].items()}
         views = ["hero"] if ONLY is None and False else ["hero", "back", "side_right", "side_left"]
         if ONLY:
@@ -998,21 +1003,26 @@ def main():
             render_view(cams[v], os.path.join(RENDERS, f"{state}_{v}.png"))
         if ONLY is None:
             # top plan and cutaway (roof hidden)
-            for name in ("shell_roof",):
+            for name in ("shell_roof", "shell_trusses"):
                 o = bpy.data.objects.get(name)
                 if o: o.hide_render = True
             sc.render.resolution_x = 1280; sc.render.resolution_y = 720
             top = make_ortho("top", (0, 0, 22), (0, 0.01, 0), 30)
+            top.rotation_euler = (0, 0, radians(90))  # hall length along the wide frame
             saved_exp = sc.view_settings.exposure
             sc.view_settings.exposure = 0.0
             render_view(top, os.path.join(RENDERS, f"{state}_top_plan.png"))
+            tr = bpy.data.objects.get("shell_trusses")
+            if tr: tr.hide_render = False
             cut = make_camera("cutaway", (8.5, 14.5, 8.0), (0, -3.0, 1.2), 20)
             sc.view_settings.exposure = 0.4
             render_view(cut, os.path.join(RENDERS, f"{state}_cutaway.png"))
             sc.view_settings.exposure = saved_exp
             for o in bpy.data.objects:
                 if o.name == "shell_roof": o.hide_render = False
-            # grey pass (hero only)
+            # grey pass (hero only, with the scale figure)
+            fig = bpy.data.objects.get("human_scale_figure")
+            if fig: fig.hide_render = False
             grey = grey_override()
             saved = []
             for o in bpy.data.objects:

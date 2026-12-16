@@ -57,11 +57,17 @@ Painted-perspective and generation cheats recorded: vb rearranges the
 foreground clusters and is not a literal reverse projection; swl shows the stage at the right edge in the midground and invents some
 wall depth; the hero family is the
 master for the overall balance. Mock-up render cameras (separate from concept
-cameras): hero (0, 13.45, 1.65) target (0, -9.0, 2.55) 26 mm; back
-(0, -8.9, 1.7) target (0, 13.5, 2.5) 26 mm; side right/left 24 mm.
-The earlier 18/22/19 mm mock-up lenses were wider than this recovery and
-made the hall and openings read wider than the concepts; 26/26/24 mm match
-the concept framing (main cross beam ~62-64% of frame, stage curtain ~20%).
+cameras): hero (0, 13.45, 1.65) target (0, -9.0, 2.55) 23 mm; back
+(0, -8.9, 1.7) target (0, 13.5, 2.5) 24 mm; side_right (4.0, 8.0, 1.6)
+target (-5.0, -2.0, 2.4) 24 mm; side_left (-4.0, 8.0, 1.6) target
+(5.0, -2.0, 2.4) 24 mm. The hero field at 23 mm gives the main cross beam
+~64% of frame and the stage curtain ~20% as in the hero concepts, and still
+includes the left trunk stack bottom-left and the fortune table
+bottom-right. The side cameras sit near the entrance corners looking
+obliquely along each wall across to the stage (left) and the entrance
+(right), matching the swl/swr oblique 3/4 views. The earlier 18/22/19 mm
+lenses were wider than the concept recovery and made the hall read wider
+than the concepts.
 
 ### Picture sections and what they show
 
@@ -82,7 +88,7 @@ the concept framing (main cross beam ~62-64% of frame, stage curtain ~20%).
 | Hoops on right wall | swr shows one above workbench; gh far right shows one near entrance | both pictures | keep two hoops: hoop_right at y 0.5, hoop_entrance at y 10.3 |
 | Backdrops and crate relation | gh/swr show crate on room side of rolls; moved mock-up has crate entrance-side beside shelf | gh, swr, swl | target crate on the room side of the rolls at the post: plan row sets -4.15, 2.05; roll tops lean on post |
 | Diamond box facing | hero shows diamond toward audience (+y); swr shows it toward room (+x) | hero camera | faces +y; note in section 8 |
-| Entrance chest table in hero frame | gh far right shows it in frame; our 18 mm hero camera leaves it outside | gh composition vs our camera | placed at right wall y 12.0-12.25, visible in back view; question Q5 |
+| Entrance chest table in hero frame | gh far right shows it in frame; our earlier 18 mm hero camera left it outside | gh composition vs our camera | placed at right wall y 12.0-12.25, visible in back view; question Q5 |
 | Roof window shape | pictures show tall twin round arches; flat mock-up uses rectangular | pictures | target arched twin lights; flat pass keeps rectangular stand-ins until shell refinement |
 | Gable windows | spec listed 3+2, pictures show plain brick gables | pictures | none; plain brick (`by design`) |
 | Truss-hung lantern count | ev shows three lit truss-hung lanterns; lighting plan specifies four | owner lighting plan vs ev | three seen positions plus one lighting-plan lantern marked inferred |
@@ -135,7 +141,7 @@ joints `inferred`.
 | S11 | ridge beam | 0.18 x 0.18 | dark timber | along y at z 10.0 | on principal rafters/king post apex | horizontal |
 | S12 | purlins | 0.14 x 0.14 | dark timber | along y at s = 4.4 (centre z 5.914, spans 5.844..5.984) and 6.2 (centre z 7.212, spans 7.142..7.282) where s is along the 10.11 m slope and centre z = 2.91 + 0.7215 s - 0.171 (top = roof plane - 0.101); s = 0.9 purlin removed (S23 upper chord is the lowest outer longitudinal member); clear of window band 1.45-3.65 | top flush under common rafters (plane - 0.101) and housed 0.087 into principal rafters (plane - 0.188; 23% of rafter depth); bears on both common and principal rafters; no member crosses window glazing | parallel to ridge |
 | S13 | common rafters | 0.11 x 0.14 | dark timber | 4 per bay per slope between trusses at bay-centre offsets +/-0.90 and +/-1.75 (y = bay centre + those offsets; fractions 0.188, 0.339, 0.661, 0.813 of the 5.6 m bay), low eaves to ridge; vertical depth 0.20, underside plane - 0.101 (3.41 at x 6.42); clear of roof window openings (bay centre +/-0.6) by >=0.245 and of truss lines by >=0.995 | on purlins and ridge | 46.2 deg; flank windows, no rafter crosses glazing |
-| S14 | roof deck | 0.18 thick | dark planks, soot | over both slopes, low eaves (z 2.91) to ridge (10.2) | on rafters | 46.2 deg |
+| S14 | roof deck | 0.18 thick | dark planks, soot | over both slopes, low eaves (z 2.91) to ridge (10.2); continuous timber eaves closure 0.30 x 0.14 at x = +/-7.0, z 2.86..3.00 seals the deck edge onto the brick wall top | on rafters; eaves closure bears on wall top S02 and covers deck edge, no open slit | 46.2 deg |
 | S15 | roof windows | 1.2 wide x 2.2 along slope | timber frame, iron glazing bars, clear glass; s measured from low eaves, slope length 10.11 | 5 per slope, bay centres y = -11.2, -5.6, 0, +5.6, +11.2, s 1.45 to 3.65 (z 3.96 to 5.54, x 6.00 to 4.48, straddling post head 4.8/5.2) | set in roof deck above low wall/girder; purlins clear above and below | tall round-arched twin lights; flat pass rectangular stand-in |
 | S16 | stage | 7.4 x 4.25 x 0.55 | worn timber boards, skirt panel | y -13.85 to -9.6, x +/-3.7 | on floor; back at curtain wall | top z 0.55 |
 | S17 | stage steps | two flights each 1.0 wide, 2 treads, 3 risers 0.1833, footprint depth 0.6 | same timber, worn nosings | left flight x +1.45 to +2.45, right flight x -2.45 to -1.45, y -9.6 to -9.0 | against stage front; plain skirt and gap between flights (2.9 m gap); no centre stair, no cheek blocks | measured against armchair 0.95 width at same depth; risers 0.1833, treads 0.3 |
@@ -166,7 +172,8 @@ mock-up must tilt them to contact or record them upright.
 - Side aisles x [4.2, 6.8] and [-6.8, -4.2] hold wall clusters, benches,
   shelves, trunks and crates. Mock-up aid exception: the grey 1.8 m scale
   figure at x 2.1 overlaps the reserved aisle edge by 0.175 m and is not
-  part of the scene.
+  part of the scene; it appears only in the neutral grey light pass and is
+  hidden in the colour renders.
 
 Confidence: openings, gables, stage, steps and doors `seen`; exact widths,
 depths and reserved bounds `inferred` from scale anchors.
@@ -177,19 +184,19 @@ depths and reserved bounds `inferred` from scale anchors.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | armchair | Victorian tufted armchair | 1 | hero | gh centre stage, ac, ev, swl | (+1.1, -11.0, 0.55), facing +y | rests on stage | carved dark wood frame, red velvet tufted back/seat, arms, legs | 0.95 x 0.85 x 1.35 | seen |
 | levitation_box | brass-trimmed chest on trestle | 1 | hero | gh, ac, ev | (-0.9, -11.3, 0.55), facing +y | rests on trestle on stage | dark wood chest, red-brown lid, brass straps/corners, two trestle feet | 1.8 x 0.65 x 0.75 | seen |
-| stage_spotlight_left/right | brass spotlight on tripod | 2 | standard | ev stage corners (inferred positions) | (+2.5, -10.05, 0.55) aim (0.5,-11.0,1.6); (-2.5, -10.05, 0.55) aim (-0.5,-11.0,1.6) | tripod feet on stage floor; feet y -10.47..-9.63, 0.03 clear of stage front edge y=-9.6; foot-edge clearance to stair upper block corner (2.45,-9.6) 0.03 (0.45 centre to corner); feet outer x +/-2.92 clear of drape floor spread starting x +/-2.95 by 0.03 | brass barrel, 3 iron legs, yoke, warm lens | 0.75 x 0.75 x 1.7 | inferred ev |
+| stage_spotlight_left/right | brass spotlight on tripod | 2 | standard | ev stage corners (inferred positions) | (+2.5, -10.05, 0.55) aim (1.1,-13.0,1.45); (-2.5, -10.05, 0.55) aim (-1.1,-13.0,1.45) | tripod feet on stage floor; feet y -10.47..-9.63, 0.03 clear of stage front edge y=-9.6; foot-edge clearance to stair upper block corner (2.45,-9.6) 0.03 (0.45 centre to corner); feet outer x +/-2.92 clear of drape floor spread starting x +/-2.95 by 0.03 | brass barrel, 3 iron legs, yoke, warm lens | 0.75 x 0.75 x 1.7 | inferred ev |
 | cape_rack | coat/cape and top-hat stand | 1 | hero | gh left mid, swl left | (6.0, 3.4, 0) yaw 70, in front of y=2.8 post | freestanding on 4-foot cross base | carved wood pole, crossbar, finial; two top hats; three garments: two long black capes and a dark robe with red-purple lining | 0.95 x 0.95 x 1.9 | seen |
 | workbench_left | left workbench | 1 | standard | gh left, swl middle | (5.95, 1.0, 0), long axis y | on floor, 4 legs and lower shelf | dark wood top/legs; top: boxes, bottles, jars, cups, iron jug/tin, chain coil; lower shelf: cases/bottles/cartons; chains with padlocks draped from room-side edge to floor; chain pile and rope at foot | 0.85 x 2.2 x 0.92 | seen |
 | workbench_right | right workbench | 1 | standard | gh right, swr middle | (-6.0, 0.2, 0), long axis y | on floor | same build; brass/teal props, bottles, chain drapes, floor pile | 0.85 x 2.2 x 0.92 | seen |
 | vanishing_cabinet | tall glass-fronted cabinet | 1 | hero | gh right, swr left | (-6.35, -5.6, 0) yaw -90 facing room | on floor against right wall bay | dark carved wood, crown, glass front, red velvet-lined interior, shelves with brass/metal curios | 1.0 x 0.55 x 2.05 | seen; interior inferred |
-| backdrops_bundle | rolled painted canvas backdrops | 5 rolls | hero | gh right mid, swr middle | base centre (-5.59, 2.5, 0), y span 2.08-2.93; leans +x toward post face x=-4.98 | bases on floor; roll base axes x -5.67..-5.59; lean 11 deg, roll radius 0.09-0.115; outer (room-most) roll surface reaches post face x=-4.98 at z 2.4-2.7 (+/-0.02), below brace zone; inner rolls rest on adjacent rolls and floor, their outer surfaces stop 0.02-0.12 short of post face; base edges clear post base block by >0.4; bundle y span 2.08-2.93 | 5 canvas rolls with scenic painted patterns per roll: sky blue, rose, cream, blue-green, beige; brass/wood ends, heights 2.45-2.72 | 0.85 x 0.6 x 2.7 | seen |
-| fortune_table | round draped table | 1 | standard | gh right foreground, vb | (-2.75, 10.3, 0) right of aisle | on floor | round top 0.95 dia, tan fringed cloth to floor, wood pedestal | 0.95 x 0.95 x 0.78 | seen |
-| crystal_ball | crystal ball on brass stand | 1 | standard | gh table, vb | (-2.9, 10.25, 0.78) | on table | clear glass sphere 0.27 dia on ornate brass ring/stand | 0.28 x 0.28 x 0.36 | seen |
-| candlestick_a/b/c | brass candlestick with candle | 3 | repeat | gh table, ev | (-3.10, 10.20), (-2.42, 10.22), (-2.5, 9.98), z 0.78; base edges r<=0.425 inside top r 0.475 | on table | brass base/stem/cup, white wax candle, lit flame in evening only | 0.12 x 0.12 x 0.38 | seen |
-| table_lantern | brass oil lantern | 1 | standard | gh table right, ev lit | (-2.48, 10.52, 0.78); base centre r 0.35 plus radius 0.12 = 0.47 <= 0.475 | on table | brass base, glass globe, guard wires, cap, bail handle; glass dark day, lit evening | 0.3 x 0.3 x 0.4 | seen |
-| tarot_cards | tarot/playing cards | 9 | blender | gh table | scattered on table around (-2.75, 10.25, 0.78), all card corners within radius 0.40 of table centre | on table | paper cards 0.058 x 0.088, printed backs/faces, flat | 0.5 scatter radius | seen |
-| trunk_a/b/c | leather trunks, 3-high left foreground stack | 3 | standard | gh lower left, swl left | a (3.55,10.0,0), b on a z .48, c on b z .90 | stacked on floor | brown leather and dark brown/black-green leather trunks with brass corners/straps/handles, small locks | .85x.55x.48; .78x.5x.42; .7x.44x.36 | seen |
-| suitcase_a | small leather suitcase in front of stack | 1 | standard | gh lower left | (2.75, 9.55, 0) yaw 30 | on floor | brown leather, brass corners, handle | 0.62 x 0.4 x 0.2 | seen |
+| backdrops_bundle | rolled painted canvas backdrops | 5 rolls | hero | gh right mid, swr middle | base centre (-5.59, 2.5, 0), y span 2.08-2.93; leans +x toward post face x=-4.98 | bases on floor; roll base axes x -5.67..-5.59; lean 11 deg, roll radius 0.09-0.115; outer (room-most) roll (base x -5.59, lean 11 deg) surface reaches post face x=-4.98 at z 2.4-2.7 (+/-0.02), below brace zone; inner rolls rest on adjacent rolls and floor, their outer surfaces stop 0.02-0.12 short of post face; base edges clear post base block by >0.4; bundle y span 2.08-2.93 | 5 canvas rolls with scenic painted patterns per roll: sky blue, rose, cream, blue-green, beige; brass/wood ends, heights 2.45-2.72 | 0.85 x 0.6 x 2.7 | seen |
+| fortune_table | round draped table | 1 | standard | gh right foreground, vb | (-2.75, 9.5, 0) right of aisle | on floor | round top 0.95 dia, tan fringed cloth to floor, wood pedestal | 0.95 x 0.95 x 0.78 | seen |
+| crystal_ball | crystal ball on brass stand | 1 | standard | gh table, vb | (-2.9, 9.45, 0.78) | on table | clear glass sphere 0.27 dia on ornate brass ring/stand | 0.28 x 0.28 x 0.36 | seen |
+| candlestick_a/b/c | brass candlestick with candle | 3 | repeat | gh table, ev | (-3.10, 9.40), (-2.42, 9.42), (-2.5, 9.18), z 0.78; base edges r<=0.425 inside top r 0.475 | on table | brass base/stem/cup, white wax candle, lit flame in evening only | 0.12 x 0.12 x 0.38 | seen |
+| table_lantern | brass oil lantern | 1 | standard | gh table right, ev lit | (-2.48, 9.72, 0.78); base centre r 0.35 plus radius 0.12 = 0.47 <= 0.475 | on table | brass base, glass globe, guard wires, cap, bail handle; glass dark day, lit evening | 0.3 x 0.3 x 0.4 | seen |
+| tarot_cards | tarot/playing cards | 9 | blender | gh table | scattered on table around (-2.75, 9.45, 0.78), all card corners within radius 0.40 of table centre | on table | paper cards 0.058 x 0.088, printed backs/faces, flat | 0.5 scatter radius | seen |
+| trunk_a/b/c | leather trunks, 3-high left foreground stack | 3 | standard | gh lower left, swl left | a (3.55,9.0,0), b on a z .48, c on b z .90 | stacked on floor | brown leather and dark brown/black-green leather trunks with brass corners/straps/handles, small locks | .85x.55x.48; .78x.5x.42; .7x.44x.36 | seen |
+| suitcase_a | small leather suitcase in front of stack | 1 | standard | gh lower left | (2.75, 8.55, 0) yaw 30 | on floor | brown leather, brass corners, handle | 0.62 x 0.4 x 0.2 | seen |
 | trunk_g | dark leather trunk under resting cage | 1 | standard | gh lower left, swl left | (5.85, 5.6, 0) in front of entrance-left shelf | on floor | dark leather trunk, brass bands | 0.85 x 0.55 x 0.5 | seen |
 | trunk_e/f | stage-right trunk stack | 2 | standard | gh right stage, swr left | e (-5.75,-7.9,0), f on e z .48 | stacked on floor | dark leather trunk and smaller brown trunk, brass | .85x.55x.48; .78x.5x.42 | seen |
 | suitcase_c | small suitcase stage-right | 1 | standard | gh right stage | (-5.2, -6.7, 0) yaw 35 | on floor | brown leather, brass corners | 0.62 x 0.4 x 0.2 | seen |
@@ -228,7 +235,7 @@ depths and reserved bounds `inferred` from scale anchors.
 | chair_left | wooden chair at prop table | 1 | background | swl middle | (4.7, -6.4, 0) yaw -35 facing table | on floor | dark wood seat, back, 4 legs | 0.5 x 0.5 x 0.95 | seen |
 | stool_right_a | small stool by cabinet | 1 | background | swr left | (-6.15, -4.4, 0) | on floor | round wood seat, 3 legs | 0.42 x 0.42 x 0.5 | seen |
 | stool_right_b | small stool by right workbench | 1 | background | swr left-middle | (-5.2, -0.75, 0) | on floor | round wood seat, 3 legs | 0.42 x 0.42 x 0.5 | seen |
-| floor_lantern | oil lantern on floor by right post | 1 | standard | swr right third | (-6.05, 2.95, 0) | on floor beside y=2.8 post | brass/glass oil lantern, unlit day, lit evening | 0.3 x 0.3 x 0.42 | seen |
+| floor_lantern | oil lantern on floor by right post | 1 | standard | swr right third | (-6.05, 2.95, 0) | on floor beside y=2.8 post | brass/glass oil lantern, unlit day, lit evening with a 70 W warm point at z 0.25 inside the glass (E12) | 0.3 x 0.3 x 0.42 | seen |
 | entrance_chest_table | open chest table (merged with square box stand) | 1 set | background | gh far right | (-6.55, 12.25, 0) against right entrance wall | on floor | wood table, open leather chest, square wood box with brass plate on the same table (merge decision Q5); visible in back view | 0.5 x 0.95 x 0.85 | seen |
 | post_rope | rope coil on right post y=-2.8 | 1 | blender | swr left | (-4.59, -2.8, 1.55) | looped on hook on right post room face x=-4.62, centre 3 cm proud | 2 rope rings, iron hook and tail | 0.3 x 0.3 | seen |
 | post_rope_left | rope coil and hook on left post y=-2.8 | 1 | blender | swl middle | (4.59, -2.8, 1.55) | looped on hook on left post room face x=4.62, centre 3 cm proud | rope coil, iron hook | 0.3 x 0.3 | seen |
@@ -250,7 +257,7 @@ depths and reserved bounds `inferred` from scale anchors.
 | tub_left | standing stave tub near left prop table | 1 | background | swl middle | (5.15, -7.35, 0) | freestanding on floor, upright | wooden stave tub, iron hoops, open top | 0.5 dia x 0.45 | seen; to add |
 | chair_left_2 | second wooden chair near ladder/frames | 1 | background | swl right third | (5.75, -7.9, 0) yaw 25 | on floor | dark wood seat, back, 4 legs | 0.5 x 0.5 x 0.95 | seen; to add |
 | bench_jug_left | metal jug/tin on left bench top | 1 | blender | gh left bench | (5.65, 0.05, 0.92) on workbench_left top, clear of boxes | rests on workbench_left | iron/brass jug or tin canister | 0.18 dia x 0.24 | seen; to add |
-| human_scale_figure | 1.8 m grey scale figure | 1 | mockup | none (mock-up aid only) | (2.1, -4.2, 0) | on floor | grey block figure | 1.8 tall | by design |
+| human_scale_figure | 1.8 m grey scale figure | 1 | mockup | none (mock-up aid only) | (2.1, -4.2, 0) | on floor | grey block figure; shown in the neutral grey light pass only, hidden in colour renders | 1.8 tall | by design |
 
 ### Pose, contact and clearance schedule
 
@@ -261,9 +268,9 @@ and lean angle.
 | object | base / mount | pose (yaw / pitch / roll) | contacts and clearances |
 | --- | --- | --- | --- |
 | floor items (tables, floor trunks/crates, tub, stools, chairs, cabinet, prop table, side table) | underside on floor z=0 or named support | upright; yaw as listed | base underside -> floor z=0; nearest gaps to post base, wall or neighbour recorded in clusters; all inside side aisles, none in reserved aisle x [-2,2] |
-| stage items (armchair, levitation box, spotlights) | underside -> stage top z=0.55 | upright, facing +y / aim points | armchair legs -> stage z=0.55; box trestle feet -> stage z=0.55; spotlight tripod feet -> stage z=0.55 at (+/-2.5,-10.05), feet y -10.47..-9.63 (0.03 clear of stage front edge y -9.6; 0.03 foot-edge clear of the stair upper block corner, 0.45 centre to corner), heads at z~2.0 aiming across stage; footprint outer x +/-2.92 clears drape floor spread x +/-2.95..3.55 by 0.03 |
-| fortune table set (crystal ball, 3 candlesticks, oil lantern, tarot cards) | base -> table top z=0.78 | upright / cards flat | bases -> fortune_table top z=0.78; full footprint inside top radius 0.475: crystal r 0.158; candle a r 0.365+0.055=0.42; candle b r 0.35+0.055=0.405; candle c r 0.406+0.055=0.461; lantern r 0.35+0.12=0.47; cards all corners within r 0.40 |
-| trunk_b | underside -> trunk_a top | yaw -8, upright | trunk_b base underside -> trunk_a top z=0.48, centred (3.55, 10.0) |
+| stage items (armchair, levitation box, spotlights) | underside -> stage top z=0.55 | upright, facing +y / aim points | armchair legs -> stage z=0.55; box trestle feet -> stage z=0.55; spotlight tripod feet -> stage z=0.55 at (+/-2.5,-10.05), feet y -10.47..-9.63 (0.03 clear of stage front edge y -9.6; 0.03 foot-edge clear of the stair upper block corner, 0.45 centre to corner), heads at z~2.0 aiming across stage at (+/-1.1,-13.0,1.45) so cone axes meet the curtain; footprint outer x +/-2.92 clears drape floor spread x +/-2.95..3.55 by 0.03 |
+| fortune table set (crystal ball, 3 candlesticks, oil lantern, tarot cards) | base -> table top z=0.78 | upright / cards flat | bases -> fortune_table top z=0.78 at table centre (-2.75, 9.5); full footprint inside top radius 0.475: crystal r 0.158; candle a r 0.365+0.055=0.42; candle b r 0.35+0.055=0.405; candle c r 0.406+0.055=0.461; lantern r 0.35+0.12=0.47; cards all corners within r 0.40 |
+| trunk_b | underside -> trunk_a top | yaw -8, upright | trunk_b base underside -> trunk_a top z=0.48, centred (3.55, 9.0) |
 | trunk_c | underside -> trunk_b top | yaw 14, upright | trunk_c base underside -> trunk_b top z=0.90 |
 | trunk_f | underside -> trunk_e top | yaw -8, upright | base -> trunk_e top z=0.48 |
 | trunk_i | underside -> trunk_h top | yaw 7, upright | base -> trunk_h top z=0.48 |
@@ -334,7 +341,7 @@ and lean angle.
   near them, crate_stage_left near corner, chair_left_2 at 5.75,-7.9 near frames;
   pier lantern is on left mid post y=2.8. Order: chair > table/arch lantern
   > crate > frames > wall.
-- Fortune table cluster right foreground (-2.75, 10.3): table, crystal ball,
+- Fortune table cluster right foreground (-2.75, 9.5): table, crystal ball,
   3 candles, oil lantern, 9 cards; cloth covers pedestal. Calm aisle between
   it and left stack.
 - Reserved calm: central aisle x [-2,2] empty; front stage steps clear;
@@ -349,7 +356,7 @@ Confidence: cluster membership and counts `seen`; small exact positions
 
 | id | source | kind | place / aim | cone / relative power | colour temp | shadows | pools and evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A1 | afternoon sun | directional sun | high from +x (hero-left) through the 5 left roof-slope windows toward -x and slightly +y, down | parallel beam, strong (relative 1.0) | neutral white ~5600-6000K, slight warm | yes, crisp window-bar shadows and truss shadows on floor/right wall | bright window-shaped patches on right half floor (x ~ -2.5 to -0.2, y ~ -7 to +8), higher patches on right wall and right stage-flank; matched ac |
+| A1 | afternoon sun | directional sun | from +x (hero-left) through the 5 left roof-slope windows toward -x and slightly +y, downward ~36 deg, direction (-0.82,+0.15,-0.51) | parallel beam, strong (relative 1.0) | neutral white ~5600-6000K, slight warm | yes, crisp window-bar shadows and truss shadows on floor | bright window-shaped patches on right half floor (x ~ -3.1 to -1.6), sweeping +y across the hall; right-wall window-shaped patches come from sky fill A2, not direct sun; matched ac |
 | A2 | sky fill | world sky through roof windows | outside above, diffuse | weak cool fill (relative 0.15-0.2) | pale blue-white ~8000K | no direct crisp shadow | soft lift in upper roof, trusses and far corners; outside glass reads bright pale blue-white; no constant interior ambient |
 | A3 | floor bounce | diffuse bounce from sunlit floor/right wall | upward and inward from patches | low (relative 0.08-0.12) | warm timber bounce | soft, no crisp edge | warm under-lit planes on wall/bench faces, fills shadows near patches |
 | A4 | all practicals | off | - | 0 | - | - | flames/lenses/lanterns dark; stage spots dark |
@@ -365,15 +372,16 @@ crystal ball, cabinet glass from window/sky only.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | E1 | low sunset | directional sun | low from -x (hero-right) through right roof-slope windows toward +x/+y, grazing | parallel, weak (relative 0.2 vs A1) | deep orange ~2000-2500K | yes, thin dim long shafts and narrow patches | dim amber shaft near stage/upper roof and narrow floor/wall patch; matched ev; much weaker than afternoon |
 | E2 | sky dusk | world sky through windows | outside, dim | very low (relative 0.04) | deep blue ~10000K+ | no crisp shadow | blue window panes and faint blue lift on gable/roof edge; ev |
-| E3 | stage spotlights left/right | spot on tripods | tripods (+/-2.5,-10.05,0.55), lamp heads at (+/-2.23,-10.18,1.97) aiming at stage centre items (bulbs at head + aim direction 0.3 m) | narrow cone ~32-36 deg, strong warm (relative 1.0), casts sharp shadows | warm ~3000K | yes, crisp prop shadows on curtain/stage | two visible cones on red curtain, armchair and levitation box, warm rim on brass bodies; ev |
+| E3 | stage spotlights left/right | spot on tripods | tripods (+/-2.5,-10.05,0.55), lamp heads at (+/-2.23,-10.18,1.97), aim points (+/-1.1,-13.0,1.45) so the cone axes meet the curtain inside x +/-1.2; ~1000 W each in mock-up | narrow cone ~32 deg, strong warm (relative 1.0), casts sharp shadows | warm ~3000K | yes, crisp prop shadows on curtain/stage | two visible cones on red curtain, armchair and levitation box, warm rim on brass bodies; ev |
 | E4 | truss-hung lanterns (3 seen) | point/wide spot | stage apron (0.3,-8.4,~3.95), left of stage centre (1.1,-2.8,~4.15), over right mid at (-2.8,2.8,~3.75) | ~wide downward cone/point, medium warm (relative 0.35 each), shadows yes soft | warm ~2700K | soft | small round pools on floor/stage apron and bench side; three lit hanging lanterns visible in ev |
 | E5 | fourth truss lantern (lighting plan) | point/wide spot | (-0.9, 2.8, ~4.15) | medium warm (relative 0.35) | warm ~2700K | soft | inferred from lighting-plan.md; not visible lit in ev |
 | E6 | table candles x3 + table lantern | points (flames) | on fortune table at z ~1.2 (candles), lantern glass z ~0.95 | tiny points (relative 0.04 each candles, 0.12 lantern) | ~1850K candles, ~2400K lantern | small soft/tight shadows | bright specular sparkle on crystal ball, glass cards, tablecloth and brass; ev |
-| E7 | workbench lamp | spot/desk lamp | above right workbench (-6.05, 0.04, ~1.1) aimed down at bench | ~70 deg medium (relative 0.25) | warm white ~2800K | yes | local pool on bench clutter, bottles, cabinet side; ev |
+| E7 | workbench lamp | point/desk lamp | above right workbench: warm point at (-6.05, 0.24, 1.02) just below the shade rim (shade bottom 1.08), in the clear bay between bench clutter boxes, ~30 W in mock-up | small-medium (relative 0.25) | warm white ~2800K | yes | local pool on bench clutter, boxes and bottles, cabinet side; bench clutter clear under the shade; ev |
 | E8 | pier lantern | point | left post y=2.8 (4.47,2.8,2.55) | wide point (relative 0.3) | warm ~2700K | soft | warm pool on cape rack, hats, wall behind; ev |
 | E9 | door lanterns left/right | point/wall lantern | (+/-3.3,13.86,2.5) | medium (relative 0.2 each) | warm ~2700K | soft | pools on loading doors and entrance wall; inferred from lighting-plan.md, not in pictures |
 | E10 | fixtures glow | emissive surfaces | flames, bulbs, lantern glass, spot lenses | emissive strength as source | as above | no | visible bright points and glows at each fixture; ev |
 | E11 | bounce and mist | diffuse bounce from pools | reflecting off floor/curtain/props | low relative | warm | soft | warm bounce on nearby surfaces only; dust haze only in sunset shafts and spotlight cones; dark gaps between every pool; ev |
+| E12 | floor lantern by right post | point | (-6.05, 2.95, 0.25) inside the floor lantern glass | small warm (relative ~0.08), 70 W in mock-up | warm ~2400K | soft | small warm pool on floor and wall base by the y=2.8 right post; lantern glass glows; swr |
 
 No constant interior ambient; E2 and E1 minimal; outside through glass in
 ev reads deep blue dusk. Reflections: brass, crystal ball, glass cabinet,
@@ -425,7 +433,7 @@ Numbered questions for the author:
 1. Roof windows: build tall round-arched twin lights in the shell refinement,
    or keep rectangular flat stand-ins for the first mock-up pass? (Target
    arched.)
-2. Entrance chest table sits outside our 18 mm hero camera frame though
+2. Entrance chest table sits outside our earlier 18 mm hero camera frame though
    visible in gh far right; keep at right wall y 12.25 (back view) or move
    hall-ward and adjust cluster? (Current: keep; record.)
 3. Braces: upgrade to taller curved Y branches, or accept straight stand-ins

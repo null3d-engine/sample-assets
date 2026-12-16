@@ -41,9 +41,14 @@ Files:
   rebate, hoops, hanging birdcages, pulley and spotlight positions.
 
 Cameras:
-- hero (26 mm): stands at the entrance, looks down the aisle to the stage.
-- back (26 mm): stands in front of the stage, looks to the loading doors.
-- side_right (24 mm) and side_left (24 mm): look across at the two side walls.
+- hero (23 mm): stands at the entrance, looks down the aisle to the stage; shows
+  the trunk stack bottom-left and the fortune table bottom-right as the
+  concepts do.
+- back (24 mm): stands in front of the stage, looks to the loading doors.
+- side_right (24 mm): stands near the entrance on the left, looks obliquely
+  along the right wall to the stage corner.
+- side_left (24 mm): stands near the entrance on the right, looks obliquely
+  along the left wall with the stage at the right edge.
 - top_plan: orthographic plan, roof hidden.
 - cutaway: elevated three-quarter with the roof hidden.
 
@@ -52,8 +57,8 @@ Lights (planned fixtures, placed in the registry):
   cool sky through the roof and gable openings; all fixtures unlit.
 - Evening: low orange sun from the right roof-slope windows; two stage
   spotlights; four truss-hung lanterns; fortune-table candles and lantern;
-  workbench lamp; pier lantern; two loading-door wall lanterns. Spots and
-  small-radius points only.
+  workbench lamp; pier lantern; floor lantern by the right post; two
+  loading-door wall lanterns. Spots and small-radius points only.
 
 The grey human figure (1.8 m) is a mock-up scale aid only and is not part of
 the final scene.
