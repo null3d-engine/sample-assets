@@ -206,6 +206,33 @@ depths and reserved bounds `inferred` from scale anchors.
 
 ## 4. Items
 
+### Placement census (cycle 3: every support and zone, all placed objects)
+
+Every prop, fixture and attachment visible in the six pictures is held in the
+item table below, near or far, whatever its later representation. Tiers are
+decided after this census: distant or simple clusters marked background may
+later become cards or baked texture (`Q7`), but stay as rows and counts here.
+
+| support or zone | pictures / crops | objects seen (count) | plan ids | tier / later representation | places with none |
+| --- | --- | --- | --- | --- | --- |
+| inboard posts (12, 6 truss lines each row) | gh post crops, swl, swr | rope coils on 5 posts; iron rings on 2; chain loops on 2; iron ladle on left y=2.8; bracket lanterns on y=2.8 posts left and right | post_rope, post_rope_left, post_rope_left_front, post_rope_left_b, post_rope_right_b, post_ring_left/right, post_chain_left/right, post_ladle_left, pier_lantern, pier_lantern_right | blender/standard | stage/entrance post faces otherwise plain |
+| tie beams / trusses (6 lines) | gh beam crop, swl/swr top, vb top | 5 hanging lanterns on chains; 2 hung rope loops; iron joint straps/bolts | hanging_lantern_stage/aisle_a/aisle_b/work/entrance, beam_rope_left/right; S23 straps | standard/blender; hardware shell | beam ends and king posts plain timber |
+| principal rafters / eaves girder | gh top, swl/swr top | 4 hanging birdcages on chains; iron straps at girder joints | birdcage_left_a/b/right_a/right_b; S23 straps | standard/blender | remaining rafters plain |
+| right post-line plate (under tie) | swr middle, gh right post | rope pulley block and ropes | pulley_right | background | rest of plate plain |
+| left wall / left aisle floor | gh left, swl | workbench with top clutter and lower shelf, 2 wall shelves with boxes/cases, trunk stack and stack on trunk_g, resting cage, leaning frames, 2 crates, 2 chain rails, 2 hook rails, 2 rope coils, prop table with arch lantern, 2 chairs, ladder, rolled poles bundle, tub, small chest, sun patches | workbench_left, bench_jug_left, wall_shelf_left_a/b, trunk_a/b/c, suitcase_a, trunk_g, birdcage_resting, frames_left, frames_left_b, crate_left_1/2/3, chains_left/_b, hooks_wall_left/_b, rope_floor_left, rope_coil_left, prop_table, arch_lantern, chair_left, chair_left_2, ladder_left, rolled_poles_left, tub_left, crate_stage_left | standard/background/blender; background shelf contents later card/texture | wall strips between rails plain brick |
+| right wall / right aisle floor | gh right, swr | workbench with clutter, desk lamp, cabinet, side table with chest/papers, stools, diamond box on stand, trunk stacks e and h, suitcases, leaning frames, backdrop 5-roll bundle, crate with rope coil, shelf, 2 wall hoops, 2 hanging cages here, 2 ladders, 2 chain rails, hook rail, floor lantern, rope coil, chain piles, entrance chest table | workbench_right, workbench_lamp, vanishing_cabinet, side_table, stool_right_a/b, diamond_box, trunk_e/f, trunk_h/i, suitcase_b/c, frames_right_b, frames_right, backdrops_bundle, crate_right_1, rope_coil_right, wall_shelf_right_a, hoop_right, hoop_entrance, birdcage_right_a/b, ladder_right_b, ladder_right, chains_right_b, chains_floor_right, hooks_wall_right, floor_lantern, rope_floor_right, entrance_chest_table | standard/hero/background/blender | wall strips plain brick |
+| stage platform, steps and back | gh centre, ac, ev, swl/swr | armchair, trestle chest, 2 tripod spotlights, back curtain 30 pleats, swagged valance with fringe, curtain rail, 2 gathered side drapes with tie-backs and tassels, 2 flanking stair flights | armchair, levitation_box, stage_spotlight_left/right, S16-S19 shell | hero/standard/shell | stage floor calm, steps clear |
+| floor foreground right table | gh, vb, ev | draped round table, crystal ball on stand, 3 candlesticks, oil lantern, 9 cards | fortune_table, crystal_ball, candlestick_a/b/c, table_lantern, tarot_cards | standard/hero | floor around table clear |
+| entrance gable wall and doors | vb, gh far right | 2 arched loading doors with iron straps, 2 door lanterns, hooks/chains rails, entrance chest table | S20 shell, door_lantern_left/right, hooks_wall_left_b/right, entrance_chest_table | shell/standard | plain brick gable above doors |
+| roof slopes and windows | gh top, swl/swr top, vb top | 5 twin-light roof windows per slope with iron bars; ridge, purlins, common rafters, deck | S11-S15 shell | shell (rectangular flat stand-ins; arched target Q1) | gables plain brick |
+| floor zone, central aisle | all views | designated clear aisle with sun pools; only mock-up grey scale figure as aid | clear aisle; human_scale_figure (mock-up only) | none / mock-up aid | kept clear |
+
+Census notes for later stages (Q7): distant/small props such as roof-frame
+iron straps, shelf contents, smaller bottles/jars, wall hooks and clutter
+inside trays may be baked to cards/textures in the final engine scenes;
+they remain rows here so that choice is explicit. Every row carries its
+tier; none are dropped for being small or distant.
+
 | id | item | count | tier | source | position / facing | support and gravity | parts, material, display detail | size (m) | confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | armchair | Victorian tufted armchair | 1 | hero | gh centre stage, ac, ev, swl | (+1.1, -11.0, 0.55), facing +y | rests on stage | carved dark wood frame, red velvet tufted back/seat, arms, legs | 0.95 x 0.85 x 1.35 | seen |
@@ -290,6 +317,9 @@ depths and reserved bounds `inferred` from scale anchors.
 | tub_left | standing stave tub near left prop table | 1 | background | swl middle | (5.15, -7.35, 0) | freestanding on floor, upright | wooden stave tub, iron hoops, open top | 0.5 dia x 0.45 | seen; to add |
 | chair_left_2 | second wooden chair near ladder/frames | 1 | background | swl right third | (5.75, -7.9, 0) yaw 25 | on floor | dark wood seat, back, 4 legs | 0.5 x 0.5 x 0.95 | seen; to add |
 | bench_jug_left | metal jug/tin on left bench top | 1 | blender | gh left bench | (5.65, 0.05, 0.92) on workbench_left top, clear of boxes | rests on workbench_left | iron/brass jug or tin canister | 0.18 dia x 0.24 | seen; to add |
+| post_ladle_left | iron ladle/dipper on hook | 1 | blender | gh left mid post crop | (4.59, 2.8, 1.98) on left post room face | iron hook plate on post face; handle hangs down, bowl at z~1.8 | blackened iron | 0.12 x 0.12 x 0.30 | seen |
+| beam_rope_left | rope loop hung on tie beam | 1 | blender | gh left mid beams crop | anchor (2.6, 2.8, 4.95) on y=2.8 tie beam underside inside brace-free span | iron hook under tie beam; rope loop and tail hang 0.72 m | rope loop, iron hook | 0.24 x 0.16 x 0.72 | seen |
+| beam_rope_right | rope loop hung on tie beam | 1 | blender | swr/swl beam crops | anchor (-2.6, -2.8, 4.95) on y=-2.8 tie beam underside inside brace-free span | iron hook under tie beam; rope loop and tail hang 0.72 m | rope loop, iron hook | 0.24 x 0.16 x 0.72 | seen |
 | human_scale_figure | 1.8 m grey scale figure | 1 | mockup | none (mock-up aid only) | (2.1, -4.2, 0) | on floor | grey block figure; shown in the neutral grey light pass only, hidden in colour renders | 1.8 tall | by design |
 
 ### Pose, contact and clearance schedule
@@ -480,6 +510,10 @@ Numbered questions for the author:
    (Current: accept merge; record.)
 6. Backdrops crate target moves to room side (-4.15, 2.05); confirm it
    stays outside reserved aisle x [-2,2] and clear of post base. (Current: yes.)
+7. Representation tiers for distant/small props (roof-frame straps, shelf
+   contents, small jars, wall hardware) are decided after the census: keep
+   their rows and choose mesh, instanced copy, card or baked texture at the
+   materials stage; confirm the planned background/card treatment.
 
 Other decisions: diamond box faces +y (hero view), roof windows rectangular
 stand-in for flat pass, gables plain brick, entrance door fixed/closed.

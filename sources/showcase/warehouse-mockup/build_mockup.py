@@ -854,6 +854,17 @@ def build_item(it):
         mb.box((0, 0, 0.0), (0.05, 0.07, 0.08), M["iron"])
         mb.torus((0.0, 0, -0.14), 0.12, 0.02, M["iron"], axis='x', segs=14, sides=5)
         mb.finish(pos, yaw)
+    elif name == "post_ladle_left":
+        mb.box((0, 0, 0.0), (0.04, 0.07, 0.07), M["iron"])
+        mb.beam((0, 0, 0.0), (-0.02, 0, -0.10), 0.025, 0.025, M["iron"])
+        mb.cyl((-0.02, 0, -0.19), 0.07, 0.11, M["iron"], segs=10, r2=0.05)
+        mb.finish(pos, yaw)
+    elif name.startswith("beam_rope"):
+        mb.box((0, 0, 0.0), (0.06, 0.07, 0.07), M["iron"])
+        mb.beam((0, 0, 0.0), (0, 0, -0.22), 0.03, 0.03, M["rope"])
+        mb.torus((0, 0, -0.30), 0.11, 0.025, M["rope"], axis='x', segs=14, sides=5)
+        mb.beam((0.01, 0.06, -0.36), (0.02, 0.12, -0.72), 0.045, 0.04, M["rope"])
+        mb.finish(pos, yaw)
     else:
         return None
 
