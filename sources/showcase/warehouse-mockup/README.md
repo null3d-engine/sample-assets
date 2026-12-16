@@ -38,7 +38,14 @@ Files:
   registry and builder were then rebuilt from the signed scene plan and
   refreshed in cycle 2 to the low brick walls (top 2.91 m), 46.2 degree roof,
   post-to-post tie beams, post-line plates, eaves braced girder, wall plate
-  rebate, hoops, hanging birdcages, pulley and spotlight positions.
+  rebate, hoops, hanging birdcages, pulley and spotlight positions. The
+  cycle-2 mock-up fidelity reviews (`review-cycle2-round1` to `round4`)
+  checked the rebuilt renders: round 1 found the eaves sky slit, afternoon
+  sun on the wrong floor half, the workbench lamp buried in its shade, stage
+  spots spilling on the gable and cropped foreground clusters; round 2 found
+  the right-wall entrance cluster out of the side-right frame; round 3 found
+  the entrance shelf out of the side-left frame; round 4 passed with no
+  blocker, major or minor fault open.
 
 Cameras:
 - hero (23 mm): stands at the entrance, looks down the aisle to the stage; shows
