@@ -844,6 +844,16 @@ def build_item(it):
         mb.torus((0.03, 0, -0.02), 0.14, 0.03, M["rope"], axis='x', segs=14, sides=5)
         mb.beam((0.02, 0.08, 0.15), (0.02, 0.2, -0.15), 0.045, 0.04, M["rope"])
         mb.finish(pos, yaw)
+    elif name.startswith("post_chain"):
+        mb.box((0, 0, 0.0), (0.05, 0.07, 0.09), M["iron"])
+        for k in range(8):
+            z = -0.07 - k * 0.085
+            mb.torus((0.02, 0, z), 0.042, 0.011, M["iron"], axis=('x' if k % 2 else 'y'), segs=8, sides=4)
+        mb.finish(pos, yaw)
+    elif name.startswith("post_ring"):
+        mb.box((0, 0, 0.0), (0.05, 0.07, 0.08), M["iron"])
+        mb.torus((0.0, 0, -0.14), 0.12, 0.02, M["iron"], axis='x', segs=14, sides=5)
+        mb.finish(pos, yaw)
     else:
         return None
 
@@ -897,22 +907,24 @@ def build_lights(state):
         add_spot("spot_stage_left", (2.23, -10.18, 1.97), (1.1, -13.0, 1.45), 800, (1.0, 0.78, 0.52), 32, 0.45, 0.06)
         add_spot("spot_stage_right", (-2.23, -10.18, 1.97), (-1.1, -13.0, 1.45), 800, (1.0, 0.78, 0.52), 32, 0.45, 0.06)
         # hanging lanterns
-        add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.33), 240, warm, 0.06)
-        add_point("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.33), 500, warm, 0.06)
-        add_point("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.33), 500, warm, 0.06)
-        add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.33), 420, warm, 0.06)
+        add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.33), 380, warm, 0.06)
+        add_point("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.33), 800, warm, 0.06)
+        add_point("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.33), 800, warm, 0.06)
+        add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.33), 700, warm, 0.06)
+        add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 0.9 - 0.33), 700, warm, 0.06)
         # fortune table
-        add_point("lamp_candle_a", (-3.10, 9.40, 0.78 + 0.44), 25, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_candle_b", (-2.42, 9.42, 0.78 + 0.44), 25, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_candle_c", (-2.5, 9.18, 0.78 + 0.44), 25, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_table_lantern", (-2.48, 9.72, 0.78 + 0.16), 200, warm, 0.05)
+        add_point("lamp_candle_a", (-3.10, 9.40, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_b", (-2.42, 9.42, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_c", (-2.5, 9.18, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_table_lantern", (-2.48, 9.72, 0.78 + 0.16), 280, warm, 0.05)
         # pier lantern, floor lantern and work lamp
-        add_point("lamp_pier", (4.47, 2.8, 2.55), 220, warm, 0.05)
-        add_point("lamp_floor_lantern", (-6.05, 2.95, 0.25), 70, warm, 0.05)
-        add_point("lamp_workbench", (-6.05, 0.24, 1.02), 30, (1.0, 0.85, 0.65), 0.04)
+        add_point("lamp_pier", (4.47, 2.8, 2.55), 360, warm, 0.05)
+        add_point("lamp_pier_right", (-4.47, 2.8, 2.55), 360, warm, 0.05)
+        add_point("lamp_floor_lantern", (-6.05, 2.95, 0.25), 110, warm, 0.05)
+        add_point("lamp_workbench", (-6.05, 0.24, 1.02), 45, (1.0, 0.85, 0.65), 0.04)
         # door lanterns
-        add_point("lamp_door_left", (3.3, 13.7, 2.5), 140, warm, 0.05)
-        add_point("lamp_door_right", (-3.3, 13.7, 2.5), 140, warm, 0.05)
+        add_point("lamp_door_left", (3.3, 13.7, 2.5), 220, warm, 0.05)
+        add_point("lamp_door_right", (-3.3, 13.7, 2.5), 220, warm, 0.05)
 
 # ---------- cameras and render ----------
 def make_camera(name, pos, target, lens):
@@ -978,6 +990,25 @@ def render_view(cam, path):
     bpy.ops.render.render(write_still=True)
     print("RENDERED", path)
 
+def apply_x_scale(sx):
+    # compress the whole scene across the hall width; contacts stay exact
+    if abs(sx - 1.0) < 1e-9:
+        return
+    S = Matrix.Diagonal((sx, 1.0, 1.0, 1.0))
+    for o in bpy.data.objects:
+        if o.type == 'MESH':
+            M = Matrix.Translation(o.location) @ o.rotation_euler.to_matrix().to_4x4() @ Matrix.Diagonal(o.scale).to_4x4()
+            Minv = M.inverted()
+            for v in o.data.vertices:
+                w = M @ v.co; w.x *= sx; v.co = Minv @ w
+            o.data.update()
+        elif o.type == 'LIGHT':
+            o.location.x *= sx
+            if o.data.type in ('SPOT', 'SUN'):
+                d = o.rotation_euler.to_matrix() @ Vector((0, 0, -1))
+                d.x *= sx; d.normalize()
+                o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+
 def build_scene(state):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     define_materials()
@@ -988,14 +1019,17 @@ def build_scene(state):
     if fig: fig.hide_render = True  # scale aid shown in the grey pass only
     setup_world(state)
     build_lights(state)
+    apply_x_scale(H.get("x_scale", 1.0))
     setup_render()
 
 def main():
     for state in STATES:
         build_scene(state)
         sc = bpy.context.scene
-        sc.view_settings.exposure = 3.55 if state == "afternoon" else 2.55
-        cams = {k: make_camera(k, v["pos"], v["target"], v["lens"]) for k, v in LAYOUT["cameras"].items()}
+        sc.view_settings.exposure = 3.55 if state == "afternoon" else 1.55
+        SX = H.get("x_scale", 1.0)
+        def _sx(p): return (p[0] * SX, p[1], p[2])
+        cams = {k: make_camera(k, _sx(v["pos"]), _sx(v["target"]), v["lens"]) for k, v in LAYOUT["cameras"].items()}
         views = ["hero"] if ONLY is None and False else ["hero", "back", "side_right", "side_left"]
         if ONLY:
             views = [ONLY]
@@ -1014,7 +1048,7 @@ def main():
             render_view(top, os.path.join(RENDERS, f"{state}_top_plan.png"))
             tr = bpy.data.objects.get("shell_trusses")
             if tr: tr.hide_render = False
-            cut = make_camera("cutaway", (8.5, 14.5, 8.0), (0, -3.0, 1.2), 20)
+            cut = make_camera("cutaway", (8.5 * SX, 14.5, 8.0), (0, -3.0, 1.2), 20)
             sc.view_settings.exposure = 0.4
             render_view(cut, os.path.join(RENDERS, f"{state}_cutaway.png"))
             sc.view_settings.exposure = saved_exp

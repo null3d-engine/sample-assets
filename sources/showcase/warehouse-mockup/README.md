@@ -47,12 +47,14 @@ Files:
   the entrance shelf out of the side-left frame; round 4 passed with no
   blocker, major or minor fault open.
 
+Width: `hall.x_scale = 0.85` in `layout.json` compresses the whole hall and its contents in x at build time, making the hall 11.9 m wide as the owner asked; y, z and contacts are unchanged.
+
 Cameras:
-- hero (23 mm): stands at the entrance, looks down the aisle to the stage; shows
-  the trunk stack bottom-left and the fortune table bottom-right as the
-  concepts do.
+- hero (27 mm): stands at the entrance, looks down the aisle to the stage;
+  shows the trunk stack bottom-left and the fortune table bottom-right as
+  the concepts do.
 - back (24 mm): stands in front of the stage, looks to the loading doors.
-- side_right (22 mm): stands in the left aisle near the workbench, looks
+- side_right (20 mm): stands in the left aisle near the workbench, looks
   across at the right wall from the cabinet through the bench and backdrops
   to the entrance cluster.
 - side_left (22 mm): stands near the entrance on the right, looks obliquely
@@ -67,9 +69,9 @@ Lights (planned fixtures, placed in the registry):
   cool sky through the roof and gable openings; all fixtures unlit.
 - Evening: low orange sun from the right roof-slope windows; two stage
   spotlights; four truss-hung lanterns; fortune-table candles and lantern;
-  workbench lamp (warm point below the shade rim); pier lantern; floor
-  lantern by the right post; two loading-door wall lanterns. Spots and
-  small-radius points only.
+  workbench lamp (warm point below the shade rim); pier lanterns left and
+  right; floor lantern by the right post; five truss-hung lanterns; two
+  loading-door wall lanterns. Spots and small-radius points only.
 
 The grey human figure (1.8 m) is a mock-up scale aid only and is not part of
 the final scene; it appears in the grey light pass only and is hidden in

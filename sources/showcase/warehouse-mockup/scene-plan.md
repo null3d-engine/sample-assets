@@ -1,6 +1,28 @@
 # Scene plan: Warehouse of Illusions
 
-Version: cycle 2 (whole-to-parts structure and pose/contact), reopened 2026-12-16 after owner review of the mock-up: missing longitudinal beams linking the frames and the leaning ladder pose; skill method updated in scene-plan.md.
+Version: cycle 3 (owner feedback 2026-12-17: hall reads too wide, evening too dark, post/beam props under-counted). Base values below are cycle-2 frame values; see the width amendment that follows.
+
+### Owner width amendment (cycle 3, 2026-12-17)
+
+The owner judged the mock-up warehouse wider than the concepts, with too
+much space between its two sides. The whole scene is compressed in x by one
+factor S = 0.85: every x coordinate, x offset and x dimension in this
+plan, `layout.json` and `build_mockup.py` takes its base value times 0.85;
+y, z, heights and y-spans are unchanged. Contacts and clearances stay exact
+because the same factor applies to the shell and every item. Resulting key
+dimensions: hall width 11.9 m (side walls x +/-5.95, thickness 0.425),
+inboard posts x +/-4.08 (post spacing 8.16 m, clear side aisle 1.69 m),
+stage width 6.29 m (x +/-3.145), curtain 6.08 m wide, roof rise 7.29 m over
+run 5.95 m (pitch 50.8 deg, slope 9.41 m), roof windows occupy base
+x 4.48..6.00 scaled to 3.81..5.10. `layout.json` holds `hall.x_scale =
+0.85`; the builder applies it to every mesh vertex, light and camera. Flat
+mock-up stand-in rounds (crystal ball, table, barrels) compress to ellipses
+in x; final models are built round to the compressed dimensions.
+
+Review log additions: cycle 3 owner feedback — width (amendment above),
+evening light output raised and one hanging lantern added near the entrance,
+right-post bracket lantern added, and a post/beam dressing pass added below
+(post ropes, chains, rings on several posts).
 Concept set (accepted): `a-golden-hour.png` (gh, hero dressed room),
 `afternoon-clear.png` (ac, afternoon light), `evening-practicals-a2.png`
 (ev, evening light), `view-back.png` (vb, entrance end),
@@ -20,6 +42,8 @@ Review log:
 | 5 | 2026-12-16 | owner | reopened | missing longitudinal beams along the post rows; ladder width across wall so rail enters wall; plan must record complete structure in both directions and every body-part contact; cycle 2 round 1 awaiting review |
 | 6 | 2026-12-16 | builder revision | review c2r1 | c2r1: 1 blocker (low side walls / roof pitch / tie-beam span / rafter feet), 4 majors (eaves braced girder, tabletop items outside rim, backdrop roll radius contact, shelf flushness), 14 minors |
 | 7 | 2026-12-16 | builder revision | awaiting c2r2 | all c2r1 findings addressed |
+| 8 | 2026-12-16 | independent reviewer | SIGNED cycle 2 | plan signed in c2r5; mock-up fidelity rounds passed in round 4 |
+| 9 | 2026-12-17 | owner | reopened cycle 3 | mock-up still reads too wide; evening a bit too dark; missing props around pillars and beams; width amendment and dressing pass added |
 
 ## 1. Frame, cameras and dimensions
 
@@ -57,12 +81,12 @@ Painted-perspective and generation cheats recorded: vb rearranges the
 foreground clusters and is not a literal reverse projection; swl shows the stage at the right edge in the midground and invents some
 wall depth; the hero family is the
 master for the overall balance. Mock-up render cameras (separate from concept
-cameras): hero (0, 13.45, 1.65) target (0, -9.0, 2.55) 23 mm; back
-(0, -8.9, 1.7) target (0, 13.5, 2.5) 24 mm; side_right (5.0, 1.5, 1.6)
-target (-6.8, 2.5, 2.4) 22 mm; side_left (-4.0, 8.0, 1.6) target
-(5.5, -0.5, 2.4) 22 mm. The hero field at 23 mm gives the main cross beam
-~64% of frame and the stage curtain ~20% as in the hero concepts, and still
-includes the left trunk stack bottom-left and the fortune table
+cameras, base coordinates before the S = 0.85 width amendment): hero
+(0, 13.45, 1.65) target (0, -9.0, 2.55) 27 mm; back (0, -8.9, 1.7) target
+(0, 13.5, 2.5) 24 mm; side_right (5.0, 1.5, 1.6) target (-6.8, 2.5, 2.4)
+20 mm; side_left (-4.0, 8.0, 1.6) target (5.5, -0.5, 2.4) 22 mm. The hero field at 27 mm over the 0.85-compressed hall gives the main cross
+beam ~60% of frame and the stage curtain ~19% as in the hero concepts, and
+still includes the left trunk stack bottom-left and the fortune table
 bottom-right. The side cameras look obliquely along each wall: side_left from the right
 side near the entrance shows the left wall with the stage at the right
 edge; side_right from the left aisle near the workbench shows the right
@@ -241,13 +265,20 @@ depths and reserved bounds `inferred` from scale anchors.
 | entrance_chest_table | open chest table (merged with square box stand) | 1 set | background | gh far right | (-6.55, 12.25, 0) against right entrance wall | on floor | wood table, open leather chest, square wood box with brass plate on the same table (merge decision Q5); visible in back view | 0.5 x 0.95 x 0.85 | seen |
 | post_rope | rope coil on right post y=-2.8 | 1 | blender | swr left | (-4.59, -2.8, 1.55) | looped on hook on right post room face x=-4.62, centre 3 cm proud | 2 rope rings, iron hook and tail | 0.3 x 0.3 | seen |
 | post_rope_left | rope coil and hook on left post y=-2.8 | 1 | blender | swl middle | (4.59, -2.8, 1.55) | looped on hook on left post room face x=4.62, centre 3 cm proud | rope coil, iron hook | 0.3 x 0.3 | seen |
+| post_rope_left_front | rope coil on left post y=2.8 | 1 | blender | gh left post crop, swl | (4.59, 2.8, 1.55) | looped on hook on left post room face x=4.62, below the pier lantern | rope coil, iron hook | 0.3 x 0.3 x 0.5 | seen |
+| post_rope_left_b | rope coil on left entrance post y=8.4 | 1 | blender | gh far left, swl left | (4.59, 8.4, 1.55) | looped on hook on left post room face | rope coil, iron hook | 0.3 x 0.3 x 0.5 | seen |
+| post_rope_right_b | rope coil on right stage-side post y=-8.4 | 1 | blender | swr left | (-4.59, -8.4, 1.55) | looped on hook on right post room face | rope coil, iron hook | 0.3 x 0.3 x 0.5 | seen |
+| post_chain_left / post_chain_right | chain loop on post iron hook | 2 | blender | swl, swr post crops | left post y=-8.4 (4.59,-8.4,1.85); right post y=8.4 (-4.59,8.4,1.85) | iron hook plate on post room face, 8 links hanging 0.72 m | iron hook, chain links | 0.12 x 0.12 x 0.75 | seen |
+| post_ring_left / post_ring_right | iron ring on post hook | 2 | blender | gh left/right post crops | left post y=-2.8 (4.55,-2.8,2.35); right post y=8.4 (-4.55,8.4,2.35) | ring on bracket plate on post room face, 5 cm proud | iron ring 0.24 dia, bracket | 0.08 x 0.28 x 0.28 | seen |
 | pulley_right | ceiling pulley block and ropes | 1 | background | gh right post, swr middle | anchor (-4.8, 3.15, 4.69) on S22 post-line plate underside at y=2.8 post; 0.20 clear of brace face y 2.88 and 0.17 clear of post face y 2.98 | single rope from S22 underside 4.69 down 0.94 to block top 3.75; block 0.32 tall (z 3.43..3.75); wheel centre 3.59; double rope drops to hook z 2.61; clear of post (y gap 0.10), roll bundle (y gap 0.15), braces (truss plane y 2.72..2.88), S23 chords and birdcage_right_a | wood block, wheel, iron band, rope drops and hook | 0.2 x 0.2 x 2.08 | seen |
 | pier_lantern | iron lantern on left post y=2.8 | 1 | standard | swl left, ev | (4.47, 2.8, 2.55) on bracket | bracket rear plate fixed to left post aisle face x=4.62; bracket arm length 0.15 ends at hook x=4.47 directly above lantern centre (no overhang); lantern body spans x 4.33..4.61 (0.01 gap to post) | iron/glass lantern, lit evening | 0.28 x 0.28 x 0.42 | seen ev |
+| pier_lantern_right | iron lantern on right post y=2.8 (mirror pair for evening light) | 1 | standard | swr middle, ev (inferred mirror) | (-4.47, 2.8, 2.55) yaw 180 on bracket | bracket plate on right post aisle face x=-4.62; arm 0.15 to hook x=-4.47; body spans -4.61..-4.33 | iron/glass lantern, lit evening | 0.28 x 0.28 x 0.42 | inferred ev |
 | workbench_lamp | shaded brass work lamp | 1 | standard | ev right bench | (-6.05, 0.04, 0.92) on bench top in clear gap between clutter boxes | rests on workbench_right | brass arm/shade, bulb, lit evening | 0.25 x 0.25 x 0.35 | inferred ev |
 | hanging_lantern_stage | lantern over stage apron | 1 | standard | ev centre upper | anchor (0.3, -8.4, 4.95) beam underside, drop 1.0 -> lantern z ~3.95 | hung from y=-8.4 tie beam | brass cap, glass, flame, base, chain; lit evening | 0.35 x 0.35 | seen ev |
 | hanging_lantern_aisle_a | lantern left of stage centre | 1 | standard | ev left upper | anchor (1.1, -2.8, 4.95) on y=-2.8 tie beam underside, drop 0.8 -> lantern z ~4.15 | hung directly from y=-2.8 tie beam, no bracket | same lantern; lit evening | 0.35 x 0.35 | fixture presence seen ev; anchor inferred |
 | hanging_lantern_aisle_b | lantern over audience-side aisle | 1 | standard | lighting-plan.md owner decision (not seen in ev) | anchor (-0.9, 2.8, 4.95) on y=2.8 tie beam underside, drop 0.8 -> lantern z ~4.15 | hung from y=2.8 tie beam | same lantern; lit evening | 0.35 x 0.35 | inferred plan |
 | hanging_lantern_work | lantern toward right mid | 1 | standard | ev upper right | anchor (-2.8, 2.8, 4.95) on y=2.8 tie beam underside inside brace-free span |x|<3.15, drop 1.2 -> lantern z ~3.75 | hung from y=2.8 tie beam at x=-2.8, clear of posts and braces | same lantern; lit evening | 0.35 x 0.35 | fixture presence seen ev; anchor inferred |
+| hanging_lantern_entrance | lantern over entrance-centre aisle | 1 | standard | owner evening feedback (added practical) | anchor (0.5, 8.4, 4.95) on y=8.4 tie beam underside, drop 0.9 -> lantern z ~4.05 | hung from y=8.4 tie beam, brace-free span | same lantern; lit evening | 0.35 x 0.35 | inferred plan cycle 3 |
 | door_lantern_left/right | wall lanterns by loading doors | 2 | standard | lighting-plan.md owner decision (not in pictures) | (+/-3.3, 13.86, 2.5) | wall bracket at door jambs | iron/glass lantern, lit evening | 0.26 x 0.26 x 0.4 | inferred plan |
 | rope_coil_right | rope coil on crate_right_1 | 1 | blender | swr middle | target (-4.15, 2.05, 0.5), on crate top | rests on crate_right_1 | rope coil and tail | 0.36 dia | seen |
 | rope_coil_left | rope coil on crate_left_2 | 1 | blender | swl middle | (5.9, -4.7, 0.5) | rests on crate_left_2 | rope coil | 0.36 dia | seen |
@@ -292,10 +323,10 @@ and lean angle.
 | wall shelves left_a/left_b/right_a | base -> floor; back panel -> brick wall | back panel face at x=+/-7.0 (positions 6.985/-6.985), unit occupies 6.55..7.0 / -7.0..-6.55 | back panel -> wall x=+/-7.0 flush; base -> floor z=0; contents rest on shelf boards; left_a front x 6.55 clears bench back 6.375 by 0.175 |
 | wall rails chains/hooks and hoops | mounting plates/pegs -> brick wall face | flat on wall plane | rails stand 0.06-0.10 proud of wall on iron pegs/brackets whose rear plates -> wall x=+/-7.0; rail tops <=2.4 clear below S04 chord bottom 2.46; hoops on wall pegs 0.075 proud, ring plane in wall plane, centre z 2.15, top 2.425 (0.035 clear below S04 chord bottom 2.46); chains/rings hang vertical from rail hooks; no part buried in brick |
 | hanging birdcages (4) | chain top link -> outer principal rafter underside at truss lines | vertical hang, yaw 0 | left_a chain top -> rafter underside (6.62,2.8,3.118) drop 0.24 -> dome top 2.878, bottom 2.258; left_b (6.62,-2.8,3.118) drop 0.30 -> top 2.818, bottom 2.198; right_a (-6.62,2.8,3.118) drop 0.30 -> top 2.818, bottom 2.198; right_b (-6.62,8.4,3.118) drop 0.30 -> top 2.818, bottom 2.198; dome top at anchor-drop, bottom ring 0.62 below top; chains at |x| 6.62 clear S23 chord face 6.55 by 0.07; cage tops clear chord bottom 3.15 by >=0.27; cage extremes |x|<=6.83 clear S04 plate face 6.87 by 0.04; cages clear wall (>=0.17), shelves/hook rails (y gap >=0.03-0.04) |
-| hanging lanterns (4) | chain top -> tie beam underside z=4.95 | vertical hang | (0.3,-8.4) drop 1.0; (1.1,-2.8) drop 0.8; (-0.9,2.8) drop 0.8; (-2.8,2.8) drop 1.2; lantern cap ring -> chain bottom z=4.95-drop; clear of posts/braces, aisle_b drop zone declared |
+| hanging lanterns (5) | chain top -> tie beam underside z=4.95 | vertical hang | (0.3,-8.4) drop 1.0; (1.1,-2.8) drop 0.8; (-0.9,2.8) drop 0.8; (-2.8,2.8) drop 1.2; (0.5,8.4) drop 0.9; lantern cap ring -> chain bottom z=4.95-drop; clear of posts/braces, aisle_b drop zone declared |
 | pulley_right | rope top -> S22 post-line plate underside z=4.69 | hangs vertical at y 3.15, 0.20 clear of brace face y 2.88 and 0.17 clear of post face y 2.98 | rope top -> S22 underside (-4.8,3.15,4.69); single rope to block top 3.75; block z 3.43..3.75; double ropes at x -4.94/-4.66 to hook z 2.61; ropes y 3.08..3.22 clear of post (y<=2.98) by 0.10 and roll bundle (y<=2.93) by 0.15; clear of braces (truss plane y 2.72..2.88), S23 chords (x<=-6.29) and birdcage_right_a (x<=-6.49) |
 | pier_lantern | bracket end -> left post face | upright on bracket | bracket rear plate -> post aisle face x=4.62 at z~2.7; bracket arm length 0.15 ends at hook x=4.47 directly above lantern centre; lantern centre (4.47, 2.8, 2.55), body spans 4.33..4.61 (0.01 clear of post); top ring -> bracket hook z~2.75 |
-| post_rope / post_rope_left | rope loops -> post hook | wraps post | hook plate -> post room face x=-4.62 (right) / +4.62 (left) at y=-2.8, z~1.65; rope loop centres 3 cm proud at x=-4.59 / +4.59, z 1.55; tail hangs free |
+| post_rope / post_rope_left and dressing coils, chains, rings | hook/ring plates -> post room face x=+/-4.62 | flat on post face, hang vertical | rope loop centres 3 cm proud at x +/-4.59, z 1.55 on posts: right y=-2.8, left y=-2.8, left y=2.8, left y=8.4, right y=-8.4; chain hooks at z 1.85 on left y=-8.4 and right y=8.4, links hang to z 1.14; iron rings on bracket plates at z 2.35, 2 cm proud, on left y=-2.8 and right y=8.4; pier_lantern_right bracket on right post aisle face x=-4.62 at z 2.55, body spans -4.61..-4.33 |
 | door lanterns | bracket plate -> entrance wall inner face | upright bracket | plate -> wall y=14.0 at x=+/-3.3, z 2.5; lantern hangs at y=13.86 clear of doors |
 | floor clutter (rope coils, chain piles) | underside -> floor | flat/coiled | base -> floor z=0; clear of post bases and reserved aisle (left min x 4.69, right max x -5.29) |
 
@@ -375,7 +406,7 @@ crystal ball, cabinet glass from window/sky only.
 | E1 | low sunset | directional sun | low from -x (hero-right) through right roof-slope windows toward +x/+y, grazing | parallel, weak (relative 0.2 vs A1) | deep orange ~2000-2500K | yes, thin dim long shafts and narrow patches | dim amber shaft near stage/upper roof and narrow floor/wall patch; matched ev; much weaker than afternoon |
 | E2 | sky dusk | world sky through windows | outside, dim | very low (relative 0.04) | deep blue ~10000K+ | no crisp shadow | blue window panes and faint blue lift on gable/roof edge; ev |
 | E3 | stage spotlights left/right | spot on tripods | tripods (+/-2.5,-10.05,0.55), lamp heads at (+/-2.23,-10.18,1.97), aim points (+/-1.1,-13.0,1.45) so the cone axes meet the curtain inside x +/-1.2; ~800 W each in mock-up | narrow cone ~32 deg, strong warm (relative 1.0), casts sharp shadows | warm ~3000K | yes, crisp prop shadows on curtain/stage | two visible cones on red curtain, armchair and levitation box, warm rim on brass bodies; ev |
-| E4 | truss-hung lanterns (3 seen) | point/wide spot | stage apron (0.3,-8.4,~3.95), left of stage centre (1.1,-2.8,~4.15), over right mid at (-2.8,2.8,~3.75) | ~wide downward cone/point, medium warm (relative 0.35 each), shadows yes soft | warm ~2700K | soft | small round pools on floor/stage apron and bench side; three lit hanging lanterns visible in ev |
+| E4 | truss-hung lanterns (4, 3 seen + stage apron) | point/wide spot | stage apron (0.3,-8.4,~3.95), left of stage centre (1.1,-2.8,~4.15), over right mid at (-2.8,2.8,~3.75), entrance-centre (0.5,8.4,~4.05) | ~wide downward cone/point, 380-800 W each in mock-up, shadows yes soft | warm ~2700K | soft | round pools on floor/stage apron, bench side and entrance aisle; four lit hanging lanterns visible in ev |
 | E5 | fourth truss lantern (lighting plan) | point/wide spot | (-0.9, 2.8, ~4.15) | medium warm (relative 0.35) | warm ~2700K | soft | inferred from lighting-plan.md; not visible lit in ev |
 | E6 | table candles x3 + table lantern | points (flames) | on fortune table at z ~1.2 (candles), lantern glass z ~0.95 | tiny points (relative 0.04 each candles, 0.12 lantern) | ~1850K candles, ~2400K lantern | small soft/tight shadows | bright specular sparkle on crystal ball, glass cards, tablecloth and brass; ev |
 | E7 | workbench lamp | point/desk lamp | above right workbench: warm point at (-6.05, 0.24, 1.02) just below the shade rim (shade bottom 1.08), in the clear bay between bench clutter boxes, ~30 W in mock-up | small-medium (relative 0.25) | warm white ~2800K | yes | local pool on bench clutter, boxes and bottles, cabinet side; bench clutter clear under the shade; ev |
@@ -383,7 +414,9 @@ crystal ball, cabinet glass from window/sky only.
 | E9 | door lanterns left/right | point/wall lantern | (+/-3.3,13.86,2.5) | medium (relative 0.2 each) | warm ~2700K | soft | pools on loading doors and entrance wall; inferred from lighting-plan.md, not in pictures |
 | E10 | fixtures glow | emissive surfaces | flames, bulbs, lantern glass, spot lenses | emissive strength as source | as above | no | visible bright points and glows at each fixture; ev |
 | E11 | bounce and mist | diffuse bounce from pools | reflecting off floor/curtain/props | low relative | warm | soft | warm bounce on nearby surfaces only; dust haze only in sunset shafts and spotlight cones; dark gaps between every pool; ev |
-| E12 | floor lantern by right post | point | (-6.05, 2.95, 0.25) inside the floor lantern glass | small warm (relative ~0.08), 70 W in mock-up | warm ~2400K | soft | small warm pool on floor and wall base by the y=2.8 right post; lantern glass glows; swr |
+| E12 | floor lantern by right post | point | (-6.05, 2.95, 0.25) inside the floor lantern glass | small warm (relative ~0.08), 110 W in mock-up | warm ~2400K | soft | small warm pool on floor and wall base by the y=2.8 right post; lantern glass glows; swr |
+| E13 | right-post bracket lantern | point | (-4.47, 2.8, 2.55) on right post y=2.8, mirror of E8 | wide point, 360 W in mock-up | warm ~2700K | soft | warm pool on right workbench side, backdrops and aisle |
+| E14 | entrance tie-beam lantern | point | (0.5, 8.4, 4.95 - 0.9 - 0.33) hung from y=8.4 tie beam | medium, 700 W in mock-up | warm ~2700K | soft | centre/entrance floor pool; owner asked for more light |
 
 No constant interior ambient; E2 and E1 minimal; outside through glass in
 ev reads deep blue dusk. Reflections: brass, crystal ball, glass cabinet,
