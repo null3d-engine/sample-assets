@@ -48,8 +48,9 @@ Cameras:
 - side_right (22 mm): stands in the left aisle near the workbench, looks
   across at the right wall from the cabinet through the bench and backdrops
   to the entrance cluster.
-- side_left (24 mm): stands near the entrance on the right, looks obliquely
-  along the left wall with the stage at the right edge.
+- side_left (22 mm): stands near the entrance on the right, looks obliquely
+  along the left wall with the entrance shelf at the left edge and the
+  stage at the right edge.
 - top_plan: orthographic plan rotated so the hall length lies across the
   frame; roof and trusses hidden.
 - cutaway: elevated three-quarter with the roof hidden.
