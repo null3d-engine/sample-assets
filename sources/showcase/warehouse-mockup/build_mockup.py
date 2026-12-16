@@ -1,0 +1,803 @@
+"""Low-fidelity lit mock-up of the Warehouse of Illusions scene.
+
+Run:  blender --background --factory-startup --python build_mockup.py -- [--preview] [--only hero]
+Reads layout.json (placement registry), builds the shell and flat-albedo stand-ins,
+adds the planned fixtures, and renders the judged cameras for afternoon and evening.
+"""
+import bpy, json, math, os, sys
+from mathutils import Vector, Matrix, Euler, Quaternion
+from math import radians, sin, cos, pi
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = HERE
+RENDERS = os.path.join(HERE, "renders")
+os.makedirs(RENDERS, exist_ok=True)
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+PREVIEW = "--preview" in argv
+ONLY = argv[argv.index("--only") + 1] if "--only" in argv else None
+STATES = argv[argv.index("--state") + 1].split(",") if "--state" in argv else ["afternoon", "evening"]
+
+with open(os.path.join(HERE, "layout.json")) as f:
+    LAYOUT = json.load(f)
+H = LAYOUT["hall"]
+
+# ---------- materials ----------
+MATS = {}
+def mat(name, color, rough=0.8, metal=0.0, trans=0.0, emit=None, emit_strength=0.0):
+    if name in MATS:
+        return MATS[name]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
+    bsdf.inputs["Roughness"].default_value = rough
+    bsdf.inputs["Metallic"].default_value = metal
+    if trans > 0:
+        bsdf.inputs["Transmission Weight"].default_value = trans
+        bsdf.inputs["IOR"].default_value = 1.45
+    if emit is not None:
+        bsdf.inputs["Emission Color"].default_value = (*emit, 1.0)
+        bsdf.inputs["Emission Strength"].default_value = emit_strength
+    m["_base"] = list(color)
+    MATS[name] = m
+    return m
+
+def define_materials():
+    MATS.clear()
+    mat("brick", (0.30, 0.155, 0.105), 0.88)
+    mat("roofdeck", (0.115, 0.075, 0.045), 0.82)
+    mat("timber", (0.145, 0.09, 0.052), 0.72)
+    mat("floor", (0.34, 0.235, 0.145), 0.58)
+    mat("stagewood", (0.21, 0.14, 0.085), 0.62)
+    mat("velvet", (0.31, 0.022, 0.03), 0.94)
+    mat("velvet_dark", (0.17, 0.015, 0.02), 0.95)
+    mat("wood_furn", (0.165, 0.085, 0.045), 0.48)
+    mat("black", (0.018, 0.018, 0.022), 0.84)
+    mat("brass", (0.58, 0.38, 0.12), 0.32, 0.95)
+    mat("leather", (0.23, 0.105, 0.05), 0.6)
+    mat("trunk_teal", (0.055, 0.15, 0.16), 0.6)
+    mat("trunk_red", (0.22, 0.05, 0.04), 0.62)
+    mat("canvas", (0.52, 0.43, 0.30), 0.86)
+    mat("canvas_red", (0.36, 0.13, 0.11), 0.85)
+    mat("canvas_blue", (0.14, 0.24, 0.34), 0.85)
+    mat("canvas_green", (0.16, 0.24, 0.15), 0.85)
+    mat("iron", (0.055, 0.055, 0.06), 0.5, 0.9)
+    mat("glass", (0.9, 0.95, 0.95), 0.04, 0.0, 0.96)
+    mat("cloth_tan", (0.34, 0.26, 0.16), 0.9)
+    mat("paper", (0.78, 0.73, 0.58), 0.8)
+    mat("mannequin", (0.55, 0.55, 0.55), 0.8)
+    mat("doorwood", (0.12, 0.075, 0.045), 0.75)
+    mat("candle", (0.82, 0.77, 0.62), 0.7)
+
+def state_mats(state):
+    afternoon = state == "afternoon"
+    mat("sky_pane", (0.75, 0.85, 1.0) if afternoon else (0.05, 0.08, 0.16), 0.5, 0.0, 0.0,
+        emit=(0.55, 0.72, 1.0) if afternoon else (0.12, 0.2, 0.42),
+        emit_strength=1.6 if afternoon else 0.25)
+    mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.5, 0.16), emit_strength=0.0 if afternoon else 28.0)
+    mat("bulb_off", (0.5, 0.45, 0.35), 0.3)
+    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.62, 0.28), emit_strength=0.0 if afternoon else 30.0)
+    MATS["bulb_on"]["_on"] = not afternoon
+
+# ---------- mesh builder ----------
+class MB:
+    def __init__(self, name):
+        self.name = name
+        self.v = []
+        self.f = []
+        self.m = []
+        self.mats = []
+        self.mat_index = {}
+    def _mi(self, m):
+        if m.name not in self.mat_index:
+            self.mat_index[m.name] = len(self.mats)
+            self.mats.append(m)
+        return self.mat_index[m.name]
+    def raw(self, verts, faces, m):
+        o = len(self.v); mi = self._mi(m)
+        self.v.extend(verts); self.f.extend([tuple(i + o for i in f) for f in faces])
+        self.m.extend([mi] * len(faces))
+    def box(self, c, s, m, rot=None):
+        cx, cy, cz = c; sx, sy, sz = s
+        pts = [Vector((x * sx / 2, y * sy / 2, z * sz / 2)) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+        if rot is not None:
+            R = Euler(rot).to_matrix()
+            pts = [R @ p for p in pts]
+        pts = [(p.x + cx, p.y + cy, p.z + cz) for p in pts]
+        faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+        self.raw(pts, faces, m)
+    def cyl(self, c, r, h, m, axis='z', segs=12, r2=None):
+        r2 = r if r2 is None else r2
+        cx, cy, cz = c
+        ring1, ring2 = [], []
+        for i in range(segs):
+            a = 2 * pi * i / segs
+            ca, sa = cos(a), sin(a)
+            if axis == 'z':
+                ring1.append((cx + r * ca, cy + r * sa, cz - h / 2))
+                ring2.append((cx + r2 * ca, cy + r2 * sa, cz + h / 2))
+            elif axis == 'y':
+                ring1.append((cx + r * ca, cy - h / 2, cz + r * sa))
+                ring2.append((cx + r2 * ca, cy + h / 2, cz + r2 * sa))
+            else:
+                ring1.append((cx - h / 2, cy + r * ca, cz + r * sa))
+                ring2.append((cx + h / 2, cy + r2 * ca, cz + r2 * sa))
+        pts = ring1 + ring2
+        faces = []
+        for i in range(segs):
+            j = (i + 1) % segs
+            faces.append((i, j, segs + j, segs + i))
+        faces.append(tuple(range(segs - 1, -1, -1)))
+        faces.append(tuple(range(segs, 2 * segs)))
+        self.raw(pts, faces, m)
+    def sphere(self, c, r, m, segs=10, rings=6, scale=(1, 1, 1)):
+        cx, cy, cz = c; sx, sy, sz = scale
+        pts = [(cx, cy, cz + r * sz)]
+        for j in range(1, rings):
+            th = pi * j / rings
+            for i in range(segs):
+                ph = 2 * pi * i / segs
+                pts.append((cx + r * sx * sin(th) * cos(ph), cy + r * sy * sin(th) * sin(ph), cz + r * sz * cos(th)))
+        pts.append((cx, cy, cz - r * sz))
+        faces = []
+        for i in range(segs):
+            faces.append((0, 1 + i, 1 + (i + 1) % segs))
+        for j in range(rings - 2):
+            for i in range(segs):
+                a = 1 + j * segs + i; b = 1 + j * segs + (i + 1) % segs
+                c2 = 1 + (j + 1) * segs + i; d = 1 + (j + 1) * segs + (i + 1) % segs
+                faces.append((a, c2, d, b))
+        last = len(pts) - 1; base = 1 + (rings - 2) * segs
+        for i in range(segs):
+            faces.append((last, base + (i + 1) % segs, base + i))
+        self.raw(pts, faces, m)
+    def torus(self, c, R, r, m, axis='z', segs=14, sides=5):
+        cx, cy, cz = c
+        pts = []
+        for i in range(segs):
+            a = 2 * pi * i / segs
+            for j in range(sides):
+                b = 2 * pi * j / sides
+                rr = R + r * cos(b)
+                if axis == 'z':
+                    pts.append((cx + rr * cos(a), cy + rr * sin(a), cz + r * sin(b)))
+                elif axis == 'y':
+                    pts.append((cx + rr * cos(a), cy + r * sin(b), cz + rr * sin(a)))
+                else:
+                    pts.append((cx + r * sin(b), cy + rr * cos(a), cz + rr * sin(a)))
+        faces = []
+        for i in range(segs):
+            ni = (i + 1) % segs
+            for j in range(sides):
+                nj = (j + 1) % sides
+                faces.append((i * sides + j, ni * sides + j, ni * sides + nj, i * sides + nj))
+        self.raw(pts, faces, m)
+    def beam(self, p1, p2, w, h, m):
+        p1 = Vector(p1); p2 = Vector(p2)
+        d = p2 - p1; length = d.length
+        mid = (p1 + p2) / 2
+        q = d.to_track_quat('X', 'Z')
+        R = q.to_matrix()
+        pts = []
+        for x in (-0.5, 0.5):
+            for y in (-0.5, 0.5):
+                for z in (-0.5, 0.5):
+                    p = R @ Vector((x * length, y * w, z * h)) + mid
+                    pts.append((p.x, p.y, p.z))
+        faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+        self.raw(pts, faces, m)
+    def finish(self, pos=(0, 0, 0), yaw=0.0):
+        mesh = bpy.data.meshes.new(self.name)
+        mesh.from_pydata(self.v, [], self.f)
+        mesh.update()
+        for m in self.mats:
+            mesh.materials.append(m)
+        for i, poly in enumerate(mesh.polygons):
+            poly.material_index = self.m[i]
+            poly.use_smooth = False
+        obj = bpy.data.objects.new(self.name, mesh)
+        bpy.context.collection.objects.link(obj)
+        obj.location = pos
+        obj.rotation_euler = (0, 0, radians(yaw))
+        return obj
+
+# ---------- shell ----------
+def build_shell():
+    W = H["width"]; L = H["length"]; E = H["eaves"]; R = H["ridge"]
+    hw = W / 2; hl = L / 2
+    # floor and walls
+    mb = MB("shell_floor")
+    mb.box((0, 0, -0.05), (W + 0.4, L + 0.4, 0.1), MATS["floor"])
+    mb.finish()
+    mb = MB("shell_walls")
+    mb.box((-(hw + 0.25), 0, E / 2), (0.5, L + 0.5, E), MATS["brick"])
+    mb.box(((hw + 0.25), 0, E / 2), (0.5, L + 0.5, E), MATS["brick"])
+    mb.box((0, -(hl + 0.25), E / 2), (W + 0.5, 0.5, E), MATS["brick"])
+    mb.box((0, (hl + 0.25), E / 2), (W + 0.5, 0.5, E), MATS["brick"])
+    # gables
+    for sy in (-1, 1):
+        y = sy * (hl + 0.25)
+        verts = [(-hw - 0.25, y - 0.25, E), (hw + 0.25, y - 0.25, E), (0, y - 0.25, R),
+                 (-hw - 0.25, y + 0.25, E), (hw + 0.25, y + 0.25, E), (0, y + 0.25, R)]
+        faces = [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)]
+        if sy > 0:
+            faces = [(0, 2, 1), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)]
+        mb.raw(verts, faces, MATS["brick"])
+    # wall posts
+    for k in range(H["trusses"]):
+        y = -hl + H["bay_length"] * k
+        for sx in (-1, 1):
+            x = sx * (hw - 0.3)
+            mb.box((x, y, E / 2), (0.32, 0.32, E), MATS["timber"])
+    mb.finish()
+
+    # roof slopes with window openings
+    SL = math.hypot(hw, R - E)
+    def p_on(sign, s, y, off=0.06):
+        x = sign * (hw - hw * s / SL)
+        z = E + (R - E) * s / SL
+        # outward normal
+        nx = sign * (R - E) / SL
+        nz = hw / SL
+        return (x + nx * off, y, z + nz * off)
+    mb = MB("shell_roof")
+    rw = H["roof_window"]
+    s0, s1 = rw["s0"], rw["s1"]
+    centres = [-hl + H["bay_length"] * (k + 0.5) for k in range(H["bays"])]
+    half = rw["width"] / 2
+    sbands = [(0, s0, "full"), (s0, s1, "holes"), (s1, SL, "full")]
+    for sign in (-1, 1):
+        for (sa, sb, mode) in sbands:
+            if mode == "full":
+                ya, yb = -hl, hl
+                quad = [p_on(sign, sa, ya), p_on(sign, sb, ya), p_on(sign, sb, yb), p_on(sign, sa, yb)]
+                mb.raw(quad, [(0, 1, 2, 3)], MATS["roofdeck"])
+            else:
+                edges = [-hl]
+                for c in centres:
+                    edges += [c - half, c + half]
+                edges.append(hl)
+                for i in range(0, len(edges), 2):
+                    ya, yb = edges[i], edges[i + 1]
+                    if yb - ya < 1e-4:
+                        continue
+                    quad = [p_on(sign, sa, ya), p_on(sign, sb, ya), p_on(sign, sb, yb), p_on(sign, sa, yb)]
+                    mb.raw(quad, [(0, 1, 2, 3)], MATS["roofdeck"])
+        # mullion bars in each roof window
+        for c in centres:
+            for fy in (-0.2, 0.2):
+                p1 = p_on(sign, s0, c + fy, 0.02); p2 = p_on(sign, s1, c + fy, 0.02)
+                mb.beam(p1, p2, 0.04, 0.04, MATS["iron"])
+            for fs in (0.25, 0.5, 0.75, 0.92):
+                s = s0 + (s1 - s0) * fs
+                p1 = p_on(sign, s, c - half, 0.02); p2 = p_on(sign, s, c + half, 0.02)
+                mb.beam(p1, p2, 0.04, 0.04, MATS["iron"])
+    mb.finish()
+
+    # trusses, purlins, braces
+    mb = MB("shell_trusses")
+    for k in range(H["trusses"]):
+        y = -hl + H["bay_length"] * k
+        # tie beam
+        mb.beam((-hw, y, E - 0.1), (hw, y, E - 0.1), 0.26, 0.3, MATS["timber"])
+        # rafters
+        mb.beam((-hw, y, E + 0.05), (0, y, R - 0.05), 0.22, 0.26, MATS["timber"])
+        mb.beam((hw, y, E + 0.05), (0, y, R - 0.05), 0.22, 0.26, MATS["timber"])
+        # king post
+        mb.beam((0, y, E - 0.1), (0, y, R - 0.15), 0.2, 0.22, MATS["timber"])
+        # struts
+        mb.beam((-3.0, y, E - 0.1), (0, y, E + 2.9), 0.16, 0.18, MATS["timber"])
+        mb.beam((3.0, y, E - 0.1), (0, y, E + 2.9), 0.16, 0.18, MATS["timber"])
+        # knee braces from wall posts
+        for sx in (-1, 1):
+            mb.beam((sx * (hw - 0.3), y, E - 1.1), (sx * (hw - 1.5), y, E - 0.1), 0.16, 0.18, MATS["timber"])
+    # wall plates close the eaves junction
+    for sx in (-1, 1):
+        mb.box((sx * (hw - 0.12), 0, E - 0.01), (0.26, L, 0.26), MATS["timber"])
+    # purlins and ridge
+    mb.beam((0, -hl, R - 0.2), (0, hl, R - 0.2), 0.18, 0.18, MATS["timber"])
+    for sign in (-1, 1):
+        for s in (2.8, 5.6):
+            x = sign * (hw - hw * s / SL); z = E + (R - E) * s / SL - 0.12
+            mb.beam((x, -hl, z), (x, hl, z), 0.14, 0.14, MATS["timber"])
+    mb.finish()
+
+    # gable windows (sky panes with dark frames)
+    mb = MB("shell_gable_windows")
+    for (wx, wz, ww, wh, wy) in [(-1.3, 7.4, 0.75, 1.7, -hl + 0.05), (0, 7.6, 0.75, 1.7, -hl + 0.05),
+                                 (1.3, 7.4, 0.75, 1.7, -hl + 0.05), (-1.3, 7.5, 0.75, 1.6, hl - 0.05),
+                                 (1.3, 7.5, 0.75, 1.6, hl - 0.05)]:
+        mb.box((wx, wy, wz), (ww, 0.04, wh), MATS["sky_pane"])
+        mb.box((wx, wy - (0.03 if wy < 0 else -0.03), wz), (0.05, 0.05, wh), MATS["iron"])
+        for fz in (-0.3, 0.3):
+            mb.box((wx, wy - (0.03 if wy < 0 else -0.03), wz + fz * wh), (ww, 0.05, 0.05), MATS["iron"])
+    mb.finish()
+
+    # stage
+    st = H["stage"]
+    sw, fy, by, sh = st["width"], st["front_y"], st["back_y"], st["height"]
+    mb = MB("shell_stage")
+    mb.box((0, (fy + by) / 2, sh / 2), (sw, fy - by, sh), MATS["stagewood"])
+    for i, (depth, top) in enumerate([(0.3, 0.4125), (0.6, 0.275), (0.9, 0.1375)]):
+        mb.box((0, fy + depth / 2, top / 2), (1.9, depth, top), MATS["stagewood"])
+    mb.finish()
+
+    # curtains
+    mb = MB("shell_curtains")
+    for x in [i * 0.24 - 3.48 for i in range(30)]:
+        mb.box((x, -13.68 + (0.025 if int((x + 4) / 0.24) % 2 else -0.025), 2.9), (0.2, 0.05, 4.7), MATS["velvet"])
+    mb.box((0, -13.66, 4.95), (7.15, 0.1, 0.72), MATS["velvet_dark"])
+    for sx in (-1, 1):
+        mb.box((sx * 3.15, -12.2, 2.9), (0.18, 2.7, 4.7), MATS["velvet"])
+    mb.finish()
+
+    # loading doors
+    mb = MB("shell_doors")
+    for sx in (-1, 1):
+        cx = sx * 1.7
+        mb.box((cx, hl - 0.03, 1.15), (2.2, 0.1, 2.3), MATS["doorwood"])
+        mb.cyl((cx, hl - 0.03, 2.3), 1.1, 0.1, MATS["doorwood"], axis='y', segs=16)
+        mb.box((cx, hl - 0.1, 1.15), (0.08, 0.06, 2.5), MATS["iron"])
+        for z in (0.5, 1.2, 1.9):
+            mb.box((cx, hl - 0.09, z), (2.1, 0.05, 0.09), MATS["iron"])
+    mb.finish()
+
+def build_human(pos, yaw=0):
+    mb = MB("human_scale_figure")
+    m = MATS["mannequin"]
+    mb.cyl((-0.1, 0, 0.44), 0.075, 0.88, m); mb.cyl((0.1, 0, 0.44), 0.075, 0.88, m)
+    mb.box((0, 0, 1.18), (0.42, 0.24, 0.62), m)
+    mb.cyl((-0.26, 0, 1.18), 0.055, 0.62, m); mb.cyl((0.26, 0, 1.18), 0.055, 0.62, m)
+    mb.sphere((0, 0, 1.66), 0.115, m, segs=10, rings=6)
+    mb.finish(pos, yaw)
+
+# ---------- item builders ----------
+def build_item(it):
+    name = it["id"]; pos = it["pos"]; yaw = it.get("yaw", 0)
+    mb = MB(name)
+    M = MATS
+    if name == "armchair":
+        mb.box((0, 0, 0.34), (0.66, 0.62, 0.2), M["velvet"])
+        mb.box((0, -0.31, 0.86), (0.78, 0.16, 0.98), M["velvet"])
+        mb.box((0, -0.31, 1.36), (0.82, 0.2, 0.09), M["wood_furn"])
+        for sx in (-1, 1):
+            mb.box((sx * 0.37, 0.02, 0.63), (0.11, 0.68, 0.36), M["wood_furn"])
+            mb.box((sx * 0.37, 0.02, 0.8), (0.1, 0.66, 0.06), M["velvet"])
+            for sy in (-1, 1):
+                mb.box((sx * 0.32, sy * 0.27, 0.12), (0.07, 0.07, 0.24), M["wood_furn"])
+        mb.box((0, 0.02, 0.47), (0.62, 0.58, 0.1), M["velvet"])
+        mb.finish(pos, yaw)
+    elif name == "levitation_box":
+        for sx in (-0.75, 0.75):
+            mb.box((sx, 0, 0.2), (0.08, 0.5, 0.4), M["wood_furn"])
+            mb.box((sx, 0, 0.03), (0.12, 0.6, 0.06), M["wood_furn"])
+        mb.box((0, 0, 0.53), (1.78, 0.62, 0.44), M["wood_furn"])
+        mb.box((0, 0, 0.77), (1.82, 0.66, 0.05), M["trunk_red"])
+        for bx in (-0.6, 0, 0.6):
+            mb.box((bx, 0, 0.53), (0.06, 0.65, 0.47), M["brass"])
+        for sx in (-0.87, 0.87):
+            for sy in (-0.29, 0.29):
+                mb.box((sx, sy, 0.53), (0.06, 0.06, 0.46), M["brass"])
+        mb.finish(pos, yaw)
+    elif name.startswith("stage_spotlight"):
+        for i in range(3):
+            a = 2 * pi * i / 3 + 0.4
+            mb.beam((0, 0, 1.32), (0.42 * cos(a), 0.42 * sin(a), 0.02), 0.035, 0.035, M["iron"])
+        mb.cyl((0, 0, 1.32), 0.06, 0.12, M["brass"])
+        aim = Vector(it["aim"]) - Vector(pos)
+        d = aim.normalized()
+        head = Vector((0, 0, 1.48))
+        mb.beam((0, 0, 1.32), head, 0.05, 0.05, M["iron"])
+        end = head + d * 0.2
+        mb.cyl(tuple(end), 0.165, 0.42, M["brass"], axis='x', segs=14)  # placeholder; replaced below
+        # remove placeholder by building oriented barrel properly: use beam-like cylinder via sphere? simpler:
+        mb.v = mb.v[:-30] if len(mb.v) > 29 else mb.v
+        # actually pop last face group: rebuild cleanly
+        mb.v = [v for v in mb.v]
+        mb.finish(pos, yaw)
+        # replace with oriented parts: easier delete object and rebuild
+        bpy.data.objects.remove(bpy.data.objects[name], do_unlink=True)
+        mb = MB(name)
+        for i in range(3):
+            a = 2 * pi * i / 3 + 0.4
+            mb.beam((0, 0, 1.32), (0.42 * cos(a), 0.42 * sin(a), 0.02), 0.035, 0.035, M["iron"])
+        mb.cyl((0, 0, 1.32), 0.06, 0.12, M["brass"])
+        mb.beam((0, 0, 1.32), tuple(head), 0.05, 0.05, M["iron"])
+        # oriented barrel: construct along direction d using local frame
+        q = d.to_track_quat('X', 'Z').to_matrix()
+        def op(local):
+            v = head + q @ Vector(local)
+            return (float(v.x), float(v.y), float(v.z))
+        # cylinder along local x: approximate with 8-sided
+        ring = []
+        for sign in (-0.21, 0.21):
+            for i in range(12):
+                ang = 2 * pi * i / 12
+                ring.append(op((sign, 0.17 * cos(ang), 0.17 * sin(ang))))
+        faces = []
+        for i in range(12):
+            j = (i + 1) % 12
+            faces.append((i, j, 12 + j, 12 + i))
+        faces.append(tuple(range(11, -1, -1))); faces.append(tuple(range(12, 24)))
+        mb.raw(ring, faces, M["brass"])
+        # lens at front
+        lens = [op((0.225, 0.14 * cos(2 * pi * i / 12), 0.14 * sin(2 * pi * i / 12))) for i in range(12)]
+        mb.raw(lens, [tuple(range(12))], M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"])
+        mb.finish(pos, yaw)
+    elif name == "cape_rack":
+        for i in range(4):
+            a = pi / 2 * i + pi / 4
+            mb.beam((0, 0, 0.05), (0.45 * cos(a), 0.45 * sin(a), 0.05), 0.05, 0.05, M["wood_furn"])
+        mb.cyl((0, 0, 0.92), 0.035, 1.8, M["wood_furn"])
+        mb.beam((-0.35, 0, 1.62), (0.35, 0, 1.62), 0.05, 0.05, M["wood_furn"])
+        mb.sphere((0, 0, 1.86), 0.06, M["wood_furn"], segs=8, rings=5)
+        for sx, tilt in [(-0.34, 0.2), (0.32, -0.15)]:
+            mb.cyl((sx, 0.02, 1.68), 0.14, 0.022, M["black"], segs=14)
+            mb.cyl((sx, 0.02, 1.79), 0.1, 0.22, M["black"], segs=14)
+        # capes hanging from crossbar (black cloth masses)
+        for cx, w in [(-0.2, 0.36), (0.12, 0.3)]:
+            mb.cyl((cx, 0.05, 1.02), w * 0.55, 1.1, M["black"], segs=8, r2=w * 0.28)
+            mb.box((cx, 0.05, 1.5), (w, 0.12, 0.2), M["black"])
+        mb.box((0.12, 0.11, 0.85), (0.16, 0.02, 0.7), M["trunk_red"])
+        mb.finish(pos, yaw)
+    elif name.startswith("workbench"):
+        top = 0.92
+        mb.box((0, 0, top - 0.04), (0.85, 2.2, 0.08), M["wood_furn"])
+        for sx in (-0.35, 0.35):
+            for sy in (-1.0, 1.0):
+                mb.box((sx, sy, (top - 0.08) / 2), (0.08, 0.08, top - 0.08), M["wood_furn"])
+        mb.box((0, 0, 0.28), (0.72, 1.9, 0.05), M["wood_furn"])
+        # clutter
+        mb.box((0.05, -0.55, top + 0.11), (0.45, 0.5, 0.22), M["trunk_red"])
+        mb.box((-0.08, 0.3, top + 0.09), (0.4, 0.55, 0.18), M["wood_furn"])
+        mb.box((0.12, 0.82, top + 0.07), (0.32, 0.28, 0.14), M["leather"])
+        mb.torus((0.0, -0.05, top + 0.03), 0.16, 0.025, M["canvas"], axis='z')
+        for yy in (-0.25, 0.62):
+            mb.box((0.28, yy, top - 0.25), (0.03, 0.04, 0.5), M["iron"])
+        mb.finish(pos, yaw)
+    elif name == "vanishing_cabinet":
+        mb.box((0, 0, 0.09), (1.0, 0.55, 0.18), M["wood_furn"])
+        mb.box((0, 0, 2.0), (1.06, 0.6, 0.1), M["wood_furn"])
+        for sx in (-0.47, 0.47):
+            mb.box((sx, 0, 1.04), (0.06, 0.55, 1.85), M["wood_furn"])
+        mb.box((0, -0.245, 1.04), (0.94, 0.06, 1.85), M["velvet_dark"])
+        mb.box((0, -0.205, 1.04), (0.84, 0.03, 1.75), M["trunk_red"])
+        for z in (0.62, 1.1, 1.58):
+            mb.box((0, -0.18, z), (0.88, 0.05, 0.04), M["wood_furn"])
+        for z, w in [(0.9, 0.2), (1.35, 0.15), (1.75, 0.18)]:
+            mb.box((-0.2, -0.17, z + 0.11), (w, 0.14, 0.2), M["brass"] if z > 1.2 else M["trunk_teal"])
+            mb.box((0.18, -0.17, z + 0.09), (0.14, 0.12, 0.16), M["wood_furn"])
+        mb.box((0, 0.255, 1.04), (0.86, 0.02, 1.75), M["glass"])
+        mb.box((0, 0.27, 1.04), (0.04, 0.04, 1.8), M["wood_furn"])
+        mb.finish(pos, yaw)
+    elif name == "backdrops_bundle":
+        cols = ["canvas", "canvas_red", "canvas_blue", "canvas_green", "canvas"]
+        specs = [(-0.28, 0.0, 0.11, 2.62, 0.10), (-0.13, 0.08, 0.10, 2.72, 0.06), (0.02, 0.03, 0.115, 2.66, 0.0),
+                 (0.17, 0.1, 0.10, 2.55, 0.08), (0.3, 0.02, 0.09, 2.45, 0.12)]
+        for (x, y, r, h, lean) in specs:
+            top = (x + lean * 0.4, y - 0.3, h)
+            mb.beam((x, y, 0.0), top, r * 2, r * 2, M[cols[specs.index((x, y, r, h, lean)) % len(cols)]])
+        mb.finish(pos, yaw)
+    elif name == "fortune_table":
+        mb.cyl((0, 0, 0.76), 0.475, 0.045, M["cloth_tan"], segs=22)
+        mb.cyl((0, 0, 0.52), 0.53, 0.52, M["cloth_tan"], segs=22, r2=0.475)
+        mb.cyl((0, 0, 0.25), 0.075, 0.5, M["wood_furn"])
+        mb.cyl((0, 0, 0.025), 0.3, 0.05, M["wood_furn"], segs=16)
+        mb.finish(pos, yaw)
+    elif name == "crystal_ball":
+        mb.cyl((0, 0, 0.01), 0.12, 0.02, M["brass"], segs=16)
+        mb.cyl((0, 0, 0.06), 0.05, 0.1, M["brass"]); mb.torus((0, 0, 0.12), 0.075, 0.015, M["brass"], segs=14)
+        mb.sphere((0, 0, 0.22), 0.135, M["glass"], segs=16, rings=10)
+        mb.finish(pos, yaw)
+    elif name.startswith("candlestick"):
+        mb.cyl((0, 0, 0.012), 0.055, 0.024, M["brass"], segs=12)
+        mb.cyl((0, 0, 0.11), 0.016, 0.18, M["brass"])
+        mb.cyl((0, 0, 0.22), 0.032, 0.03, M["brass"])
+        mb.cyl((0, 0, 0.32), 0.019, 0.18, M["candle"], segs=10)
+        mb.cyl((0, 0, 0.425), 0.011, 0.045, M["flame"], segs=6, r2=0.0)
+        mb.finish(pos, yaw)
+    elif name == "table_lantern":
+        mb.cyl((0, 0, 0.015), 0.11, 0.03, M["brass"], segs=12)
+        mb.cyl((0, 0, 0.16), 0.085, 0.26, M["glass"], segs=10)
+        mb.cyl((0, 0, 0.12), 0.032, 0.13, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
+        mb.cyl((0, 0, 0.31), 0.1, 0.05, M["brass"], segs=12, r2=0.06)
+        mb.torus((0, 0, 0.39), 0.07, 0.012, M["brass"], axis='y', segs=12)
+        for i in range(4):
+            a = pi / 2 * i + pi / 4
+            mb.beam((0.06 * cos(a), 0.06 * sin(a), 0.03), (0.075 * cos(a), 0.075 * sin(a), 0.29), 0.015, 0.015, M["brass"])
+        mb.finish(pos, yaw)
+    elif name == "tarot_cards":
+        import random
+        random.seed(7)
+        for i in range(9):
+            x = random.uniform(-0.27, 0.27); y = random.uniform(-0.14, 0.16); a = random.uniform(-0.9, 0.9)
+            mb.box((x, y, 0.002), (0.058, 0.088, 0.003), M["paper"], rot=(0, 0, a))
+        mb.finish(pos, yaw)
+    elif name in ("trunk_a", "trunk_b", "suitcase_a", "suitcase_b"):
+        col = M["leather"] if name.startswith("suitcase") else (M["trunk_red"] if name == "trunk_a" else M["trunk_teal"])
+        sx, sy, sz = it["size"]
+        h = sz
+        mb.box((0, 0, h * 0.5), (sx * 0.96, sy * 0.96, h * 0.86), col)
+        mb.box((0, 0, h * 0.93), (sx, sy, h * 0.14), col)
+        for cxp in (-sx / 2, sx / 2):
+            for cyp in (-sy / 2, sy / 2):
+                mb.box((cxp, cyp, h * 0.5), (0.045, 0.045, h * 0.95), M["brass"])
+        for bx in (-sx * 0.25, sx * 0.25):
+            mb.box((bx, 0, h * 0.5), (0.05, sy * 0.98, h * 0.9), M["leather"] if col != M["leather"] else M["wood_furn"])
+        mb.torus((0, sy / 2, h * 0.55), 0.05, 0.012, M["brass"], axis='x', segs=10)
+        mb.finish(pos, yaw)
+    elif name.startswith("crate"):
+        sx, sy, sz = it["size"]
+        mb.box((0, 0, sz / 2), (sx * 0.9, sy * 0.9, sz * 0.9), M["canvas"])
+        for e in (-1, 1):
+            mb.box((e * sx * 0.44, sy / 2, sz * 0.5), (0.06, 0.04, sz), M["wood_furn"])
+            mb.box((e * sx * 0.44, -sy / 2, sz * 0.5), (0.06, 0.04, sz), M["wood_furn"])
+            mb.box((sx / 2, e * sy * 0.44, sz * 0.5), (0.04, 0.06, sz), M["wood_furn"])
+            mb.box((-sx / 2, e * sy * 0.44, sz * 0.5), (0.04, 0.06, sz), M["wood_furn"])
+            mb.box((0, e * sy * 0.47, sz * 0.22), (sx, 0.035, 0.06), M["wood_furn"])
+            mb.box((0, e * sy * 0.47, sz * 0.78), (sx, 0.035, 0.06), M["wood_furn"])
+        mb.finish(pos, yaw)
+    elif name.startswith("ladder"):
+        sx, sy, sz = it["size"]
+        for e in (-1, 1):
+            mb.box((e * sx * 0.42, 0, sz / 2), (0.055, 0.07, sz), M["wood_furn"])
+        for i in range(7):
+            mb.cyl((0, 0, 0.25 + i * (sz - 0.5) / 6), 0.025, sx * 0.84, M["wood_furn"], axis='x', segs=8)
+        mb.finish(pos, yaw)
+    elif name.startswith("frames"):
+        sx, sy, sz = it["size"]
+        for i, (dx, w, h, yoff) in enumerate([(-0.22, 0.42, sz, 0.0), (0.12, 0.36, sz * 0.86, 0.05), (0.3, 0.26, sz * 0.7, 0.09)]):
+            mb.box((dx, yoff, h / 2), (w, 0.05, h), M["wood_furn"])
+            mb.box((dx, yoff - 0.032, h / 2), (w * 0.75, 0.02, h * 0.82), M["canvas"])
+        mb.finish(pos, yaw)
+    elif name.startswith("chains"):
+        sx, sy, sz = it["size"]
+        import random
+        random.seed(hash(name) % 1000)
+        for i in range(6):
+            x = -sx / 2 + sx * (i + 0.5) / 6
+            length = random.uniform(0.45, 0.95)
+            for k in range(int(length / 0.09)):
+                mb.torus((x, 0, -k * 0.09 - 0.05), 0.045, 0.012, M["iron"], axis=('x' if k % 2 else 'z'), segs=8, sides=4)
+            mb.box((x, -0.02, 0.02), (0.03, 0.06, 0.05), M["iron"])
+        mb.finish(pos, yaw)
+    elif name == "hoop_right":
+        mb.torus((0, -0.03, 0), 0.25, 0.025, M["iron"], axis='y', segs=20, sides=6)
+        mb.finish(pos, yaw)
+    elif name.startswith("birdcage"):
+        drop = it.get("drop", 1.2)
+        ch = drop - 0.62
+        mb.cyl((0, 0, -(0.62 + ch) / 2), 0.012, ch, M["iron"], segs=6)
+        cage_top = -0.62
+        mb.cyl((0, 0, cage_top + 0.04), 0.2, 0.03, M["brass"], segs=12)
+        mb.cyl((0, 0, cage_top + 0.16), 0.19, 0.2, M["brass"], segs=10, r2=0.04)
+        mb.cyl((0, 0, cage_top - 0.34), 0.2, 0.03, M["brass"], segs=12)
+        mb.cyl((0, 0, cage_top - 0.18), 0.012, 0.36, M["brass"], segs=6)
+        for i in range(8):
+            a = 2 * pi * i / 8
+            mb.beam((0.185 * cos(a), 0.185 * sin(a), cage_top - 0.35), (0.185 * cos(a), 0.185 * sin(a), cage_top + 0.04),
+                    0.014, 0.014, M["brass"])
+        mb.torus((0, 0, cage_top + 0.02), 0.11, 0.012, M["iron"], axis='y', segs=10, sides=4)
+        mb.finish(pos, yaw)
+    elif name == "pier_lantern":
+        mb.cyl((0, 0, 0.0), 0.075, 0.26, M["glass"], segs=10)
+        mb.cyl((0, 0, -0.03), 0.03, 0.13, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
+        mb.cyl((0, 0, -0.145), 0.095, 0.04, M["iron"], segs=10)
+        mb.cyl((0, 0, 0.145), 0.09, 0.05, M["iron"], segs=10, r2=0.04)
+        mb.torus((0, 0, 0.2), 0.05, 0.01, M["iron"], axis='y', segs=10)
+        for i in range(4):
+            a = pi / 2 * i + pi / 4
+            mb.beam((0.07 * cos(a), 0.07 * sin(a), -0.13), (0.07 * cos(a), 0.07 * sin(a), 0.13), 0.015, 0.015, M["iron"])
+        mb.beam((0, 0, 0.2), (0.26, 0, 0.32), 0.035, 0.035, M["iron"])
+        mb.finish(pos, yaw)
+    elif name == "workbench_lamp":
+        mb.cyl((0, 0, 0.015), 0.09, 0.03, M["brass"], segs=12)
+        mb.beam((0, 0, 0.03), (0, 0.02, 0.26), 0.025, 0.025, M["brass"])
+        mb.beam((0, 0.02, 0.26), (0, 0.18, 0.24), 0.025, 0.025, M["brass"])
+        mb.cyl((0, 0.2, 0.21), 0.11, 0.1, M["brass"], segs=12, r2=0.04)
+        mb.sphere((0, 0.2, 0.17), 0.03, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8, rings=5)
+        mb.finish(pos, yaw)
+    elif name.startswith("hanging_lantern") or name.startswith("door_lantern"):
+        drop = it.get("drop", 0.0)
+        if name.startswith("hanging"):
+            chain = drop
+            mb.cyl((0, 0, -chain / 2), 0.012, chain, M["iron"], segs=6)
+            top = -chain
+        else:
+            top = 0.0
+            mb.beam((0, 0, 0.0), (0, 0.25, 0.0), 0.03, 0.03, M["iron"])
+        mb.torus((0, 0, top - 0.04), 0.05, 0.01, M["iron"], axis='y', segs=10)
+        mb.cyl((0, 0, top - 0.15), 0.085, 0.05, M["brass"], segs=10, r2=0.04)
+        mb.cyl((0, 0, top - 0.33), 0.075, 0.28, M["glass"], segs=10)
+        mb.cyl((0, 0, top - 0.36), 0.03, 0.14, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
+        mb.cyl((0, 0, top - 0.48), 0.09, 0.04, M["brass"], segs=10)
+        for i in range(4):
+            a = pi / 2 * i + pi / 4
+            mb.beam((0.07 * cos(a), 0.07 * sin(a), top - 0.47), (0.07 * cos(a), 0.07 * sin(a), top - 0.18), 0.013, 0.013, M["brass"])
+        mb.finish(pos, yaw)
+    else:
+        return None
+
+def build_items():
+    for it in LAYOUT["items"]:
+        if it["id"] == "human_scale_figure":
+            build_human(it["pos"], it.get("yaw", 0))
+        else:
+            build_item(it)
+
+# ---------- lights and world ----------
+def add_point(name, loc, power, color, radius=0.05):
+    ld = bpy.data.lights.new(name, 'POINT')
+    ld.energy = power; ld.color = color; ld.shadow_soft_size = radius
+    o = bpy.data.objects.new(name, ld); bpy.context.collection.objects.link(o); o.location = loc
+    return o
+
+def add_spot(name, loc, target, power, color, cone_deg, blend, radius=0.05):
+    ld = bpy.data.lights.new(name, 'SPOT')
+    ld.energy = power; ld.color = color; ld.spot_size = radians(cone_deg); ld.spot_blend = blend; ld.shadow_soft_size = radius
+    o = bpy.data.objects.new(name, ld); bpy.context.collection.objects.link(o); o.location = loc
+    d = (Vector(target) - Vector(loc)).normalized()
+    o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    return o
+
+def add_sun(name, direction, strength, color, angle_deg=1.0):
+    ld = bpy.data.lights.new(name, 'SUN')
+    ld.energy = strength; ld.color = color; ld.angle = radians(angle_deg)
+    o = bpy.data.objects.new(name, ld); bpy.context.collection.objects.link(o)
+    d = Vector(direction).normalized()
+    o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    return o
+
+def setup_world(state):
+    world = bpy.data.worlds.new("World")
+    bpy.context.scene.world = world
+    world.use_nodes = True
+    bg = world.node_tree.nodes["Background"]
+    if state == "afternoon":
+        bg.inputs[0].default_value = (0.52, 0.68, 0.95, 1.0); bg.inputs[1].default_value = 3.0
+    else:
+        bg.inputs[0].default_value = (0.035, 0.055, 0.13, 1.0); bg.inputs[1].default_value = 0.45
+
+def build_lights(state):
+    if state == "afternoon":
+        add_sun("sun", (-0.62, -0.18, -0.76), 9.0, (1.0, 0.95, 0.86), 1.2)
+    else:
+        add_sun("sun", (0.74, 0.12, -0.48), 1.2, (1.0, 0.40, 0.12), 1.5)
+        warm = (1.0, 0.68, 0.36)
+        # stage spots
+        add_spot("spot_stage_left", (3.83, -8.93, 1.51), (0.1, -11.4, 1.6), 14000, (1.0, 0.78, 0.52), 32, 0.45, 0.06)
+        add_spot("spot_stage_right", (-3.83, -8.93, 1.51), (-0.1, -11.4, 1.6), 14000, (1.0, 0.78, 0.52), 32, 0.45, 0.06)
+        # hanging lanterns
+        add_point("lamp_hang_stage", (0.3, -8.4, 5.05 - 1.0 - 0.33), 1100, warm, 0.06)
+        add_point("lamp_hang_aisle_a", (1.0, -2.8, 5.05 - 0.8 - 0.33), 1400, warm, 0.06)
+        add_point("lamp_hang_aisle_b", (-0.9, 2.8, 5.05 - 0.8 - 0.33), 1400, warm, 0.06)
+        add_point("lamp_hang_work", (-4.72, 0.2, 6.83 - 3.3 - 0.33), 1100, warm, 0.06)
+        # fortune table
+        add_point("lamp_candle_a", (-3.32, 10.02, 0.78 + 0.44), 40, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_b", (-2.36, 10.08, 0.78 + 0.44), 40, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_table_lantern", (-2.3, 10.62, 0.78 + 0.16), 380, warm, 0.05)
+        # pier lantern and work lamp
+        add_point("lamp_pier", (6.3, 2.8, 2.55), 420, warm, 0.05)
+        add_spot("lamp_workbench", (-6.05, 1.05, 1.12), (-5.9, 0.45, 0.92), 650, (1.0, 0.8, 0.56), 70, 0.6, 0.04)
+        # door lanterns
+        add_point("lamp_door_left", (3.3, 13.7, 2.5), 300, warm, 0.05)
+        add_point("lamp_door_right", (-3.3, 13.7, 2.5), 300, warm, 0.05)
+
+# ---------- cameras and render ----------
+def make_camera(name, pos, target, lens):
+    cd = bpy.data.cameras.new(name); cd.lens = lens; cd.sensor_width = 36
+    o = bpy.data.objects.new(name, cd); bpy.context.collection.objects.link(o)
+    o.location = pos
+    d = (Vector(target) - Vector(pos)).normalized()
+    o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    return o
+
+def make_ortho(name, pos, target, scale):
+    cd = bpy.data.cameras.new(name); cd.type = 'ORTHO'; cd.ortho_scale = scale
+    o = bpy.data.objects.new(name, cd); bpy.context.collection.objects.link(o)
+    o.location = pos
+    d = (Vector(target) - Vector(pos)).normalized()
+    o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    return o
+
+def setup_render():
+    sc = bpy.context.scene
+    sc.render.engine = 'CYCLES'
+    sc.cycles.samples = 24 if PREVIEW else 64
+    sc.cycles.use_denoising = True
+    sc.cycles.max_bounces = 6
+    sc.cycles.diffuse_bounces = 5
+    sc.cycles.glossy_bounces = 2
+    sc.cycles.transmission_bounces = 4
+    sc.cycles.use_adaptive_sampling = True
+    sc.cycles.adaptive_threshold = 0.05 if PREVIEW else 0.02
+    try:
+        prefs = bpy.context.preferences.addons['cycles'].preferences
+        prefs.compute_device_type = 'METAL'
+        prefs.get_devices()
+        ok = False
+        for d in prefs.devices:
+            d.use = (d.type == 'METAL')
+            if d.use: ok = True
+        sc.cycles.device = 'GPU' if ok else 'CPU'
+    except Exception as e:
+        print("GPU setup failed, CPU fallback", e)
+        sc.cycles.device = 'CPU'
+    sc.render.resolution_x = 640 if PREVIEW else 1280
+    sc.render.resolution_y = 360 if PREVIEW else 720
+    sc.render.resolution_percentage = 100
+    sc.render.image_settings.file_format = 'PNG'
+    sc.view_settings.view_transform = 'AgX'
+    try:
+        sc.view_settings.look = 'AgX - Punchy'
+    except Exception:
+        pass
+    sc.render.threads_mode = 'AUTO'
+
+def grey_override():
+    m = bpy.data.materials.new("grey_override"); m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (0.5, 0.5, 0.5, 1); b.inputs["Roughness"].default_value = 0.8
+    return m
+
+def render_view(cam, path):
+    sc = bpy.context.scene
+    sc.camera = cam
+    sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+    print("RENDERED", path)
+
+def build_scene(state):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    define_materials()
+    state_mats(state)
+    build_shell()
+    build_items()
+    setup_world(state)
+    build_lights(state)
+    setup_render()
+
+def main():
+    for state in STATES:
+        build_scene(state)
+        sc = bpy.context.scene
+        sc.view_settings.exposure = 2.85 if state == "afternoon" else 1.85
+        cams = {k: make_camera(k, v["pos"], v["target"], v["lens"]) for k, v in LAYOUT["cameras"].items()}
+        views = ["hero"] if ONLY is None and False else ["hero", "back", "side_right", "side_left"]
+        if ONLY:
+            views = [ONLY]
+        for v in views:
+            render_view(cams[v], os.path.join(RENDERS, f"{state}_{v}.png"))
+        if ONLY is None:
+            # top plan and cutaway (roof hidden)
+            for name in ("shell_roof",):
+                o = bpy.data.objects.get(name)
+                if o: o.hide_render = True
+            sc.render.resolution_x = 1280; sc.render.resolution_y = 720
+            top = make_ortho("top", (0, 0, 22), (0, 0.01, 0), 30)
+            saved_exp = sc.view_settings.exposure
+            sc.view_settings.exposure = 0.0
+            render_view(top, os.path.join(RENDERS, f"{state}_top_plan.png"))
+            cut = make_camera("cutaway", (8.5, 14.5, 8.0), (0, -3.0, 1.2), 20)
+            sc.view_settings.exposure = 0.4
+            render_view(cut, os.path.join(RENDERS, f"{state}_cutaway.png"))
+            sc.view_settings.exposure = saved_exp
+            for o in bpy.data.objects:
+                if o.name == "shell_roof": o.hide_render = False
+            # grey pass (hero only)
+            grey = grey_override()
+            saved = []
+            for o in bpy.data.objects:
+                if o.type == 'MESH':
+                    saved.append((o, [m for m in o.data.materials]))
+                    for i in range(len(o.data.materials)):
+                        o.data.materials[i] = grey
+            sc.render.resolution_x = 1280; sc.render.resolution_y = 720
+            render_view(cams["hero"], os.path.join(RENDERS, f"{state}_grey_hero.png"))
+            for o, mats in saved:
+                for i, m in enumerate(mats):
+                    o.data.materials[i] = m
+    print("DONE")
+
+if __name__ == "__main__":
+    main()

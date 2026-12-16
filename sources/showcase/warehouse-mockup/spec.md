@@ -1,0 +1,102 @@
+# Scene spec — Warehouse of illusions (Tandoor Baker demo)
+
+Status: approved by the owner on 2026-12-16 for scaled dimensions, inventory,
+view-only use and budget. No paid model run starts before the lit mock-up is
+signed.
+
+## Purpose and target
+- Showcase scene for the tandoor demo fixture and the website homepage.
+- Real-time browser scene drawn with null3D, lit by tandoor-baked physical
+  light maps (D-467). Two lighting states: afternoon and evening.
+- Camera: free-fly throughout the hall, eye height to roof truss level. No
+  walking collision; the camera goes where the visitor points it inside
+  the hall shell. Every wall, roof and floor area must look finished.
+- Performance target: 30 fps or more in a browser on desktop and mobile.
+
+## Room dimensions (proposed, true size)
+| Surface | Size |
+| --- | --- |
+| Hall footprint | 14 m wide x 28 m long |
+| Eaves (wall plate) | 5.2 m |
+| Ridge | 10.2 m |
+| Roof pitch | about 35.5 degrees each side |
+| Timber trusses | 6 king-post trusses, 5 bays of 5.6 m; wall posts, knee braces, purlins, plank roof deck |
+| High arched roof windows | 1 per bay per slope = 5 per side, round-arched, iron glazing bars, set into the roof slope, 1.2 m wide x 2.2 m tall |
+| Gable windows | 3 round-arched windows in the stage gable above the curtain; 2 above the entrance doors |
+| Side walls | brick, with brick arched recesses at floor level behind clusters |
+| Stage | raised timber platform 7.4 m wide x 4.25 m deep x 0.55 m high, 3 steps centre front |
+| Entrance wall | 2 round-arched timber loading doors, each 2.2 m wide x 3.4 m tall, iron straps |
+| Floor | worn timber planks, full footprint |
+| Central aisle | clear zone 4 m wide from entrance to stage steps |
+
+Coordinates: origin at floor centre of the aisle, +z up, hall long axis on
+z with the stage at -z and entrance doors at +z.
+
+## Light states
+Afternoon: sun high, neutral white, enters through the left roof slope
+windows (looking from the entrance), crisp patches on the right half of the
+floor; interior fixtures off; cool sky through the glass.
+Evening: low dim orange sun from the right roof slope windows (weak shafts),
+plus the practical fixtures in lighting-plan.md: 2 stage spotlights on
+tripod stands, 4 truss-hung lanterns (stage apron, 2 aisle, workbench side),
+candles on the fortune-teller table, workbench task lamp, pier lantern at
+the cape rack, 2 wall lanterns at the loading doors. Spots and small-radius
+points only; no general fill.
+
+## Use and wear
+Dusty, lived-in rehearsal hall and prop store. Props sit in clusters along
+both walls and at the stage, leaving the central aisle and stage front
+clear. Worn plank floor with path wear; dust on top surfaces; smoke-dark
+timber; soot and wear at lantern and candle fixtures.
+
+## Inventory
+
+Tiers: Hero = own detailed run, baked to a game mesh. Standard = own run
+with cheaper settings. Repeat = one run placed several times. Blender =
+built in Blender (shell, simple shapes, glass, cloth, chains, cards).
+Background = card, relief or no model.
+
+| # | Item | Count | Tier | Size (m) | Route | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Hall shell: floor, brick walls, roof deck, trusses, roof windows, gable windows, stage, doors | 1 | Shell | table above | Blender, tiling material sets | Not Tripo3D |
+| 2 | Stage curtains: back, sides, valance | 3 | Shell | 8 w x 0.6-5 h | Blender cloth panels | Deep red velvet, dusty |
+| 3 | Victorian tufted armchair | 1 | Hero | 0.9 x 0.85 x 1.35 | Own run | Red velvet, carved dark wood, on stage |
+| 4 | Levitation box on low trestle | 1 | Hero | 1.8 x 0.6 x 0.75 | Own run | Wooden trunk, brass fittings, on stage |
+| 5 | Vanishing cabinet | 1 | Hero | 0.95 x 0.55 x 2.05 | Own run | Glass panels built in Blender, red interior, right wall |
+| 6 | Brass theatre spotlight on tripod stand | 2 | Standard + repeat | 1.7 tall | One run, placed twice | Lit in evening; emissive lens |
+| 7 | Truss-hung lantern | 4 | Standard + repeat | 0.35 x 0.35 x 0.55 | One run, 4 copies | Lit in evening; chain in Blender |
+| 8 | Fortune-teller table with draped cloth | 1 | Standard | 0.95 across x 0.78 tall | One run | Right foreground |
+| 9 | Crystal ball on brass stand | 1 | Standard | 0.28 x 0.28 x 0.35 | Own run + Blender glass | Glass sphere separate |
+| 10 | Candlestick with candle | 2-3 | Repeat | 0.35 tall | One run, placed copies | Flame in Blender; lit in evening |
+| 11 | Brass oil lantern for table / pier | 2 | Standard + repeat | 0.3 x 0.3 x 0.4 | One run, 2 copies | Lit in evening |
+| 12 | Workbench (left and right) | 2 | Standard + repeat | 2.2 x 0.8 x 0.9 | One run, placed twice | Props and clutter on top separate |
+| 13 | Cape and top-hat rack on stand | 1 | Hero | 0.9 x 0.9 x 1.9 | Own run | 2 top hats, 2-3 long black capes |
+| 14 | Rolled painted backdrops bundle | 1 | Hero | 0.9 x 0.7 x 2.7 | Own run | 5 canvas rolls, painted bands |
+| 15 | Painted / leather trunks and suitcases | 2 designs, 7 copies | Standard + repeat | 0.8 x 0.5 x 0.45 and 0.6 x 0.4 x 0.3 | 2 runs, copies | Left foreground stack, right stack, stage side |
+| 16 | Wooden crate | 1 design, 4 copies | Standard + repeat | 0.65 x 0.5 x 0.5 | One run, copies | Right centre, left wall, back |
+| 17 | Hanging birdcage | 1 design, 4 copies | Standard + repeat | 0.4 diameter x 0.6 tall | One run, copies | Hanging wire in Blender |
+| 18 | Leaning wooden ladder | 2 | Blender | 2.4 tall | Blender planks | Left behind workbench, right wall |
+| 19 | Glass-fronted cabinet shelves, small props inside | 1 set | Background | within cabinet | Simple Blender shapes or painted card | Seen through glass |
+| 20 | Chains and padlocks on wall hooks / bench | several | Blender | 0.3-1.0 | Blender links + instancing | Repeats in clusters |
+| 21 | Tarot / playing cards on table | 8-12 | Blender | 0.06 x 0.09 | One card atlas, planes | Scattered on fortune table |
+| 22 | Leaning frames and blank panels | 4-5 | Standard + repeat or Blender | 0.6-1.4 tall | One panel run or Blender | Left and right wall clusters |
+| 23 | Wall hooks, iron rings / hoops | 4 | Blender | 0.35-0.5 | Torus rings, hooks | On brick walls |
+| 24 | Stage steps, floor dust marks, roof dust beams | as drawn | Shell / Blender | | Blender | |
+| 25 | Light-shaft haze | 2 states | Engine effect | room volume | null3D light-shaft / particle effect | Thin haze in window beams only |
+
+Not included because no accepted concept shows them: the stage guillotine,
+sawing box, doves and any loose floor clutter beyond the listed cards.
+
+## Budget proposal (confirm)
+- Unique baked prop triangles: about 120k-180k total; hero items 8k-15k each
+  after bake; repeat dressing items 2k-5k; shell 20k-35k.
+- Textures: hero props 1024 px maps, dressing 512 px, shell tiling 1024-2048.
+- One 2048 light-map atlas per state; two states swapped in place.
+- Draw calls target under 120; repeated items as instanced batches.
+- Every prop GLB ships with LODs for the far half of the hall.
+
+## Owner decisions (2026-12-16)
+1. Room scaled down to 14 x 28 m, eaves 5.2 m, ridge 10.2 m.
+2. Inventory accepted as listed.
+3. View-only scene with free-flying camera; no clickable props.
+4. Budget proposal accepted.

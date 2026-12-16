@@ -157,6 +157,10 @@ async function importAsset(asset: Asset) {
 	if (origin.kind === 'manual') {
 		throw new Error(`${asset.id} needs a signed-in download: download it from ${origin.url} and copy its files into ${asset.dir}`);
 	}
+	// These were written in this repository, so there is nothing to download.
+	if (origin.kind === 'authored') {
+		throw new Error(`${asset.id} is authored in this repository: its files live in ${asset.dir}`);
+	}
 	rmSync(join(ROOT, asset.dir), { recursive: true, force: true });
 	mkdirSync(join(ROOT, asset.dir), { recursive: true });
 	switch (origin.kind) {
