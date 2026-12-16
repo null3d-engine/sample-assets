@@ -20,7 +20,7 @@ signed.
 | Eaves (wall plate) | 5.2 m |
 | Ridge | 10.2 m |
 | Roof pitch | about 35.5 degrees each side |
-| Timber trusses | 6 king-post trusses, 5 bays of 5.6 m; wall posts, knee braces, purlins, plank roof deck |
+| Timber trusses | 6 king-post trusses, 5 bays of 5.6 m; two large inboard posts per truss line at x = +/-4.8 m (about 2.2 m clear side aisles), each 0.36 m square with branched braces to the tie beam; purlins, common rafters, plank roof deck |
 | High arched roof windows | 1 per bay per slope = 5 per side, tall round-arched lights with iron glazing bars, set into the roof slope, 1.2 m wide x 2.2 m tall (mock-up stand-ins are rectangular) |
 | Gable windows | none; both gables are plain brick as the accepted concept pictures draw them |
 | Side walls | brick, with brick arched recesses at floor level behind clusters |
@@ -83,11 +83,15 @@ Background = card, relief or no model.
 | 23 | Wall hooks, iron rings / hoops | 2 hoops + 2 chain rails | Blender | 0.5 hoops; 1.3-1.4 rails | Torus rings, hooks | Right wall above workbench and near entrance; chain rails on left behind cape rack and right entrance |
 | 24 | Stage steps, floor dust marks, roof dust beams | as drawn | Shell / Blender | | Blender | |
 | 25 | Light-shaft haze | 2 states | Engine effect | room volume | null3D light-shaft / particle effect | Thin haze in window beams only |
+| 34 | Floor chain coils | 2 | Blender | 0.42 x 0.3 x 0.08 | Torus links | Entrance-left and entrance-right clusters |
+| 35 | Wall hook rails with hanging tools | 3 | Blender | 0.5 x 0.05 x 0.8 | Iron rails, hooks and rings | Left wall by workbench (y 2.05), left entrance wall (y 9.45), right entrance wall (y 8.9) |
+| 36 | Ceiling pulley block with ropes | 1 | Background | 0.2 x 0.2 x 2.0 | Blender stand-in | Hanging from the y = 2.8 tie beam above the right backdrops post |
+| 37 | Post rope coils and crate extras | 4 | Blender | | Torus coils and crates | Rope coils on left and right posts at y = -2.8; crates at left bench entrance end and stage-left corner |
 | 26 | Diamond-window magic box on tall stand | 1 | Background | 0.5 x 0.4 x 1.5 | Blender stand-in | Stage-right corner, front-right of the stage |
 | 27 | Side table with chest and papers beside magic box | 1 | Background | 0.6 x 1.2 x 0.8 | Blender stand-in | Against the right wall at the stage corner |
 | 28 | Left second prop table with arch-top lantern and chair | 1 set | Background | table 0.6 x 1.4 x 0.85; lantern 0.4 x 0.3 x 0.55; chair 0.5 x 0.5 x 0.95 | Blender stand-ins | Left wall bay between posts -8.4 and -2.8, behind the workbench toward the stage |
 | 29 | Wall shelving units | 3 | Background | 0.45 x 1.3-1.5 x 2.1-2.2 | Blender stand-ins | Left entrance corner, behind left workbench, right wall entrance side of backdrops post |
-| 30 | Rope coils | 3 | Blender | 0.36 across | Torus coils | On right crate in front of backdrops, on low crate by left second table, hanging on right post by cabinet |
+| 30 | Rope coils | 4 | Blender | 0.34-0.36 across | Torus coils | On crate in front of backdrops, on low crate by left second table, floor at left workbench foot, floor at cabinet foot |
 | 31 | Stools and small chairs | 3 | Background | 0.42 x 0.42 x 0.5; chair 0.5 x 0.5 x 0.95 | Blender stand-ins | One chair at left second table; stools by cabinet and right workbench |
 | 32 | Entrance chest table and square box on stand | 1 set | Background | 0.5 x 0.95 x 0.85 | Blender stand-in | Right entrance wall |
 | 33 | Floor lantern by right post | 1 | Standard + repeat | 0.3 x 0.3 x 0.42 | Reuses oil lantern model | At the base of the right backdrops post |

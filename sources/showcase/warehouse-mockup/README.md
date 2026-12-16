@@ -15,9 +15,11 @@ Files:
   scene spec, concept brief, light plan, accepted concept record and the
   list of existing sample assets reused by the scene.
 - `reviews/` — the independent adversarial reviews that compared the mock-up
-  with the accepted concepts: round 1 failed it on two blockers and eleven
-  major placement faults, round 2 found two remaining wall-panel orientation
-  faults, and round 3 passed it with no blocker or major left open.
+  with the accepted concepts across six rounds: round 1 failed it on two
+  blockers and eleven major placement faults; round 2 found two wall-panel
+  orientation faults; round 3 passed; round 4 found the inboard posts were
+  still missing and four follow-up faults; round 5 found one pulley and cage
+  collision; round 6 passed with no blocker or major left open.
 
 Cameras:
 - hero (18 mm): stands at the entrance, looks down the aisle to the stage.

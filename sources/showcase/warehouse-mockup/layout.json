@@ -7,7 +7,7 @@
     "trusses": 6,
     "bays": 5,
     "bay_length": 5.6,
-    "post_inset": 0.3,
+    "post_inset": 2.2,
     "roof_window": {
       "width": 1.2,
       "s0": 1.45,
@@ -28,7 +28,8 @@
         -9.0,
         12.5
       ]
-    }
+    },
+    "post_x": 4.8
   },
   "items": [
     {
@@ -135,7 +136,8 @@
         0.92
       ],
       "tier": "standard",
-      "support": "floor"
+      "support": "floor",
+      "room_side": -1
     },
     {
       "id": "workbench_right",
@@ -151,7 +153,8 @@
         0.92
       ],
       "tier": "standard",
-      "support": "floor"
+      "support": "floor",
+      "room_side": 1
     },
     {
       "id": "vanishing_cabinet",
@@ -172,11 +175,11 @@
     {
       "id": "backdrops_bundle",
       "pos": [
-        -6.2,
-        2.2,
+        -5.45,
+        2.25,
         0.0
       ],
-      "yaw": -90,
+      "yaw": 90,
       "size": [
         0.85,
         0.6,
@@ -380,8 +383,8 @@
     {
       "id": "crate_right_1",
       "pos": [
-        -4.9,
-        2.6,
+        -5.5,
+        3.7,
         0.0
       ],
       "yaw": 18,
@@ -508,7 +511,7 @@
     {
       "id": "birdcage_left_a",
       "pos": [
-        5.9,
+        6.55,
         2.8,
         4.95
       ],
@@ -525,7 +528,7 @@
     {
       "id": "birdcage_left_b",
       "pos": [
-        5.6,
+        6.5,
         -2.8,
         4.95
       ],
@@ -542,7 +545,7 @@
     {
       "id": "birdcage_right_a",
       "pos": [
-        -5.9,
+        -6.3,
         2.8,
         4.95
       ],
@@ -559,7 +562,7 @@
     {
       "id": "birdcage_right_b",
       "pos": [
-        -5.9,
+        -6.5,
         8.4,
         4.95
       ],
@@ -576,7 +579,7 @@
     {
       "id": "pier_lantern",
       "pos": [
-        6.3,
+        4.55,
         2.8,
         2.55
       ],
@@ -852,8 +855,8 @@
     {
       "id": "rope_coil_right",
       "pos": [
-        -4.9,
-        2.6,
+        -5.5,
+        3.7,
         0.5
       ],
       "yaw": 0,
@@ -1156,7 +1159,7 @@
     {
       "id": "post_rope",
       "pos": [
-        -6.48,
+        -4.62,
         -2.8,
         1.55
       ],
@@ -1168,6 +1171,198 @@
       ],
       "tier": "blender",
       "support": "post"
+    },
+    {
+      "id": "rope_floor_left",
+      "pos": [
+        5.05,
+        0.15,
+        0.0
+      ],
+      "yaw": 0,
+      "size": [
+        0.34,
+        0.34,
+        0.1
+      ],
+      "tier": "blender",
+      "support": "floor"
+    },
+    {
+      "id": "rope_floor_right",
+      "pos": [
+        -5.45,
+        -5.15,
+        0.0
+      ],
+      "yaw": 0,
+      "size": [
+        0.34,
+        0.34,
+        0.1
+      ],
+      "tier": "blender",
+      "support": "floor"
+    },
+    {
+      "id": "chains_floor_left",
+      "pos": [
+        4.9,
+        6.3,
+        0.0
+      ],
+      "yaw": 0,
+      "size": [
+        0.42,
+        0.3,
+        0.08
+      ],
+      "tier": "blender",
+      "support": "floor"
+    },
+    {
+      "id": "chains_floor_right",
+      "pos": [
+        -5.5,
+        8.1,
+        0.0
+      ],
+      "yaw": 0,
+      "size": [
+        0.42,
+        0.3,
+        0.08
+      ],
+      "tier": "blender",
+      "support": "floor"
+    },
+    {
+      "id": "hooks_wall_left",
+      "pos": [
+        6.88,
+        2.05,
+        1.9
+      ],
+      "yaw": 90,
+      "size": [
+        0.5,
+        0.05,
+        0.8
+      ],
+      "tier": "blender",
+      "support": "wall"
+    },
+    {
+      "id": "hooks_wall_right",
+      "pos": [
+        -6.88,
+        8.9,
+        2.0
+      ],
+      "yaw": -90,
+      "size": [
+        0.5,
+        0.05,
+        0.8
+      ],
+      "tier": "blender",
+      "support": "wall"
+    },
+    {
+      "id": "chains_left_b",
+      "pos": [
+        6.92,
+        8.6,
+        1.75
+      ],
+      "yaw": 90,
+      "size": [
+        1.4,
+        0.06,
+        0.9
+      ],
+      "tier": "blender",
+      "support": "wall"
+    },
+    {
+      "id": "hooks_wall_left_b",
+      "pos": [
+        6.88,
+        9.45,
+        1.95
+      ],
+      "yaw": 90,
+      "size": [
+        0.5,
+        0.05,
+        0.8
+      ],
+      "tier": "blender",
+      "support": "wall"
+    },
+    {
+      "id": "pulley_right",
+      "pos": [
+        -6.8,
+        2.8,
+        5.05
+      ],
+      "yaw": 0,
+      "size": [
+        0.2,
+        0.2,
+        2.0
+      ],
+      "tier": "background",
+      "support": "truss"
+    },
+    {
+      "id": "post_rope_left",
+      "pos": [
+        4.62,
+        -2.8,
+        1.55
+      ],
+      "yaw": 0,
+      "size": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "tier": "blender",
+      "support": "post"
+    },
+    {
+      "id": "crate_left_3",
+      "pos": [
+        4.75,
+        1.95,
+        0.0
+      ],
+      "yaw": -8,
+      "size": [
+        0.55,
+        0.45,
+        0.45
+      ],
+      "tier": "standard",
+      "support": "floor"
+    },
+    {
+      "id": "crate_stage_left",
+      "pos": [
+        4.4,
+        -9.4,
+        0.0
+      ],
+      "yaw": 12,
+      "size": [
+        0.6,
+        0.45,
+        0.42
+      ],
+      "tier": "standard",
+      "support": "floor"
     }
   ],
   "cameras": {
