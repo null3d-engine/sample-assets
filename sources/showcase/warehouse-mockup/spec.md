@@ -24,7 +24,7 @@ signed.
 | High arched roof windows | 1 per bay per slope = 5 per side, tall round-arched lights with iron glazing bars, set into the roof slope, 1.2 m wide x 2.2 m tall (mock-up stand-ins are rectangular) |
 | Gable windows | none; both gables are plain brick as the accepted concept pictures draw them |
 | Side walls | brick, with brick arched recesses at floor level behind clusters |
-| Stage | raised timber platform 7.4 m wide x 4.25 m deep x 0.55 m high, 3 steps centre front |
+| Stage | raised timber platform 7.4 m wide x 4.25 m deep x 0.55 m high, two flanking 1.0 m stair flights at the front (plain skirt and 2.9 m gap between them) |
 | Entrance wall | 2 round-arched timber loading doors, each 2.2 m wide x 3.4 m tall, iron straps |
 | Floor | worn timber planks, full footprint |
 | Central aisle | clear zone 4 m wide from entrance to stage steps |
@@ -59,7 +59,7 @@ Background = card, relief or no model.
 | # | Item | Count | Tier | Size (m) | Route | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Hall shell: floor, brick walls, roof deck, trusses, roof windows, stage, doors | 1 | Shell | table above | Blender, tiling material sets | Not Tripo3D |
-| 2 | Stage curtains: back, sides, valance | 3 | Shell | 8 w x 0.6-5 h | Blender cloth panels | Deep red velvet, dusty |
+| 2 | Stage curtains: back, gathered side drapes with gold tie-back cords and tassels, swagged valance with pale fringe | 3 | Shell | back 7.15 w x 4.7 h; side legs at front corners x = +/-3.25, y = -10.1 | Blender cloth panels | Deep red velvet, dusty; tied at z ~2.15 |
 | 3 | Victorian tufted armchair | 1 | Hero | 0.9 x 0.85 x 1.35 | Own run | Red velvet, carved dark wood, on stage |
 | 4 | Levitation box on low trestle | 1 | Hero | 1.8 x 0.6 x 0.75 | Own run | Wooden trunk, brass fittings, on stage |
 | 5 | Vanishing cabinet | 1 | Hero | 0.95 x 0.55 x 2.05 | Own run | Glass panels built in Blender, red interior, right wall |
@@ -98,6 +98,12 @@ Background = card, relief or no model.
 
 Not included because no accepted concept shows them: the stage guillotine,
 sawing box, doves and any loose floor clutter beyond the listed cards.
+
+| 38 | Rolled poles and canvas rolls by left prop table | 3 | Background | 0.15-0.2 dia x 2.2-2.4 tall | Blender stand-ins | Leaning 25 deg to left wall, base (5.92, -7.1) |
+| 39 | Standing stave tub near left prop table | 1 | Background | 0.5 dia x 0.45 | Blender stand-in | Upright on floor at (5.15, -7.35) |
+| 40 | Second wooden chair near left ladder/frames | 1 | Background | 0.5 x 0.5 x 0.95 | Blender stand-in | At (5.75, -7.9) |
+| 41 | Metal jug on left workbench top | 1 | Blender | 0.18 dia x 0.26 | Iron jug | At (5.65, 0.05, 0.92) |
+| 42 | Second A-frame step-ladder with box near right workbench | 1 | Blender | 0.55 x 0.7 x 1.6 | Blender stand-in | At (-5.3, -1.9), as drawn in right-wall view |
 
 ## Budget proposal (confirm)
 - Unique baked prop triangles: about 120k-180k total; hero items 8k-15k each

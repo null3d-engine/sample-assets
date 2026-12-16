@@ -14,12 +14,22 @@ Files:
 - `spec.md`, `brief.md`, `lighting-plan.md`, `accepted.md`, `reuse.md` — the
   scene spec, concept brief, light plan, accepted concept record and the
   list of existing sample assets reused by the scene.
+- `scene-plan.md` — the signed scene plan that decomposes the six accepted
+  pictures: frame and cameras, picture sections, view conflicts, structural
+  skeleton and member connections with angles, openings and reserved zones,
+  every item with support, gravity, parts, materials and display detail,
+  clusters and density, per-state lighting and shadow evidence, materials and
+  use, ambiguities and provenance.
+- `plan-reviews/` — the four independent adversarial reviews of the scene
+  plan: round 1 failed it on two blockers and six major faults, rounds 2 and 3
+  reduced the findings, and round 4 signed it off with no blocker or major.
 - `reviews/` — the independent adversarial reviews that compared the mock-up
   with the accepted concepts across six rounds: round 1 failed it on two
   blockers and eleven major placement faults; round 2 found two wall-panel
   orientation faults; round 3 passed; round 4 found the inboard posts were
   still missing and four follow-up faults; round 5 found one pulley and cage
-  collision; round 6 passed with no blocker or major left open.
+  collision; round 6 passed with no blocker or major left open. The mock-up
+  registry and builder were then rebuilt from the signed scene plan.
 
 Cameras:
 - hero (18 mm): stands at the entrance, looks down the aisle to the stage.

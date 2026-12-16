@@ -7523,7 +7523,7 @@
 			],
 			"source": "https://github.com/null3d-engine/sample-assets/tree/main/sources/showcase/warehouse-mockup",
 			"fetched": "2026-12-16",
-			"changes": "Written for the warehouse showcase scene: layout.json, the one placement registry for the 14 m by 28 m hall, the 82 stand-in items with their sizes, tiers and supports, the judged cameras and the light anchors; build_mockup.py, which builds the shell, flat-albedo stand-ins and planned fixtures in Blender 5.3 and renders them with Cycles; and 14 renders at 1280 x 720 for the afternoon and evening states, including a plan and a cutaway with the roof hidden and a neutral-grey light pass; the evening renders use the approved low-ambient evening state. spec.md holds the dimensions, light plan and inventory; reuse.md lists the existing sample assets the scene reuses. The grey 1.8 m figure is a mock-up scale aid only. Six independent adversarial review rounds are kept in reviews/, the sixth passing with no blocker or major finding open: the shell has inboard timber posts at x = +/-4.8 m with branched braces over side aisles, and the 82-item layout follows the accepted concepts for structure, item placement, relative positions and cluster density (including the stage armchair and levitation box, diamond-window box and side table, left prop table, cape rack, wall shelves, birdcages, trunks, stage spotlights, workbench chains and clutter, wall hoops, chain rails, hook rails, pulley, floor coils and crates). The renders come out the same when built again on the same Blender version and GPU.",
+			"changes": "Written for the warehouse showcase scene: layout.json, the one placement registry for the 14 m by 28 m hall, the 87 stand-in items with their sizes, tiers and supports, the judged cameras and the light anchors; build_mockup.py, which builds the shell, flat-albedo stand-ins and planned fixtures in Blender 5.3 and renders them with Cycles; and 14 renders at 1280 x 720 for the afternoon and evening states, including a plan and a cutaway with the roof hidden and a neutral-grey light pass; the evening renders use the approved low-ambient evening state. spec.md holds the dimensions, light plan and inventory; reuse.md lists the existing sample assets the scene reuses. The grey 1.8 m figure is a mock-up scale aid only. scene-plan.md is the signed scene plan decomposed from the six accepted pictures and reviewed adversarially in four rounds (plan-reviews/, round 4 passed with no blocker or major): frame and cameras, picture sections and view conflicts, structural skeleton with member joints and angles, openings and zones, every item with support, gravity, parts, materials and display detail, clusters and density, per-state light and shadow evidence, materials and use, ambiguities and provenance. The mock-up registry and builder were rebuilt from that plan: two flanking stage stair flights, gathered tied-back side drapes and swagged fringed pelmet, purlins and 4-per-bay rafters clear of the roof windows, inboard posts at x = +/-4.8 m with branched braces, leaning backdrops/frames/ladders with contact, birdcage and lantern chains anchored to the beam underside, 87 stand-in items including the added poles, tub, second chair, jug, second A-frame ladder and all earlier concept clusters, and 14 renders at 1280 x 720. Six earlier mock-up review rounds are kept in reviews/, the sixth passing with no blocker or major finding open. The renders come out the same when built again on the same Blender version and GPU.",
 			"dir": "sources/showcase/warehouse-mockup",
 			"origin": {
 				"kind": "authored"
@@ -7531,8 +7531,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/warehouse-mockup/README.md",
-					"bytes": 2303,
-					"sha256": "938fbc2a120714eee652a4f19e67c81f21110acb8e76bbb6788274d69fba6841"
+					"bytes": 3030,
+					"sha256": "94d31f08512735515da77dbcb96ca80e0d3fdfc2b1d1b58e2e61d31de4cae883"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/accepted.md",
@@ -7546,13 +7546,13 @@
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/build_mockup.py",
-					"bytes": 48007,
-					"sha256": "1867548e5240de278549b7426d3e3138a380d57f0e938ae67133423f63e72d0e"
+					"bytes": 50683,
+					"sha256": "00e49cb661d9660d415c0eca3b4c12317740a334be4f5318321aeb0e19baeb2b"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/layout.json",
-					"bytes": 21226,
-					"sha256": "29cff0f8e0a6f64fe6a165dccd3fefd9dd366a335b5ab8f194fa85e67324a96a"
+					"bytes": 22555,
+					"sha256": "8b0a7ec2a98f32a9de745b181435a4fc32cddc3809d5f68f8a1018c474cba803"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/lighting-plan.md",
@@ -7560,74 +7560,94 @@
 					"sha256": "65004a40cb79565ec3c6fa0cf817712f6854218379c89e40895720e6f835fbe8"
 				},
 				{
+					"path": "sources/showcase/warehouse-mockup/plan-reviews/review-r1.md",
+					"bytes": 19484,
+					"sha256": "6292e135bd057cc613879ccd4cc1de9077293f4b6c7d5acffa26592c3d665896"
+				},
+				{
+					"path": "sources/showcase/warehouse-mockup/plan-reviews/review-r2.md",
+					"bytes": 13315,
+					"sha256": "2e4b293ed9acadfa7f2701d60afc5e40a6f07d1c822df18e59be7918e91a1e72"
+				},
+				{
+					"path": "sources/showcase/warehouse-mockup/plan-reviews/review-r3.md",
+					"bytes": 6863,
+					"sha256": "d15ef25109ce3654add95c14bcf082242491c308f6d562af79803b3a44f3e469"
+				},
+				{
+					"path": "sources/showcase/warehouse-mockup/plan-reviews/review-r4.md",
+					"bytes": 3536,
+					"sha256": "6d657ba4a5046abcb6eb4c71129d37b557caba1e996216a0d3dd740223fe03a7"
+				},
+				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_back.png",
-					"bytes": 1134491,
-					"sha256": "2311f446fe15e3606dfd4d23ae5b0770ab7af2a585f87f70646c71eb59f78203"
+					"bytes": 1117223,
+					"sha256": "bfc1a9d4d64f57fb0687d14484b0f7cbc4fb33cc83dbeb7d0d108f6866908bd4"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_cutaway.png",
-					"bytes": 1318768,
-					"sha256": "cb029bdc891358611b38f8148197722725471431dd61cdfb84219affa3571005"
+					"bytes": 1371458,
+					"sha256": "c7e8f6ca411fce9630e479ebb76563239ca569c7b2e9f1fe6c7bf33c9e5be5c6"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_grey_hero.png",
-					"bytes": 1169134,
-					"sha256": "4d121c67797cabb57c1a60049a9b6cb73f217b09d79c449b6b49de0c68948b40"
+					"bytes": 1180839,
+					"sha256": "065d2ddc984c20b2f71e61292d3b7d26b281b1106afec5d5d55153a1134eb40c"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_hero.png",
-					"bytes": 1176487,
-					"sha256": "ba1445ab17945ba79ee639ace5f867fd5709082f6003fa7fd03389c610ee4b1c"
+					"bytes": 1163409,
+					"sha256": "767d4c149dd15da3ab7322d57384451ae918e5e2bc8653c647449ef110599c33"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_side_left.png",
-					"bytes": 1032348,
-					"sha256": "ef806d8c562f6a6ccc2f69f20c517462b9480c87fec9403b45a7853ea739a6ae"
+					"bytes": 1025939,
+					"sha256": "00f78421732ce526b508e57e14e7f9cf4d10b6ccc2db4b993588c20459f75414"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_side_right.png",
-					"bytes": 1082266,
-					"sha256": "66ddaec427ee9856c18a5f74bbea16eb1c6c8f05d820d67098ec9d48469f650b"
+					"bytes": 1086488,
+					"sha256": "ecee62776c17e36844162ef7008e2dd31220d8c93100d440a00c55ae8addaac8"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_top_plan.png",
-					"bytes": 1031477,
-					"sha256": "18907ea3d3f9aa4bd14867f43d4c5d591785ab3ccbb2697502c0201f329bb187"
+					"bytes": 1068090,
+					"sha256": "96a91f084928a564502186f091d2307c7374cd9961d3d4d69edc1ee901224d70"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_back.png",
-					"bytes": 1231343,
-					"sha256": "f341ad09f40fc298a18327948759bac73df6d07cc12699fbbee56fae76011dd8"
+					"bytes": 1082004,
+					"sha256": "638ac0e0173a19933baee61fef0c6224ff2d4ae18cf12c4ef5c45bcb6ba3307c"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_cutaway.png",
-					"bytes": 1038563,
-					"sha256": "4cc567d3797d80c7083ddf0dee2b650bdd001ea45af3bd9a2679a8275c64010c"
+					"bytes": 965489,
+					"sha256": "06bece9fcf01dbdc7a6010e7becce39cf0e2a350e9f9a8891fa3d4e4441ee518"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_grey_hero.png",
-					"bytes": 1162579,
-					"sha256": "1bbec67a8c372d1b0f72761b803567beac844a3e333d31ba6509222bf6e67236"
+					"bytes": 1137383,
+					"sha256": "b9600ace29162dcf00bc83003fea353cd9a9eb1b501b90e7e8485158a86073ac"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_hero.png",
-					"bytes": 1189994,
-					"sha256": "1f1c797616ff216b7486b4820c66cf6f133662683998a1d94e08512bb76cc88d"
+					"bytes": 1044565,
+					"sha256": "92cb9f92064ec424d83663246b75d7cc1a81fc08751ed7e045d4d4f557925360"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_side_left.png",
-					"bytes": 1107547,
-					"sha256": "719ba87ddff68bde2295c9237bc6f5bbfbbae560b6317392e2068ec9f5e49dda"
+					"bytes": 948040,
+					"sha256": "b0cc7068a28b5d7fa208c95eb2d8c90695feeec22c29e809022b3abdc891e3eb"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_side_right.png",
-					"bytes": 1017088,
-					"sha256": "1777cafcb489c593be12c743aa08a011819b7b8ee3a44ffe4bba9fd10bc6d124"
+					"bytes": 937531,
+					"sha256": "1581fbdb874e71c55b16f1d0874832f4ae941902eeffb0d91d1cad79778f81af"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_top_plan.png",
-					"bytes": 934723,
-					"sha256": "72bbf8a5b7d45f22bcd38a27e34f006946989a67edda5437b63e5dc5c912af5f"
+					"bytes": 908758,
+					"sha256": "1aada89402750e1642a80310ea50053d3b3219d50e327afbd30928572524277c"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/reuse.md",
@@ -7665,9 +7685,14 @@
 					"sha256": "8f3e308795a46dd641253d204425d17b9feb0a64f8c43c8ed3e5eedfacaeb9a8"
 				},
 				{
+					"path": "sources/showcase/warehouse-mockup/scene-plan.md",
+					"bytes": 45742,
+					"sha256": "24a955859bbaae8ca4a445a26e61a9f0d87ca803e3d6f2126fc5758a939e0fe4"
+				},
+				{
 					"path": "sources/showcase/warehouse-mockup/spec.md",
-					"bytes": 9777,
-					"sha256": "6fb4620eeb3abdd4485360e2d7b8cb95aef47b744cf3a0564d0db4f1014b9414"
+					"bytes": 10706,
+					"sha256": "9ab9d0e96e718db3bbfe5f24c51fd2a5a5bcf57ffb9ff92afb66c19bface7331"
 				}
 			]
 		},
