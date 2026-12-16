@@ -20,8 +20,8 @@
     },
     "clear_aisle": {
       "x": [
-        -2.0,
-        2.0
+        -1.4,
+        1.4
       ],
       "y": [
         -9.0,
@@ -193,7 +193,7 @@
     {
       "id": "fortune_table",
       "pos": [
-        -2.75,
+        -2.15,
         9.5,
         0.0
       ],
@@ -209,7 +209,7 @@
     {
       "id": "crystal_ball",
       "pos": [
-        -2.9,
+        -2.3,
         9.45,
         0.78
       ],
@@ -225,7 +225,7 @@
     {
       "id": "candlestick_a",
       "pos": [
-        -3.1,
+        -2.5,
         9.4,
         0.78
       ],
@@ -241,7 +241,7 @@
     {
       "id": "candlestick_b",
       "pos": [
-        -2.42,
+        -1.82,
         9.42,
         0.78
       ],
@@ -257,7 +257,7 @@
     {
       "id": "table_lantern",
       "pos": [
-        -2.48,
+        -1.88,
         9.72,
         0.78
       ],
@@ -273,7 +273,7 @@
     {
       "id": "tarot_cards",
       "pos": [
-        -2.75,
+        -2.15,
         9.45,
         0.78
       ],
@@ -289,7 +289,7 @@
     {
       "id": "trunk_a",
       "pos": [
-        3.55,
+        2.85,
         9.0,
         0.0
       ],
@@ -305,7 +305,7 @@
     {
       "id": "trunk_b",
       "pos": [
-        3.55,
+        2.85,
         9.0,
         0.48
       ],
@@ -321,7 +321,7 @@
     {
       "id": "suitcase_a",
       "pos": [
-        2.75,
+        2.2,
         8.55,
         0.0
       ],
@@ -512,74 +512,6 @@
       ],
       "tier": "blender",
       "support": "wall"
-    },
-    {
-      "id": "birdcage_left_a",
-      "pos": [
-        6.62,
-        2.8,
-        3.118
-      ],
-      "yaw": 0,
-      "size": [
-        0.42,
-        0.42,
-        2.15
-      ],
-      "tier": "standard",
-      "support": "truss",
-      "drop": 0.24
-    },
-    {
-      "id": "birdcage_left_b",
-      "pos": [
-        6.62,
-        -2.8,
-        3.118
-      ],
-      "yaw": 0,
-      "size": [
-        0.42,
-        0.42,
-        1.85
-      ],
-      "tier": "standard",
-      "support": "truss",
-      "drop": 0.3
-    },
-    {
-      "id": "birdcage_right_a",
-      "pos": [
-        -6.62,
-        2.8,
-        3.118
-      ],
-      "yaw": 0,
-      "size": [
-        0.42,
-        0.42,
-        2.05
-      ],
-      "tier": "standard",
-      "support": "truss",
-      "drop": 0.3
-    },
-    {
-      "id": "birdcage_right_b",
-      "pos": [
-        -6.62,
-        8.4,
-        3.118
-      ],
-      "yaw": 0,
-      "size": [
-        0.42,
-        0.42,
-        2.35
-      ],
-      "tier": "standard",
-      "support": "truss",
-      "drop": 0.3
     },
     {
       "id": "pier_lantern",
@@ -910,7 +842,7 @@
     {
       "id": "candlestick_c",
       "pos": [
-        -2.5,
+        -1.9,
         9.18,
         0.78
       ],
@@ -1038,7 +970,7 @@
     {
       "id": "trunk_c",
       "pos": [
-        3.55,
+        2.85,
         9.0,
         0.9
       ],
@@ -1453,54 +1385,6 @@
       "support": "floor"
     },
     {
-      "id": "hanging_lantern_entrance",
-      "pos": [
-        0.5,
-        8.4,
-        4.95
-      ],
-      "yaw": 0,
-      "size": [
-        0.35,
-        0.35
-      ],
-      "tier": "standard",
-      "support": "truss",
-      "drop": 0.9
-    },
-    {
-      "id": "post_rope_left_front",
-      "pos": [
-        4.59,
-        2.8,
-        1.55
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.3,
-        0.5
-      ],
-      "tier": "blender",
-      "support": "post"
-    },
-    {
-      "id": "post_rope_left_b",
-      "pos": [
-        4.59,
-        8.4,
-        1.55
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.3,
-        0.5
-      ],
-      "tier": "blender",
-      "support": "post"
-    },
-    {
       "id": "post_rope_right_b",
       "pos": [
         -4.59,
@@ -1517,90 +1401,42 @@
       "support": "post"
     },
     {
-      "id": "post_chain_left",
+      "id": "post_rope_left_stage",
       "pos": [
         4.59,
         -8.4,
-        1.85
+        1.55
       ],
       "yaw": 0,
       "size": [
-        0.12,
-        0.12,
-        0.75
+        0.3,
+        0.3,
+        0.5
       ],
       "tier": "blender",
       "support": "post"
     },
     {
-      "id": "post_chain_right",
+      "id": "post_chain_ring_right",
       "pos": [
         -4.59,
         8.4,
-        1.85
-      ],
-      "yaw": 0,
-      "size": [
-        0.12,
-        0.12,
-        0.75
-      ],
-      "tier": "blender",
-      "support": "post"
-    },
-    {
-      "id": "post_ring_left",
-      "pos": [
-        4.55,
-        -2.8,
-        2.35
-      ],
-      "yaw": 0,
-      "size": [
-        0.08,
-        0.28,
-        0.28
-      ],
-      "tier": "blender",
-      "support": "post"
-    },
-    {
-      "id": "post_ring_right",
-      "pos": [
-        -4.55,
-        8.4,
-        2.35
-      ],
-      "yaw": 0,
-      "size": [
-        0.08,
-        0.28,
-        0.28
-      ],
-      "tier": "blender",
-      "support": "post"
-    },
-    {
-      "id": "pier_lantern_right",
-      "pos": [
-        -4.47,
-        2.8,
         2.55
       ],
-      "yaw": 180,
+      "yaw": 0,
       "size": [
-        0.28,
-        0.28,
-        0.42
+        0.2,
+        0.2,
+        0.85
       ],
-      "tier": "standard",
+      "tier": "blender",
       "support": "post"
     },
     {
       "id": "post_ladle_left",
       "pos": [
         4.59,
-        2.8,
+        -2.8,
         1.98
       ],
       "yaw": 0,
@@ -1643,6 +1479,105 @@
       ],
       "tier": "blender",
       "support": "truss"
+    },
+    {
+      "id": "pier_lantern_right",
+      "pos": [
+        -4.47,
+        2.8,
+        2.55
+      ],
+      "yaw": 180,
+      "size": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "tier": "standard",
+      "support": "post"
+    },
+    {
+      "id": "hanging_lantern_entrance",
+      "pos": [
+        0.5,
+        8.4,
+        4.95
+      ],
+      "yaw": 0,
+      "size": [
+        0.35,
+        0.35
+      ],
+      "tier": "standard",
+      "support": "truss",
+      "drop": 1.5
+    },
+    {
+      "id": "birdcage_hanging_left_entrance",
+      "pos": [
+        6.3,
+        6.9,
+        3.15
+      ],
+      "yaw": 0,
+      "size": [
+        0.42,
+        0.42,
+        0.97
+      ],
+      "tier": "standard",
+      "support": "girder",
+      "drop": 0.35
+    },
+    {
+      "id": "birdcage_hanging_left_mid",
+      "pos": [
+        6.62,
+        -2.8,
+        3.118
+      ],
+      "yaw": 0,
+      "size": [
+        0.42,
+        0.42,
+        0.92
+      ],
+      "tier": "standard",
+      "support": "rafter",
+      "drop": 0.3
+    },
+    {
+      "id": "birdcage_hanging_right",
+      "pos": [
+        -4.8,
+        2.38,
+        4.69
+      ],
+      "yaw": 0,
+      "size": [
+        0.42,
+        0.42,
+        1.97
+      ],
+      "tier": "standard",
+      "support": "plate",
+      "drop": 1.35
+    },
+    {
+      "id": "birdcage_resting_right",
+      "pos": [
+        -6.1,
+        9.4,
+        0.88
+      ],
+      "yaw": 0,
+      "size": [
+        0.4,
+        0.4,
+        0.62
+      ],
+      "tier": "standard",
+      "support": "trunk_i"
     }
   ],
   "cameras": {
@@ -1655,9 +1590,9 @@
       "target": [
         0.0,
         -9.0,
-        2.55
+        1.75
       ],
-      "lens": 27
+      "lens": 26
     },
     "back": {
       "pos": [

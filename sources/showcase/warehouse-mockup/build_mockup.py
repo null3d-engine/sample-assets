@@ -331,8 +331,9 @@ def build_shell():
             mb.box((sx * 7.00, yc, 2.70), (0.28, 0.30, 0.28), MATS["iron"])
             for dy in (-0.7, 0.7):
                 mb.beam((sx * 7.00, yc, 2.72), (sx * 6.42, yc + dy, 3.15), 0.14, 0.16, MATS["timber"])
-    # purlins and ridge
+    # purlins and ridge; ridge cap closes the deck apex
     mb.beam((0, -hl, R - 0.2), (0, hl, R - 0.2), 0.18, 0.18, MATS["timber"])
+    mb.box((0, 0, R + 0.16), (0.5, L, 0.14), MATS["timber"])
     for sign in (-1, 1):
         for s in (4.4, 6.2):
             x = sign * (hw - hw * s / SL); z = E + (R - E) * s / SL - 0.171
@@ -364,19 +365,19 @@ def build_shell():
     # gathered side legs tied back at the front corners with gold cord/tassel
     mb = MB("shell_curtains")
     for x in [i * 0.24 - 3.48 for i in range(30)]:
-        mb.box((x, -13.68 + (0.025 if int((x + 4) / 0.24) % 2 else -0.025), 2.9), (0.2, 0.05, 4.7), MATS["velvet"])
-    mb.box((0, -13.66, 4.95), (7.15, 0.1, 0.62), MATS["velvet_dark"])
+        mb.box((x, -13.68 + (0.025 if int((x + 4) / 0.24) % 2 else -0.025), 1.925), (0.2, 0.05, 2.75), MATS["velvet"])
+    mb.box((0, -13.66, 3.12), (7.15, 0.1, 0.56), MATS["velvet_dark"])
     # curtain rail spanning the stage opening, bracketed back to the gable
-    mb.beam((-3.56, -13.78, 5.0), (3.56, -13.78, 5.0), 0.06, 0.06, MATS["iron"])
+    mb.beam((-3.56, -13.78, 3.42), (3.56, -13.78, 3.42), 0.06, 0.06, MATS["iron"])
     for sx in (-1, 1):
-        mb.beam((sx * 3.5, -13.78, 5.0), (sx * 3.5, -13.95, 5.0), 0.06, 0.06, MATS["iron"])
+        mb.beam((sx * 3.5, -13.78, 3.42), (sx * 3.5, -13.95, 3.42), 0.06, 0.06, MATS["iron"])
     for k in range(6):
         cx = -2.9 + k * 1.16
-        mb.sphere((cx, -13.58, 4.56), 0.42, MATS["velvet"], segs=12, rings=5, scale=(1.25, 0.16, 0.55))
-        mb.box((cx, -13.55, 4.38), (0.9, 0.04, 0.07), MATS["rope"])
+        mb.sphere((cx, -13.58, 3.08), 0.40, MATS["velvet"], segs=12, rings=5, scale=(1.25, 0.16, 0.55))
+        mb.box((cx, -13.55, 2.90), (0.9, 0.04, 0.07), MATS["rope"])
     for sx in (-1, 1):
-        # gathered leg at the stage front corner, tied back at z ~2.15
-        mb.cyl((sx * 3.25, -10.1, 2.55), 0.24, 4.5, MATS["velvet"], segs=10, r2=0.30)
+        # gathered leg at the stage front corner, tied back at z ~2.12
+        mb.cyl((sx * 3.25, -10.1, 1.95), 0.24, 2.8, MATS["velvet"], segs=10, r2=0.30)
         mb.cyl((sx * 3.25, -10.1, 2.12), 0.27, 0.1, MATS["rope"], segs=10)
         mb.cyl((sx * 3.32, -10.1, 1.92), 0.07, 0.28, MATS["rope"], segs=8, r2=0.02)
     mb.finish()
@@ -652,8 +653,8 @@ def build_item(it):
     elif name.startswith("hoop"):
         mb.torus((0, 0, 0), 0.25, 0.025, M["iron"], axis='x', segs=20, sides=6)
         mb.finish(pos, yaw)
-    elif name == "birdcage_resting":
-        cage_top = -0.02
+    elif name.startswith("birdcage_resting"):
+        cage_top = 0.36
         mb.cyl((0, 0, cage_top - 0.02), 0.2, 0.03, M["brass"], segs=12)
         mb.cyl((0, 0, cage_top - 0.16), 0.19, 0.2, M["brass"], segs=10, r2=0.04)
         mb.cyl((0, 0, cage_top - 0.56), 0.2, 0.03, M["brass"], segs=12)
@@ -679,7 +680,7 @@ def build_item(it):
                     0.014, 0.014, M["brass"])
         mb.torus((0, 0, cage_top + 0.02), 0.11, 0.012, M["iron"], axis='y', segs=10, sides=4)
         mb.finish(pos, yaw)
-    elif name == "pier_lantern":
+    elif name.startswith("pier_lantern"):
         mb.cyl((0, 0, 0.0), 0.075, 0.26, M["glass"], segs=10)
         mb.cyl((0, 0, -0.03), 0.03, 0.13, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
         mb.cyl((0, 0, -0.145), 0.095, 0.04, M["iron"], segs=10)
@@ -846,9 +847,11 @@ def build_item(it):
         mb.finish(pos, yaw)
     elif name.startswith("post_chain"):
         mb.box((0, 0, 0.0), (0.05, 0.07, 0.09), M["iron"])
-        for k in range(8):
-            z = -0.07 - k * 0.085
-            mb.torus((0.02, 0, z), 0.042, 0.011, M["iron"], axis=('x' if k % 2 else 'y'), segs=8, sides=4)
+        for k in range(5):
+            z = -0.07 - k * 0.09
+            mb.torus((0.02, 0, z), 0.045, 0.011, M["iron"], axis=('x' if k % 2 else 'y'), segs=8, sides=4)
+        # large oval ring/weight at the chain end
+        mb.torus((0.0, 0, -0.60), 0.085, 0.018, M["iron"], axis='x', segs=14, sides=5, )
         mb.finish(pos, yaw)
     elif name.startswith("post_ring"):
         mb.box((0, 0, 0.0), (0.05, 0.07, 0.08), M["iron"])
@@ -922,12 +925,12 @@ def build_lights(state):
         add_point("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.33), 800, warm, 0.06)
         add_point("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.33), 800, warm, 0.06)
         add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.33), 700, warm, 0.06)
-        add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 0.9 - 0.33), 700, warm, 0.06)
+        add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.33), 520, warm, 0.06)
         # fortune table
-        add_point("lamp_candle_a", (-3.10, 9.40, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_candle_b", (-2.42, 9.42, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_candle_c", (-2.5, 9.18, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_table_lantern", (-2.48, 9.72, 0.78 + 0.16), 280, warm, 0.05)
+        add_point("lamp_candle_a", (-2.50, 9.40, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_b", (-1.82, 9.42, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_c", (-1.9, 9.18, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_table_lantern", (-1.88, 9.72, 0.78 + 0.16), 280, warm, 0.05)
         # pier lantern, floor lantern and work lamp
         add_point("lamp_pier", (4.47, 2.8, 2.55), 360, warm, 0.05)
         add_point("lamp_pier_right", (-4.47, 2.8, 2.55), 360, warm, 0.05)
@@ -1037,7 +1040,7 @@ def main():
     for state in STATES:
         build_scene(state)
         sc = bpy.context.scene
-        sc.view_settings.exposure = 3.55 if state == "afternoon" else 1.55
+        sc.view_settings.exposure = 3.55 if state == "afternoon" else 1.40
         SX = H.get("x_scale", 1.0)
         def _sx(p): return (p[0] * SX, p[1], p[2])
         cams = {k: make_camera(k, _sx(v["pos"]), _sx(v["target"]), v["lens"]) for k, v in LAYOUT["cameras"].items()}

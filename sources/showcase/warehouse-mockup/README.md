@@ -50,7 +50,7 @@ Files:
 Width: `hall.x_scale = 0.85` in `layout.json` compresses the whole hall and its contents in x at build time, making the hall 11.9 m wide as the owner asked; y, z and contacts are unchanged.
 
 Cameras:
-- hero (27 mm): stands at the entrance, looks down the aisle to the stage;
+- hero (26 mm): stands at the entrance, looks down the aisle to the stage;
   shows the trunk stack bottom-left and the fortune table bottom-right as
   the concepts do.
 - back (24 mm): stands in front of the stage, looks to the loading doors.
@@ -70,7 +70,7 @@ Lights (planned fixtures, placed in the registry):
 - Evening: low orange sun from the right roof-slope windows; two stage
   spotlights; four truss-hung lanterns; fortune-table candles and lantern;
   workbench lamp (warm point below the shade rim); pier lanterns left and
-  right; floor lantern by the right post; five truss-hung lanterns; two
+  right; floor lantern by the right post; five truss-hung lanterns (entrance drop 1.5 m); two
   loading-door wall lanterns. Spots and small-radius points only.
 
 The grey human figure (1.8 m) is a mock-up scale aid only and is not part of
