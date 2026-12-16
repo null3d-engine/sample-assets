@@ -209,7 +209,7 @@ class MB:
 
 # ---------- shell ----------
 def build_shell():
-    W = H["width"]; L = H["length"]; E = H["eaves"]; R = H["ridge"]
+    W = H["width"]; L = H["length"]; E = H["wall_top"]; PT = H["post_top"]; R = H["ridge"]
     hw = W / 2; hl = L / 2
     # floor and walls
     mb = MB("shell_floor")
@@ -281,42 +281,59 @@ def build_shell():
                 mb.beam(p1, p2, 0.04, 0.04, MATS["iron"])
     mb.finish()
 
-    # trusses, purlins, braces
+    # trusses, purlins, braces: low brick walls (top 2.91), post heads at 5.2,
+    # ridge 10.2; tie beams span post to post only; rafters pass through post heads
+    WT = H["wall_top"]; PT = H["post_top"]
     mb = MB("shell_trusses")
     for k in range(H["trusses"]):
         y = -hl + H["bay_length"] * k
-        # tie beam
-        mb.beam((-hw, y, E - 0.1), (hw, y, E - 0.1), 0.26, 0.3, MATS["timber"])
-        # rafters
-        mb.beam((-hw, y, E + 0.05), (0, y, R - 0.05), 0.22, 0.26, MATS["timber"])
-        mb.beam((hw, y, E + 0.05), (0, y, R - 0.05), 0.22, 0.26, MATS["timber"])
+        # tie beam post to post
+        mb.beam((-4.8, y, 5.1), (4.8, y, 5.1), 0.26, 0.3, MATS["timber"])
+        # principal rafters low eaves to ridge through post heads
+        mb.beam((-hw, y, WT), (0, y, R), 0.22, 0.26, MATS["timber"])
+        mb.beam((hw, y, WT), (0, y, R), 0.22, 0.26, MATS["timber"])
         # king post
-        mb.beam((0, y, E - 0.1), (0, y, R - 0.15), 0.2, 0.22, MATS["timber"])
+        mb.beam((0, y, 5.05), (0, y, R - 0.15), 0.2, 0.22, MATS["timber"])
         # struts
-        mb.beam((-3.0, y, E - 0.1), (0, y, E + 2.9), 0.16, 0.18, MATS["timber"])
-        mb.beam((3.0, y, E - 0.1), (0, y, E + 2.9), 0.16, 0.18, MATS["timber"])
-        # inboard posts carrying the truss and the roof, with branched braces
+        mb.beam((-3.0, y, 5.05), (0, y, 8.1), 0.16, 0.18, MATS["timber"])
+        mb.beam((3.0, y, 5.05), (0, y, 8.1), 0.16, 0.18, MATS["timber"])
+        # inboard posts to post head 5.2 with base blocks
         for sx in (-1, 1):
             px = sx * 4.8
-            mb.box((px, y, E / 2), (0.36, 0.36, E), MATS["timber"])
-            mb.beam((px, y, E - 1.05), (sx * 3.15, y, E - 0.08), 0.16, 0.2, MATS["timber"])
-            mb.beam((px, y, E - 1.05), (sx * 6.45, y, E - 0.08), 0.16, 0.2, MATS["timber"])
+            mb.box((px, y, PT / 2), (0.36, 0.36, PT), MATS["timber"])
             mb.box((px, y, 0.08), (0.5, 0.5, 0.16), MATS["timber"])
+            # inward brace to tie beam; outward brace to outer rafter underside
+            mb.beam((px, y, 4.15), (sx * 3.15, y, 5.05), 0.16, 0.2, MATS["timber"])
+            mb.beam((px, y, 3.30), (sx * 6.10, y, 3.66), 0.16, 0.2, MATS["timber"])
     # common rafters between the trusses (concept density: 4 per bay per slope)
     for k in range(H["bays"]):
         y0 = -hl + H["bay_length"] * k
-        for frac in (0.2, 0.4, 0.6, 0.8):
+        # bay-centre offsets +/-0.90 and +/-1.75 flank the 1.2 m roof windows
+        for frac in (0.1875, 0.3393, 0.6607, 0.8125):
             y = y0 + H["bay_length"] * frac
             for sx in (-1, 1):
-                mb.beam((sx * hw, y, E + 0.02), (0, y, R - 0.06), 0.11, 0.14, MATS["timber"])
-    # wall plates close the eaves junction
+                mb.beam((sx * hw, y, E), (0, y, R), 0.11, 0.14, MATS["timber"])
+    # wall plates close the eaves junction; post-line plates link frame heads along the hall
     for sx in (-1, 1):
-        mb.box((sx * (hw - 0.12), 0, E - 0.01), (0.26, L, 0.26), MATS["timber"])
+        # S04 wall plate lower chord, half let into the brick face rebate
+        mb.box((sx * 7.00, 0, 2.59), (0.26, L, 0.26), MATS["timber"])
+        # S22 post-line plate, top flush under tie beams
+        mb.box((sx * 4.8, 0, 4.82), (0.26, L, 0.26), MATS["timber"])
+        # S23 upper chord under common rafters
+        mb.box((sx * 6.42, 0, 3.28), (0.26, L, 0.26), MATS["timber"])
+        for k in range(H["bays"]):
+            yc = -hl + H["bay_length"] * (k + 0.5)
+            # inclined king strut from lower chord top to upper chord underside
+            mb.beam((sx * 7.00, yc, 2.72), (sx * 6.42, yc, 3.15), 0.22, 0.22, MATS["timber"])
+            mb.box((sx * 6.42, yc, 3.18), (0.30, 0.32, 0.30), MATS["iron"])
+            mb.box((sx * 7.00, yc, 2.70), (0.28, 0.30, 0.28), MATS["iron"])
+            for dy in (-0.7, 0.7):
+                mb.beam((sx * 7.00, yc, 2.72), (sx * 6.42, yc + dy, 3.15), 0.14, 0.16, MATS["timber"])
     # purlins and ridge
     mb.beam((0, -hl, R - 0.2), (0, hl, R - 0.2), 0.18, 0.18, MATS["timber"])
     for sign in (-1, 1):
-        for s in (0.9, 4.4, 6.2):
-            x = sign * (hw - hw * s / SL); z = E + (R - E) * s / SL - 0.12
+        for s in (4.4, 6.2):
+            x = sign * (hw - hw * s / SL); z = E + (R - E) * s / SL - 0.171
             mb.beam((x, -hl, z), (x, hl, z), 0.14, 0.14, MATS["timber"])
     mb.finish()
 
@@ -347,14 +364,18 @@ def build_shell():
     for x in [i * 0.24 - 3.48 for i in range(30)]:
         mb.box((x, -13.68 + (0.025 if int((x + 4) / 0.24) % 2 else -0.025), 2.9), (0.2, 0.05, 4.7), MATS["velvet"])
     mb.box((0, -13.66, 4.95), (7.15, 0.1, 0.62), MATS["velvet_dark"])
+    # curtain rail spanning the stage opening, bracketed back to the gable
+    mb.beam((-3.56, -13.78, 5.0), (3.56, -13.78, 5.0), 0.06, 0.06, MATS["iron"])
+    for sx in (-1, 1):
+        mb.beam((sx * 3.5, -13.78, 5.0), (sx * 3.5, -13.95, 5.0), 0.06, 0.06, MATS["iron"])
     for k in range(6):
         cx = -2.9 + k * 1.16
         mb.sphere((cx, -13.58, 4.56), 0.42, MATS["velvet"], segs=12, rings=5, scale=(1.25, 0.16, 0.55))
         mb.box((cx, -13.55, 4.38), (0.9, 0.04, 0.07), MATS["rope"])
     for sx in (-1, 1):
         # gathered leg at the stage front corner, tied back at z ~2.15
-        mb.cyl((sx * 3.25, -10.1, 2.55), 0.32, 4.5, MATS["velvet"], segs=10, r2=0.42)
-        mb.cyl((sx * 3.25, -10.1, 2.12), 0.3, 0.1, MATS["rope"], segs=10)
+        mb.cyl((sx * 3.25, -10.1, 2.55), 0.24, 4.5, MATS["velvet"], segs=10, r2=0.30)
+        mb.cyl((sx * 3.25, -10.1, 2.12), 0.27, 0.1, MATS["rope"], segs=10)
         mb.cyl((sx * 3.32, -10.1, 1.92), 0.07, 0.28, MATS["rope"], segs=8, r2=0.02)
     mb.finish()
 
@@ -562,7 +583,7 @@ def build_item(it):
         import random
         random.seed(7)
         for i in range(9):
-            x = random.uniform(-0.27, 0.27); y = random.uniform(-0.14, 0.16); a = random.uniform(-0.9, 0.9)
+            x = random.uniform(-0.26, 0.26); y = random.uniform(-0.2, 0.2); a = random.uniform(-0.9, 0.9)
             mb.box((x, y, 0.002), (0.058, 0.088, 0.003), M["paper"], rot=(0, 0, a))
         mb.finish(pos, yaw)
     elif name.startswith(("trunk_", "suitcase_")):
@@ -596,7 +617,7 @@ def build_item(it):
                 mb.box((e * sx * 0.42, 0, sz / 2), (0.055, 0.07, sz), M["wood_furn"])
             for i in range(7):
                 mb.cyl((0, 0, 0.25 + i * (sz - 0.5) / 6), 0.025, sx * 0.84, M["wood_furn"], axis='x', segs=8)
-            mb.finish(pos, yaw, tilt_y=it.get("tilt_y", 0))
+            mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
         else:
             # A-frame step-ladder with a box on a step
             half = sy / 2
@@ -642,11 +663,13 @@ def build_item(it):
         mb.finish(pos, yaw)
     elif name.startswith("birdcage"):
         drop = it.get("drop", 1.2)
-        mb.cyl((0, 0, -drop / 2), 0.012, drop, M["iron"], segs=6)
-        cage_top = -drop
+        # dome top sits exactly at anchor - drop; cage body extends 0.62 below it
+        cage_top = -drop - 0.26
+        chain_len = -cage_top - 0.02
+        mb.cyl((0, 0, -chain_len / 2), 0.012, chain_len, M["iron"], segs=6)
         mb.cyl((0, 0, cage_top + 0.04), 0.2, 0.03, M["brass"], segs=12)
         mb.cyl((0, 0, cage_top + 0.16), 0.19, 0.2, M["brass"], segs=10, r2=0.04)
-        mb.cyl((0, 0, cage_top - 0.34), 0.2, 0.03, M["brass"], segs=12)
+        mb.cyl((0, 0, cage_top - 0.345), 0.2, 0.03, M["brass"], segs=12)
         mb.cyl((0, 0, cage_top - 0.18), 0.012, 0.36, M["brass"], segs=6)
         for i in range(8):
             a = 2 * pi * i / 8
@@ -663,7 +686,7 @@ def build_item(it):
         for i in range(4):
             a = pi / 2 * i + pi / 4
             mb.beam((0.07 * cos(a), 0.07 * sin(a), -0.13), (0.07 * cos(a), 0.07 * sin(a), 0.13), 0.015, 0.015, M["iron"])
-        mb.beam((0, 0, 0.2), (0.26, 0, 0.32), 0.035, 0.035, M["iron"])
+        mb.beam((0, 0, 0.2), (0.15, 0, 0.30), 0.035, 0.035, M["iron"])
         mb.finish(pos, yaw)
     elif name == "workbench_lamp":
         mb.cyl((0, 0, 0.015), 0.09, 0.03, M["brass"], segs=12)
@@ -788,13 +811,13 @@ def build_item(it):
         mb.box((0.0, 0.435, sz + 0.2), (0.22, 0.02, 0.22), M["brass"])
         mb.finish(pos, yaw)
     elif name == "pulley_right":
-        mb.cyl((0, 0, -0.55), 0.014, 1.1, M["rope"], segs=6)
-        mb.box((0, 0, -1.22), (0.2, 0.14, 0.32), M["wood_furn"])
-        mb.cyl((0, 0, -1.22), 0.11, 0.06, M["wood_furn"], axis='x', segs=14)
-        mb.torus((0, 0, -1.22), 0.12, 0.02, M["iron"], axis='x', segs=14, sides=4)
-        mb.cyl((-0.14, 0, -1.55), 0.014, 0.7, M["rope"], segs=6)
-        mb.cyl((0.14, 0, -1.72), 0.014, 1.0, M["rope"], segs=6)
-        mb.torus((0.14, 0, -2.26), 0.06, 0.014, M["iron"], axis='x', segs=10, sides=4)
+        mb.cyl((0, 0, -0.47), 0.014, 0.94, M["rope"], segs=6)
+        mb.box((0, 0, -1.10), (0.2, 0.14, 0.32), M["wood_furn"])
+        mb.cyl((0, 0, -1.10), 0.11, 0.06, M["wood_furn"], axis='x', segs=14)
+        mb.torus((0, 0, -1.10), 0.12, 0.02, M["iron"], axis='x', segs=14, sides=4)
+        mb.cyl((-0.14, 0, -1.64), 0.014, 0.76, M["rope"], segs=6)
+        mb.cyl((0.14, 0, -1.66), 0.014, 0.80, M["rope"], segs=6)
+        mb.torus((0.14, 0, -2.08), 0.06, 0.014, M["iron"], axis='x', segs=10, sides=4)
         mb.finish(pos, yaw)
     elif name == "rolled_poles_left":
         import math as _m
@@ -869,21 +892,21 @@ def build_lights(state):
         add_sun("sun", (0.74, 0.12, -0.48), 0.65, (1.0, 0.40, 0.12), 1.5)
         warm = (1.0, 0.68, 0.36)
         # stage spots
-        add_spot("spot_stage_left", (2.72, -10.29, 2.0), (0.5, -11.0, 1.6), 5500, (1.0, 0.78, 0.52), 34, 0.45, 0.06)
-        add_spot("spot_stage_right", (-2.72, -10.29, 2.0), (-0.5, -11.0, 1.6), 5500, (1.0, 0.78, 0.52), 34, 0.45, 0.06)
+        add_spot("spot_stage_left", (2.23, -10.18, 1.97), (0.5, -11.0, 1.6), 5500, (1.0, 0.78, 0.52), 34, 0.45, 0.06)
+        add_spot("spot_stage_right", (-2.23, -10.18, 1.97), (-0.5, -11.0, 1.6), 5500, (1.0, 0.78, 0.52), 34, 0.45, 0.06)
         # hanging lanterns
         add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.33), 420, warm, 0.06)
         add_point("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.33), 500, warm, 0.06)
         add_point("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.33), 500, warm, 0.06)
         add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.33), 420, warm, 0.06)
         # fortune table
-        add_point("lamp_candle_a", (-3.32, 10.02, 0.78 + 0.44), 25, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_candle_b", (-2.36, 10.08, 0.78 + 0.44), 25, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_a", (-3.10, 10.20, 0.78 + 0.44), 25, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_b", (-2.42, 10.22, 0.78 + 0.44), 25, (1.0, 0.55, 0.22), 0.02)
         add_point("lamp_candle_c", (-2.5, 9.98, 0.78 + 0.44), 25, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_table_lantern", (-2.3, 10.62, 0.78 + 0.16), 200, warm, 0.05)
+        add_point("lamp_table_lantern", (-2.48, 10.52, 0.78 + 0.16), 200, warm, 0.05)
         # pier lantern and work lamp
-        add_point("lamp_pier", (4.55, 2.8, 2.55), 220, warm, 0.05)
-        add_spot("lamp_workbench", (-6.05, 0.58, 1.08), (-5.85, 0.35, 0.92), 420, (1.0, 0.8, 0.56), 70, 0.6, 0.04)
+        add_point("lamp_pier", (4.47, 2.8, 2.55), 220, warm, 0.05)
+        add_spot("lamp_workbench", (-6.05, 0.24, 1.13), (-5.85, 0.04, 0.92), 420, (1.0, 0.8, 0.56), 70, 0.6, 0.04)
         # door lanterns
         add_point("lamp_door_left", (3.3, 13.7, 2.5), 140, warm, 0.05)
         add_point("lamp_door_right", (-3.3, 13.7, 2.5), 140, warm, 0.05)

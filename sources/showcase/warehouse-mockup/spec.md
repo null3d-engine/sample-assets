@@ -17,9 +17,10 @@ signed.
 | Surface | Size |
 | --- | --- |
 | Hall footprint | 14 m wide x 28 m long |
-| Eaves (wall plate) | 5.2 m |
+| Low brick side-wall top / eaves | 2.91 m (wall plate top 2.72 m, let into brick face rebate) |
+| Post heads | 5.2 m (sloping seat cut to principal rafter underside) |
 | Ridge | 10.2 m |
-| Roof pitch | about 35.5 degrees each side |
+| Roof pitch | 46.2 degrees each side (slope length 10.11 m) |
 | Timber trusses | 6 king-post trusses, 5 bays of 5.6 m; two large inboard posts per truss line at x = +/-4.8 m (about 2.2 m clear side aisles), each 0.36 m square with branched braces to the tie beam; purlins, common rafters, plank roof deck |
 | High arched roof windows | 1 per bay per slope = 5 per side, tall round-arched lights with iron glazing bars, set into the roof slope, 1.2 m wide x 2.2 m tall (mock-up stand-ins are rectangular) |
 | Gable windows | none; both gables are plain brick as the accepted concept pictures draw them |
@@ -30,7 +31,7 @@ signed.
 | Central aisle | clear zone 4 m wide from entrance to stage steps |
 
 Coordinates: origin at floor centre of the aisle, +z up, hall long axis on
-z with the stage at -z and entrance doors at +z.
+y with the stage at -y and entrance doors at +y.
 
 ## Light states
 Afternoon: sun high, neutral white, enters through the left roof slope
@@ -114,7 +115,7 @@ sawing box, doves and any loose floor clutter beyond the listed cards.
 - Every prop GLB ships with LODs for the far half of the hall.
 
 ## Owner decisions (2026-12-16)
-1. Room scaled down to 14 x 28 m, eaves 5.2 m, ridge 10.2 m.
+1. Room scaled down to 14 x 28 m; low brick walls top 2.91 m, post heads 5.2 m, ridge 10.2 m, roof pitch 46.2 degrees each side (synced to the accepted concept pictures and scene-plan.md Q0).
 2. Inventory accepted as listed.
 3. View-only scene with free-flying camera; no clickable props.
 4. Budget proposal accepted.

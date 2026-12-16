@@ -20,16 +20,25 @@ Files:
   every item with support, gravity, parts, materials and display detail,
   clusters and density, per-state lighting and shadow evidence, materials and
   use, ambiguities and provenance.
-- `plan-reviews/` — the four independent adversarial reviews of the scene
-  plan: round 1 failed it on two blockers and six major faults, rounds 2 and 3
-  reduced the findings, and round 4 signed it off with no blocker or major.
+- `plan-reviews/` — the independent adversarial reviews of the scene plan in
+  two cycles. Cycle 1 (`scene-plan-review-r1` to `r4`): round 1 failed it on
+  two blockers and six major faults, rounds 2 and 3 reduced the findings, and
+  round 4 signed it off. Cycle 2 (`scene-plan-review-c2r1` to `c2r5`) reworked
+  the whole-to-parts structure and body-part contacts: round 1 found the low
+  brick walls, 46.2 degree roof, post-to-post tie beams and missing
+  longitudinal members; round 2 found hanging anchors and girder clashes;
+  round 3 found common rafters crossing the roof windows; round 4 found the
+  purlin bearing height; round 5 passed with no blocker, major or minor open.
 - `reviews/` — the independent adversarial reviews that compared the mock-up
   with the accepted concepts across six rounds: round 1 failed it on two
   blockers and eleven major placement faults; round 2 found two wall-panel
   orientation faults; round 3 passed; round 4 found the inboard posts were
   still missing and four follow-up faults; round 5 found one pulley and cage
   collision; round 6 passed with no blocker or major left open. The mock-up
-  registry and builder were then rebuilt from the signed scene plan.
+  registry and builder were then rebuilt from the signed scene plan and
+  refreshed in cycle 2 to the low brick walls (top 2.91 m), 46.2 degree roof,
+  post-to-post tie beams, post-line plates, eaves braced girder, wall plate
+  rebate, hoops, hanging birdcages, pulley and spotlight positions.
 
 Cameras:
 - hero (18 mm): stands at the entrance, looks down the aisle to the stage.
