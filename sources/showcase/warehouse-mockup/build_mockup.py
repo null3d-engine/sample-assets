@@ -9,8 +9,8 @@ from mathutils import Vector, Matrix, Euler, Quaternion
 from math import radians, sin, cos, pi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = HERE
-RENDERS = os.path.join(HERE, "renders")
+OUT = os.path.join(HERE, "mockup")
+RENDERS = os.path.join(OUT, "renders")
 os.makedirs(RENDERS, exist_ok=True)
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 PREVIEW = "--preview" in argv
@@ -656,13 +656,13 @@ def setup_world(state):
     if state == "afternoon":
         bg.inputs[0].default_value = (0.52, 0.68, 0.95, 1.0); bg.inputs[1].default_value = 3.0
     else:
-        bg.inputs[0].default_value = (0.035, 0.055, 0.13, 1.0); bg.inputs[1].default_value = 0.45
+        bg.inputs[0].default_value = (0.035, 0.055, 0.13, 1.0); bg.inputs[1].default_value = 0.10
 
 def build_lights(state):
     if state == "afternoon":
         add_sun("sun", (-0.62, -0.18, -0.76), 9.0, (1.0, 0.95, 0.86), 1.2)
     else:
-        add_sun("sun", (0.74, 0.12, -0.48), 1.2, (1.0, 0.40, 0.12), 1.5)
+        add_sun("sun", (0.74, 0.12, -0.48), 0.65, (1.0, 0.40, 0.12), 1.5)
         warm = (1.0, 0.68, 0.36)
         # stage spots
         add_spot("spot_stage_left", (3.83, -8.93, 1.51), (0.1, -11.4, 1.6), 14000, (1.0, 0.78, 0.52), 32, 0.45, 0.06)
@@ -761,7 +761,7 @@ def main():
     for state in STATES:
         build_scene(state)
         sc = bpy.context.scene
-        sc.view_settings.exposure = 2.85 if state == "afternoon" else 1.85
+        sc.view_settings.exposure = 2.85 if state == "afternoon" else 2.05
         cams = {k: make_camera(k, v["pos"], v["target"], v["lens"]) for k, v in LAYOUT["cameras"].items()}
         views = ["hero"] if ONLY is None and False else ["hero", "back", "side_right", "side_left"]
         if ONLY:

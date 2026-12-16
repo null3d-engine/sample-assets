@@ -10,9 +10,11 @@
 - Visible practical fixtures stay off (candles, lanterns, lamps unlit).
 
 ## Evening (one state)
-Sunset is lower and weaker, so the interior practicals carry the room. Each
-practical is a placed fixture with a tight beam or point pool and dark
-falloff between them. No general ambient wash.
+Sunset is lower and weaker, so the interior practicals carry the room. Ambient
+fill is kept as low as the exterior sky allows: the roof, corners and gaps
+between pools fall into deep shadow. Each practical is a placed fixture with
+a tight beam or point pool and dark falloff between them. No general ambient
+wash.
 
 | Source | Fixture | Type | Aim | Role |
 | --- | --- | --- | --- | --- |
