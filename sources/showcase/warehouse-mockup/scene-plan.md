@@ -58,14 +58,16 @@ foreground clusters and is not a literal reverse projection; swl shows the stage
 wall depth; the hero family is the
 master for the overall balance. Mock-up render cameras (separate from concept
 cameras): hero (0, 13.45, 1.65) target (0, -9.0, 2.55) 23 mm; back
-(0, -8.9, 1.7) target (0, 13.5, 2.5) 24 mm; side_right (4.0, 8.0, 1.6)
-target (-5.0, -2.0, 2.4) 24 mm; side_left (-4.0, 8.0, 1.6) target
-(5.0, -2.0, 2.4) 24 mm. The hero field at 23 mm gives the main cross beam
+(0, -8.9, 1.7) target (0, 13.5, 2.5) 24 mm; side_right (5.0, 1.5, 1.6)
+target (-6.8, 2.5, 2.4) 22 mm; side_left (-4.0, 8.0, 1.6) target
+(5.0, -1.5, 2.4) 24 mm. The hero field at 23 mm gives the main cross beam
 ~64% of frame and the stage curtain ~20% as in the hero concepts, and still
 includes the left trunk stack bottom-left and the fortune table
-bottom-right. The side cameras sit near the entrance corners looking
-obliquely along each wall across to the stage (left) and the entrance
-(right), matching the swl/swr oblique 3/4 views. The earlier 18/22/19 mm
+bottom-right. The side cameras look obliquely along each wall: side_left from the right
+side near the entrance shows the left wall with the stage at the right
+edge; side_right from the left aisle near the workbench shows the right
+wall from the cabinet through the bench and backdrops to the entrance
+cluster, matching the swl/swr views. The earlier 18/22/19 mm
 lenses were wider than the concept recovery and made the hall read wider
 than the concepts.
 
@@ -372,7 +374,7 @@ crystal ball, cabinet glass from window/sky only.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | E1 | low sunset | directional sun | low from -x (hero-right) through right roof-slope windows toward +x/+y, grazing | parallel, weak (relative 0.2 vs A1) | deep orange ~2000-2500K | yes, thin dim long shafts and narrow patches | dim amber shaft near stage/upper roof and narrow floor/wall patch; matched ev; much weaker than afternoon |
 | E2 | sky dusk | world sky through windows | outside, dim | very low (relative 0.04) | deep blue ~10000K+ | no crisp shadow | blue window panes and faint blue lift on gable/roof edge; ev |
-| E3 | stage spotlights left/right | spot on tripods | tripods (+/-2.5,-10.05,0.55), lamp heads at (+/-2.23,-10.18,1.97), aim points (+/-1.1,-13.0,1.45) so the cone axes meet the curtain inside x +/-1.2; ~1000 W each in mock-up | narrow cone ~32 deg, strong warm (relative 1.0), casts sharp shadows | warm ~3000K | yes, crisp prop shadows on curtain/stage | two visible cones on red curtain, armchair and levitation box, warm rim on brass bodies; ev |
+| E3 | stage spotlights left/right | spot on tripods | tripods (+/-2.5,-10.05,0.55), lamp heads at (+/-2.23,-10.18,1.97), aim points (+/-1.1,-13.0,1.45) so the cone axes meet the curtain inside x +/-1.2; ~800 W each in mock-up | narrow cone ~32 deg, strong warm (relative 1.0), casts sharp shadows | warm ~3000K | yes, crisp prop shadows on curtain/stage | two visible cones on red curtain, armchair and levitation box, warm rim on brass bodies; ev |
 | E4 | truss-hung lanterns (3 seen) | point/wide spot | stage apron (0.3,-8.4,~3.95), left of stage centre (1.1,-2.8,~4.15), over right mid at (-2.8,2.8,~3.75) | ~wide downward cone/point, medium warm (relative 0.35 each), shadows yes soft | warm ~2700K | soft | small round pools on floor/stage apron and bench side; three lit hanging lanterns visible in ev |
 | E5 | fourth truss lantern (lighting plan) | point/wide spot | (-0.9, 2.8, ~4.15) | medium warm (relative 0.35) | warm ~2700K | soft | inferred from lighting-plan.md; not visible lit in ev |
 | E6 | table candles x3 + table lantern | points (flames) | on fortune table at z ~1.2 (candles), lantern glass z ~0.95 | tiny points (relative 0.04 each candles, 0.12 lantern) | ~1850K candles, ~2400K lantern | small soft/tight shadows | bright specular sparkle on crystal ball, glass cards, tablecloth and brass; ev |

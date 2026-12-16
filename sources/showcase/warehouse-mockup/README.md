@@ -45,11 +45,13 @@ Cameras:
   the trunk stack bottom-left and the fortune table bottom-right as the
   concepts do.
 - back (24 mm): stands in front of the stage, looks to the loading doors.
-- side_right (24 mm): stands near the entrance on the left, looks obliquely
-  along the right wall to the stage corner.
+- side_right (22 mm): stands in the left aisle near the workbench, looks
+  across at the right wall from the cabinet through the bench and backdrops
+  to the entrance cluster.
 - side_left (24 mm): stands near the entrance on the right, looks obliquely
   along the left wall with the stage at the right edge.
-- top_plan: orthographic plan, roof hidden.
+- top_plan: orthographic plan rotated so the hall length lies across the
+  frame; roof and trusses hidden.
 - cutaway: elevated three-quarter with the roof hidden.
 
 Lights (planned fixtures, placed in the registry):
@@ -57,11 +59,13 @@ Lights (planned fixtures, placed in the registry):
   cool sky through the roof and gable openings; all fixtures unlit.
 - Evening: low orange sun from the right roof-slope windows; two stage
   spotlights; four truss-hung lanterns; fortune-table candles and lantern;
-  workbench lamp; pier lantern; floor lantern by the right post; two
-  loading-door wall lanterns. Spots and small-radius points only.
+  workbench lamp (warm point below the shade rim); pier lantern; floor
+  lantern by the right post; two loading-door wall lanterns. Spots and
+  small-radius points only.
 
 The grey human figure (1.8 m) is a mock-up scale aid only and is not part of
-the final scene.
+the final scene; it appears in the grey light pass only and is hidden in
+the colour renders.
 
 Regenerate the renders from this folder:
 
