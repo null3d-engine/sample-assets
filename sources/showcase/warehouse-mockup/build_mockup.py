@@ -71,6 +71,7 @@ def define_materials():
     mat("wood_pale", (0.62, 0.52, 0.38), 0.8)
     mat("alum", (0.60, 0.62, 0.64), 0.35, 0.0, 0.9)
     mat("steel", (0.55, 0.56, 0.58), 0.35, 0.9)
+    mat("tin", (0.68, 0.69, 0.70), 0.4)
     mat("slate", (0.07, 0.08, 0.09), 0.55)
     mat("iron", (0.055, 0.055, 0.06), 0.5, 0.9)
     mat("glass", (0.9, 0.95, 0.95), 0.04, 0.0, 0.96)
@@ -1350,8 +1351,8 @@ def build_item(it):
         # dark bottle with a pale band and two flat grey metal items beside the papers
         mb.cyl((0.22, -0.50, sz + 0.09), 0.035, 0.18, M["black"], segs=8)
         mb.cyl((0.22, -0.50, sz + 0.135), 0.037, 0.025, M["brass"], segs=8)
-        mb.box((0.21, -0.30, sz + 0.015), (0.13, 0.04, 0.03), M["steel"])
-        mb.box((0.20, -0.37, sz + 0.015), (0.10, 0.035, 0.03), M["steel"])
+        mb.box((0.21, -0.30, sz + 0.015), (0.13, 0.04, 0.03), M["tin"])
+        mb.box((0.20, -0.37, sz + 0.015), (0.10, 0.035, 0.03), M["tin"])
         mb.finish(pos, yaw)
     elif name == "prop_table":
         sx, sy, sz = it["size"]
