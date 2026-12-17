@@ -923,24 +923,24 @@ def build_lights(state):
         add_spot("spot_stage_left", (2.23, -10.18, 1.97), (1.1, -13.0, 1.45), 800, (1.0, 0.78, 0.52), 32, 0.45, 0.06)
         add_spot("spot_stage_right", (-2.23, -10.18, 1.97), (-1.1, -13.0, 1.45), 800, (1.0, 0.78, 0.52), 32, 0.45, 0.06)
         # hanging lanterns
-        add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.33), 380, warm, 0.06)
-        add_point("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.33), 800, warm, 0.06)
-        add_point("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.33), 800, warm, 0.06)
-        add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.33), 700, warm, 0.06)
-        add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.33), 520, warm, 0.06)
+        add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.33), 460, warm, 0.06)
+        add_point("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.33), 960, warm, 0.06)
+        add_point("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.33), 960, warm, 0.06)
+        add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.33), 840, warm, 0.06)
+        add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.33), 640, warm, 0.06)
         # fortune table
         add_point("lamp_candle_a", (-2.50, 9.40, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
         add_point("lamp_candle_b", (-1.82, 9.42, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
         add_point("lamp_candle_c", (-1.9, 9.18, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_table_lantern", (-1.88, 9.72, 0.78 + 0.16), 280, warm, 0.05)
+        add_point("lamp_table_lantern", (-1.88, 9.72, 0.78 + 0.16), 330, warm, 0.05)
         # pier lantern, floor lantern and work lamp
-        add_point("lamp_pier", (4.47, 2.8, 2.55), 360, warm, 0.05)
-        add_point("lamp_pier_right", (-4.47, 2.8, 2.55), 360, warm, 0.05)
-        add_point("lamp_floor_lantern", (-6.05, 2.95, 0.25), 110, warm, 0.05)
-        add_point("lamp_workbench", (-6.05, 0.24, 1.02), 45, (1.0, 0.85, 0.65), 0.04)
+        add_point("lamp_pier", (4.47, 2.8, 2.55), 430, warm, 0.05)
+        add_point("lamp_pier_right", (-4.47, 2.8, 2.55), 430, warm, 0.05)
+        add_point("lamp_floor_lantern", (-6.05, 2.95, 0.25), 130, warm, 0.05)
+        add_point("lamp_workbench", (-6.05, 0.24, 1.02), 55, (1.0, 0.85, 0.65), 0.04)
         # door lanterns
-        add_point("lamp_door_left", (3.3, 13.7, 2.5), 220, warm, 0.05)
-        add_point("lamp_door_right", (-3.3, 13.7, 2.5), 220, warm, 0.05)
+        add_point("lamp_door_left", (3.3, 13.7, 2.5), 270, warm, 0.05)
+        add_point("lamp_door_right", (-3.3, 13.7, 2.5), 270, warm, 0.05)
 
 # ---------- cameras and render ----------
 def make_camera(name, pos, target, lens):
@@ -1042,7 +1042,7 @@ def main():
     for state in STATES:
         build_scene(state)
         sc = bpy.context.scene
-        sc.view_settings.exposure = 3.55 if state == "afternoon" else 1.48
+        sc.view_settings.exposure = 3.55 if state == "afternoon" else 1.62
         SX = H.get("x_scale", 1.0)
         def _sx(p): return (p[0] * SX, p[1], p[2])
         cams = {k: make_camera(k, _sx(v["pos"]), _sx(v["target"]), v["lens"]) for k, v in LAYOUT["cameras"].items()}
