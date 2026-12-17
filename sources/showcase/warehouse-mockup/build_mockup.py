@@ -72,7 +72,7 @@ def define_materials():
     mat("slate", (0.07, 0.08, 0.09), 0.55)
     mat("iron", (0.055, 0.055, 0.06), 0.5, 0.9)
     mat("glass", (0.9, 0.95, 0.95), 0.04, 0.0, 0.96)
-    mat("cloth_tan", (0.16, 0.08, 0.05), 0.9)
+    mat("cloth_tan", (0.11, 0.055, 0.035), 0.92)
     mat("paper", (0.78, 0.73, 0.58), 0.8)
     mat("mannequin", (0.55, 0.55, 0.55), 0.8)
     mat("doorwood", (0.12, 0.075, 0.045), 0.75)
@@ -85,10 +85,10 @@ def state_mats(state):
         emit_strength=1.6 if afternoon else 0.25)
     mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.5, 0.16), emit_strength=0.0 if afternoon else 28.0)
     mat("bulb_off", (0.12, 0.11, 0.10), 0.45)
-    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.62, 0.30), emit_strength=0.0 if afternoon else 3.4)
+    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 3.8)
     MATS["bulb_on"]["_on"] = not afternoon
-    mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.72, 0.42), emit_strength=0.0 if afternoon else 2.8)
-    mat("bulb_lamp", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.74, 0.44), emit_strength=0.0 if afternoon else 0.55)
+    mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.48, 0.14), emit_strength=0.0 if afternoon else 3.2)
+    mat("bulb_lamp", (0.03, 0.03, 0.03), 0.8, 0.0, 0.0, emit=(1.0, 0.74, 0.44), emit_strength=0.0 if afternoon else 0.5)
     MATS["bulb_lamp"]["_on"] = not afternoon
     MATS["lens_on"]["_on"] = not afternoon
 
@@ -402,9 +402,9 @@ def build_shell():
     mb.beam((0, -hl, R - 0.2), (0, hl, R - 0.2), 0.18, 0.18, MATS["timber"])
     mb.box((0, 0, R + 0.09), (0.5, L, 0.14), MATS["timber"])
     for sign in (-1, 1):
-        for s in (2.45, 5.35):
+        for s, dep in ((1.20, 0.11), (2.45, 0.14), (5.35, 0.14), (6.80, 0.11)):
             x = sign * (hw - hw * s / SL); z = E + (R - E) * s / SL - 0.171
-            mb.beam((x, -hl, z), (x, hl, z), 0.14, 0.14, MATS["timber"])
+            mb.beam((x, -hl, z), (x, hl, z), dep, dep, MATS["timber"])
     mb.finish()
 
     # gable windows (sky panes with dark frames)
@@ -1002,7 +1002,7 @@ def build_item(it):
             mb.box((0, e * sy * 0.47, sz * 0.22), (sx, 0.035, 0.06), M["wood_furn"])
             mb.box((0, e * sy * 0.47, sz * 0.78), (sx, 0.035, 0.06), M["wood_furn"])
         if name == "crate_under_prop":
-            mb.box((0, 0, sz * 0.5), (0.04, sy + 0.02, sz + 0.02), M["rope"])
+            mb.box((0, 0, sz * 0.5), (0.04, sy + 0.02, sz), M["rope"])
         elif name == "crate_rope_left":
             # pale strapping rope tied round the crate both ways, with a loose floor coil beside it
             mb.box((0, 0, sz * 0.5), (0.05, sy + 0.02, sz + 0.02), M["rope"])
@@ -1408,10 +1408,10 @@ def setup_world(state):
 
 def build_lights(state):
     if state == "afternoon":
-        add_sun("sun", (-0.82, 0.15, -0.51), 8.0, (1.0, 0.95, 0.86), 1.2)
+        add_sun("sun", (-0.82, 0.15, -0.51), 7.2, (1.0, 0.95, 0.86), 1.2)
         # soft bounce from the sunlit right-hand floor and wall toward the left wall, bench and roof underside
-        for i, by in enumerate((-4.5, 0.5, 5.5)):
-            add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), (3.4, by, 0.6), 225, (1.0, 0.92, 0.82), 64, 0.65, 0.5)
+        for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 280, 64), (0.5, (3.4, 0.5, 0.6), 280, 64), (5.5, (3.4, 5.5, 0.6), 110, 64), (5.0, (4.2, 4.2, 0.0), 760, 42)]):
+            add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, (1.0, 0.92, 0.82), cone, 0.65, 0.5)
     else:
         add_sun("sun", (0.74, 0.12, -0.48), 0.35, (1.0, 0.40, 0.12), 1.5)
         warm = (1.0, 0.72, 0.40)
@@ -1422,7 +1422,7 @@ def build_lights(state):
             p0 = Vector(it["pos"]); tgt = Vector(it["beam_target"])
             d = (tgt - p0).normalized()
             loc = (p0.x + d.x * 0.35, p0.y + d.y * 0.35, 1.97)
-            add_spot(f"spot_stage_{side}", loc, tuple(tgt), 1050, (0.95, 1.0, 0.80), 24, 0.45, 0.06)
+            add_spot(f"spot_stage_{side}", loc, tuple(tgt), 1000, (0.95, 1.0, 0.45), 24, 0.45, 0.06)
         # hanging lanterns (point lights sit just below each lantern body)
         add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.68), 15, warm, 0.06)
         add_spot("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.68), (0.6, -3.6, 0.0), 200, warm, 46, 0.6, 0.25)
@@ -1439,13 +1439,13 @@ def build_lights(state):
             for sx in (-1, 1):
                 add_point(f"skyfill_{sx}_{sy}", (sx * 4.37, sy, 5.5), 54, (0.34, 0.55, 1.0), 0.4)
         # pier lantern, floor lantern and work lamp
-        add_point("lamp_pier", (4.08, 2.72, 2.45), 14, warm, 0.05)
+        add_point("lamp_pier", (4.08, 2.72, 2.45), 11, warm, 0.05)
         add_point("lamp_pier_right", (-4.08, 2.72, 2.45), 5, warm, 0.05)
-        add_point("lamp_pier_left_stage", (4.08, -8.48, 2.45), 13, warm, 0.05)
+        add_point("lamp_pier_left_stage", (4.08, -8.48, 2.45), 10, warm, 0.05)
         add_point("lamp_pier_right_stage", (-4.08, -8.48, 2.45), 5, warm, 0.05)
         fl = items["floor_lantern"]["pos"]
         add_point("lamp_floor_lantern", (fl[0] + 0.28, fl[1] - 0.15, 0.3), 3, warm, 0.05)
-        add_point("lamp_workbench", (-6.05, 0.24, 1.02), 5, (1.0, 0.88, 0.70), 0.04)
+        add_point("lamp_workbench", (-6.05, 0.24, 0.88), 4, (1.0, 0.88, 0.70), 0.04)
         # door lanterns
         add_point("lamp_door_left", (3.3, 13.35, 2.45), 5, warm, 0.05)
         add_point("lamp_door_right", (-3.3, 13.35, 2.45), 5, warm, 0.05)
@@ -1558,7 +1558,7 @@ def main():
         if ONLY:
             views = [ONLY]
         for v in views:
-            render_view(cams[v], os.path.join(RENDERS, f"{state}_{v}.png"))
+            render_view(cams[v], os.path.join(RENDERS, f"{('preview_' if PREVIEW else '')}{state}_{v}.png"))
         if ONLY is None:
             # top plan and cutaway (roof hidden)
             for name in ("shell_roof", "shell_trusses"):
@@ -1569,12 +1569,12 @@ def main():
             top.rotation_euler = (0, 0, radians(90))  # hall length along the wide frame
             saved_exp = sc.view_settings.exposure
             sc.view_settings.exposure = 0.0
-            render_view(top, os.path.join(RENDERS, f"{state}_top_plan.png"))
+            render_view(top, os.path.join(RENDERS, f"{('preview_' if PREVIEW else '')}{state}_top_plan.png"))
             tr = bpy.data.objects.get("shell_trusses")
             if tr: tr.hide_render = False
             cut = make_camera("cutaway", (1.5, 12.5, 4.2), (0, -6.0, 1.4), 20)
             sc.view_settings.exposure = 0.4 if state == "afternoon" else 1.0
-            render_view(cut, os.path.join(RENDERS, f"{state}_cutaway.png"))
+            render_view(cut, os.path.join(RENDERS, f"{('preview_' if PREVIEW else '')}{state}_cutaway.png"))
             sc.view_settings.exposure = saved_exp
             for o in bpy.data.objects:
                 if o.name == "shell_roof": o.hide_render = False
@@ -1599,7 +1599,7 @@ def main():
             if wbg:
                 saved_bg = (tuple(wbg.inputs[0].default_value), wbg.inputs[1].default_value)
                 wbg.inputs[0].default_value = (0.8, 0.8, 0.8, 1.0); wbg.inputs[1].default_value = 0.85
-            render_view(cams["hero"], os.path.join(RENDERS, f"{state}_grey_hero.png"))
+            render_view(cams["hero"], os.path.join(RENDERS, f"{('preview_' if PREVIEW else '')}{state}_grey_hero.png"))
             if wbg and saved_bg:
                 wbg.inputs[0].default_value = saved_bg[0]; wbg.inputs[1].default_value = saved_bg[1]
             for o, hr in saved_lights:

@@ -21,9 +21,9 @@ lets the visitor move freely):
 - hero (24 mm, eye 2.10 m, level): stands at the entrance, looks down the aisle to the stage;
   shows the trunk stack bottom-left and the fortune table bottom-right.
 - back (24 mm): stands in front of the stage, looks to the loading doors.
-- side_right (16 mm): stands in the left aisle near the workbench, looks
-  across at the right wall from the cabinet through the bench and backdrops
-  to the entrance cluster.
+- side_right (16 mm): stands in the left aisle near the stage-side prop
+  table, looks diagonally across the right wall from the cabinet through the
+  workbench and backdrops to the entrance cluster.
 - side_left (22 mm, base y 10.8): stands near the entrance on the right, looks obliquely
   along the left wall with the entrance shelf at the left edge and the
   stage at the right edge.
