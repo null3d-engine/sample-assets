@@ -1144,8 +1144,8 @@
   {
    "id": "rope_floor_left",
    "pos": [
-    2.18,
-    2.05,
+    2.13,
+    2.0,
     0.0
    ],
    "yaw": 0,
@@ -1402,7 +1402,7 @@
    "id": "ladder_right_b",
    "pos": [
     -6.3,
-    2.9,
+    2.55,
     0.0
    ],
    "yaw": 0,
@@ -1412,6 +1412,22 @@
     1.6
    ],
    "tier": "blender",
+   "support": "floor"
+  },
+  {
+   "id": "box_on_stand",
+   "pos": [
+    -6.7,
+    3.4,
+    0.0
+   ],
+   "yaw": 180,
+   "size": [
+    0.36,
+    0.56,
+    1.06
+   ],
+   "tier": "standard",
    "support": "floor"
   },
   {

@@ -471,6 +471,7 @@ ALLOWED_IDS = {
     'arch_lantern',
     'armchair',
     'backdrops_bundle',
+    'box_on_stand',
     'beam_rope_left',
     'beam_rope_right',
     'bench_jug_left',
@@ -1258,6 +1259,20 @@ def build_item(it):
             x = -0.18 + k * 0.12
             mb.beam((x, 0.03, 0), (x, 0.13, 0.02), 0.035, 0.035, M["iron"])
             mb.torus((x, 0.11, -0.1), 0.05, 0.013, M["iron"], axis='y', segs=10, sides=4)
+        mb.finish(pos, yaw)
+    elif name == "box_on_stand":
+        # black lacquered box with a brass-framed panel on a four-legged stand
+        for ex in (-0.13, 0.13):
+            for ey in (-0.21, 0.21):
+                mb.beam((ex * 1.15, ey * 1.15, 0.0), (ex, ey, 0.50), 0.045, 0.045, M["black"])
+        for ey in (-0.21, 0.21):
+            mb.box((0, ey, 0.20), (0.30, 0.04, 0.04), M["black"])
+        mb.box((0, 0, 0.20), (0.04, 0.46, 0.04), M["black"])
+        mb.box((0, 0, 0.50), (0.36, 0.56, 0.04), M["black"])
+        mb.box((0, 0, 0.74), (0.36, 0.56, 0.44), M["black"])
+        mb.box((-0.186, 0, 0.74), (0.02, 0.26, 0.28), M["brass"])
+        mb.box((-0.194, 0, 0.74), (0.02, 0.18, 0.20), M["leather"])
+        mb.torus((0, 0, 0.96), 0.09, 0.014, M["brass"], axis='y', segs=12)
         mb.finish(pos, yaw)
     elif name == "diamond_box":
         for sx in (-0.2, 0.2):
