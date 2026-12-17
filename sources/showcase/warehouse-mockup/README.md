@@ -21,7 +21,7 @@ Files:
   clusters and density, per-state lighting and shadow evidence, materials and
   use, ambiguities and provenance.
 - `plan-reviews/` — the independent adversarial reviews of the scene plan in
-  two cycles. Cycle 1 (`scene-plan-review-r1` to `r4`): round 1 failed it on
+  three cycles. Cycle 1 (`scene-plan-review-r1` to `r4`): round 1 failed it on
   two blockers and six major faults, rounds 2 and 3 reduced the findings, and
   round 4 signed it off. Cycle 2 (`scene-plan-review-c2r1` to `c2r5`) reworked
   the whole-to-parts structure and body-part contacts: round 1 found the low
@@ -29,6 +29,13 @@ Files:
   longitudinal members; round 2 found hanging anchors and girder clashes;
   round 3 found common rafters crossing the roof windows; round 4 found the
   purlin bearing height; round 5 passed with no blocker, major or minor open.
+  Cycle 3 (`scene-plan-review-c3r1` to `c3r5`) applied the owner's width,
+  evening light and pillar/beam prop feedback under the updated census
+  rules: whole scene compressed in x to an 11.9 m hall, curtain and drapes
+  lowered to the eaves line, hero camera 28 mm, evening practicals raised
+  with entrance and right-post lanterns, post ropes/ladle/chain and three
+  hanging plus two resting cages corrected, every shelf/bench/cabinet
+  cluster inventoried as rows; round 5 signed it off with no finding open.
 - `reviews/` — the independent adversarial reviews that compared the mock-up
   with the accepted concepts across six rounds: round 1 failed it on two
   blockers and eleven major placement faults; round 2 found two wall-panel
