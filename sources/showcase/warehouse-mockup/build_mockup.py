@@ -730,6 +730,8 @@ ALLOWED_IDS = {
     'wall_shelf_right_a_contents_p04',
     'wall_shelf_right_a_contents_p05',
     'wall_shelf_right_a_contents_p06',
+    'wall_shelf_right_a_contents_p07',
+    'wall_shelf_right_a_contents_p08',
     'workbench_kettle_left',
     'workbench_kettle_right',
     'workbench_lamp',
@@ -844,6 +846,10 @@ def build_item(it):
         mb.box((0, 0, 1.20), (1.66, 0.56, 0.05), M["trunk_red"])
         for bx in (-0.55, 0.0, 0.55):
             mb.box((bx, 0, 1.02), (0.06, 0.56, 0.36), M["brass"])
+        # two drawer fronts with brass pulls on the room face (+y)
+        for bx in (-0.30, 0.30):
+            mb.box((bx, 0.275, 1.03), (0.50, 0.03, 0.24), M["wood_furn"])
+            mb.box((bx, 0.293, 1.05), (0.18, 0.02, 0.025), M["brass"])
         for bx in (-0.80, 0.80):
             for by in (-0.26, 0.26):
                 mb.box((bx, by, 1.02), (0.05, 0.05, 0.36), M["brass"])
@@ -952,13 +958,23 @@ def build_item(it):
             mb.box((0, -0.18, z), (0.88, 0.05, 0.04), M["wood_furn"])
         mb.box((0, 0.255, 1.04), (0.86, 0.02, 1.75), M["glass"])
         mb.box((0, 0.27, 1.04), (0.04, 0.04, 1.8), M["wood_furn"])
+        # carved stepped crest on the cornice
+        mb.box((0, 0, 2.08), (0.74, 0.42, 0.06), M["wood_furn"])
+        mb.box((0, 0, 2.13), (0.40, 0.30, 0.05), M["wood_furn"])
+        mb.sphere((0, 0, 2.19), 0.09, M["wood_furn"], segs=10, rings=6)
+        for sx in (-0.26, 0.26):
+            mb.sphere((sx, 0, 2.15), 0.055, M["brass"], segs=8, rings=5)
         mb.finish(pos, yaw)
     elif name == "backdrops_bundle":
-        cols = ["canvas", "canvas_red", "canvas_blue", "canvas_green", "canvas", "canvas_blue"]
+        cols = ["canvas_red", "canvas", "canvas_blue", "canvas_green", "canvas_red", "canvas"]
         specs = [(-0.541, 0.102, 1.86), (-0.328, 0.111, 2.04), (-0.098, 0.119, 1.97),
                  (0.132, 0.111, 1.91), (0.345, 0.102, 1.85), (0.541, 0.094, 1.80)]
         for i, (x, r, h) in enumerate(specs):
             mb.cyl_between((x, 0.0, 0.0), (x, 0.03 * i, h), r, M[cols[i % len(cols)]])
+            # wood end caps recessed into each canvas roll, top and bottom
+            mb.cyl((x, 0.0, 0.02), r * 0.82, 0.04, M["wood_furn"], segs=12)
+            mb.cyl((x, 0.03 * i, h - 0.02), r * 0.82, 0.04, M["wood_furn"], segs=12)
+            mb.cyl((x, 0.03 * i, h + 0.025), 0.03, 0.05, M["wood_furn"], segs=8)
             for bz in (1.2, 1.6):
                 if bz < h - 0.05:
                     ty = 0.03 * i * bz / h
@@ -1195,6 +1211,11 @@ def build_item(it):
         radii = ((0.253, M["iron"]),) if name == "hoop_entrance" else ((0.38, M["iron"]), (0.30, M["brass"]))
         for rr, mm in radii:
             mb.torus((0, 0, 0), rr, 0.022, mm, axis='x', segs=22, sides=6)
+        if name != "hoop_entrance":
+            # iron hook above the ring and a leather strap binding the two bands at the top
+            mb.beam((-0.04, 0, 0.41), (-0.04, 0.0, 0.55), 0.03, 0.03, M["iron"])
+            mb.torus((-0.04, 0.0, 0.37), 0.045, 0.012, M["iron"], axis='x', segs=10, sides=4)
+            mb.box((0, 0, 0.385), (0.075, 0.06, 0.035), M["leather"])
         mb.finish(pos, yaw)
     elif name.startswith("birdcage_resting"):
         # same body as the hanging cage, base ring underside at local z = 0, dome top at 0.62
@@ -1298,8 +1319,8 @@ def build_item(it):
         # small open flat hinged case with a red bowl inside
         mb.box((0, -0.09, 0.03), (0.36, 0.16, 0.06), M["leather"])
         mb.box((0, -0.09, 0.062), (0.30, 0.12, 0.012), M["velvet_dark"])
-        mb.box((0, 0.08, 0.018), (0.36, 0.16, 0.036), M["leather"], rot=(0.12, 0, 0))
-        mb.box((0, 0.08, 0.038), (0.30, 0.12, 0.012), M["trunk_red"], rot=(0.12, 0, 0))
+        mb.box((0, 0.08, 0.0275), (0.36, 0.16, 0.036), M["leather"], rot=(0.12, 0, 0))
+        mb.box((0, 0.08, 0.0475), (0.30, 0.12, 0.012), M["trunk_red"], rot=(0.12, 0, 0))
         mb.cyl((-0.03, -0.09, 0.075), 0.065, 0.035, M["velvet_red"], segs=12, r2=0.085)
         mb.box((0.055, -0.172, 0.035), (0.05, 0.02, 0.035), M["brass"])
         mb.finish(pos, yaw)
@@ -1312,13 +1333,12 @@ def build_item(it):
             mb.box((rx, 0, rz), (0.04, 0.44, 0.05), M["wood_pale"])
         mb.finish(pos, yaw)
     elif name == "floor_strap_pile":
-        # dark folding frame with leather straps lying flat on the floor
-        mb.box((0, 0, 0.0275), (0.32, 0.50, 0.055), M["iron"])
-        mb.box((0, 0, 0.0775), (0.26, 0.38, 0.045), M["leather"])
+        # two crossed iron bars per layer lying on the floor, leather pad and straps on top
+        for a, ln, z in ((33, 0.55, 0.015), (-33, 0.55, 0.015), (33, 0.50, 0.045), (-33, 0.50, 0.045)):
+            mb.box((0, 0, z), (0.05, ln, 0.03), M["iron"], rot=(0, 0, radians(a)))
+        mb.box((0, 0, 0.071), (0.18, 0.26, 0.032), M["leather"])
         for k in (-1, 0, 1):
-            mb.box((k * 0.09, 0, 0.075), (0.035, 0.53, 0.04), M["leather"])
-        mb.beam((-0.14, -0.24, 0.0175), (0.14, 0.24, 0.0175), 0.035, 0.035, M["iron"])
-        mb.beam((0.14, -0.24, 0.0175), (-0.14, 0.24, 0.0175), 0.035, 0.035, M["iron"])
+            mb.box((k * 0.075, 0, 0.094), (0.035, 0.34, 0.012), M["leather"], rot=(0, 0, radians(33)))
         mb.finish(pos, yaw)
     elif name in ("floor_red_case", "floor_case_foot"):
         r = 0.13 if name == "floor_red_case" else 0.10
