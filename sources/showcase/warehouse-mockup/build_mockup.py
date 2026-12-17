@@ -54,6 +54,7 @@ def define_materials():
     mat("stagewood", (0.21, 0.14, 0.085), 0.62)
     mat("velvet", (0.31, 0.022, 0.03), 0.94)
     mat("velvet_dark", (0.17, 0.015, 0.02), 0.95)
+    mat("velvet_red", (0.42, 0.07, 0.055), 0.9)
     mat("wood_furn", (0.165, 0.085, 0.045), 0.48)
     mat("black", (0.018, 0.018, 0.022), 0.84)
     mat("brass", (0.58, 0.38, 0.12), 0.32, 0.95)
@@ -1392,9 +1393,9 @@ def build_item(it):
             mb.box((0.234, bx, sz + 0.09), (0.02, 0.05, 0.05), M["brass"])
         # open chest toward the wall with its lid raised upright and a red-brown interior
         mb.box((-0.06, 0.25, sz + 0.08), (0.32, 0.40, 0.16), M["leather"])
-        mb.box((-0.06, 0.25, sz + 0.158), (0.28, 0.36, 0.02), M["velvet"])
+        mb.box((-0.06, 0.25, sz + 0.158), (0.28, 0.36, 0.02), M["velvet_red"])
         mb.box((-0.225, 0.25, sz + 0.30), (0.04, 0.40, 0.44), M["leather"], rot=(0, -0.18, 0))
-        mb.box((-0.201, 0.25, sz + 0.30), (0.02, 0.34, 0.36), M["velvet"], rot=(0, -0.18, 0))
+        mb.box((-0.201, 0.25, sz + 0.30), (0.02, 0.34, 0.36), M["velvet_red"], rot=(0, -0.18, 0))
         mb.finish(pos, yaw)
     elif name == "pulley_right":
         mb.cyl((0, 0, -0.37), 0.014, 0.74, M["rope"], segs=6)
