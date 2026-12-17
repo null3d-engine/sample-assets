@@ -1346,7 +1346,7 @@ def build_item(it):
                 mb.box((ex, ey, (sz - 0.08) / 2), (0.07, 0.07, sz - 0.08), M["wood_furn"])
         mb.box((0, 0, sz + 0.12), (0.34, 0.4, 0.24), M["trunk_red"])
         mb.box((0, 0, sz + 0.245), (0.36, 0.42, 0.03), M["brass"])
-        mb.box((0.13, 0.25, sz + 0.03), (0.24, 0.18, 0.06), M["paper"])
+        mb.box((0.13, 0.31, sz + 0.03), (0.24, 0.18, 0.06), M["paper"])
         # dark bottle with a pale band and two flat grey metal items beside the papers
         mb.cyl((0.22, -0.50, sz + 0.09), 0.035, 0.18, M["black"], segs=8)
         mb.cyl((0.22, -0.50, sz + 0.135), 0.037, 0.025, M["brass"], segs=8)
