@@ -1515,6 +1515,7 @@ def build_lights(state):
         # soft bounce from the sunlit right-hand floor and wall toward the left wall, bench and roof underside
         for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 280, 64), (0.5, (3.4, 0.5, 0.6), 280, 64), (5.5, (3.4, 5.5, 0.6), 110, 64), (6.2, (5.5, 6.7, 0.0), 1045, 29)]):
             add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, (0.75, 0.88, 1.0), cone, 0.65, 0.06 if i == 3 else 0.5)
+        add_spot("bounce_spot_leftfill", (-1.2, 3.6, 1.5), (5.8, 4.6, 1.3), 100, (0.72, 0.86, 1.0), 70, 0.7, 0.5)
     else:
         add_sun("sun", (0.74, 0.12, -0.48), 0.35, (1.0, 0.40, 0.12), 1.5)
         warm = (1.0, 0.72, 0.40)
