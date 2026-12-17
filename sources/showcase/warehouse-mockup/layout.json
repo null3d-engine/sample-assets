@@ -953,14 +953,14 @@
    "id": "diamond_side_panel",
    "pos": [
     -4.16,
-    -9.06,
+    -8.994,
     0.0
    ],
    "yaw": 0,
    "size": [
-    0.27,
-    0.1,
-    0.54
+    0.52,
+    0.14,
+    1.06
    ],
    "tier": "standard",
    "support": "floor"
