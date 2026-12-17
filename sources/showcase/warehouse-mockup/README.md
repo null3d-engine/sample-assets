@@ -50,7 +50,7 @@ Files:
 Width: `hall.x_scale = 0.85` in `layout.json` compresses the whole hall and its contents in x at build time, making the hall 11.9 m wide as the owner asked; y, z and contacts are unchanged.
 
 Cameras:
-- hero (26 mm): stands at the entrance, looks down the aisle to the stage;
+- hero (28 mm): stands at the entrance, looks down the aisle to the stage;
   shows the trunk stack bottom-left and the fortune table bottom-right as
   the concepts do.
 - back (24 mm): stands in front of the stage, looks to the loading doors.

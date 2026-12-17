@@ -11,7 +11,7 @@ plan, `layout.json` and `build_mockup.py` takes its base value times 0.85;
 y, z, heights and y-spans are unchanged. Contacts and clearances stay exact
 because the same factor applies to the shell and every item. Resulting key
 dimensions: hall width 11.9 m (side walls x +/-5.95, thickness 0.425),
-inboard posts x +/-4.08 (post spacing 8.16 m, clear side aisle 1.69 m),
+inboard posts x +/-4.08 (post spacing 8.16 m, clear wall-to-post-face aisle 2.02 m),
 stage width 6.29 m (x +/-3.145), curtain 6.08 m wide, roof rise 7.29 m over
 run 5.95 m (pitch 50.8 deg, slope 9.41 m), roof windows occupy base
 x 4.48..6.00 scaled to 3.81..5.10. `layout.json` holds `hall.x_scale =
@@ -44,15 +44,17 @@ x_f 5.95, 5.012 at 4.08); S04 wall plate x 5.84..6.06 (top 2.72); S22 post-line
 plates x +/-4.08 (0.221 wide), z 4.82; S23 upper chord x +/-5.457 (0.221
 wide), z 3.28, lower chord x +/-5.95, strut run 0.493, rise 0.43, 41.1 deg;
 S06 inward run 1.4025 rise 0.97 = 34.7 deg, outward run 1.105 rise 0.36 =
-18.0 deg; S12 purlins final s 4.4/6.2 on 9.41 m slope, centre z 5.894/7.288;
-S13 common rafters at bay-centre offsets +/-0.765 and +/-1.4875 (fractions of
-5.6 m bay unchanged), vertical depth 0.20; S15 roof windows final x 3.81..5.10,
-z 3.95..5.53; S16 stage final x +/-3.145, y -13.85..-9.6, z 0.55; S17 steps
+18.0 deg; S12 purlins final x +/-3.360 and +/-2.301, centre z 5.914 and 7.212
+(unchanged z; plane minus 0.171; s on 9.41 m slope = 3.88/5.55); S13 common
+rafters keep y bay-centre offsets +/-0.90 and +/-1.75 (fractions 0.1875,
+0.3393, 0.6607, 0.8125 of the 5.6 m y bay; y is not compressed), vertical
+depth 0.20; S15 roof windows final x 3.81..5.10, z 3.96..5.54; S16 stage final x +/-3.145, y -13.85..-9.6, z 0.55; S17 steps
 final x +/-1.2325..+/-2.0825; S18 curtain final x +/-3.026, z 0.55..3.30,
 rail z 3.42; S19 drapes final x +/-2.7625, z 0.55..3.35; S20 doors final
 centres +/-1.19, leaf width 1.87, arch radius 0.935; S21 recess widths 1.275
 x 2.9; S25 pilasters at truss lines, 0.297 wide x 0.1275 deep x 2.46. Roof
-ridge cap timber 0.5 x L x 0.14 at z 10.36 closes the deck apex. Leans in
+ridge cap timber 0.5 x L x 0.14 at z 10.29 (z 10.22..10.36) overlaps the deck apex
+0.20 each side and bears on the rafters/ridge beam. Leans in
 the final frame: ladder 10 deg base (effective x-tilt in compressed frame
 atan(0.85 tan10)=8.5 deg), backdrops 11 deg base (9.4 deg), rolled poles
 25 deg base (21.5 deg), frames 8.5 deg base (7.2 deg). Clear aisle final
@@ -73,23 +75,21 @@ x [-1.4, 1.4]; side aisles final 3.57..5.78.
 
 ## 1. Frame, cameras and dimensions
 
-- Envelope: hall 14.0 m wide, 28.0 m long, ridge 10.2 m, post heads 5.2 m,
-  five bays of 5.6 m, six truss lines at y = -14.0, -8.4, -2.8, +2.8, +8.4,
-  +14.0. The concept pictures show low brick side walls whose top/eaves
-  girder sits at z ~2.91 m (measured against the 0.92 m bench and 1.9 m cape
-  rack in swr/swl), and a roof that passes through the post heads at
-  (x +/-4.8, z 5.2) and descends to the low eaves at (x +/-7, z ~2.91):
-  pitch atan(7.29/7) = 46.2 deg, slope length 10.11 m. This supersedes the
-  earlier owner-scaled 5.2 m eaves / 35.5 deg envelope (`spec.md`, owner
-  decision 1), recorded as author question Q0. Side aisles between each
-  post line (x +/-4.8) and its low brick wall are about 2.2 m clear; nave
-  between post lines 9.6 m. `seen` gh/swl/swr/ev; dimensions `inferred`.
-- Inboard structural posts: two per truss line at x = +/-4.8 m, 0.36 m
-  square, floor to tie beam, base blocks 0.5 x 0.5 x 0.16 m. Side aisles
-  between post line and brick wall about 2.2 m clear; nave between post
-  lines 9.6 m. `seen` gh, swl, swr, ev.
-- Stage: 7.4 m wide (x -3.7 to +3.7), 4.25 m deep (front y = -9.6, back
-  y = -13.85), 0.55 m high. `seen` approximations across hero/ev/swl.
+- Envelope (final built frame): hall 11.9 m wide (base 14.0), 28.0 m long,
+  ridge 10.2 m, post heads 5.2 m, five bays of 5.6 m, six truss lines at
+  y = -14.0, -8.4, -2.8, +2.8, +8.4, +14.0. Low brick side walls final
+  x +/-5.95, top/eaves girder z ~2.91 m; roof passes through post heads at
+  (x +/-4.08, z 5.2) and descends to low eaves at (x +/-5.95, z 2.91):
+  pitch atan(7.29/5.95) = 50.8 deg, slope length 9.41 m. The concept pictures
+  measured at base scale gave 46.2 deg over 14 m, 10.11 m slope; the owner
+  cycle-3 width amendment compresses x by 0.85, giving the final figures.
+  Nave between post lines 8.16 m; clear wall-to-post-face aisle 5.95 -
+  3.927 = 2.02 m. `seen` gh/swl/swr/ev; dimensions `inferred`.
+- Inboard structural posts (final frame): two per truss line at x = +/-4.08 m
+  (0.306 m wide in x, 0.36 in y; base 0.36 square at +/-4.8), floor to tie
+  beam, base blocks 0.425 wide x 0.5 x 0.16 m.
+- Stage (final frame): 6.29 m wide (x -3.145 to +3.145; base 7.4 x +/-3.7),
+  4.25 m deep (front y = -9.6, back y = -13.85), 0.55 m high.
 - Scale anchors (`anchors`): door arch top about 3.4 m, leaf 2.2 m wide,
   chair seat 0.45 m, tables 0.75-0.85 m, crates 0.5 m, figure 1.8 m (mock-up
   aid only), bricks and floorboards at real scale. Sizes `inferred`.
@@ -108,12 +108,13 @@ foreground clusters and is not a literal reverse projection; swl shows the stage
 wall depth; the hero family is the
 master for the overall balance. Mock-up render cameras (separate from concept
 cameras, base coordinates before the S = 0.85 width amendment): hero
-(0, 13.45, 1.65) target (0, -9.0, 1.75) 26 mm; back (0, -8.9, 1.7) target
+(0, 13.45, 1.65) target (0, -9.0, 2.5) 28 mm; back (0, -8.9, 1.7) target
 (0, 13.5, 2.5) 24 mm; side_right (5.0, 1.5, 1.6) target (-6.8, 2.5, 2.4)
-20 mm; side_left (-4.0, 8.0, 1.6) target (5.5, -0.5, 2.4) 22 mm. The hero field at 26 mm over the 0.85-compressed hall gives the main cross
-beam ~60% of frame and the stage curtain ~18% as in the hero concepts, and
+20 mm; side_left (-4.0, 8.0, 1.6) target (5.5, -0.5, 2.4) 22 mm. The hero field at 28 mm over the 0.85-compressed hall gives the main cross
+beam ~59% of frame and the stage curtain ~17.4% as in the hero concepts, and
 still includes the left trunk stack bottom-left and the fortune table
-bottom-right (landmark table below). The side cameras look obliquely along each wall: side_left from the right
+bottom-right (landmark table below); the camera is pitched up 2.2 deg so the
+horizon sits at 55% as the concept curtain height implies. The side cameras look obliquely along each wall: side_left from the right
 side near the entrance shows the left wall with the stage at the right
 edge; side_right from the left aisle near the workbench shows the right
 wall from the cabinet through the bench and backdrops to the entrance
@@ -121,18 +122,20 @@ cluster, matching the swl/swr views. The earlier 18/22/19 mm
 lenses were wider than the concept recovery and made the hall read wider
 than the concepts.
 
-Projection check for the mock-up cameras (final-frame build; hero 26 mm,
-eye 1.65 m, target (0,-9,1.75), camera y 13.45). Landmark frame fractions
-or 1280-px coordinates against the accepted concepts:
+Projection check for the mock-up cameras (final-frame build; hero 28 mm,
+eye 1.65 m, target (0,-9,2.5) = pitched up 2.2 deg, camera y 13.45; numbers
+recomputed from the configured camera and matched to the renders):
 
 | landmark | plan projection (final) | concept | note |
 | --- | --- | --- | --- |
-| near tie-beam span (y 2.8 truss posts) | 60.4% | 59.4% (255..1015 px) | within 1%; lens 26 mm |
-| horizon | 50.1% down frame | ~50% just above mid | level camera target z 1.75 |
-| stage curtain width | 18.4% | 17.6% | close |
-| stage curtain top | z 3.30 below eaves girder 2.91? top sits at z 3.30, y ~312 px | top ~312 px, bottom ~440 px | rail 3.42, gable visible above |
-| left trunk stack inner edge | x ~183 px | ~215 px | stack base x 2.85, y 9.0 |
-| fortune table inner edge | x ~1012 px | ~965 px | table base x -2.15, y 9.5 |
+| near tie-beam span (y 2.8 truss posts) | 263.0..1017.0 px = 58.9% | 255..1015 px = 59.4% | within 0.5%; lens 28 mm |
+| horizon | y 398 px = 55% down frame | ~395 px = 55% | camera pitched up 2.2 deg |
+| stage curtain left/right | 528.9..751.1 px = 17.4% | 17.6% | red mass incl. drapes ~17-18% |
+| stage curtain top/bottom | y 337 / 438 px | ~325 / 442 px | z 0.55..3.30, rail 3.42 |
+| left trunk stack inner edge | ~167-203 px | ~215 px | stack base x 2.85, y 9.0 |
+| suitcase inner edge | ~310 px | ~245 px | suitcase base x 2.2, y 8.55 |
+| fortune table inner edge | ~1002 px | ~965 px | table base x -2.15, y 9.5 |
+
 
 ### Picture sections and what they show
 
@@ -259,11 +262,11 @@ later become cards or baked texture (`Q7`), but stay as rows and counts here.
 | tie beams / trusses (6 lines) | gh beam crop, swl/swr top, vb top, ev | 3 seen hanging lanterns (stage apron, left of centre, right mid) + 2 inferred/owner lanterns (aisle_b, entrance); 2 hung rope loops (bays inferred from beam-crop hooks); iron joint straps/bolts at post heads, tie/king and girder joints | hanging_lantern_stage/aisle_a/aisle_b/work/entrance, beam_rope_left/right (bays inferred), truss_joint_straps | standard/blender; joint hardware shell texture | remaining beam spans plain timber |
 | principal rafters / post-line plate / eaves girder | gh left/right post crops, swl, swr, ev | 3 hanging birdcages (left entrance y6.9 on curved hook under eaves/girder, left mid y-2.8 on rafter, right near post under S22 post-line plate x-4.08 final); iron straps at girder joints | birdcage_hanging_left_entrance, birdcage_hanging_left_mid, birdcage_hanging_right; S23 straps | standard/blender | remaining rafters plain |
 | right post-line plate (under tie) | swr middle, gh right post | rope pulley block and ropes | pulley_right | background | rest of plate plain |
-| left wall / left aisle floor | gh left, swl | workbench with top clutter and lower shelf, 2 wall shelves with boxes/cases, trunk stack and stack on trunk_g, resting cage, leaning frames, 2 crates, 2 chain rails, 2 hook rails, 2 rope coils, prop table with arch lantern, 2 chairs, ladder, rolled poles bundle, tub, small chest, sun patches | workbench_left, bench_jug_left, wall_shelf_left_a/b, trunk_a/b/c, suitcase_a, trunk_g, birdcage_resting, frames_left, frames_left_b, crate_left_1/2/3, chains_left/_b, hooks_wall_left/_b, rope_floor_left, rope_coil_left, prop_table, arch_lantern, chair_left, chair_left_2, ladder_left, rolled_poles_left, tub_left, crate_stage_left | standard/background/blender; background shelf contents later card/texture | wall strips between rails plain brick |
-| right wall / right aisle floor | gh right, swr | workbench with clutter, desk lamp, cabinet with curios, side table with chest/papers, stools, diamond box on stand, trunk stacks e and h, suitcases, leaning frames, backdrop 5-roll bundle, crate with rope coil, shelf with boxes, 2 wall hoops, 1 hanging cage (right post) and 1 resting cage on trunk_i, 2 ladders, 2 chain rails, hook rail, floor lantern, rope coil, chain piles, entrance chest table | workbench_right, workbench_lamp, vanishing_cabinet, vanishing_cabinet_curios, side_table, stool_right_a/b, diamond_box, trunk_e/f, trunk_h/i, suitcase_b/c, frames_right_b, frames_right, backdrops_bundle, crate_right_1, rope_coil_right, wall_shelf_right_a, hoop_right, hoop_entrance, birdcage_hanging_right, birdcage_resting_right, ladder_right_b, ladder_right, chains_right_b, chains_floor_right, hooks_wall_right, floor_lantern, rope_floor_right, entrance_chest_table, workbench_right_top_clutter, workbench_right_lower_contents, wall_shelf_right_a_contents, chest_contents | standard/hero/background/blender/card-texture | wall strips plain brick |
+| left wall / left aisle floor | gh left, swl | workbench with top clutter and lower shelf, 2 wall shelves with boxes/cases, trunk stack and stack on trunk_g, resting cage, leaning frames, 2 crates, 2 chain rails, 2 hook rails, 2 rope coils, prop table with arch lantern and 2 boxes, 2 chairs, ladder, rolled poles bundle, tub, small chest, sun patches | workbench_left, bench_jug_left, workbench_left_top_clutter, workbench_left_lower_contents, wall_shelf_left_a/b, wall_shelf_left_a_contents, wall_shelf_left_b_contents, trunk_a/b/c, suitcase_a, trunk_g, birdcage_resting, frames_left, frames_left_b, crate_left_1/2/3, chains_left/_b, hooks_wall_left/_b, hook_rail_chains_left_a_pieces, hook_rail_chains_left_b_pieces, rope_floor_left, rope_coil_left, prop_table, prop_table_boxes, arch_lantern, chair_left, chair_left_2, ladder_left, rolled_poles_left, tub_left, crate_stage_left | standard/background/blender; contents cluster rows later card/texture | wall strips between rails plain brick |
+| right wall / right aisle floor | gh right, swr | workbench with clutter, desk lamp, cabinet with curios, side table with chest/papers, stools, diamond box on stand, trunk stacks e and h, suitcases, leaning frames, backdrop 5-roll bundle, crate with rope coil, shelf with boxes, 2 wall hoops, 1 hanging cage (right post) and 1 resting cage on trunk_i, 2 ladders, 2 chain rails, hook rail, floor lantern, rope coil, chain piles, entrance chest table | workbench_right, workbench_lamp, vanishing_cabinet, vanishing_cabinet_curios, side_table, stool_right_a/b, diamond_box, trunk_e/f, trunk_h/i, suitcase_b/c, frames_right_b, frames_right, backdrops_bundle, crate_right_1, rope_coil_right, wall_shelf_right_a, hoop_right, hoop_entrance, birdcage_hanging_right, birdcage_resting_right, ladder_right_b, ladder_right, chains_right_b, chains_floor_right, hooks_wall_right, floor_lantern, rope_floor_right, entrance_chest_table, workbench_right_top_clutter, workbench_right_lower_contents, wall_shelf_right_a_contents, hook_rail_chains_right_b_pieces | standard/hero/background/blender/card-texture | wall strips plain brick |
 | stage platform, steps and back | gh centre, ac, ev, swl/swr | armchair, trestle chest, 2 tripod spotlights, back curtain 30 pleats, swagged valance with fringe, curtain rail, 2 gathered side drapes with tie-backs and tassels, 2 flanking stair flights | armchair, levitation_box, stage_spotlight_left/right, S16-S19 shell | hero/standard/shell | stage floor calm, steps clear |
 | floor foreground right table | gh, vb, ev | draped round table, crystal ball on stand, 3 candlesticks, oil lantern, 9 cards | fortune_table, crystal_ball, candlestick_a/b/c, table_lantern, tarot_cards | standard/hero | floor around table clear |
-| entrance gable wall and doors | vb, gh far right | 2 arched loading doors with iron straps, 2 door lanterns, hooks/chains rails, entrance chest table | S20 shell, door_lantern_left/right, hooks_wall_left_b/right, entrance_chest_table | shell/standard | plain brick gable above doors |
+| entrance gable wall and doors | vb, gh far right | 2 arched loading doors with iron straps, 2 door lanterns, hooks/chains rails, entrance chest table and its contents | S20 shell, door_lantern_left/right, hooks_wall_left_b/right, entrance_chest_table, entrance_chest_contents | shell/standard | plain brick gable above doors |
 | roof slopes and windows | gh top, swl/swr top, vb top | 5 twin-light roof windows per slope with iron bars; ridge, purlins, common rafters, deck | S11-S15 shell | shell (rectangular flat stand-ins; arched target Q1) | gables plain brick |
 | floor zone, central aisle | all views | designated clear aisle with sun pools; only mock-up grey scale figure as aid | clear aisle; human_scale_figure (mock-up only) | none / mock-up aid | kept clear |
 
@@ -288,7 +291,7 @@ row carries its tier; none are dropped for being small or distant.
 | crystal_ball | crystal ball on brass stand | 1 | standard | gh table, vb | (-2.3, 9.45, 0.78) | on table | clear glass sphere 0.27 dia on ornate brass ring/stand | 0.28 x 0.28 x 0.36 | seen |
 | candlestick_a/b/c | brass candlestick with candle | 3 | repeat | gh table, ev | (-2.50, 9.40), (-1.82, 9.42), (-1.9, 9.18), z 0.78; base edges r<=0.425 inside top r 0.475 | on table | brass base/stem/cup, white wax candle, lit flame in evening only | 0.12 x 0.12 x 0.38 | seen |
 | table_lantern | brass oil lantern | 1 | standard | gh table right, ev lit | (-1.88, 9.72, 0.78); base centre r 0.35 plus radius 0.12 = 0.47 <= 0.475 | on table | brass base, glass globe, guard wires, cap, bail handle; glass dark day, lit evening | 0.3 x 0.3 x 0.4 | seen |
-| tarot_cards | tarot/playing cards | 9 | blender | gh table | scattered on table around (-2.15, 9.45, 0.78), all card corners within radius 0.40 of table centre | on table | paper cards 0.058 x 0.088, printed backs/faces, flat | 0.5 scatter radius | seen |
+| tarot_cards | tarot/playing cards | 9 | blender | gh table | scattered on table around (-2.15, 9.45, 0.78); scatter box 0.75 x 0.50, corners at radius <=0.45 within table top radius 0.475 | on table | paper cards 0.058 x 0.088, printed backs/faces, flat | scatter 0.75 x 0.50 footprint | seen |
 | trunk_a/b/c | leather trunks, 3-high left foreground stack | 3 | standard | gh lower left, swl left | a (2.85,9.0,0), b on a z .48, c on b z .90 | stacked on floor | brown leather and dark brown/black-green leather trunks with brass corners/straps/handles, small locks | .85x.55x.48; .78x.5x.42; .7x.44x.36 | seen |
 | suitcase_a | small leather suitcase in front of stack | 1 | standard | gh lower left | (2.2, 8.55, 0) yaw 30 | on floor | brown leather, brass corners, handle | 0.62 x 0.4 x 0.2 | seen |
 | trunk_g | dark leather trunk under resting cage | 1 | standard | gh lower left, swl left | (5.85, 5.6, 0) in front of entrance-left shelf | on floor | dark leather trunk, brass bands | 0.85 x 0.55 x 0.5 | seen |
@@ -386,14 +389,15 @@ and lean angle.
 
 | object | base / mount | pose (yaw / pitch / roll) | contacts and clearances |
 | --- | --- | --- | --- |
-| floor items (tables, floor trunks/crates, tub, stools, chairs, cabinet, prop table, side table) | underside on floor z=0 or named support | upright; yaw as listed | base underside -> floor z=0; nearest gaps to post base, wall or neighbour recorded in clusters; all inside side aisles, none in reserved aisle x [-2,2] |
+| floor items (tables, floor trunks/crates, tub, stools, chairs, cabinet, prop table, side table) | underside on floor z=0 or named support | upright; yaw as listed | base underside -> floor z=0; nearest gaps to post base, wall or neighbour recorded in clusters; all inside side aisles, none in reserved aisle final x [-1.4,1.4] (base +/-1.647) |
 | stage items (armchair, levitation box, spotlights) | underside -> stage top z=0.55 | upright, facing +y / aim points | armchair legs -> stage z=0.55; box trestle feet -> stage z=0.55; spotlight tripod feet -> stage z=0.55 at (+/-2.5,-10.05), feet y -10.47..-9.63 (0.03 clear of stage front edge y -9.6; 0.03 foot-edge clear of the stair upper block corner, 0.45 centre to corner), heads at z~2.0 aiming across stage at (+/-1.1,-13.0,1.45) so cone axes meet the curtain; footprint outer x +/-2.92 clears drape floor spread x +/-2.95..3.55 by 0.03 |
-| fortune table set (crystal ball, 3 candlesticks, oil lantern, tarot cards) | base -> table top z=0.78 | upright / cards flat | bases -> fortune_table top z=0.78 at table centre (-2.75, 9.5); full footprint inside top radius 0.475: crystal r 0.158; candle a r 0.365+0.055=0.42; candle b r 0.35+0.055=0.405; candle c r 0.406+0.055=0.461; lantern r 0.35+0.12=0.47; cards all corners within r 0.40 |
-| trunk_b | underside -> trunk_a top | yaw -8, upright | trunk_b base underside -> trunk_a top z=0.48, centred (3.55, 9.0) |
+| fortune table set (crystal ball, 3 candlesticks, oil lantern, tarot cards) | base -> table top z=0.78 | upright / cards flat | bases -> fortune_table top z=0.78 at table centre (-2.15, 9.5) base (final x -1.83); full footprint inside top radius 0.475: crystal r 0.158; candle a r 0.365+0.055=0.42; candle b r 0.35+0.055=0.405; candle c r 0.406+0.055=0.461; lantern r 0.35+0.12=0.47; cards scatter footprint 0.75 x 0.50, corner radius 0.45 < top 0.475 |
+| trunk_b | underside -> trunk_a top | yaw -8, upright | trunk_b base underside -> trunk_a top z=0.48, centred (2.85, 9.0) base |
 | trunk_c | underside -> trunk_b top | yaw 14, upright | trunk_c base underside -> trunk_b top z=0.90 |
 | trunk_f | underside -> trunk_e top | yaw -8, upright | base -> trunk_e top z=0.48 |
 | trunk_i | underside -> trunk_h top | yaw 7, upright | base -> trunk_h top z=0.48 |
-| birdcage_resting | base ring -> trunk_g top | upright, no chain | base ring z=0.50 -> trunk_g top z=0.50 at (5.85, 5.6) |
+| birdcage_resting | base ring -> trunk_g top | upright, no chain | base ring underside z=0.50 -> trunk_g top z=0.50 at (5.85, 5.6); cage body local z 0..0.62, extents z 0.50..1.12 |
+| birdcage_resting_right | base ring -> trunk_i top | upright, no chain | base ring underside z=0.88 -> trunk_i top z=0.88 at (-6.1, 9.4); cage body z 0.88..1.50; no chain |
 | rope_coil_right / rope_coil_left | underside -> crate tops | flat | rope_coil_right -> crate_right_1 top z=0.50 at (-4.15, 2.05); rope_coil_left -> crate_left_2 top z=0.50 at (5.9, -4.7) |
 | arch_lantern | base -> prop_table top | upright | base underside -> prop_table top z=0.85 at (5.5, -5.8), clear of boxes at y -5.35 and -6.25 |
 | workbench_lamp | base -> workbench_right top | upright, arm toward +y | base underside -> right bench top z=0.92 at (-6.05, 0.04), in free gap local y -0.33..0.005 (base diameter 0.18); shade over bench, clear of boxes |
@@ -408,8 +412,8 @@ and lean angle.
 | ladder_right / ladder_right_b | four feet -> floor | A-frame open, upright, yaw 0 | feet -> floor; box underside -> step top; no wall contact; clear of stool/frames/post base |
 | wall shelves left_a/left_b/right_a | base -> floor; back panel -> brick wall | back panel face at x=+/-7.0 (positions 6.985/-6.985), unit occupies 6.55..7.0 / -7.0..-6.55 | back panel -> wall x=+/-7.0 flush; base -> floor z=0; contents rest on shelf boards; left_a front x 6.55 clears bench back 6.375 by 0.175 |
 | wall rails chains/hooks and hoops | mounting plates/pegs -> brick wall face | flat on wall plane | rails stand 0.06-0.10 proud of wall on iron pegs/brackets whose rear plates -> wall x=+/-7.0; rail tops <=2.4 clear below S04 chord bottom 2.46; hoops on wall pegs 0.075 proud, ring plane in wall plane, centre z 2.15, top 2.425 (0.035 clear below S04 chord bottom 2.46); chains/rings hang vertical from rail hooks; no part buried in brick |
-| hanging birdcages (3) | chain top -> carrying member | vertical hang | left entrance (6.30,6.9,3.15) -> S23 upper chord underside drop 0.35; left mid (6.62,-2.8,3.118) -> principal rafter underside drop 0.30; right (-4.8,2.38,4.69) -> S22 post-line plate underside drop 1.35; dome top at anchor-drop, bottom 0.62 below top; right cage clears post face by 0.03 and roll tops by 0.02 |
-| hanging lanterns (5) | chain top -> tie beam underside z=4.95 | vertical hang | (0.3,-8.4) drop 1.0; (1.1,-2.8) drop 0.8; (-0.9,2.8) drop 0.8; (-2.8,2.8) drop 1.2; (0.5,8.4) drop 0.9; lantern cap ring -> chain bottom z=4.95-drop; clear of posts/braces, aisle_b drop zone declared |
+| hanging birdcages (3) | chain top -> carrying member | vertical hang | left entrance (6.30,6.9,3.15) -> S23 upper chord underside drop 0.35; left mid (6.62,-2.8,3.118) -> principal rafter underside drop 0.30; right (-4.8,2.38,4.69) -> S22 post-line plate underside drop 1.35; dome top at anchor-drop, bottom 0.62 below top; right cage clears post face y by 0.03 and roll tops by 0.03 in plan (tallest roll top 2.72 lies outside cage x range; vertical overlap avoided by plan clearance) |
+| hanging lanterns (5) | chain top -> tie beam underside z=4.95 | vertical hang | (0.3,-8.4) drop 1.0; (1.1,-2.8) drop 0.8; (-0.9,2.8) drop 0.8; (-2.8,2.8) drop 1.2; (0.5,8.4) drop 1.5; lantern cap ring -> chain bottom z=4.95-drop; clear of posts/braces, aisle_b drop zone declared |
 | pulley_right | rope top -> S22 post-line plate underside z=4.69 | hangs vertical at y 3.15, 0.20 clear of brace face y 2.88 and 0.17 clear of post face y 2.98 | rope top -> S22 underside (-4.8,3.15,4.69); single rope to block top 3.75; block z 3.43..3.75; double ropes at x -4.94/-4.66 to hook z 2.61; ropes y 3.08..3.22 clear of post (y<=2.98) by 0.10 and roll bundle (y<=2.93) by 0.15; clear of braces (truss plane y 2.72..2.88), S23 chords (x<=-6.29) and birdcage_hanging_right (x<=-6.49) |
 | pier_lantern | bracket end -> left post face | upright on bracket | bracket rear plate -> post aisle face x=4.62 at z~2.7; bracket arm length 0.15 ends at hook x=4.47 directly above lantern centre; lantern centre (4.47, 2.8, 2.55), body spans 4.33..4.61 (0.01 clear of post); top ring -> bracket hook z~2.75 |
 | post_rope / post_rope_left and dressing coils, ladle, chain-ring | hook plates -> post room face x=+/-4.62 | flat on post face, hang vertical | rope loop centres 3 cm proud at x +/-4.59, z 1.55 on posts: right y=-2.8, left y=-2.8, left y=-8.4, right y=-8.4; ladle hook at left y=-2.8, z 1.98 beside the rope; chain-ring assembly on right y=8.4 hook z 2.55, 5 links to oval ring centre z ~1.95; pier_lantern_right bracket on right post aisle face x=-4.62 at z 2.55, body spans -4.61..-4.33 |
@@ -550,7 +554,7 @@ contents, backs of furniture/trunks, curtain backs/folds, stage behind
 curtains, box contents, card faces. Standard neutral choices recorded.
 
 Numbered questions for the author:
-0. Envelope conflict: the pictures show low brick side walls top/eaves ~2.91 m, post heads 5.2 m, tie beams post-to-post and roof pitch 46.2 deg, while the earlier owner-scaled envelope set eaves 5.2 m and pitch 35.5 deg. This plan follows the pictures and spec.md is synced to the low-eaves 46.2 deg profile; confirm.
+0. Envelope: the pictures show low brick side walls top/eaves ~2.91 m, post heads 5.2 m, tie beams post-to-post. Base envelope was 14 m wide at 46.2 deg, 10.11 m slope; after the owner cycle-3 width feedback (S=0.85) the plan and spec.md are synced to the final built frame: 11.9 m wide, walls +/-5.95, posts +/-4.08, roof pitch 50.8 deg, slope 9.41 m; confirm.
 1. Roof windows: build tall round-arched twin lights in the shell refinement,
    or keep rectangular flat stand-ins for the first mock-up pass? (Target
    arched.)

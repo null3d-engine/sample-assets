@@ -333,7 +333,7 @@ def build_shell():
                 mb.beam((sx * 7.00, yc, 2.72), (sx * 6.42, yc + dy, 3.15), 0.14, 0.16, MATS["timber"])
     # purlins and ridge; ridge cap closes the deck apex
     mb.beam((0, -hl, R - 0.2), (0, hl, R - 0.2), 0.18, 0.18, MATS["timber"])
-    mb.box((0, 0, R + 0.16), (0.5, L, 0.14), MATS["timber"])
+    mb.box((0, 0, R + 0.09), (0.5, L, 0.14), MATS["timber"])
     for sign in (-1, 1):
         for s in (4.4, 6.2):
             x = sign * (hw - hw * s / SL); z = E + (R - E) * s / SL - 0.171
@@ -654,15 +654,17 @@ def build_item(it):
         mb.torus((0, 0, 0), 0.25, 0.025, M["iron"], axis='x', segs=20, sides=6)
         mb.finish(pos, yaw)
     elif name.startswith("birdcage_resting"):
+        # same body as the hanging cage, base ring underside at local z = 0, dome top at 0.62
         cage_top = 0.36
-        mb.cyl((0, 0, cage_top - 0.02), 0.2, 0.03, M["brass"], segs=12)
-        mb.cyl((0, 0, cage_top - 0.16), 0.19, 0.2, M["brass"], segs=10, r2=0.04)
-        mb.cyl((0, 0, cage_top - 0.56), 0.2, 0.03, M["brass"], segs=12)
-        mb.cyl((0, 0, cage_top - 0.29), 0.012, 0.54, M["brass"], segs=6)
+        mb.cyl((0, 0, cage_top + 0.04), 0.2, 0.03, M["brass"], segs=12)
+        mb.cyl((0, 0, cage_top + 0.16), 0.19, 0.2, M["brass"], segs=10, r2=0.04)
+        mb.cyl((0, 0, cage_top - 0.345), 0.2, 0.03, M["brass"], segs=12)
+        mb.cyl((0, 0, cage_top - 0.18), 0.012, 0.36, M["brass"], segs=6)
         for i in range(8):
             a = 2 * pi * i / 8
-            mb.beam((0.185 * cos(a), 0.185 * sin(a), cage_top - 0.55), (0.185 * cos(a), 0.185 * sin(a), cage_top - 0.04),
+            mb.beam((0.185 * cos(a), 0.185 * sin(a), cage_top - 0.35), (0.185 * cos(a), 0.185 * sin(a), cage_top + 0.04),
                     0.014, 0.014, M["brass"])
+        mb.torus((0, 0, cage_top + 0.02), 0.11, 0.012, M["iron"], axis='y', segs=10, sides=4)
         mb.finish(pos, yaw)
     elif name.startswith("birdcage"):
         drop = it.get("drop", 1.2)
@@ -1040,7 +1042,7 @@ def main():
     for state in STATES:
         build_scene(state)
         sc = bpy.context.scene
-        sc.view_settings.exposure = 3.55 if state == "afternoon" else 1.40
+        sc.view_settings.exposure = 3.55 if state == "afternoon" else 1.48
         SX = H.get("x_scale", 1.0)
         def _sx(p): return (p[0] * SX, p[1], p[2])
         cams = {k: make_camera(k, _sx(v["pos"]), _sx(v["target"]), v["lens"]) for k, v in LAYOUT["cameras"].items()}
