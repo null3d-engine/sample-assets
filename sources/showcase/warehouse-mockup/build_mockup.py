@@ -1329,7 +1329,7 @@ def build_item(it):
         mb.box((0.238, 0.185, 0.52), (0.02, 0.05, 0.94), M["trunk_red"])
         mb.box((0.238, 0.185, 0.07), (0.035, 0.06, 0.07), M["brass"])
         # small rolled paper / metal tube on the box top, leaning
-        mb.beam((0.06, -0.08, 1.52), (0.14, -0.08, 1.66), 0.06, 0.06, M["steel"])
+        mb.beam((0.02, -0.08, 1.53), (0.20, -0.08, 1.75), 0.10, 0.10, M["steel"])
         mb.finish(pos, yaw)
     elif name == "diamond_side_panel":
         # arched framed panel leaning against the diamond box stand, front to camera
