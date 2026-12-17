@@ -471,6 +471,7 @@ ALLOWED_IDS = {
     'arch_lantern',
     'armchair',
     'backdrops_bundle',
+    'boards_right',
     'box_on_stand',
     'trestle_right',
     'floor_strap_pile',
@@ -1287,6 +1288,11 @@ def build_item(it):
         for rz, rx in ((1.45, -0.141), (1.78, -0.174)):
             mb.box((rx, 0, rz), (0.04, 0.44, 0.05), M["wood_furn"])
         mb.cyl((-0.155, 0, 1.43), 0.022, 0.92, M["rope"], segs=6)
+        mb.finish(pos, yaw)
+    elif name == "boards_right":
+        # two boards leaning on the right wall beside the box on stand
+        for ey, h, bw, mat in ((-0.13, 1.15, 0.26, M["wood_pale"]), (0.13, 0.95, 0.22, M["wood_furn"])):
+            mb.box((-0.08 + h * 0.5 * 0.0872, ey, h * 0.5), (0.04, bw, h), mat, rot=(0, -0.0872, 0))
         mb.finish(pos, yaw)
     elif name == "box_on_stand":
         # black lacquered box with a brass-framed panel on a four-legged stand

@@ -1495,6 +1495,22 @@
    "support": "floor"
   },
   {
+   "id": "boards_right",
+   "pos": [
+    -6.9,
+    2.35,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.52,
+    1.15
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
    "id": "post_rope_right_b",
    "pos": [
     -4.59,
