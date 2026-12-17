@@ -1334,10 +1334,10 @@ def build_item(it):
     elif name == "diamond_side_panel":
         # arched framed panel leaning against the diamond box stand, front to camera
         lean = 0.22
-        mb.box((0, 0, 0.49), (0.50, 0.04, 1.00), M["wood_furn"], rot=(lean, 0, 0))
-        mb.box((0, 0.026, 0.47), (0.40, 0.012, 0.80), M["trunk_red"], rot=(lean, 0, 0))
-        mb.box((0, 0.036, 0.60), (0.12, 0.012, 0.16), M["brass"], rot=(lean, 0, 0))
-        mb.box((0, -0.004, 1.00), (0.32, 0.04, 0.10), M["wood_furn"], rot=(lean, 0, 0))
+        mb.box((0, 0, 0.4923), (0.50, 0.04, 1.00), M["wood_furn"], rot=(lean, 0, 0))
+        mb.box((0, 0.026, 0.4723), (0.40, 0.012, 0.80), M["trunk_red"], rot=(lean, 0, 0))
+        mb.box((0, 0.036, 0.6023), (0.12, 0.012, 0.16), M["brass"], rot=(lean, 0, 0))
+        mb.box((0, -0.004, 1.0023), (0.32, 0.04, 0.10), M["wood_furn"], rot=(lean, 0, 0))
         mb.finish(pos, yaw)
     elif name == "side_table":
         sx, sy, sz = it["size"]
