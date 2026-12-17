@@ -472,6 +472,7 @@ ALLOWED_IDS = {
     'armchair',
     'backdrops_bundle',
     'box_on_stand',
+    'trestle_right',
     'floor_strap_pile',
     'floor_red_case',
     'floor_case_foot',
@@ -1277,6 +1278,15 @@ def build_item(it):
         h = 0.14 if name == "floor_red_case" else 0.07
         mb.cyl((0, 0, h / 2), r, h, M["trunk_red"], segs=14)
         mb.cyl((0, 0, h + 0.01), r + 0.005, 0.02, M["brass"], segs=14)
+        mb.finish(pos, yaw)
+    elif name == "trestle_right":
+        # leaning wooden ladder trestle with two rails, top batten and hanging rope
+        for ey in (-0.22, 0.22):
+            mb.beam((0.0, ey, 0.0), (-0.10, ey, 2.0), 0.05, 0.07, M["wood_furn"])
+        mb.box((-0.10, 0, 1.90), (0.05, 0.48, 0.08), M["wood_furn"])
+        for rz in (1.45, 1.78):
+            mb.box((-0.085, 0, rz), (0.04, 0.44, 0.05), M["wood_furn"])
+        mb.cyl((-0.06, 0, 1.43), 0.022, 0.92, M["rope"], segs=6)
         mb.finish(pos, yaw)
     elif name == "box_on_stand":
         # black lacquered box with a brass-framed panel on a four-legged stand

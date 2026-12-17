@@ -1126,6 +1126,22 @@
    "support": "floor"
   },
   {
+   "id": "trestle_right",
+   "pos": [
+    -6.78,
+    5.05,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.52,
+    2.0
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
    "id": "post_rope",
    "pos": [
     -4.59,
