@@ -1465,7 +1465,7 @@ def build_lights(state):
         # pier lantern, floor lantern and work lamp
         add_point("lamp_pier", (4.08, 2.72, 2.45), 19, warm, 0.05)
         add_point("lamp_pier_right", (-4.08, 2.72, 2.45), 5, warm, 0.05)
-        add_point("lamp_pier_left_stage", (4.08, -8.48, 2.37), 14, warm, 0.05)
+        add_point("lamp_pier_left_stage", (3.70, -8.48, 2.37), 14, warm, 0.05)
         add_point("lamp_pier_right_stage", (-4.08, -8.48, 2.45), 5, warm, 0.05)
         fl = items["floor_lantern"]["pos"]
         add_point("lamp_floor_lantern", (fl[0] + 0.28, fl[1] - 0.15, 0.3), 3, warm, 0.05)
