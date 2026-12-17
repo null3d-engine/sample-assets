@@ -70,6 +70,7 @@ def define_materials():
     mat("canvas_tan", (0.42, 0.28, 0.15), 0.84)
     mat("wood_pale", (0.62, 0.52, 0.38), 0.8)
     mat("alum", (0.60, 0.62, 0.64), 0.35, 0.0, 0.9)
+    mat("steel", (0.55, 0.56, 0.58), 0.35, 0.9)
     mat("slate", (0.07, 0.08, 0.09), 0.55)
     mat("iron", (0.055, 0.055, 0.06), 0.5, 0.9)
     mat("glass", (0.9, 0.95, 0.95), 0.04, 0.0, 0.96)
@@ -1327,7 +1328,7 @@ def build_item(it):
         mb.box((0.238, 0.185, 0.52), (0.02, 0.05, 0.94), M["trunk_red"])
         mb.box((0.238, 0.185, 0.07), (0.035, 0.06, 0.07), M["brass"])
         # small rolled paper / metal tube on the box top, leaning
-        mb.beam((0.06, -0.08, 1.52), (0.14, -0.08, 1.66), 0.06, 0.06, M["alum"])
+        mb.beam((0.06, -0.08, 1.52), (0.14, -0.08, 1.66), 0.06, 0.06, M["steel"])
         mb.finish(pos, yaw)
     elif name == "diamond_side_panel":
         # arched framed panel leaning against the diamond box stand, front to camera
@@ -1345,12 +1346,12 @@ def build_item(it):
                 mb.box((ex, ey, (sz - 0.08) / 2), (0.07, 0.07, sz - 0.08), M["wood_furn"])
         mb.box((0, 0, sz + 0.12), (0.34, 0.4, 0.24), M["trunk_red"])
         mb.box((0, 0, sz + 0.245), (0.36, 0.42, 0.03), M["brass"])
-        mb.box((0.02, -0.34, sz + 0.03), (0.24, 0.18, 0.06), M["paper"])
+        mb.box((0.13, 0.25, sz + 0.03), (0.24, 0.18, 0.06), M["paper"])
         # dark bottle with a pale band and two flat grey metal items beside the papers
         mb.cyl((0.22, -0.50, sz + 0.09), 0.035, 0.18, M["black"], segs=8)
         mb.cyl((0.22, -0.50, sz + 0.135), 0.037, 0.025, M["brass"], segs=8)
-        mb.box((0.21, -0.30, sz + 0.015), (0.13, 0.04, 0.03), M["alum"])
-        mb.box((0.20, -0.37, sz + 0.015), (0.10, 0.035, 0.03), M["alum"])
+        mb.box((0.21, -0.30, sz + 0.015), (0.13, 0.04, 0.03), M["steel"])
+        mb.box((0.20, -0.37, sz + 0.015), (0.10, 0.035, 0.03), M["steel"])
         mb.finish(pos, yaw)
     elif name == "prop_table":
         sx, sy, sz = it["size"]
