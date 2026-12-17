@@ -481,6 +481,7 @@ ALLOWED_IDS = {
     'birdcage_hanging_right',
     'birdcage_resting',
     'birdcage_resting_right',
+    'box_tower_left',
     'cabinet_clock',
     'can_oil_prop',
     'candlestick_a',
@@ -1059,6 +1060,16 @@ def build_item(it):
         mb.torus((0, 0, sz + 0.03), 0.045, 0.01, M["brass"], axis='x', segs=10)
         for cy in (-sy * 0.25, sy * 0.25):
             mb.box((sx * 0.49, cy, sz * 0.72), (0.02, 0.04, 0.05), M["brass"])
+        mb.finish(pos, yaw)
+    elif name == "box_tower_left":
+        sx, sy, sz = it["size"]
+        tiers = [(0.0, 0, 1.0, M["wood_furn"]), (0.0, 1, 0.86, M["wood_pale"]), (0.02, 2, 0.66, M["trunk_teal"])]
+        tier_h = sz / 3.0
+        for dx, idx, sc, mat_box in tiers:
+            zb = idx * tier_h
+            mb.box((dx, 0, zb + (tier_h - 0.03) / 2), (sx * sc, sy * sc, tier_h - 0.03), mat_box)
+            mb.box((dx, 0, zb + tier_h - 0.015), (sx * sc + 0.02, sy * sc + 0.02, 0.03), M["wood_furn"])
+        mb.box((0, sy * 0.5 + 0.01, tier_h * 0.5), (0.08, 0.02, tier_h * 0.8), M["rope"])
         mb.finish(pos, yaw)
     elif name == "stave_bin_prop":
         mb.cyl((0, 0, 0.14), 0.10, 0.28, M["wood_furn"], segs=12)
