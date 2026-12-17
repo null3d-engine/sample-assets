@@ -335,7 +335,7 @@ row carries its tier; none are dropped for being small or distant.
 | tall_chest_left | tall pale oak chest beside the drawer cabinet | 1 | standard | gh left, swl left | (6.55, 1.88, 0) yaw 90, front to room | on floor, 0.205 from drawer_cabinet_left; 0.001 clear of the shelf_a board edge | pale oak, dark lid seam, brass corner caps | 0.28 x 0.22 x 0.52 | seen |
 | case_red_left | red-brown leather upright case on the tall chest | 1 | standard | gh left, swl left | (6.55, 1.88, 0.52) yaw 90 | rests on tall_chest_left top at z 0.52 | red-brown leather, brass top handle and latches | 0.12 x 0.22 x 0.40 | seen |
 | trunk_d | tall dark leather trunk near left wall | 1 | standard | gh lower left, swl left | (5.05, 6.95, 0) yaw -6 | on floor, clear of shelf left_b and trunk_g | dark brown-black leather trunk, brass corners/straps, height 1.10 | 0.85 x 0.55 x 1.10 | seen |
-| trunk_e/f | stage-right trunk pair set side by side | 2 | standard | gh right stage, swr left | e (-5.75, -7.9, 0) yaw 18, f (-4.75, -7.40, 0) yaw -8, 0.06 m clear of trunk_e in x and 0.06 m clear of suitcase_c in y | on floor | dark leather trunk and smaller brown trunk, brass | .85x.55x.48; .78x.5x.42 | seen |
+| trunk_e/f | stage-right trunk pair set side by side | 2 | standard | gh right stage, swr left | e (-5.75, -7.9, 0) yaw 18, f (-4.75, -7.40, 0) yaw -8, 0.17 m clear of trunk_e (0.04 m in x projection) and 0.10 m clear of suitcase_c | on floor | dark leather trunk and smaller brown trunk, brass | .85x.55x.48; .78x.5x.42 | seen |
 | suitcase_c | small suitcase stage-right | 1 | standard | gh right stage | (-5.2, -6.7, 0) yaw 35 | on floor | brown leather, brass corners | 0.62 x 0.4 x 0.2 | seen |
 | trunk_h/i | right entrance trunk stack | 2 | standard | swr right, gh far right | h (-6.1, 9.4, 0), i on h z .48 | stacked on floor | dark leather trunks, brass fittings | .85x.55x.48; .75x.48x.4 | seen |
 | suitcase_b | small suitcase right entrance | 1 | standard | swr right | (-5.65, 10.2, 0) yaw -20 | on floor | brown leather | 0.62 x 0.4 x 0.2 | seen |
@@ -578,7 +578,7 @@ and lean angle.
 | fortune table set (crystal ball, 3 candlesticks, oil lantern, tarot cards) | base -> table top z=0.78 | upright / cards flat | bases -> fortune_table top z=0.78 at table centre (-2.32, 9.6) base (final x -1.81); full footprint inside top radius 0.66: crystal r 0.185; candle a r 0.271; candle b r 0.316; candle c r 0.485; lantern r 0.539+0.12=0.659; cards scatter inside radius 0.45 |
 | trunk_b | underside -> trunk_a top | yaw -8, upright | trunk_b base underside -> trunk_a top z=0.55, centred (3.15, 9.0) base |
 | trunk_c | underside -> trunk_b top | yaw 14, upright | trunk_c base underside -> trunk_b top z=0.81, centred (3.15, 9.0) base; top handle |
-| trunk_f | underside -> floor | yaw -8, upright | base -> floor, 0.06 m clear of trunk_e in x |
+| trunk_f | underside -> floor | yaw -8, upright | base -> floor, 0.17 m clear of trunk_e |
 | trunk_i | underside -> trunk_h top | yaw 7, upright | base -> trunk_h top z=0.48 |
 | birdcage_resting | base ring -> trunk_g top | upright, no chain | base ring underside z=0.95 -> trunk_g top z=0.95 at (5.33, 5.5); cage body local z 0..0.62, extents z 0.95..1.57 |
 | birdcage_resting_right | base ring -> trunk_i top | upright, no chain | base ring underside z=0.88 -> trunk_i top z=0.88 at (-6.1, 9.4); cage body z 0.88..1.50; no chain |

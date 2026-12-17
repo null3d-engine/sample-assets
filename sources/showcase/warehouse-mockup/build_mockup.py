@@ -985,13 +985,13 @@ def build_item(it):
                 mb.box((-sx * 0.36 + k * sx * 0.18, sy * 0.49, sz * 0.9), (0.03, 0.025, 0.03), M["brass"])
         h = sz
         strap = M["wood_furn"] if col == M["leather"] else M["leather"]
-        mb.box((0, 0, h * 0.5), (sx * 0.96, sy * 0.96, h * 0.86), col)
+        mb.box((0, 0, h * 0.43), (sx * 0.96, sy * 0.96, h * 0.86), col)
         mb.box((0, 0, h * 0.93), (sx, sy, h * 0.14), col)
         for cxp in (-sx / 2, sx / 2):
             for cyp in (-sy / 2, sy / 2):
-                mb.box((cxp, cyp, h * 0.5), (0.045, 0.045, h * 0.95), M["brass"])
+                mb.box((cxp, cyp, h * 0.475), (0.045, 0.045, h * 0.95), M["brass"])
         for bx in (-sx * 0.25, sx * 0.25):
-            mb.box((bx, 0, h * 0.5), (0.05, sy * 0.98, h * 0.9), strap)
+            mb.box((bx, 0, h * 0.45), (0.05, sy * 0.98, h * 0.9), strap)
         if sz > sx * 1.2:
             # upright case: handle on top edge and latches on the front
             mb.torus((0, 0, h + 0.045), 0.055, 0.012, M["brass"], axis='y', segs=10)
