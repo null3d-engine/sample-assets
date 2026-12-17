@@ -1280,10 +1280,58 @@
    "size": [
     0.2,
     0.2,
-    2.08
+    1.52
    ],
    "tier": "background",
    "support": "principal_rafter_truss_y_2.8"
+  },
+  {
+   "id": "floor_strap_pile",
+   "pos": [
+    -2.45,
+    3.95,
+    0.0
+   ],
+   "yaw": 20,
+   "size": [
+    0.34,
+    0.55,
+    0.1
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "floor_red_case",
+   "pos": [
+    -2.7,
+    3.25,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.27,
+    0.27,
+    0.16
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "floor_case_foot",
+   "pos": [
+    -2.06,
+    1.8,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.22,
+    0.22,
+    0.09
+   ],
+   "tier": "background",
+   "support": "floor"
   },
   {
    "id": "post_rope_left",

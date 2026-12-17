@@ -472,6 +472,9 @@ ALLOWED_IDS = {
     'armchair',
     'backdrops_bundle',
     'box_on_stand',
+    'floor_strap_pile',
+    'floor_red_case',
+    'floor_case_foot',
     'beam_rope_left',
     'beam_rope_right',
     'bench_jug_left',
@@ -1259,6 +1262,21 @@ def build_item(it):
             x = -0.18 + k * 0.12
             mb.beam((x, 0.03, 0), (x, 0.13, 0.02), 0.035, 0.035, M["iron"])
             mb.torus((x, 0.11, -0.1), 0.05, 0.013, M["iron"], axis='y', segs=10, sides=4)
+        mb.finish(pos, yaw)
+    elif name == "floor_strap_pile":
+        # dark folding frame with leather straps lying flat on the floor
+        mb.box((0, 0, 0.0275), (0.32, 0.50, 0.055), M["iron"])
+        mb.box((0, 0, 0.0775), (0.26, 0.38, 0.045), M["leather"])
+        for k in (-1, 0, 1):
+            mb.box((k * 0.09, 0, 0.075), (0.035, 0.53, 0.04), M["leather"])
+        mb.beam((-0.14, -0.24, 0.0175), (0.14, 0.24, 0.0175), 0.035, 0.035, M["iron"])
+        mb.beam((0.14, -0.24, 0.0175), (-0.14, 0.24, 0.0175), 0.035, 0.035, M["iron"])
+        mb.finish(pos, yaw)
+    elif name in ("floor_red_case", "floor_case_foot"):
+        r = 0.13 if name == "floor_red_case" else 0.10
+        h = 0.14 if name == "floor_red_case" else 0.07
+        mb.cyl((0, 0, h / 2), r, h, M["trunk_red"], segs=14)
+        mb.cyl((0, 0, h + 0.01), r + 0.005, 0.02, M["brass"], segs=14)
         mb.finish(pos, yaw)
     elif name == "box_on_stand":
         # black lacquered box with a brass-framed panel on a four-legged stand
