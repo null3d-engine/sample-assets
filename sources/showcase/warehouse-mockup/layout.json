@@ -775,9 +775,9 @@
   {
    "id": "trunk_f",
    "pos": [
-    -5.75,
-    -7.9,
-    0.48
+    -5.05,
+    -7.25,
+    0.0
    ],
    "yaw": -8,
    "size": [
@@ -786,7 +786,7 @@
     0.42
    ],
    "tier": "standard",
-   "support": "trunk_e"
+   "support": "floor"
   },
   {
    "id": "suitcase_c",
