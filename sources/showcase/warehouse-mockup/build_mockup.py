@@ -442,11 +442,34 @@ def build_shell():
     mb.beam((-3.56, -13.78, 3.42), (3.56, -13.78, 3.42), 0.06, 0.06, MATS["iron"])
     for sx in (-1, 1):
         mb.beam((sx * 3.5, -13.78, 3.42), (sx * 3.5, -13.95, 3.42), 0.06, 0.06, MATS["iron"])
+    # scalloped valance trim under the heading and a slim lower rod
+    for i in range(15):
+        x = -3.36 + i * 0.48
+        mb.cyl((x, -13.70, 3.02), 0.24, 0.24, MATS["velvet"], segs=8, r2=0.05)
+        mb.cyl((x, -13.70, 2.88), 0.05, 0.05, MATS["rope"], segs=6)
+    mb.beam((-3.50, -13.58, 3.13), (3.50, -13.58, 3.13), 0.04, 0.04, MATS["iron"])
+    # iron rings over the rail and standards with brass finials at the opening
+    for i in range(17):
+        mb.torus((-3.36 + i * 0.42, -13.78, 3.42), 0.075, 0.014, MATS["iron"], axis='x', segs=10, sides=4)
+    for sx in (-1, 1):
+        mb.cyl((sx * 3.56, -13.78, 1.985), 0.035, 2.87, MATS["iron"], segs=8)
+        mb.sphere((sx * 3.56, -13.78, 3.50), 0.06, MATS["brass"], segs=10, rings=6)
+        mb.box((sx * 3.56, -13.78, 0.57), (0.16, 0.16, 0.04), MATS["iron"])
+    # pull cord hanging from the rail with a brass tassel
+    mb.cyl((3.40, -13.70, 2.22), 0.02, 2.40, MATS["rope"], segs=6)
+    mb.cyl((3.40, -13.70, 0.96), 0.055, 0.14, MATS["brass"], segs=8, r2=0.025)
     for sx in (-1, 1):
         # gathered leg at the stage front corner, tied back at z ~1.72
         mb.cyl((sx * 3.25, -10.1, 1.75), 0.24, 3.0, MATS["velvet"], segs=10, r2=0.30)
+        # fluted folds on the room-facing side of the drape
+        for a in (-0.95, -0.48, 0.0, 0.48, 0.95):
+            mb.cyl((sx * 3.25 + 0.26 * sin(a), -10.1 + 0.26 * cos(a), 1.78), 0.065, 2.42, MATS["velvet"], segs=6, r2=0.075)
         mb.cyl((sx * 3.25, -10.1, 1.72), 0.27, 0.1, MATS["rope"], segs=10)
-        mb.cyl((sx * 3.32, -10.1, 1.52), 0.07, 0.28, MATS["rope"], segs=8, r2=0.02)
+        mb.torus((sx * 3.25, -10.1, 1.72), 0.31, 0.025, MATS["rope"], axis='z', segs=14, sides=5)
+        # gold cord tail and tassel hanging clear on the room side of the tie-back
+        mb.cyl((sx * 3.25, -10.1 + 0.34, 1.56), 0.045, 0.24, MATS["rope"], segs=6, r2=0.018)
+        mb.cyl((sx * 3.25, -10.1 + 0.34, 1.42), 0.045, 0.07, MATS["brass"], segs=8)
+        mb.cyl((sx * 3.25, -10.1 + 0.34, 1.34), 0.03, 0.09, MATS["rope"], segs=6, r2=0.05)
     mb.finish()
 
     # loading doors
@@ -480,6 +503,7 @@ ALLOWED_IDS = {
     'floor_strap_pile',
     'floor_red_case',
     'floor_case_foot',
+    'open_flat_case',
     'beam_rope_left',
     'beam_rope_right',
     'bench_jug_left',
@@ -586,6 +610,7 @@ ALLOWED_IDS = {
     'rope_floor_left',
     'rope_floor_right',
     'side_table',
+    'side_table_ladder',
     'side_table_book',
     'stage_spotlight_left',
     'stage_spotlight_right',
@@ -1268,6 +1293,23 @@ def build_item(it):
             x = -0.18 + k * 0.12
             mb.beam((x, 0.03, 0), (x, 0.13, 0.02), 0.035, 0.035, M["iron"])
             mb.torus((x, 0.11, -0.1), 0.05, 0.013, M["iron"], axis='y', segs=10, sides=4)
+        mb.finish(pos, yaw)
+    elif name == "open_flat_case":
+        # small open flat hinged case with a red bowl inside
+        mb.box((0, -0.09, 0.03), (0.36, 0.16, 0.06), M["leather"])
+        mb.box((0, -0.09, 0.062), (0.30, 0.12, 0.012), M["velvet_dark"])
+        mb.box((0, 0.08, 0.018), (0.36, 0.16, 0.036), M["leather"], rot=(0.12, 0, 0))
+        mb.box((0, 0.08, 0.038), (0.30, 0.12, 0.012), M["trunk_red"], rot=(0.12, 0, 0))
+        mb.cyl((-0.03, -0.09, 0.075), 0.065, 0.035, M["velvet_red"], segs=12, r2=0.085)
+        mb.box((0.055, -0.172, 0.035), (0.05, 0.02, 0.035), M["brass"])
+        mb.finish(pos, yaw)
+    elif name == "side_table_ladder":
+        # light wood ladder leaning on the right wall behind the side table
+        for ey in (-0.22, 0.22):
+            mb.beam((0.0, ey, 0.0), (-0.36, ey, 1.72), 0.05, 0.06, M["wood_pale"])
+        for rz in (0.55, 0.95, 1.35):
+            rx = -0.36 * rz / 1.72
+            mb.box((rx, 0, rz), (0.04, 0.44, 0.05), M["wood_pale"])
         mb.finish(pos, yaw)
     elif name == "floor_strap_pile":
         # dark folding frame with leather straps lying flat on the floor
