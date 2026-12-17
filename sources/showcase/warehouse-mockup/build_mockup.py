@@ -512,6 +512,7 @@ ALLOWED_IDS = {
     'crate_under_prop',
     'crystal_ball',
     'diamond_box',
+    'diamond_side_panel',
     'door_lantern_left',
     'door_lantern_right',
     'drawer_cabinet_left',
@@ -1312,12 +1313,28 @@ def build_item(it):
         for sx in (-0.2, 0.2):
             for sy in (-0.15, 0.15):
                 mb.box((sx, sy, 0.45), (0.05, 0.05, 0.9), M["wood_furn"])
+        # crossed low stretcher between the four legs
+        mb.beam((-0.2, -0.15, 0.16), (0.2, 0.15, 0.16), 0.035, 0.035, M["wood_furn"])
+        mb.beam((-0.2, 0.15, 0.16), (0.2, -0.15, 0.16), 0.035, 0.035, M["wood_furn"])
         mb.box((0, 0, 0.92), (0.5, 0.4, 0.04), M["wood_furn"])
         mb.box((0, 0, 1.25), (0.5, 0.4, 0.58), M["wood_furn"])
         mb.box((0, 0.202, 1.25), (0.3, 0.02, 0.3), M["black"], rot=(0, pi / 4, 0))
         mb.box((0, 0.215, 1.25), (0.26, 0.02, 0.26), M["brass"], rot=(0, pi / 4, 0))
         mb.box((0, 0.222, 1.25), (0.2, 0.02, 0.2), M["black"], rot=(0, pi / 4, 0))
         mb.beam((-0.24, 0.18, 1.38), (0.24, 0.18, 1.1), 0.045, 0.02, M["trunk_red"])
+        # red strap hanging from the box underside down the front-left leg to a brass buckle
+        mb.box((0.238, 0.185, 0.52), (0.02, 0.05, 0.94), M["trunk_red"])
+        mb.box((0.238, 0.185, 0.07), (0.035, 0.06, 0.07), M["brass"])
+        # small rolled paper / metal tube on the box top, leaning
+        mb.beam((0.06, -0.08, 1.54), (0.14, -0.08, 1.68), 0.06, 0.06, M["alum"])
+        mb.finish(pos, yaw)
+    elif name == "diamond_side_panel":
+        # arched framed panel leaning against the diamond box stand, front to camera
+        lean = 0.17
+        mb.box((0, 0, 0.26), (0.27, 0.04, 0.52), M["wood_furn"], rot=(lean, 0, 0))
+        mb.box((0, 0.026, 0.26), (0.21, 0.012, 0.42), M["trunk_red"], rot=(lean, 0, 0))
+        mb.box((0, 0.036, 0.30), (0.07, 0.012, 0.09), M["brass"], rot=(lean, 0, 0))
+        mb.box((0, -0.004, 0.55), (0.17, 0.04, 0.07), M["wood_furn"], rot=(lean, 0, 0))
         mb.finish(pos, yaw)
     elif name == "side_table":
         sx, sy, sz = it["size"]
@@ -1328,6 +1345,11 @@ def build_item(it):
         mb.box((0, 0, sz + 0.12), (0.34, 0.4, 0.24), M["trunk_red"])
         mb.box((0, 0, sz + 0.245), (0.36, 0.42, 0.03), M["brass"])
         mb.box((0.02, -0.34, sz + 0.03), (0.24, 0.18, 0.06), M["paper"])
+        # dark bottle with a pale band and two flat grey metal items beside the papers
+        mb.cyl((0.14, -0.42, sz + 0.11), 0.035, 0.18, M["black"], segs=8)
+        mb.cyl((0.14, -0.42, sz + 0.155), 0.037, 0.025, M["brass"], segs=8)
+        mb.box((-0.10, -0.36, sz + 0.03), (0.15, 0.04, 0.03), M["alum"])
+        mb.box((-0.06, -0.27, sz + 0.03), (0.11, 0.035, 0.03), M["alum"])
         mb.finish(pos, yaw)
     elif name == "prop_table":
         sx, sy, sz = it["size"]
