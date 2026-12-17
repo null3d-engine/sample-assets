@@ -4838,6 +4838,22 @@
       ],
       "tier": "standard",
       "support": "floor"
+    },
+    {
+      "id": "flight_case_right",
+      "pos": [
+        -6.45,
+        12.3,
+        0.0
+      ],
+      "yaw": -90,
+      "size": [
+        1.1,
+        0.6,
+        0.75
+      ],
+      "tier": "standard",
+      "support": "floor"
     }
   ],
   "cameras": {

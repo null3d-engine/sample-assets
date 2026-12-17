@@ -514,6 +514,7 @@ ALLOWED_IDS = {
     'entrance_chest_contents_p02',
     'entrance_chest_contents_p03',
     'entrance_chest_table',
+    'flight_case_right',
     'floor_lantern',
     'fortune_table',
     'frames_left',
@@ -1060,6 +1061,18 @@ def build_item(it):
         mb.torus((0, 0, sz + 0.03), 0.045, 0.01, M["brass"], axis='x', segs=10)
         for cy in (-sy * 0.25, sy * 0.25):
             mb.box((sx * 0.49, cy, sz * 0.72), (0.02, 0.04, 0.05), M["brass"])
+        mb.finish(pos, yaw)
+    elif name == "flight_case_right":
+        sx, sy, sz = it["size"]
+        mb.box((0, 0, sz / 2), (sx * 0.94, sy * 0.94, sz * 0.94), M["black"])
+        for ex in (-sx * 0.485, sx * 0.485):
+            for ey in (-sy * 0.485, sy * 0.485):
+                mb.box((ex, ey, sz / 2), (0.045, 0.045, sz), M["alum"])
+        for ez in (sz * 0.05, sz * 0.5, sz * 0.95):
+            mb.box((0, 0, ez), (sx * 0.98, sy * 0.98, 0.04), M["alum"])
+        for ey in (-sy * 0.25, sy * 0.25):
+            mb.box((0, sy * 0.49, sz * 0.72), (0.12, 0.03, 0.07), M["brass"])
+        mb.torus((0, 0, sz + 0.05), 0.06, 0.012, M["alum"], axis='x', segs=10)
         mb.finish(pos, yaw)
     elif name == "box_tower_left":
         sx, sy, sz = it["size"]
