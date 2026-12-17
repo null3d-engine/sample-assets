@@ -7605,6 +7605,31 @@
 					"sha256": "7cc49f8eb65d37bea55733bdaf3c84ec401c68a6e646c0e9a6ee9ce3a5c13541"
 				},
 				{
+					"path": "sources/showcase/warehouse-mockup/plan-reviews/scene-plan-review-c3r1.md",
+					"bytes": 26882,
+					"sha256": "322c6dca61b49bc0e5cee635e6959b28a720f711acde6fe238acac27aeff324c"
+				},
+				{
+					"path": "sources/showcase/warehouse-mockup/plan-reviews/scene-plan-review-c3r2.md",
+					"bytes": 14314,
+					"sha256": "0736720f05687ef391f1f7812e20fd15e9472a1f0e6d70cbe9736c11958d684b"
+				},
+				{
+					"path": "sources/showcase/warehouse-mockup/plan-reviews/scene-plan-review-c3r3.md",
+					"bytes": 8172,
+					"sha256": "49a75c61486a31888f2bb26832dbe61382b90ae7947b3370a3ea773d5b8537d8"
+				},
+				{
+					"path": "sources/showcase/warehouse-mockup/plan-reviews/scene-plan-review-c3r4.md",
+					"bytes": 5866,
+					"sha256": "d41dc257b54bf9e21fb40be8dd9ec3eeb33cff138c1419f872a8d7ce14b06d0b"
+				},
+				{
+					"path": "sources/showcase/warehouse-mockup/plan-reviews/scene-plan-review-c3r5.md",
+					"bytes": 5210,
+					"sha256": "89b4bfed3167a29a4f2d199c500c92ee3eb58c0e00a6e3ec46d20efb84517f25"
+				},
+				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_back.png",
 					"bytes": 1247920,
 					"sha256": "c2b62dc265b3366f6295dee776ff0cc29d67efb48956e940dad5a8893830f7a8"
