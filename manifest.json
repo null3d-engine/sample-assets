@@ -7551,8 +7551,8 @@
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/layout.json",
-					"bytes": 67531,
-					"sha256": "44a9e923ee6c7403728cf66889ebf78c446e61e784e94d6aa87274e5e86c6716"
+					"bytes": 67530,
+					"sha256": "0d993f511bc365225d2413be671ed0b73bf0c44f5db746b9c86bda35464f02f2"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/lighting-plan.md",
@@ -7776,8 +7776,8 @@
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/scene-plan.md",
-					"bytes": 132814,
-					"sha256": "113a9c85cf49512d2275488294c70c7be1f1687705b14b4b555cca7188e0dacc"
+					"bytes": 132856,
+					"sha256": "d617d50e34f68f7219cd1d7ead98b3ad129951ebc9785c584971008d4d6becfc"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/spec.md",
