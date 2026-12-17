@@ -1533,10 +1533,10 @@ def build_lights(state):
         add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.68), 14, warm, 0.06)
         add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.68), 9, warm, 0.06)
         # fortune table
-        add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.44), 5, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_candle_b", (-2.58, 9.78, 0.78 + 0.44), 5, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_candle_c", (-1.97, 9.85, 0.78 + 0.44), 5, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_table_lantern", (-2.72, 9.34, 1.32), 1.2, warm, 0.05)
+        add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.44), 3.4, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_b", (-2.58, 9.78, 0.78 + 0.44), 3.4, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_c", (-1.97, 9.85, 0.78 + 0.44), 3.4, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_table_lantern", (-2.72, 9.34, 1.32), 1.0, warm, 0.05)
         # cool sky fill inside the roof-window band (bay centres, base coordinates)
         for sy in (-11.2, -5.6, 0.0, 5.6, 11.2):
             for sx in (-1, 1):
@@ -1549,7 +1549,7 @@ def build_lights(state):
         fl = items["floor_lantern"]["pos"]
         add_point("lamp_floor_lantern", (fl[0] + 0.28, fl[1] - 0.15, 0.3), 3, warm, 0.05)
         add_point("lamp_workbench", (-6.05, 0.24, 0.88), 4, (1.0, 0.88, 0.70), 0.04)
-        add_point("bounce_evening_left", (4.8, 2.4, 1.1), 11, (0.72, 0.86, 1.0), 0.35)
+        add_point("bounce_evening_left", (4.8, 2.4, 1.1), 13, (0.72, 0.86, 1.0), 0.35)
         # door lanterns
         add_point("lamp_door_left", (3.3, 13.35, 2.45), 5, warm, 0.05)
         add_point("lamp_door_right", (-3.3, 13.35, 2.45), 5, warm, 0.05)
