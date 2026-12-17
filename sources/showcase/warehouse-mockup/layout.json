@@ -1113,7 +1113,7 @@
    "id": "entrance_chest_table",
    "pos": [
     -6.7,
-    4.25,
+    5.63,
     0.0
    ],
    "yaw": 0,
@@ -1129,7 +1129,7 @@
    "id": "trestle_right",
    "pos": [
     -6.78,
-    5.05,
+    4.88,
     0.0
    ],
    "yaw": 0,
@@ -1482,7 +1482,7 @@
    "id": "box_on_stand",
    "pos": [
     -6.7,
-    3.4,
+    4.0,
     0.0
    ],
    "yaw": 180,
@@ -2991,7 +2991,7 @@
    "id": "entrance_chest_contents_p01",
    "pos": [
     -6.68,
-    4.07,
+    5.45,
     1.13
    ],
    "yaw": 0,
@@ -3010,7 +3010,7 @@
    "id": "entrance_chest_contents_p02",
    "pos": [
     -6.68,
-    4.05,
+    5.43,
     1.21
    ],
    "yaw": 0,
@@ -3029,7 +3029,7 @@
    "id": "entrance_chest_contents_p03",
    "pos": [
     -6.66,
-    4.03,
+    5.41,
     1.28
    ],
    "yaw": 0,
