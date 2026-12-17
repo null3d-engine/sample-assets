@@ -1273,8 +1273,8 @@
       "id": "pulley_right",
       "pos": [
         -6.42,
-        2.95,
-        3.15
+        2.86,
+        3.37
       ],
       "yaw": 0,
       "size": [
@@ -1283,7 +1283,7 @@
         2.08
       ],
       "tier": "background",
-      "support": "plate"
+      "support": "principal_rafter_truss_y_2.8"
     },
     {
       "id": "post_rope_left",
@@ -1557,7 +1557,7 @@
         0.97
       ],
       "tier": "standard",
-      "support": "girder",
+      "support": "common_rafter_y_4.667",
       "drop": 0.69
     },
     {
@@ -4211,14 +4211,14 @@
     {
       "id": "truss_joint_straps_p43",
       "pos": [
-        -6.55,
-        -12.602,
-        3.05
+        -4.655,
+        -12.4,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4232,14 +4232,14 @@
     {
       "id": "truss_joint_straps_p44",
       "pos": [
-        -6.55,
-        -10.057,
-        3.05
+        -4.655,
+        -10.0,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4253,14 +4253,14 @@
     {
       "id": "truss_joint_straps_p45",
       "pos": [
-        -6.55,
-        -7.002,
-        3.05
+        -4.655,
+        -6.8,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4274,14 +4274,14 @@
     {
       "id": "truss_joint_straps_p46",
       "pos": [
-        -6.55,
-        -4.457,
-        3.05
+        -4.655,
+        -4.4,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4295,14 +4295,14 @@
     {
       "id": "truss_joint_straps_p47",
       "pos": [
-        -6.55,
-        -1.402,
-        3.05
+        -4.655,
+        -1.2,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4316,14 +4316,14 @@
     {
       "id": "truss_joint_straps_p48",
       "pos": [
-        -6.55,
-        1.143,
-        3.05
+        -4.655,
+        1.2,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4337,14 +4337,14 @@
     {
       "id": "truss_joint_straps_p49",
       "pos": [
-        -6.55,
-        4.198,
-        3.05
+        -4.655,
+        4.4,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4358,14 +4358,14 @@
     {
       "id": "truss_joint_straps_p50",
       "pos": [
-        -6.55,
-        6.743,
-        3.05
+        -4.655,
+        6.8,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4379,14 +4379,14 @@
     {
       "id": "truss_joint_straps_p51",
       "pos": [
-        -6.55,
-        9.798,
-        3.05
+        -4.655,
+        10.0,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4400,14 +4400,14 @@
     {
       "id": "truss_joint_straps_p52",
       "pos": [
-        -6.55,
-        12.343,
-        3.05
+        -4.655,
+        12.4,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4421,14 +4421,14 @@
     {
       "id": "truss_joint_straps_p53",
       "pos": [
-        6.55,
-        -12.602,
-        3.05
+        4.655,
+        -12.4,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4442,14 +4442,14 @@
     {
       "id": "truss_joint_straps_p54",
       "pos": [
-        6.55,
-        -10.057,
-        3.05
+        4.655,
+        -10.0,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4463,14 +4463,14 @@
     {
       "id": "truss_joint_straps_p55",
       "pos": [
-        6.55,
-        -7.002,
-        3.05
+        4.655,
+        -6.8,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4484,14 +4484,14 @@
     {
       "id": "truss_joint_straps_p56",
       "pos": [
-        6.55,
-        -4.457,
-        3.05
+        4.655,
+        -4.4,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4505,14 +4505,14 @@
     {
       "id": "truss_joint_straps_p57",
       "pos": [
-        6.55,
-        -1.402,
-        3.05
+        4.655,
+        -1.2,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4526,14 +4526,14 @@
     {
       "id": "truss_joint_straps_p58",
       "pos": [
-        6.55,
-        1.143,
-        3.05
+        4.655,
+        1.2,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4547,14 +4547,14 @@
     {
       "id": "truss_joint_straps_p59",
       "pos": [
-        6.55,
-        4.198,
-        3.05
+        4.655,
+        4.4,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4568,14 +4568,14 @@
     {
       "id": "truss_joint_straps_p60",
       "pos": [
-        6.55,
-        6.743,
-        3.05
+        4.655,
+        6.8,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4589,14 +4589,14 @@
     {
       "id": "truss_joint_straps_p61",
       "pos": [
-        6.55,
-        9.798,
-        3.05
+        4.655,
+        10.0,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4610,14 +4610,14 @@
     {
       "id": "truss_joint_straps_p62",
       "pos": [
-        6.55,
-        12.343,
-        3.05
+        4.655,
+        12.4,
+        4.82
       ],
       "yaw": 0,
       "size": [
+        0.03,
         0.1,
-        0.04,
         0.18
       ],
       "tier": "shell",
@@ -4627,6 +4627,201 @@
       "kind": "girder",
       "side": 1,
       "piece": true
+    },
+    {
+      "id": "trunk_brown_left",
+      "pos": [
+        4.45,
+        -5.35,
+        0.0
+      ],
+      "yaw": 0,
+      "size": [
+        0.5,
+        0.38,
+        0.28
+      ],
+      "tier": "standard",
+      "support": "floor"
+    },
+    {
+      "id": "crate_rope_left",
+      "pos": [
+        4.05,
+        -5.95,
+        0.0
+      ],
+      "yaw": 0,
+      "size": [
+        0.4,
+        0.34,
+        0.3
+      ],
+      "tier": "standard",
+      "support": "floor"
+    },
+    {
+      "id": "plank_left",
+      "pos": [
+        6.82,
+        4.2,
+        0.0
+      ],
+      "yaw": 90,
+      "size": [
+        0.34,
+        0.04,
+        1.15
+      ],
+      "tier": "background",
+      "support": "wall",
+      "tilt_x": 8.5
+    },
+    {
+      "id": "ladder_short_left",
+      "pos": [
+        6.468,
+        -5.15,
+        0.0
+      ],
+      "yaw": 90,
+      "size": [
+        0.4,
+        0.1,
+        2.0
+      ],
+      "tier": "blender",
+      "support": "wall",
+      "tilt_x": 14
+    },
+    {
+      "id": "easel_left",
+      "pos": [
+        6.59,
+        -6.7,
+        0.0
+      ],
+      "yaw": 90,
+      "size": [
+        0.32,
+        0.1,
+        2.0
+      ],
+      "tier": "blender",
+      "support": "wall",
+      "tilt_x": 11
+    },
+    {
+      "id": "crate_under_prop",
+      "pos": [
+        5.02,
+        -6.22,
+        0.0
+      ],
+      "yaw": 0,
+      "size": [
+        0.55,
+        0.42,
+        0.3
+      ],
+      "tier": "background",
+      "support": "floor"
+    },
+    {
+      "id": "trunk_under_prop",
+      "pos": [
+        5.02,
+        -5.8,
+        0.0
+      ],
+      "yaw": 0,
+      "size": [
+        0.45,
+        0.34,
+        0.24
+      ],
+      "tier": "background",
+      "support": "floor"
+    },
+    {
+      "id": "can_oil_prop",
+      "pos": [
+        5.02,
+        -5.25,
+        0.0
+      ],
+      "yaw": 0,
+      "size": [
+        0.22,
+        0.22,
+        0.26
+      ],
+      "tier": "background",
+      "support": "floor"
+    },
+    {
+      "id": "drawer_cabinet_left",
+      "pos": [
+        6.55,
+        2.4,
+        0.0
+      ],
+      "yaw": 90,
+      "size": [
+        0.35,
+        0.3,
+        0.58
+      ],
+      "tier": "standard",
+      "support": "floor"
+    },
+    {
+      "id": "tall_chest_left",
+      "pos": [
+        6.55,
+        1.88,
+        0.0
+      ],
+      "yaw": 90,
+      "size": [
+        0.28,
+        0.22,
+        0.52
+      ],
+      "tier": "standard",
+      "support": "floor"
+    },
+    {
+      "id": "case_red_left",
+      "pos": [
+        6.55,
+        1.88,
+        0.52
+      ],
+      "yaw": 90,
+      "size": [
+        0.12,
+        0.22,
+        0.4
+      ],
+      "tier": "standard",
+      "support": "tall_chest_left"
+    },
+    {
+      "id": "stave_bin_prop",
+      "pos": [
+        5.02,
+        -5.5,
+        0.0
+      ],
+      "yaw": 0,
+      "size": [
+        0.2,
+        0.2,
+        0.28
+      ],
+      "tier": "background",
+      "support": "floor"
     }
   ],
   "cameras": {

@@ -67,11 +67,12 @@ def define_materials():
     mat("canvas_blue", (0.14, 0.24, 0.34), 0.85)
     mat("canvas_green", (0.16, 0.24, 0.15), 0.85)
     mat("canvas_tan", (0.42, 0.28, 0.15), 0.84)
+    mat("wood_pale", (0.62, 0.52, 0.38), 0.8)
     mat("alum", (0.60, 0.62, 0.64), 0.35, 0.0, 0.9)
     mat("slate", (0.07, 0.08, 0.09), 0.55)
     mat("iron", (0.055, 0.055, 0.06), 0.5, 0.9)
     mat("glass", (0.9, 0.95, 0.95), 0.04, 0.0, 0.96)
-    mat("cloth_tan", (0.34, 0.26, 0.16), 0.9)
+    mat("cloth_tan", (0.16, 0.08, 0.05), 0.9)
     mat("paper", (0.78, 0.73, 0.58), 0.8)
     mat("mannequin", (0.55, 0.55, 0.55), 0.8)
     mat("doorwood", (0.12, 0.075, 0.045), 0.75)
@@ -84,9 +85,11 @@ def state_mats(state):
         emit_strength=1.6 if afternoon else 0.25)
     mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.5, 0.16), emit_strength=0.0 if afternoon else 28.0)
     mat("bulb_off", (0.12, 0.11, 0.10), 0.45)
-    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.78, 0.50), emit_strength=0.0 if afternoon else 1.05)
+    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.62, 0.30), emit_strength=0.0 if afternoon else 3.4)
     MATS["bulb_on"]["_on"] = not afternoon
-    mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.82, 0.58), emit_strength=0.0 if afternoon else 1.15)
+    mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.72, 0.42), emit_strength=0.0 if afternoon else 2.8)
+    mat("bulb_lamp", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.74, 0.44), emit_strength=0.0 if afternoon else 0.55)
+    MATS["bulb_lamp"]["_on"] = not afternoon
     MATS["lens_on"]["_on"] = not afternoon
 
 # ---------- mesh builder ----------
@@ -385,15 +388,16 @@ def build_shell():
         mb.box((sx * 7.00, 0, 2.93), (0.30, L, 0.14), MATS["timber"])
         # S04 wall plate lower chord, half let into the brick face rebate
         mb.box((sx * 7.00, 0, 2.59), (0.26, L, 0.26), MATS["timber"])
-        # S22 post-line plate, top flush under tie beams
-        mb.box((sx * 4.8, 0, 4.82), (0.26, L, 0.26), MATS["timber"])
-        # S23 upper chord under common rafters
-        mb.box((sx * 6.42, 0, 3.28), (0.26, L, 0.26), MATS["timber"])
+        # S22 blocked post-line girder: top sill chord, lower chord and 8 spacer blocks per bay
+        mb.box((sx * 4.8, 0, 4.89), (0.26, L, 0.12), MATS["timber"])
+        mb.box((sx * 4.8, 0, 4.66), (0.26, L, 0.20), MATS["timber"])
         for k in range(H["bays"]):
-            # double-chord girder: short spacer blocks every bay/11 along the bay
-            for j in range(11):
-                yb = -hl + H["bay_length"] * k + H["bay_length"] * (j + 0.5) / 11.0
-                mb.beam((sx * 7.00, yb, 2.72), (sx * 6.42, yb, 3.15), 0.22, 0.22, MATS["timber"])
+            y0 = -hl + H["bay_length"] * k
+            for m in range(8):
+                if m == 0 and k > 0:
+                    continue  # shared truss-line block already built with the previous bay
+                yb = y0 + H["bay_length"] * m / 7.0
+                mb.box((sx * 4.8, yb, 4.79), (0.24, 0.16, 0.15), MATS["timber"])
     # purlins and ridge; ridge cap closes the deck apex
     mb.beam((0, -hl, R - 0.2), (0, hl, R - 0.2), 0.18, 0.18, MATS["timber"])
     mb.box((0, 0, R + 0.09), (0.5, L, 0.14), MATS["timber"])
@@ -478,10 +482,12 @@ ALLOWED_IDS = {
     'birdcage_resting',
     'birdcage_resting_right',
     'cabinet_clock',
+    'can_oil_prop',
     'candlestick_a',
     'candlestick_b',
     'candlestick_c',
     'cape_rack',
+    'case_red_left',
     'chains_floor_left',
     'chains_floor_right',
     'chains_left',
@@ -494,11 +500,15 @@ ALLOWED_IDS = {
     'crate_left_3',
     'crate_right_1',
     'crate_right_2',
+    'crate_rope_left',
     'crate_stage_left',
+    'crate_under_prop',
     'crystal_ball',
     'diamond_box',
     'door_lantern_left',
     'door_lantern_right',
+    'drawer_cabinet_left',
+    'easel_left',
     'entrance_chest_contents_p01',
     'entrance_chest_contents_p02',
     'entrance_chest_contents_p03',
@@ -541,11 +551,13 @@ ALLOWED_IDS = {
     'ladder_left',
     'ladder_right',
     'ladder_right_b',
+    'ladder_short_left',
     'levitation_box',
     'pier_lantern',
     'pier_lantern_left_stage',
     'pier_lantern_right',
     'pier_lantern_right_stage',
+    'plank_left',
     'post_chain_ring_right',
     'post_ladle_left',
     'post_rope',
@@ -565,6 +577,7 @@ ALLOWED_IDS = {
     'side_table_book',
     'stage_spotlight_left',
     'stage_spotlight_right',
+    'stave_bin_prop',
     'stool_right_a',
     'stool_right_b',
     'suitcase_a',
@@ -573,9 +586,11 @@ ALLOWED_IDS = {
     'table_beads',
     'table_key',
     'table_lantern',
+    'tall_chest_left',
     'tarot_cards',
     'trunk_a',
     'trunk_b',
+    'trunk_brown_left',
     'trunk_c',
     'trunk_d',
     'trunk_e',
@@ -583,6 +598,7 @@ ALLOWED_IDS = {
     'trunk_g',
     'trunk_h',
     'trunk_i',
+    'trunk_under_prop',
     'truss_joint_straps_p01',
     'truss_joint_straps_p02',
     'truss_joint_straps_p03',
@@ -756,7 +772,7 @@ def build_item(it):
                 for bz in (4.76, 5.58, 5.86):
                     mb.box((0, 0.155, bz), (0.045, 0.025, 0.045), mat)
             elif kind == "girder":
-                mb.box((0, 0, 0), (0.10, 0.03, 0.18), mat)
+                mb.box((0, 0, 0), (0.03, 0.10, 0.18), mat)
         elif shape == "chain":
             nlink = max(2, int(sz / 0.075))
             for j in range(nlink):
@@ -947,13 +963,16 @@ def build_item(it):
             mb.box((x, y, 0.002), (0.058, 0.088, 0.003), M["paper"], rot=(0, 0, a))
         mb.finish(pos, yaw)
     elif name.startswith(("trunk_", "suitcase_")):
-        if name.startswith("suitcase") or name in ("trunk_b", "trunk_c", "trunk_f"):
+        if name.startswith("suitcase") or name in ("trunk_b", "trunk_c", "trunk_f", "trunk_brown_left"):
             col = M["leather"]
-        elif name in ("trunk_a", "trunk_d", "trunk_e", "trunk_g", "trunk_h", "trunk_i"):
+        elif name in ("trunk_a", "trunk_d", "trunk_e", "trunk_g", "trunk_h", "trunk_i", "trunk_under_prop"):
             col = M["trunk_dark"]
         else:
             col = M["trunk_red"]
         sx, sy, sz = it["size"]
+        if name == "trunk_brown_left":
+            for k in range(5):
+                mb.box((-sx * 0.36 + k * sx * 0.18, sy * 0.49, sz * 0.9), (0.03, 0.025, 0.03), M["brass"])
         h = sz
         strap = M["wood_furn"] if col == M["leather"] else M["leather"]
         mb.box((0, 0, h * 0.5), (sx * 0.96, sy * 0.96, h * 0.86), col)
@@ -973,7 +992,7 @@ def build_item(it):
         mb.finish(pos, yaw)
     elif name.startswith("crate"):
         sx, sy, sz = it["size"]
-        body = M["crate_green"] if name == "crate_stage_left" else M["wood_furn"]
+        body = M["crate_green"] if name == "crate_stage_left" else (M["wood_pale"] if name in ("crate_rope_left", "crate_under_prop") else M["wood_furn"])
         mb.box((0, 0, sz / 2), (sx * 0.9, sy * 0.9, sz * 0.9), body)
         for e in (-1, 1):
             mb.box((e * sx * 0.44, sy / 2, sz * 0.5), (0.06, 0.04, sz), M["wood_furn"])
@@ -982,14 +1001,23 @@ def build_item(it):
             mb.box((-sx / 2, e * sy * 0.44, sz * 0.5), (0.04, 0.06, sz), M["wood_furn"])
             mb.box((0, e * sy * 0.47, sz * 0.22), (sx, 0.035, 0.06), M["wood_furn"])
             mb.box((0, e * sy * 0.47, sz * 0.78), (sx, 0.035, 0.06), M["wood_furn"])
+        if name == "crate_under_prop":
+            mb.box((0, 0, sz * 0.5), (0.04, sy + 0.02, sz + 0.02), M["rope"])
+        elif name == "crate_rope_left":
+            # pale strapping rope tied round the crate both ways, with a loose floor coil beside it
+            mb.box((0, 0, sz * 0.5), (0.05, sy + 0.02, sz + 0.02), M["rope"])
+            mb.box((0, 0, sz * 0.5), (sx + 0.02, 0.05, sz + 0.02), M["rope"])
+            for i, (r, z) in enumerate([(0.13, 0.025), (0.11, 0.055)]):
+                mb.torus((sx * 0.5 + 0.2, -sy * 0.15, z), r, 0.025, M["rope"], axis='z', segs=12, sides=5)
         mb.finish(pos, yaw)
     elif name.startswith("ladder"):
         sx, sy, sz = it["size"]
-        if name == "ladder_left":
+        if name in ("ladder_left", "ladder_short_left"):
+            nr = 7 if name == "ladder_left" else 4
             for e in (-1, 1):
-                mb.box((e * sx * 0.42, 0, sz / 2), (0.055, 0.07, sz), M["wood_furn"])
-            for i in range(7):
-                mb.cyl((0, 0, 0.25 + i * (sz - 0.5) / 6), 0.025, sx * 0.84, M["wood_furn"], axis='x', segs=8)
+                mb.box((e * sx * 0.42, 0, sz / 2), (0.055, 0.07, sz), M["wood_pale"] if name == "ladder_short_left" else M["wood_furn"])
+            for i in range(nr):
+                mb.cyl((0, 0, 0.25 + i * (sz - 0.5) / (nr - 1)), 0.025, sx * 0.84, M["wood_pale"] if name == "ladder_short_left" else M["wood_furn"], axis='x', segs=8)
             mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
         else:
             # A-frame step-ladder with a box on a step
@@ -1003,10 +1031,59 @@ def build_item(it):
                     mb.box((0, e * half * (1 - t * 0.65), z), (sx * 0.86, 0.22, 0.035), M["wood_furn"])
             mb.box((0.1, half * 0.35, sz * 0.55), (0.3, 0.26, 0.18), M["trunk_teal"])
             mb.finish(pos, yaw)
+    elif name == "plank_left":
+        sx, sy, sz = it["size"]
+        mb.box((0, 0, sz / 2), (sx, 0.04, sz), M["wood_pale"])
+        mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
+    elif name == "drawer_cabinet_left":
+        sx, sy, sz = it["size"]
+        mb.box((0, 0, sz / 2), (sx, sy, sz), M["wood_furn"])
+        mb.box((0, 0, sz + 0.02), (sx + 0.04, sy + 0.04, 0.04), M["wood_furn"])
+        for k in range(2):
+            zc = 0.16 + k * 0.26
+            mb.box((0, sy / 2 + 0.012, zc), (sx * 0.78, 0.025, 0.20), M["wood_pale"])
+            mb.cyl((0, sy / 2 + 0.04, zc), 0.022, 0.03, M["brass"], axis='y', segs=8)
+        mb.finish(pos, yaw)
+    elif name == "tall_chest_left":
+        sx, sy, sz = it["size"]
+        mb.box((0, 0, sz / 2), (sx, sy, sz), M["wood_pale"])
+        mb.box((0, 0, sz * 0.86), (sx + 0.02, sy + 0.02, 0.03), M["wood_furn"])
+        for cx in (-sx / 2, sx / 2):
+            for cy in (-sy / 2, sy / 2):
+                mb.box((cx, cy, sz - 0.03), (0.035, 0.035, 0.06), M["brass"])
+        mb.finish(pos, yaw)
+    elif name == "case_red_left":
+        sx, sy, sz = it["size"]
+        mb.box((0, 0, sz / 2), (sx * 0.95, sy * 0.95, sz * 0.9), M["trunk_red"])
+        mb.box((0, 0, sz * 0.94), (sx, sy, 0.04), M["trunk_red"])
+        mb.torus((0, 0, sz + 0.03), 0.045, 0.01, M["brass"], axis='x', segs=10)
+        for cy in (-sy * 0.25, sy * 0.25):
+            mb.box((sx * 0.49, cy, sz * 0.72), (0.02, 0.04, 0.05), M["brass"])
+        mb.finish(pos, yaw)
+    elif name == "stave_bin_prop":
+        mb.cyl((0, 0, 0.14), 0.10, 0.28, M["wood_furn"], segs=12)
+        for z in (0.06, 0.22):
+            mb.torus((0, 0, z), 0.105, 0.012, M["iron"], axis='z', segs=14, sides=4)
+        mb.cyl((0, 0, 0.285), 0.105, 0.02, M["leather"], segs=12)
+        mb.finish(pos, yaw)
+    elif name == "can_oil_prop":
+        mb.cyl((0, 0, 0.10), 0.10, 0.20, M["black"], segs=10)
+        mb.cyl((0, 0, 0.21), 0.055, 0.04, M["black"], segs=8)
+        mb.torus((-0.085, 0, 0.14), 0.06, 0.012, M["black"], axis='y', segs=10, sides=4)
+        mb.beam((0.06, 0, 0.20), (0.14, 0, 0.24), 0.03, 0.025, M["black"])
+        mb.finish(pos, yaw)
+    elif name == "easel_left":
+        sx, sy, sz = it["size"]
+        for e in (-1, 1):
+            mb.box((e * sx * 0.38, 0, sz / 2), (0.06, 0.06, sz), M["wood_furn"])
+        mb.cyl((0, 0, 1.2), 0.03, sx * 0.8, M["wood_furn"], axis='x', segs=8)
+        mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
     elif name.startswith("frames"):
         sx, sy, sz = it["size"]
         fmat, pmat = (M["alum"], M["slate"]) if name == "frames_left" else (M["wood_furn"], M["canvas"])
-        for i, (dx, w, h, yoff) in enumerate([(-0.22, 0.42, sz, 0.0), (0.12, 0.36, sz * 0.86, 0.05), (0.3, 0.26, sz * 0.7, 0.09)]):
+        layout = ([(-0.25, 0.24, sz, 0.0), (-0.08, 0.26, sz * 0.9, 0.04), (0.10, 0.26, sz * 0.82, 0.07), (0.27, 0.20, sz * 0.7, 0.1)]
+                  if name == "frames_left_b" else [(-0.22, 0.42, sz, 0.0), (0.12, 0.36, sz * 0.86, 0.05), (0.3, 0.26, sz * 0.7, 0.09)])
+        for i, (dx, w, h, yoff) in enumerate(layout):
             mb.box((dx, yoff, h / 2), (w, 0.05, h), fmat)
             mb.box((dx, yoff - 0.032, h / 2), (w * 0.78, 0.02, h * 0.84), pmat)
         mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
@@ -1047,8 +1124,8 @@ def build_item(it):
     elif name.startswith("birdcage"):
         drop = it.get("drop", 1.2)
         if name == "birdcage_hanging_left_entrance":
-            # curved hook arm from the S23 chord inboard to the chain top
-            mb.beam((0, 0, 0.0), (0.71, 0, 0.13), 0.035, 0.045, M["iron"])
+            # curved hook arm up to the common rafter at y 4.667
+            mb.beam((0, 0, 0.0), (0.04, -0.083, 1.01), 0.035, 0.045, M["iron"])
         elif name == "birdcage_hanging_right":
             # hook arm outboard to the S22 post-line plate underside
             mb.beam((0, 0, 0.0), (-0.35, 0, 0.13), 0.035, 0.045, M["iron"])
@@ -1082,7 +1159,7 @@ def build_item(it):
         mb.beam((0, 0, 0.03), (0, 0.02, 0.26), 0.025, 0.025, M["brass"])
         mb.beam((0, 0.02, 0.26), (0, 0.18, 0.24), 0.025, 0.025, M["brass"])
         mb.cyl((0, 0.2, 0.21), 0.11, 0.1, M["brass"], segs=12, r2=0.04)
-        mb.sphere((0, 0.2, 0.15), 0.032, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8, rings=5)
+        mb.sphere((0, 0.2, 0.15), 0.032, M["bulb_lamp"] if M["bulb_lamp"]["_on"] else M["bulb_off"], segs=8, rings=5)
         mb.finish(pos, yaw)
     elif name.startswith("hanging_lantern") or name.startswith("door_lantern"):
         drop = it.get("drop", 0.0)
@@ -1156,7 +1233,7 @@ def build_item(it):
         for ex in (-sx / 2 + 0.06, sx / 2 - 0.06):
             for ey in (-sy / 2 + 0.08, sy / 2 - 0.08):
                 mb.box((ex, ey, (sz - 0.08) / 2), (0.07, 0.07, sz - 0.08), M["wood_furn"])
-        mb.box((0, 0, 0.22), (sx * 0.85, sy * 0.9, 0.05), M["wood_furn"])
+        mb.box((0, 0, 0.34), (sx * 0.85, sy * 0.9, 0.05), M["wood_furn"])
         mb.finish(pos, yaw)
     elif name == "arch_lantern":
         mb.cyl((0, 0, 0.04), 0.12, 0.08, M["wood_furn"], segs=10)
@@ -1325,13 +1402,16 @@ def setup_world(state):
     world.use_nodes = True
     bg = world.node_tree.nodes["Background"]
     if state == "afternoon":
-        bg.inputs[0].default_value = (0.52, 0.68, 0.95, 1.0); bg.inputs[1].default_value = 2.6
+        bg.inputs[0].default_value = (0.52, 0.68, 0.95, 1.0); bg.inputs[1].default_value = 1.8
     else:
         bg.inputs[0].default_value = (0.06, 0.11, 0.34, 1.0); bg.inputs[1].default_value = 0.20
 
 def build_lights(state):
     if state == "afternoon":
-        add_sun("sun", (-0.82, 0.15, -0.51), 11.5, (1.0, 0.95, 0.86), 1.2)
+        add_sun("sun", (-0.82, 0.15, -0.51), 8.0, (1.0, 0.95, 0.86), 1.2)
+        # soft bounce from the sunlit right-hand floor and wall toward the left wall, bench and roof underside
+        for i, by in enumerate((-4.5, 0.5, 5.5)):
+            add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), (3.4, by, 0.6), 225, (1.0, 0.92, 0.82), 64, 0.65, 0.5)
     else:
         add_sun("sun", (0.74, 0.12, -0.48), 0.35, (1.0, 0.40, 0.12), 1.5)
         warm = (1.0, 0.72, 0.40)
@@ -1342,30 +1422,30 @@ def build_lights(state):
             p0 = Vector(it["pos"]); tgt = Vector(it["beam_target"])
             d = (tgt - p0).normalized()
             loc = (p0.x + d.x * 0.35, p0.y + d.y * 0.35, 1.97)
-            add_spot(f"spot_stage_{side}", loc, tuple(tgt), 780, (1.0, 0.93, 0.70), 32, 0.45, 0.06)
+            add_spot(f"spot_stage_{side}", loc, tuple(tgt), 1050, (0.95, 1.0, 0.80), 24, 0.45, 0.06)
         # hanging lanterns (point lights sit just below each lantern body)
         add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.68), 15, warm, 0.06)
-        add_point("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.68), 21, warm, 0.06)
-        add_point("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.68), 21, warm, 0.06)
+        add_spot("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.68), (0.6, -3.6, 0.0), 200, warm, 46, 0.6, 0.25)
+        add_spot("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.68), (-0.28, 3.5, 0.0), 240, warm, 46, 0.6, 0.25)
         add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.68), 17, warm, 0.06)
         add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.68), 13, warm, 0.06)
         # fortune table
-        add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.44), 12, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_candle_b", (-2.58, 9.78, 0.78 + 0.44), 12, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_candle_c", (-1.97, 9.85, 0.78 + 0.44), 12, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_table_lantern", (-2.72, 9.34, 1.32), 5, warm, 0.05)
+        add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.44), 7, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_b", (-2.58, 9.78, 0.78 + 0.44), 7, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_c", (-1.97, 9.85, 0.78 + 0.44), 7, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_table_lantern", (-2.72, 9.34, 1.32), 1.6, warm, 0.05)
         # cool sky fill inside the roof-window band (bay centres, base coordinates)
         for sy in (-11.2, -5.6, 0.0, 5.6, 11.2):
             for sx in (-1, 1):
-                add_point(f"skyfill_{sx}_{sy}", (sx * 4.37, sy, 5.5), 44, (0.42, 0.62, 1.0), 0.4)
+                add_point(f"skyfill_{sx}_{sy}", (sx * 4.37, sy, 5.5), 54, (0.34, 0.55, 1.0), 0.4)
         # pier lantern, floor lantern and work lamp
-        add_point("lamp_pier", (4.08, 2.72, 2.45), 5, warm, 0.05)
+        add_point("lamp_pier", (4.08, 2.72, 2.45), 14, warm, 0.05)
         add_point("lamp_pier_right", (-4.08, 2.72, 2.45), 5, warm, 0.05)
-        add_point("lamp_pier_left_stage", (4.08, -8.48, 2.45), 5, warm, 0.05)
+        add_point("lamp_pier_left_stage", (4.08, -8.48, 2.45), 13, warm, 0.05)
         add_point("lamp_pier_right_stage", (-4.08, -8.48, 2.45), 5, warm, 0.05)
         fl = items["floor_lantern"]["pos"]
         add_point("lamp_floor_lantern", (fl[0] + 0.28, fl[1] - 0.15, 0.3), 3, warm, 0.05)
-        add_point("lamp_workbench", (-6.05, 0.24, 1.02), 9, (1.0, 0.88, 0.70), 0.04)
+        add_point("lamp_workbench", (-6.05, 0.24, 1.02), 5, (1.0, 0.88, 0.70), 0.04)
         # door lanterns
         add_point("lamp_door_left", (3.3, 13.35, 2.45), 5, warm, 0.05)
         add_point("lamp_door_right", (-3.3, 13.35, 2.45), 5, warm, 0.05)

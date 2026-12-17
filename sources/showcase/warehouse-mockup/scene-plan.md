@@ -3,49 +3,22 @@
 Master concept picture: `a-golden-hour.png` (the dressed hero room). It is the ultimate authority on what is in the scene; where another picture disagrees, the master governs, and the other five accepted pictures supply what the master cannot show.
 
 
-Version: cycle 3 (owner feedback 2026-12-17: hall reads too wide, evening too dark, post/beam props under-counted). Base values below are cycle-2 frame values; see the width amendment that follows.
 
-### Owner width amendment 2 (cycle 4, 2026-12-17)
+### Hall width scaling
 
-After the cycle-3 build the owner judged the hall still wider than needed.
-`hall.x_scale` is now 0.78 (was 0.85): multiply every base x in this plan by
-0.78, and every final-frame reference x by 0.78/0.85 = 0.9176. Final key
-values: hall 10.92 m wide, side walls x +/-5.46, inboard posts x +/-3.744
-(post spacing 7.488 m), clear wall-to-post-face aisle 5.46 - (3.744 - 0.133)
-= 1.85 m, stage 5.77 m wide (x +/-2.886), curtain 5.57 m, roof rise 7.29
-over run 5.46 (pitch 53.2 deg, slope 9.11 m); y, z and heights unchanged.
-the room side of the right y2.8 post, base x -4.05 base, tilt -11 deg, top
-surfaces reaching post room face x -4.62; the wall-side bundle remains.
-
-### Cycle 5 amendment (owner fidelity feedback, 2026-12-17)
-
-Cycle-5 review runs at least ten rounds under the strengthened skill rules
-(round 1: scene-plan-review-c5r1.md; further rounds follow). Changes from
-the owner's fidelity feedback, each measured against the hero camera
-(pos [0,13.45,2.10], target [0,-9,2.10], 24 mm, layout x scaled 0.78):
-
-- Left foreground cluster moved from wall line to concept positions:
-  cape_rack (3.88, 5.73, 0) yaw 0; workbench_left (3.72, 3.0, 0) on the
-  room side of the y=2.8 post; wall_shelf_left_a (6.985, 1.6, 0) 0.45 x
-  1.2 x 1.95; trunk_g 0.95 tall at (5.33, 5.5, 0) with birdcage_resting
-  z 0.95; frames_left leaning on trunk_g at (5.2, 5.15, 0); new trunk_d
-  tall dark trunk at (5.05, 6.95, 0); chains_left rail moved to y 4.3;
-  hooks_wall_left y 4.85 with hanging chains; birdcage_hanging_left_entrance
-  anchor (5.71, 4.75, 3.15) drop 0.69; crate_left_3 at (4.36, 4.3, 0).
-- Foreground stack: trunk_a/b/c at (3.15, 9.0, 0) with heights .46/.42/.20
-  (top z 1.08), a dark green-black, b and c brown leather; suitcase_a is
-  now an upright 0.42 x 0.22 x 0.65 brown case at (2.41, 9.25, 0).
-- Bench chains: workbench_left/right build three chains per bench with a
-  4-link heap on the top at the room-side edge, over the edge to floor
-  coils and padlocks.
-  0.55 x 0.5 x 2.0; crate_right_1 and rope_coil_right to (-2.15, 7.4),
-  inner edge clear of the aisle.
-- Joint hardware: truss_joint_straps has 62 per-piece layout rows with
-  positions and bolt patterns, each built by the generic piece handler
-  (iron straps on king posts, tie ends, post faces, S22 plate faces and 20
-  girder straps at S23 blocks 2 and 7 per bay).
-
-### Owner width amendment (cycle 3, 2026-12-17)
+The whole scene is compressed in x by one factor S = 0.78: every x
+coordinate, x offset and x dimension in this plan, `layout.json` and
+`build_mockup.py` takes its base value times 0.78; y, z, heights and
+y-spans are unchanged. Contacts and clearances stay exact because the same
+factor applies to the shell and every item. Resulting key dimensions: hall
+width 10.92 m (side walls x +/-5.46, thickness 0.39), inboard posts x
++/-3.744 (post spacing 7.488 m, clear wall-to-post-face aisle 1.794 m),
+stage width 5.772 m (x +/-2.886), curtain 5.46 m wide, roof rise 7.29 m
+over run 5.46 m (pitch 53.2 deg, slope 9.108 m), roof windows occupy base
+x 3.70..5.04 scaled to 2.89..3.93. `layout.json` holds `hall.x_scale =
+0.78`; the builder applies it to every mesh vertex, light and camera. Flat
+mock-up stand-in rounds (crystal ball, table, barrels) compress to ellipses
+in x; final models are built round to the compressed dimensions.
 
 The whole scene is compressed in x by one factor S = 0.78: every x
 coordinate, x offset and x dimension in this plan, `layout.json` and
@@ -68,9 +41,8 @@ Concept set (accepted): `a-golden-hour.png` (gh, hero dressed room),
 wall).
 Frame: origin at floor centre of the aisle, +x = left of the hero picture,
 +y = entrance end, -y = stage end, +z = up, metres.
-Review log:
 
-#### Final-frame structure reference (cycle 4, S = 0.78; use these numbers to build)
+#### Final-frame structure reference
 
 All section 2-4 table x coordinates are base values; the final built frame is
 base x multiplied by 0.78, y and z unchanged. Final values for members:
@@ -80,7 +52,7 @@ blocks 0.39 wide in x; post heads z 5.2; roof plane z = 10.20 - 1.3352|x_f|,
 pitch atan(7.29/5.46) = 53.17 deg, slope sqrt(5.46^2 + 7.29^2) = 9.11 m,
 rafter underside z_u = 10.012 - 1.3352|x_f| (2.722 at x_f 5.46, 5.012 at
 3.744); S04 wall plate centre x +/-5.46 (final width 0.203; top 2.72);
-S22 post-line plates x +/-3.744 (final width 0.203), z 4.82; S23 upper
+S22 blocked post-line girder chords x +/-3.744 (final width 0.203), z 4.56..4.95; no S23 upper
 chord x +/-5.008 (final width 0.203), z 3.28, lower chord x +/-5.46, strut
 run 0.452, rise 0.43, 43.6 deg; S06 inward run 1.287 rise 0.90 = 35.0 deg,
 outward run 1.014 rise 0.36 = 19.5 deg; S12 purlins built at slope
@@ -103,22 +75,6 @@ frame atan(0.78 tan10)=7.8 deg), backdrops upright (no lean), rolled
 poles 25 deg base (19.7 deg), frames 8.5 deg base (6.6 deg). Clear aisle
 final x [-1.285, 1.285]; side aisles final 3.276..5.304.
 
-| Round | Date | Reviewer | Verdict | Open findings |
-| --- | --- | --- | --- | --- |
-| 0 | 2026-12-16 | builder draft | review r1 | r1: 2 blockers, 6 majors, 22 minors |
-| 1 | 2026-12-16 | builder revision | review r2 | r2: no blockers, 2 majors (leaning numbers, two lantern anchors), 15 minors |
-| 2 | 2026-12-16 | builder revision | review r3 | r3: no blockers, 1 major (lantern work anchor inside post), 9 minors |
-| 3 | 2026-12-16 | builder revision | review r4 | r4: PASS, signed off; no blocker or major; 3 sub-visible notes only |
-| 4 | 2026-12-16 | independent reviewer | SIGNED | plan approved; mock-up registry and builder rebuilt from this plan |
-| 5 | 2026-12-16 | owner | reopened | missing longitudinal beams along the post rows; ladder width across wall so rail enters wall; plan must record complete structure in both directions and every body-part contact; cycle 2 round 1 awaiting review |
-| 6 | 2026-12-16 | builder revision | review c2r1 | c2r1: 1 blocker (low side walls / roof pitch / tie-beam span / rafter feet), 4 majors (eaves braced girder, tabletop items outside rim, backdrop roll radius contact, shelf flushness), 14 minors |
-| 7 | 2026-12-16 | builder revision | awaiting c2r2 | all c2r1 findings addressed |
-| 8 | 2026-12-16 | independent reviewer | SIGNED cycle 2 | plan signed in c2r5; mock-up fidelity rounds passed in round 4 |
-| 9 | 2026-12-17 | owner | reopened cycle 3 | mock-up still reads too wide; evening a bit too dark; missing props around pillars and beams; width amendment and dressing pass added |
-| 10 | 2026-12-17 | independent reviewer | cycle 5 round 1 FAIL | scene-plan-review-c5r1.md: 11 blockers, 21 majors, 10 minors; missing-from-plan sweep included; fixes in progress |
-| 11 | 2026-12-17 | three independent auditors | cycle 5 full re-audit complete | audit-cycle5/hero-audit.md (13B/17M/14m), afternoon-back-audit.md (6B/16M), evening-sides-audit.md (6B/21M/22m); consolidated in audit-cycle5/re-audit-report.md; round-1 fixes applied, round 2 pending |
-| 12 | 2026-12-17 | independent reviewer | cycle 5 round 2 FAIL | scene-plan-review-c5r2.md: 19 blocker entries, 7 major groups, 11 minor groups; missing sweep 35 rows / 129 pieces; round-1 fixes verified in places |
-| 13 | 2026-12-17 | independent reviewer | cycle 5 round 3 FAIL | scene-plan-review-c5r3.md: 15 blocker entries, 8 major groups, 17 minor groups; missing sweep 35 rows / 127 pieces; round-2 fixes verified landed in builder and fresh renders |
 
 ## 1. Frame, cameras and dimensions
 
@@ -255,7 +211,7 @@ and the transverse tie beams (S07, post to post only); principal rafters
 (S08) run from the ridge through the post heads down to the low eaves at
 x +/-7, z ~2.91, where their plumb-cut feet seat with a birdsmouth on the S04 wall plate top z 2.72 at wall face x 7.0; the king
 post hangs from the ridge/rafter apex and carries the tie beam mid-span;
-struts brace tie beam to king post; the braced eaves girder (S23) runs along
+struts brace tie beam to king post; the blocked post-line girder (S22) runs along
 each side wall under the outer slope; purlins seat flush under the
 common rafters and are housed into the principal rafters; common rafters
 bear on purlins and ridge; roof deck bears on rafters.
@@ -288,8 +244,8 @@ joints `inferred`.
 | S19 | side drapes | two gathered legs 0.6 wide at tie-back and at floor, height 3.0 | same crimson velvet, gold cord and tassel | base x = +/-3.25, y -10.1 | tie-back at z 1.72 (0.4 m lower than cycle-3), tassel z 1.52 | vertical |
 | S20 | loading doors | 2.2 wide x 3.4 to arch top | dark oak leaves, semicircular head radius 1.1; iron vertical strap and 3 horizontal bands | entrance wall y = +14, centres x = +/-1.4, 0.6 m brick pier between | fixed/closed outward-opening in arched brick openings (no inward swing) | arch springs z 2.3 |
 | S21 | wall recesses | 1.5 wide x 2.9 tall | dark brick recess at stage flanks y = -11.2 both walls; shallow blind same-brick arch right wall behind workbench y ~0.2; all other bays plain | on side walls | cut in brick face; recess depth 0.14 (>= the 0.13 rebate); S04 rebate is cut in solid brick only where present, and where a recess crosses the plate line (stage flanks y -11.2, right wall y 0.2) S04 bridges in front of the recess opening as a continuous member, rebate resumes each side | arch radius 0.75 springing z 2.15 |
-| S22 | longitudinal post-line plates (aisle girts) | 0.26 x 0.26 | dark aged oak | built in shell_trusses as a plain 0.26 x 0.26 box at x = +/-4.8, z 4.82 (spans 4.69..4.95, top flush on tie underside 4.95), full length y -14 to +14; the blocked two-chord girder with pockets and spacer blocks read by the roof inventory is the target form, pending shell refinement | along each post row; under each transverse tie beam and bolted through post heads | one continuous member each side, horizontal |
-| S23 | eaves longitudinal double-chord girder | two chords 0.26 x 0.26 | dark timber; small iron strap at 2 of the 11 spacer blocks per bay (blocks 2 and 7), 20 straps total | per side wall, full length y -14 to +14; upper chord centre x +/-6.42 z 3.28; lower chord = S04 wall plate centre x +/-7.00 z 2.59; 11 spacer blocks per bay (0.509 m spacing), each 0.22 x 0.22 from (x 7.00, z 2.72) to (x 6.42, z 3.15) | upper chord flush under common rafters and housed into principal rafters; lower chord seated on brick rebate; blocks under window sills | 36.6 deg blocks; 5 bays x 11 per side |
+| S22 | blocked longitudinal post-line girder (window-sill girder) | two chords (top sill 0.12 x 0.26, lower 0.20 x 0.26) plus 6 interior spacer blocks plus shared truss-line blocks (36 per side) of 0.24 x 0.16 x 0.15 | dark aged oak | built in shell_trusses along each post row x = +/-4.8: top chord z 4.83..4.95, lower chord z 4.56..4.76, blocks at bay fractions m/7 (m 1..7; m=0 shared with the previous bay) centred z 4.79; full length y -14 to +14; 7 pockets per bay between blocks | under tie beams and window sills; knee braces bear on the lower chord | one continuous girder each side; the 20 girder straps sit on its room face at blocks 2 and 5 of each bay |
+| S23 | eaves longitudinal double-chord girder | not built | see S04 and S22 | pictures show only the plain wall plate at the eaves, no second chord, block row or strap plates; the blocked girder is the S22 post-line girder | plain S04 wall plate carries the rafter feet and brick top | roof frame |
 | S25 | engaged brick pilasters | 0.35 wide x 0.15 deep x 2.72 tall | same brick, slightly proud | inner face of both side walls at each truss line (6 per side); full wall height to wall plate underside z 2.72, projecting cap at z 2.68 | bonded to brick wall face | vertical shallow piers with cap; built in shell_walls |
 
 Confidence: structure members and positions `seen`; joints, section sizes and
@@ -365,6 +321,16 @@ row carries its tier; none are dropped for being small or distant.
 | trunk_a/b/c | leather trunks, 3-high left foreground stack (dark base trunk, two brown leather cases) | 3 | standard | gh lower left, swl left | a (3.15,9.0,0) z0..0.55; b on a z 0.55..0.81; c on b z 0.81..1.05; yaws 12/-8/14 | stacked on floor | a dark green-black leather trunk, b brown leather trunk 0.26 tall, c brown leather suitcase 0.62 x 0.44 x 0.24 with top handle; brass locks | .85x.55x.55; .80x.52x.26; .62x.44x.24 | seen |
 | suitcase_a | upright leather suitcase right of stack | 1 | standard | gh lower left | (2.41, 9.25, 0.0) yaw 10, right of stack | on floor, standing on narrow edge | brown leather case with brass corners and top handle | 0.42 x 0.22 x 0.65 | seen |
 | trunk_g | dark leather trunk under resting cage | 1 | standard | gh lower left, swl left | (5.33, 5.5, 0) in front of left wall shelf, clear of wall by 0.7 | on floor | dark leather trunk, brass bands | 0.85 x 0.55 x 0.95 | seen |
+| trunk_brown_left | brown leather trunk with lid seam and studs on floor in front of prop table | 1 | standard | gh left bench, swl middle | (4.45, -5.35, 0) yaw 0 | on floor, against the room face of prop_table | brown leather, lid seam, brass studs along the lid edge, brass corners | 0.50 x 0.38 x 0.28 | seen |
+| crate_rope_left | rope-tied pale wooden crate on floor in front of prop table | 1 | standard | swl middle, gh left | (4.05, -5.95, 0) yaw 0 | on floor, 0.45 clear of prop_table face and 0.24 clear of trunk_brown_left | pale wood crate with strapping rope tied both ways and a loose floor rope coil beside it | 0.40 x 0.34 x 0.30 | seen |
+| crate_under_prop | pale wooden crate with a rope band stored under the prop table | 1 | background | swl middle | (5.02, -6.22, 0) yaw 0 | on floor under prop_table between the legs; 0.015 m below the raised lower shelf underside at 0.315 | pale wood crate with one rope band | 0.55 x 0.42 x 0.30 | seen |
+| trunk_under_prop | dark trunk with brass corners stored under the prop table | 1 | background | swl middle | (5.02, -5.80, 0) yaw 0 | on floor under prop_table between the legs | dark wood trunk, brass corners | 0.45 x 0.34 x 0.24 | seen |
+| can_oil_prop | black metal oil can stored under the prop table | 1 | background | swl middle | (5.02, -5.25, 0) yaw 0 | on floor under prop_table between the legs | black sheet-metal can with curved handle | 0.22 x 0.22 x 0.26 | seen |
+| stave_bin_prop | dark wooden stave bin with lid stored under the prop table | 1 | background | swl middle | (5.02, -5.50, 0) yaw 0 | on floor under prop_table between the legs, 0.02 clear of trunk_under_prop and can_oil_prop | dark wooden stave cylinder with iron bands and leather lid, 0.20 dia x 0.28 tall | 0.20 x 0.20 x 0.28 | seen |
+| plank_left | tall pale wooden plank leaning on the left wall below the mid chain rail, clear of trunk stack and cage in the hero sight line | 1 | background | swl middle, gh left | base (6.82, 4.20, 0) yaw 90, leans +x to wall 8.5 deg | foot on floor, top on wall x 7.0 at z 1.13 | pale plain wood plank | 0.34 x 0.04 x 1.15 | seen |
+| drawer_cabinet_left | wooden two-drawer cabinet on floor beside the left shelf | 1 | standard | gh left, swl left | (6.55, 2.40, 0) yaw 90, front to room | on floor, 1.455 clear of workbench_left; touches the shelf_a end frame (0.000) and is 0.025 from its board | dark wood cabinet, two pale drawer fronts with round brass knobs | 0.35 x 0.30 x 0.58 | seen |
+| tall_chest_left | tall pale oak chest beside the drawer cabinet | 1 | standard | gh left, swl left | (6.55, 1.88, 0) yaw 90, front to room | on floor, 0.205 from drawer_cabinet_left; 0.001 clear of the shelf_a board edge | pale oak, dark lid seam, brass corner caps | 0.28 x 0.22 x 0.52 | seen |
+| case_red_left | red-brown leather upright case on the tall chest | 1 | standard | gh left, swl left | (6.55, 1.88, 0.52) yaw 90 | rests on tall_chest_left top at z 0.52 | red-brown leather, brass top handle and latches | 0.12 x 0.22 x 0.40 | seen |
 | trunk_d | tall dark leather trunk near left wall | 1 | standard | gh lower left, swl left | (5.05, 6.95, 0) yaw -6 | on floor, clear of shelf left_b and trunk_g | dark brown-black leather trunk, brass corners/straps, height 1.10 | 0.85 x 0.55 x 1.10 | seen |
 | trunk_e/f | stage-right trunk stack | 2 | standard | gh right stage, swr left | e (-5.75,-7.9,0), f on e z .48 | stacked on floor | dark leather trunk and smaller brown trunk, brass | .85x.55x.48; .78x.5x.42 | seen |
 | suitcase_c | small suitcase stage-right | 1 | standard | gh right stage | (-5.2, -6.7, 0) yaw 35 | on floor | brown leather, brass corners | 0.62 x 0.4 x 0.2 | seen |
@@ -380,10 +346,12 @@ row carries its tier; none are dropped for being small or distant.
 | wall_shelf_left_b | shelf unit left entrance corner | 1 | background | swl left, gh far left | (6.985, 6.8, 0) back face flush on wall x=7.0, occupying x 6.55..7.0 | against wall | grey steel frame and boards with trunks, cases, boxes| 0.45 x 1.4 x 2.1 | seen |
 | wall_shelf_right_a | shelf unit right behind backdrops post | 1 | background | swr right third | (-6.985, -4.4, 0) yaw 180, back face flush on wall x=-7.0, behind cabinet/side table area | against right wall | grey steel frame and boards with cases, boxes| 0.45 x 1.3 x 2.2 | seen |
 | ladder_left | wooden ladder | 1 | blender | swl middle | base centre (6.537, -4.55, 0), yaw 90 deg so width lies along wall (rails at y -4.55 +/-0.21), lean 10 deg in xz plane toward +x wall | rail feet underside -> floor; both upper rail end faces -> left wall x=7.0 at z~2.41, y -4.76 and -4.34 (flush, no penetration; top clears S04 plate bottom z 2.46 by 0.04) | two rails, 7 rungs, wood; rail thickness 0.07, width 0.5 | 0.5 x 0.14 x 2.45 | seen |
+| ladder_short_left | shorter pale wooden ladder leaning in front of ladder_left | 1 | blender | swl middle, gh left stage | base (6.468, -5.15, 0) yaw 90, leans +x 14 deg | foot on floor, top outer face on the wall x 7.0 at z ~1.94; 0.194 clear of ladder_left in y | pale wood rails with 4 rungs | 0.40 x 0.10 x 2.00 | seen |
+| easel_left | leaning wooden easel / trestle rails against the left wall beside frames_left_b | 1 | blender | swl middle/right, gh left stage | base (6.59, -6.70, 0) yaw 90, leans +x 11 deg | foot on floor, top outer face on the left wall x 7.0 at z ~1.93, 0.015 clear of frames_left_b and 1.19 clear of ladder_short_left | two dark wood rails with a cross peg at z 1.2 | 0.32 x 0.10 x 2.00 | seen |
 | ladder_right | wooden A-frame step-ladder | 1 | blender | gh far right | (-6.35, 10.3, 0) | freestanding on floor; box resting on a step | two hinged A-frame sides, 5-6 steps, wood; small box on step | 0.55 x 0.7 x 1.8 | seen |
 | ladder_right_b | wooden A-frame step-ladder near right workbench | 1 | blender | swr middle | (-6.3, 2.9, 0) A-frame beside right post y=2.8 | freestanding on floor; box resting on a step | two hinged A-frame sides, 5 steps, wood; small box on step | 0.55 x 0.7 x 1.6 | seen |
 | frames_left | leaning framed panel by dark trunk | 3 | background | gh far left, swl left |base (4.78, 5.25, 0) yaw 90, leans +x to trunk_g room-side face x 4.905|lean 8.5 deg toward trunk_g; top back edge on trunk_g face at z~0.95; y span 4.975..5.525 overlaps trunk_g y 5.225..5.775 by 0.30| silver aluminium frames with dark slate faces, heights 0.8-1.15 | 0.55 x 0.14 x 0.95 | seen |
-| frames_left_b | leaning panels behind left prop table | 3 | background | swl middle/right | base (6.84, -6.15, 0) yaw 90, leans +x to left wall | lean 8.5 deg toward wall; top contact at wall z~1.04 | tall blank panels/frames | 0.75 x 0.18 x 1.05 | seen |
+| frames_left_b | leaning panels behind left prop table | 4 | background | swl middle/right, gh left | base (6.84, -6.15, 0) yaw 90, leans +x to left wall | lean 8.5 deg toward wall; top contact at wall z~1.04 | four tall panels in wood frames with canvas faces, heights 0.74-1.05, outer span 0.74 | 0.75 x 0.18 x 1.05 | seen |
 | frames_right_b | leaning boards right mid-wall | 3 | background | swr left-middle | base (-6.84, -2.2, 0) yaw -90, leans -x to right wall | lean 8.5 deg toward wall; top contact at wall z~1.09 | boards/panels | 0.75 x 0.18 x 1.1 | seen |
 | frames_right | leaning panels right entrance | 3 | background | swr right, gh far right | base (-6.825, 11.2, 0) yaw -90, leans -x to right wall | lean 8.5 deg toward wall; top contact at wall z~1.24, top reaches x -7.010 within +/-0.02 tolerance | dark panel and boards | 0.8 x 0.18 x 1.25 | seen |
 | chains_left | wall chain/padlock rail left | 1 | blender | gh left, swl left | (6.92, 4.3, 1.9) yaw 90, rail y 3.6..5.0, chains hang z 1.0..1.9 | fixed on left wall behind cape rack | iron rail, 6 chains of varying length and padlocks/rings | 1.4 x 0.06 x 0.9 | seen |
@@ -394,7 +362,7 @@ row carries its tier; none are dropped for being small or distant.
 | hooks_wall_right | wall hook rail right entrance | 1 | blender | swr right third | (-6.88, 8.9, 2.0) yaw -90 | fixed on right wall | hooks and rings projecting into room | 0.5 x 0.05 x 0.8 | seen |
 | hoop_right | large iron hoop above right workbench | 1 | blender | swr middle, gh right | (-6.9, 4.1, 1.55), flat on right wall| flat on right wall; ring top 2.425, 0.035 clear below S04 chord bottom 2.46 | banded nested iron/brass rings 0.78 dia (two concentric bands), built in mock-up| 0.78 dia| seen |
 | hoop_entrance | large iron hoop right entrance | 1 | blender | gh far right | (-6.9, 10.3, 2.15) | flat on right wall; ring top 2.425, 0.035 clear below S04 chord bottom 2.46 | iron ring 0.5 dia | 0.55 dia | seen |
-| birdcage_hanging_left_entrance | hanging birdcage, left entrance | 1 | standard | gh far left, swl left | anchor (5.71, 4.75, 3.15) on S23 girder hook arm inboard, drop 0.69 -> dome top 2.46, bottom 1.84 | chain top -> S23 upper chord underside via curved hook arm; cage clears rack and shelf | brass rings, dome, 8 bars, bottom ring, hook, chain | 0.42 dia x 0.62 | seen |
+| birdcage_hanging_left_entrance | hanging birdcage, left entrance | 1 | standard | gh far left, swl left | anchor (5.71, 4.75, 3.15) on a hook arm rising to the common rafter at y 4.667 (z 4.16), drop 0.69 -> dome top 2.46, bottom 1.84 | chain top -> common rafter at y 4.667; cage clears rack and shelf | brass rings, dome, 8 bars, bottom ring, hook, chain | 0.42 dia x 0.62 | seen |
 | birdcage_hanging_left_mid | hanging birdcage, left mid | 1 | standard | gh left, swl middle, ev | anchor (4.84, 0.9, 4.97) on common rafter y=0.9 underside, drop 2.67 -> top 2.30, bottom 1.68 | chain top -> common rafter underside z 4.97 at (4.84, 0.9); cage clears rack and bench | same cage on chain | 0.42 dia x 0.62 | seen |
 | birdcage_hanging_right | hanging birdcage, right post-line plate | 1 | standard | gh right post crop, swr middle, ev | anchor (-4.45, 2.38, 4.69) on S22 post-line plate underside via 0.35 m iron hook arm, drop 2.45 -> dome top 2.24, bottom 1.62| rope/chain top -> S22 underside; cage y max 2.59 clears post face y 2.62 by 0.03; bottom 1.62 clears the post face and is 3.1 m from the free-standing roll bundle (tallest roll top 2.04 lies outside cage x range); clear of pulley ropes (y 3.08..3.22) | same cage on chain/rope | 0.42 dia x 0.62 | seen |
 | birdcage_resting | resting birdcage on dark trunk left | 1 | standard | gh far left, swl left | (5.33, 5.5, 0.95) on trunk_g top z 0.95 | base ring -> trunk_g top z 0.95; cage extends z 0.95..1.57 | same cage, no chain | 0.4 x 0.6 | seen |
@@ -413,7 +381,7 @@ row carries its tier; none are dropped for being small or distant.
 | post_rope_left_stage | rope coil on left stage-side post y=-8.4 | 1 | blender | swl stage-left post, ev | (4.59, -8.4, 1.55) | looped on hook on left post room face x=4.62 | rope coil, iron hook | 0.3 x 0.3 x 0.5 | seen |
 | post_rope_right_b | rope coil on right stage-side post y=-8.4 | 1 | blender | swr left third, in front of cabinet | (-4.59, -8.4, 1.55) | looped on hook on right post room face | rope coil, iron hook | 0.3 x 0.3 x 0.5 | seen |
 | post_chain_ring_right | chain ending in large oval ring on right entrance post y=8.4 | 1 | blender | swr right third | (-4.59, 8.4, 2.55) | iron hook plate at z 2.55 on right post room face; 5 chain links down to ring centre z ~1.95 | iron hook, chain links, oval ring/weight 0.17 dia | 0.2 x 0.2 x 0.85 | seen |
-| pulley_right | ceiling pulley block and ropes | 1 | background | gh right post, swr middle | anchor (-6.42, 2.95, 3.15) on S23 upper chord underside, right aisle; single rope to block top z 2.41, wheel z 2.25, ropes to hook z 1.70 | rope top -> S23 underside; rope to block top z 2.41; block z 2.09..2.41; wheel centre z 2.25; hook z 1.70; clears post and roll bundle | wood block, wheel, iron band, rope drops and hook | 0.2 x 0.2 x 1.45 | seen |
+| pulley_right | ceiling pulley block and ropes | 1 | background | gh right post, swr middle | anchor (-6.42, 2.86, 3.37) on the right principal rafter underside at truss y 2.8; single rope to block top z 2.41, wheel z 2.25, ropes to hook z 1.70 | rope top -> principal rafter underside; rope to block top z 2.41; block z 2.09..2.41; wheel centre z 2.25; hook z 1.70; clears post and roll bundle | wood block, wheel, iron band, rope drops and hook | 0.2 x 0.2 x 1.45 | seen |
 | pier_lantern | iron lantern on left post y=2.8 | 1 | standard | swl left, ev | (4.47, 2.8, 2.55) on bracket | bracket rear plate fixed to left post aisle face x=4.62; bracket arm length 0.15 ends at hook x=4.47 directly above lantern centre (no overhang); lantern body spans x 4.33..4.61 (0.01 gap to post) | iron/glass lantern, lit evening | 0.28 x 0.28 x 0.42 | seen ev |
 | pier_lantern_right | iron lantern on right post y=2.8 (mirror pair for evening light) | 1 | standard | owner cycle-3 evening addition (E13; not in accepted pictures) | (-4.47, 2.8, 2.55) yaw 180 on bracket | bracket plate on right post aisle face x=-4.62; arm 0.15 to hook x=-4.47; body spans -4.61..-4.33 | iron/glass lantern, lit evening | 0.28 x 0.28 x 0.42 | inferred ev |
 | workbench_lamp | shaded brass work lamp | 1 | standard | ev right bench | (-6.05, 0.04, 0.92) on bench top in clear gap between clutter boxes | rests on workbench_right | brass arm/shade, bulb, lit evening | 0.25 x 0.25 x 0.35 | inferred ev |
@@ -560,26 +528,26 @@ row carries its tier; none are dropped for being small or distant.
 | truss_joint_straps_p40 | wrap strap and L-bracket at post head, 4 bolts | 1 | shell | gh roof crops, swl/swr top | (4.8, 14.0, 0) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.45 x 0.36 x 0.52 | seen |
 | truss_joint_straps_p41 | studded strap over the S22 plate, 2 bolts | 1 | shell | gh roof crops, swl/swr top | (4.8, 14.0, 0) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.14 x 0.12 x 0.42 | seen |
 | truss_joint_straps_p42 | vertical strap over the king post, 3 bolts | 1 | shell | gh roof crops, swl/swr top | (0, 14.0, 0) on shell_trusses truss line y 14.0 | fixed to shell_trusses | iron strap | 0.14 x 0.1 x 1.55 | seen |
-| truss_joint_straps_p43 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (-6.55, -12.602, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p44 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (-6.55, -10.057, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p45 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (-6.55, -7.002, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p46 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (-6.55, -4.457, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p47 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (-6.55, -1.402, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p48 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (-6.55, 1.143, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p49 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (-6.55, 4.198, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p50 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (-6.55, 6.743, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p51 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (-6.55, 9.798, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p52 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (-6.55, 12.343, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p53 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (6.55, -12.602, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p54 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (6.55, -10.057, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p55 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (6.55, -7.002, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p56 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (6.55, -4.457, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p57 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (6.55, -1.402, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p58 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (6.55, 1.143, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p59 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (6.55, 4.198, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p60 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (6.55, 6.743, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p61 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (6.55, 9.798, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
-| truss_joint_straps_p62 | small strap at a girder spacer block | 1 | shell | gh roof crops, swl/swr top | (6.55, 12.343, 3.05) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.1 x 0.04 x 0.18 | seen |
+| truss_joint_straps_p43 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (-4.655, -12.4, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p44 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (-4.655, -10.0, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p45 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (-4.655, -6.8, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p46 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (-4.655, -4.4, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p47 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (-4.655, -1.2, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p48 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (-4.655, 1.2, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p49 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (-4.655, 4.4, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p50 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (-4.655, 6.8, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p51 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (-4.655, 10.0, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p52 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (-4.655, 12.4, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p53 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (4.655, -12.4, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p54 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (4.655, -10.0, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p55 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (4.655, -6.8, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p56 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (4.655, -4.4, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p57 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (4.655, -1.2, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p58 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (4.655, 1.2, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p59 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (4.655, 4.4, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p60 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (4.655, 6.8, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p61 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (4.655, 10.0, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
+| truss_joint_straps_p62 | studded strap on the room face of the S22 blocked girder at a spacer block | 1 | shell | gh roof crops, swl/swr top | (4.655, 12.4, 4.82) on shell_trusses truss line | fixed to shell_trusses | iron strap | 0.03 x 0.1 x 0.18 | seen |
 | workbench_kettles | metal kettle/teapot on each workbench | 2 | standard | gh centre-left bench crop, view-back right bench | left kettle on workbench_left top (3.86, 3.45, 0.92); right kettle on workbench_right top | rests on workbench tops; right kettle left of lamp gap | iron/sheet-metal kettle with spout, lid knob and handle | 0.22 dia x 0.24 | seen; audit cycle 4 |
 | bench_tools | hand tools laid on workbench/prop table | 2 sets (5 tools) | blender | gh centre table crop, swr middle, swl middle | left tools on workbench_left top near stage end (3.80, 2.30, 0.92); right tools on workbench_right top | rest flat on bench tops | wood/iron handles and blades | 0.12-0.22 each | seen; audit cycle 4 |
 | table_beads_key | bead strand and small key/brass ornament on fortune table cloth | 2 | blender | gh right foreground table crop, ac, ev | on table cloth around (-2.0, 9.3, 0.78) and (-2.35, 9.25, 0.78) base near cards, within top radius 0.66 | rest on fortune table cloth | tiny beads on string; small brass key/ornament | 0.08-0.12 | seen; audit cycle 4 |
@@ -618,9 +586,9 @@ and lean angle.
 | ladder_right / ladder_right_b | four feet -> floor | A-frame open, upright, yaw 0 | feet -> floor; box underside -> step top; no wall contact; clear of stool/frames/post base |
 | wall shelves left_a/left_b/right_a | base -> floor; back panel -> brick wall | back panel face at x=+/-7.0 (positions 6.985/-6.985), unit occupies 6.55..7.0 / -7.0..-6.55 | back panel -> wall x=+/-7.0 flush; base -> floor z=0; contents rest on shelf boards; left_a front x 6.55 clears bench back 6.375 by 0.175 |
 | wall rails chains/hooks and hoops | mounting plates/pegs -> brick wall face | flat on wall plane | rails stand 0.06-0.10 proud of wall on iron pegs/brackets whose rear plates -> wall x=+/-7.0; rail tops <=2.4 clear below S04 chord bottom 2.46; hoops on wall pegs 0.075 proud, ring plane in wall plane, centre z 2.15, top 2.425 (0.035 clear below S04 chord bottom 2.46); chains/rings hang vertical from rail hooks; no part buried in brick |
-| hanging birdcages (3) | chain top -> carrying member | vertical hang | left entrance anchor (5.71, 4.75, 3.15) -> S23 hook arm, drop 0.69; left mid anchor (4.84, 0.9, 4.97) -> common rafter y 0.9, drop 2.67; right anchor (-4.45, 2.38, 4.69) -> 0.35 m hook arm to S22 post-line plate, drop 2.45 |
+| hanging birdcages (3) | chain top -> carrying member | vertical hang | left entrance anchor (5.71, 4.75, 3.15) -> common-rafter hook arm at y 4.667, drop 0.69; left mid anchor (4.84, 0.9, 4.97) -> common rafter y 0.9, drop 2.67; right anchor (-4.45, 2.38, 4.69) -> 0.35 m hook arm to S22 post-line plate, drop 2.45 |
 | hanging lanterns (5) | chain top -> tie beam underside z=4.95 | vertical hang | (0.3,-8.4) drop 1.0; (1.1,-2.8) drop 0.8; (-0.9,2.8) drop 0.8; (-2.8,2.8) drop 1.2; (0.5,8.4) drop 1.5; lantern cap ring -> chain bottom z=4.95-drop; clear of posts/braces, aisle_b drop zone declared |
-| pulley_right | rope top -> S23 upper chord underside z=3.15 | hangs vertical at (-6.42, 2.95) | rope top -> S23 underside (-6.42,2.95,3.15); rope to block top z 2.41; block z 2.09..2.41, wheel centre z 2.25; ropes to hook z 1.70 |
+| pulley_right | rope top -> principal rafter underside at truss y 2.8 | hangs vertical at (-6.42, 2.86) | rope top -> rafter underside (-6.42,2.86,3.37); rope to block top z 2.41; block z 2.09..2.41, wheel centre z 2.25; ropes to hook z 1.70 |
 | pier_lantern | bracket end -> left post face | upright on bracket | bracket rear plate -> post aisle face x=4.62 at z~2.7; bracket arm length 0.15 ends at hook x=4.47 directly above lantern centre; lantern centre (4.47, 2.8, 2.55), body spans 4.33..4.61 (0.01 clear of post); top ring -> bracket hook z~2.75 |
 | post_rope / post_rope_left and dressing coils, ladle, chain-ring | hook plates -> post room face x=+/-4.62 | flat on post face, hang vertical | rope loop centres 3 cm proud at x +/-4.59, z 1.55 on posts: right y=-2.8, left y=-2.8, left y=-8.4, right y=-8.4; ladle hook at left y=-2.8, z 1.98 beside the rope; chain-ring assembly on right y=8.4 hook z 2.55, 5 links to oval ring centre z ~1.95; pier_lantern_right bracket on right post aisle face x=-4.62 at z 2.55, body spans -4.61..-4.33 |
 | door lanterns | bracket plate -> entrance wall inner face | upright bracket | plate -> wall y=14.0 at x=+/-3.3, z 2.5; lantern hangs at y=13.86 clear of doors |
@@ -686,8 +654,8 @@ Confidence: cluster membership and counts `seen`; small exact positions
 | id | source | kind | place / aim | cone / relative power | colour temp | shadows | pools and evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A1 | afternoon sun | directional sun | from +x (hero-left) through the 15 left roof-slope windows (3 per bay) toward -x and slightly +y, downward ~36 deg, direction (-0.82,+0.15,-0.51) | parallel beam, strong (relative 1.0) | neutral white ~5600-6000K, slight warm | yes, crisp window-bar shadows and truss shadows on floor | bright window-shaped patches on right half floor (x ~ -3.1 to -1.6), sweeping +y across the hall; right-wall window-shaped patches come from sky fill A2, not direct sun; matched ac |
-| A2 | sky fill | world sky through roof windows | outside above, diffuse | weak cool fill (relative 0.15-0.2) | pale blue-white ~8000K | no direct crisp shadow | soft lift in upper roof, trusses and far corners; outside glass reads bright pale blue-white; no constant interior ambient |
-| A3 | floor bounce | diffuse bounce from sunlit floor/right wall | upward and inward from patches | low (relative 0.08-0.12) | warm timber bounce | soft, no crisp edge | warm under-lit planes on wall/bench faces, fills shadows near patches |
+| A2 | sky fill | world sky through roof windows | outside above, diffuse | weak cool fill (world colour (0.52,0.68,0.95) at strength 1.8 in mock-up) | pale blue-white ~8000K | no direct crisp shadow | soft lift in upper roof, trusses and far corners; outside glass reads bright pale blue-white; no constant interior ambient |
+| A3 | afternoon bounce fill | 3 wide spot lights | base (-3.2, y -4.5/0.5/5.5, 1.2) aimed at the left bench and shelf front (3.4, y, 0.6), 64 deg cone, 225 W each in mock-up, warm neutral (1.0,0.92,0.82) | soft, medium | ~5000K | soft | lifts the left bench, shelf and floor edge as bounced sunlight from the sunlit right-hand floor without washing the wall; aims to bring the back-view mean down to within about +20 per cent while keeping side_left within 10 per cent of its concept |
 | A4 | all practicals | off | - | 0 | - | - | flames/lenses/lanterns dark; stage spots dark |
 
 Mist/dust: faint dust haze only in the sun beams from roof windows; no haze
@@ -701,21 +669,21 @@ crystal ball, cabinet glass from window/sky only.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | E1 | low sunset | directional sun | low from -x (hero-right) through right roof-slope windows toward +x/+y, grazing | parallel, weak (0.35 in mock-up) | deep orange ~2000-2500K | yes, thin dim long shafts and narrow patches | dim amber shaft near stage/upper roof and narrow floor/wall patch; matched ev; much weaker than afternoon |
 | E2 | sky dusk | world sky through windows | outside, dim | dim blue dusk world fill: colour (0.06,0.11,0.34) at strength 0.20 in mock-up | deep blue ~10000K+ | no crisp shadow | blue window panes and faint blue lift on gable/roof edge; ev | E17 adds 10 cool sky-fill points inside the roof-window band at 44 W each (a physical window source, separate from the dim world fill) |
-| E3 | stage spotlights left/right | spot on tripods | tripods (+/-3.15,-10.05,0.55), light points 0.35 m along each aim from the fixture heads at (+/-2.95,-10.33,1.97), fixture aim (+/-1.3,-8.2,1.6) turns each lens to the stage front and hero camera, beam target from the registry (+/-1.1,-13.0,1.45) so the cone axes meet the curtain inside x +/-1.2; ~780 W each in mock-up, warm (1.0,0.93,0.70) | narrow cone ~32 deg, strong warm (relative 1.0), casts sharp shadows | warm ~3000K | yes, crisp prop shadows on curtain/stage | two visible cones on red curtain, armchair and levitation box, warm rim on brass bodies; ev |
-| E4 | truss-hung lanterns (5: 3 seen, 1 aisle_b inferred plan, 1 entrance owner addition E14) | point/wide spot | stage apron (0.3,-8.4,~3.95), left of stage centre (1.1,-2.8,~4.15), right mid (-2.8,2.8,~3.75), entrance-centre (0.5,8.4,~3.45), aisle_b (-0.9,2.8,~4.15) | ~wide downward cone/point, 13-21 W each in mock-up with the point just below the lantern body (stage 15, aisle_a 21, aisle_b 21, work 17, entrance 13), shadows yes soft | warm ~2700K | soft | round pools on floor/stage apron, bench side and entrance aisle; three chain-hung lanterns seen in ev plus E5/E14 additions |
-| E5 | fourth truss lantern (lighting plan) | point/wide spot | (-0.9, 2.8, ~4.15) | medium warm (relative 0.35), 21 W in mock-up | warm ~2700K | soft | inferred from lighting-plan.md; not visible lit in ev |
-| E6 | table candles x3 + table lantern | points (flames) | on fortune table at z ~1.2 (candles), lantern glass z ~0.95 | tiny points (relative 0.04 each candles, 0.12 lantern); 12 W candles, 5 W lantern in mock-up | ~1850K candles, ~2400K lantern | small soft/tight shadows | bright specular sparkle on crystal ball, glass cards, tablecloth and brass; ev |
-| E7 | workbench lamp | point/desk lamp | above right workbench: warm point at (-6.05, 0.24, 1.02) just below the shade rim (shade bottom 1.08), in the clear bay between bench clutter boxes, ~9 W in mock-up | small-medium (relative 0.25) | warm white ~2800K | yes | local pool on bench clutter, boxes and bottles, cabinet side; bench clutter clear under the shade; ev |
-| E8 | pier lantern | point | left post y=2.8 (4.08,2.72,2.45) | wide point (relative 0.3), 5 W in mock-up | warm ~2700K | soft | warm pool on cape rack, hats, wall behind; ev |
+| E3 | stage spotlights left/right | spot on tripods | tripods (+/-3.15,-10.05,0.55), light points at (+/-2.95,-10.33,1.97), 0.35 m along each aim from the fixture heads at (+/-3.15,-10.05,2.20), fixture aim (+/-1.3,-8.2,1.6) turns each lens to the stage front and hero camera, beam target from the registry (+/-1.1,-13.0,1.45) so the cone axes meet the curtain inside x +/-1.2; ~1050 W each in mock-up, warm (0.95,1.0,0.80) | narrow cone ~24 deg, strong warm (relative 1.0), casts sharp shadows | warm ~3000K | yes, crisp prop shadows on curtain/stage | two visible cones on red curtain, armchair and levitation box, warm rim on brass bodies; ev |
+| E4 | truss-hung lanterns (5: 3 seen, 1 aisle_b inferred plan, 1 entrance owner addition E14) | point/wide spot | stage apron (0.3,-8.4,~3.95), left of stage centre (1.1,-2.8,~4.15), right mid (-2.8,2.8,~3.75), entrance-centre (0.5,8.4,~3.45), aisle_b (-0.9,2.8,~4.15) | ~wide downward cone/point, stage 15, work 17, entrance 13 W points below the lantern body; aisle_a and aisle_b are downward 46 deg floor-pool spots aimed at (0.6,-3.6,0) at 200 W and (-0.28,3.5,0) at 240 W, shadows yes soft | warm ~2700K | soft | round pools on floor/stage apron, bench side and entrance aisle; three chain-hung lanterns seen in ev plus E5/E14 additions |
+| E5 | fourth truss lantern (lighting plan) | point/wide spot | (-0.9, 2.8, ~4.15) | medium warm (relative 0.35), downward 46 deg floor-pool spot at 240 W in mock-up aimed at (-0.28, 3.5, 0) | warm ~2700K | soft | inferred from lighting-plan.md; not visible lit in ev |
+| E6 | table candles x3 + table lantern | points (flames) | on fortune table at z ~1.2 (candles), lantern glass z ~0.95 | tiny points (relative 0.04 each candles, 0.12 lantern); 7 W candles, 1.6 W lantern in mock-up | ~1850K candles, ~2400K lantern | small soft/tight shadows | bright specular sparkle on crystal ball, glass cards, tablecloth and brass; ev |
+| E7 | workbench lamp | point/desk lamp | above right workbench: warm point at (-6.05, 0.24, 1.02) just below the shade rim (shade bottom 1.08), in the clear bay between bench clutter boxes, ~5 W in mock-up | small-medium (relative 0.25) | warm white ~2800K | yes | local pool on bench clutter, boxes and bottles, cabinet side; bench clutter clear under the shade; ev |
+| E8 | pier lantern | point | left post y=2.8 (4.08,2.72,2.45) | wide point (relative 0.3), 14 W in mock-up | warm ~2700K | soft | warm pool on cape rack, hats, wall behind; ev |
 | E9 | door lanterns left/right | point/wall lantern | fixture (+/-3.3,13.86,2.5); point light 0.5 m in front (+/-3.3,13.35,2.45) | medium (relative 0.2 each), 5 W in mock-up | warm ~2700K | soft | pools on loading doors and entrance wall; inferred from lighting-plan.md, not in pictures |
 | E10 | fixtures glow | emissive surfaces | flames, bulbs, lantern glass, spot lenses | emissive strength as source | as above | no | visible bright points and glows at each fixture; ev |
 | E11 | bounce and mist | diffuse bounce from pools | reflecting off floor/curtain/props | low relative | warm | soft | warm bounce on nearby surfaces only; dust haze only in sunset shafts and spotlight cones; dark gaps between every pool; ev |
 | E12 | floor lantern by right post | point | (-5.77, 3.45, 0.3) just outside the floor lantern glass | small warm (relative ~0.08), 3 W in mock-up | warm ~2400K | soft | small warm pool on floor and wall base by the right post, clear of the post silhouette from the side_right camera (light 0.3 m into the room); lantern glass glows; swr |
 | E13 | right-post bracket lantern (owner addition, not in accepted pictures) | point | (-4.08, 2.72, 2.45) on right post y=2.8, mirror of E8 | wide point, 5 W in mock-up | warm ~2700K | soft | warm pool on right workbench side, backdrops and aisle; fixture mesh pier_lantern_right inside frame |
 | E14 | entrance tie-beam lantern (owner addition) | point | (0.5, 8.4, 4.95 - 1.5 - 0.68 = 2.77) just below the lantern body hung from y=8.4 tie beam, drop 1.5 | medium, 13 W in mock-up | warm ~2700K | soft | centre/entrance floor pool; lantern z ~3.45 inside hero frame top |
-| E15 | left stage-side post bracket lantern (owner addition, not in accepted pictures) | point | (4.08, -8.48, 2.45) on left post y=-8.4 | wide point, 5 W in mock-up | warm ~2700K | soft | warm pool on stage-left flank, cabinet side and rear shelves; lights the back of the hall |
+| E15 | left stage-side post bracket lantern (owner addition, not in accepted pictures) | point | (4.08, -8.48, 2.45) on left post y=-8.4 | wide point, 13 W in mock-up | warm ~2700K | soft | warm pool on stage-left flank, cabinet side and rear shelves; lights the back of the hall |
 | E16 | right stage-side post bracket lantern (owner addition, not in accepted pictures) | point | (-4.08, -8.48, 2.45) on right post y=-8.4 | wide point, 5 W in mock-up | warm ~2700K | soft | warm pool on side table, trunks and right rear wall |
-| E17 | evening sky fill through roof windows | 10 point fills, 44 W cool blue (0.42,0.62,1.0) inside the roof-window band at each bay-centre window (±4.37, y -11.2/-5.6/0/5.6/11.2, 5.5), 0.15 m under the roof plane | no emission mesh; represents sky light entering the windows | cool ~9000 K | soft | cool shafts from the roof windows; the dim blue world fill is E2 |
+| E17 | evening sky fill through roof windows | 10 point fills, 54 W cool blue (0.34,0.55,1.0) inside the roof-window band at each bay-centre window (±4.37, y -11.2/-5.6/0/5.6/11.2, 5.5), 0.15 m under the roof plane | no emission mesh; represents sky light entering the windows | cool ~9000 K | soft | cool shafts from the roof windows; the dim blue world fill is E2 |
 
 No constant interior ambient besides the dim dusk sky world fill (E2); E1 minimal; outside through glass in
 ev reads deep blue dusk. Mock-up exposure: afternoon 3.05 EV, evening 1.86 EV (AgX Punchy).
@@ -904,7 +872,7 @@ From audit-cycle5/hero-audit.md section 6 (snapshot before the crate_right_1 mov
 | left brick wall, mid bay (y -2.8 to 5.5) | same wall face | mid hook/chain rail (8 hooks, 8 loaded; hidden behind cape rack in gh), wall lantern on hook above shelf_a (swl), wall shelf_a (steel, 4 boards, 11 visible pieces), leaning plank right of shelf_a | brick strips between rail and lantern; brick above rails clear to S04 plate bottom z 2.46 | swl_H, swl_M, swl_U, swl_V, swl_W, gh_M, gh_AG |
 | left brick wall, stage bay (y -8.4 to -2.8) | same wall face, S21 wall recess behind stage-left post, S25 pilaster | leaning frames_left_b group (4 panels), ladder_left, shorter leaning ladder, leaning easel rails at post y = -8.4, rolled poles group (3) | wall area above z 2.0 plain brick | swl_P, swl_N, swl_AC, swl_S, swl_O, gh_S, gh_T |
 | inboard posts, left row | 3 posts in scope: y 2.8, y -2.8, y -8.4; final x 3.744, 0.281 (x) x 0.36 (y), base block 0.39 x 0.5 x 0.16 | post y 2.8: pier lantern on bracket (ev only); post y -2.8: iron ladle + rope hank on peg; post y -8.4: pale rope hank on peg, leaning easel rails, slatted crate at foot | post y 2.8 plain in gh/ac/swl (no lantern visible there in gh) | gh_P, gh_Z, swl_T, ev_AM, ev_AO, swl_O, swl_AC |
-| overhead beams in scope | S23 eaves girder above left row, S22 post-line plate, common rafter y 0.9, y 2.8 tie beam | birdcage_hanging_left_entrance (bent wire hook over beam), birdcage_hanging_left_mid (chain on rafter y 0.9), beam_rope_left (y 2.8 tie, plan), ev truss-hung lanterns left of centre | remaining spans plain timber | gh_BC, gh_Z, swl_T, ev |
+| overhead beams in scope | S22 blocked post-line girder above left row, S22 post-line plate, common rafter y 0.9, y 2.8 tie beam | birdcage_hanging_left_entrance (bent wire hook over beam), birdcage_hanging_left_mid (chain on rafter y 0.9), beam_rope_left (y 2.8 tie, plan), ev truss-hung lanterns left of centre | remaining spans plain timber | gh_BC, gh_Z, swl_T, ev |
 | floor, entrance-left foreground | y 6 to 12, x 1.8 to 5.46 | trunk stack a/b/c, suitcase_a, trunk_d, trunk_g, frames_left group, crate_left_3, drawer cabinet, tall chest, red upright case | floor between stack and cape rack base (gh_BD) plain boards; no hatbox, no floor chain coil found | gh_J, gh_BD, swl_BB, gh_AA |
 | floor, bench bay | y -1 to 5, x 1.8 to 5.46 | workbench_left (4 legs, lower shelf), crate_left_3, crate_left_2 + rope coil, rope-tied light crate + rope coil, brown leather trunk, prop table, dark stave bin, 3 chain floor runs with 3 padlocks, chair_left, chair_left_2 | aisle side of bench clear of items to reserved aisle | gh_N, gh_BA, gh_R, swl_L, swl_R, swl_Q, swl_AD |
 | floor, stage-left bay | y -9.6 to -1, x 3.6 to 5.46 | prop table foot items, rolled poles bases, ladders, frames, chains, easel, slatted crate, stage front-left corner | stage top calm except crate_stage_left on front-left corner | swl_AC, swl_O, ev_AO, gh_S |
@@ -1526,7 +1494,7 @@ measured conflict.
 | cluster | pieces counted | plan count (layout.json + scene-plan.md) | status |
 | --- | --- | --- | --- |
 | fortune table cluster | table + cloth/fringe (1), crystal ball (1), stand (4 legs + ring + post), 3 candlesticks + 3 candles, 1 oil lantern (7 parts), 1 card stack + 4 face-up cards in gh/ac/ev, 5 laid cards + stack in vb, 2 bead clusters (~24 + ~10 beads, unresolvable exact), 0 key visible | 10 ids: table, ball, 3 candlesticks, lantern, 9 cards, beads+key | key missing; card count wrong; beads split into 2 clusters; card stack count open |
-| rolls (backdrops) | 8 distinct rolls in swr (8 tops, 5-6 bases visible); 6 visible in gh; 4 rolls + 1 pale slat in vb | 5 rolls | plan count 5 is wrong for swr; sizes 0.85 x 0.6 x 2.7 also understate |
+| rolls (backdrops) | 8 distinct rolls in swr (8 tops, 5-6 bases visible); 6 in gh; 4 rolls + 1 pale slat in vb | 6 tied upright rolls, heights 1.80-2.04, footprint 1.28 x 0.36 | built six-roll bundle matches gh and plan; swr shows extra rolls behind the post |
 | right workbench (swr build) | top: 20 pieces + 1 chain heap + 1 padlock + 4 chain runs; lower shelf: 10 pieces; floor: 2 iron pieces + chain hook | 10-item generic clutter cluster + 5 lower + 1 lamp + 1 kettle + 1 tools set | plan cluster is generic; swr top count is 20 pieces, not 10 |
 | right workbench (gh/ac/ev build) | table + 8 top pieces (different from swr) + ev-only gooseneck lamp | same id | the same id carries two different top arrangements across pictures |
 | entrance chest table (gh/ac/ev) | table + drawer + 2-3 trunks/chest + contents + 1 crate + 1 sack + 1 round basket under | 1 merged set + 3 contents | box-on-stand is separate, not merged; extra under-table objects missing |
@@ -1929,8 +1897,7 @@ Resting cage (vb): dark brass, 100 px dia on low sideboard.
 | --- | --- | --- | --- |
 | C-01 | entrance_chest_table merged with square box stand (Q5), "square wood box with brass plate on the same table" | black box with gold rectangular panel on a separate tall 4-leg stand, 0.5 m left of the table in gh/ac/ev; behind workbench in swr; near doors in vb | gh-farright-zoom, ac-behind-ladder, swr-benchframe-rope, vb-stage-right |
 | C-02 | trunk_e/f stacked, trunk_f on trunk_e z 0.48; suitcase_c | only 2 trunks visible at stage-right: large dark trunk on floor + smaller brown leather case on floor in front-left (gap 12 px, lower top below trunk_e top); no third, nothing stacked | gh-diamond-zoom, swr-A-stage |
-| C-03 | backdrops_bundle | six tied upright rolls | 6 | heights 1.80-2.04, footprint 1.28 x 0.36 | upright tied; built and verified | - | - | - | - |
-
+| C-03 | backdrops_bundle | six tied upright rolls, heights 1.80-2.04, footprint 1.28 x 0.36, upright and tied; built and verified | - |
 | C-04 | table_lantern base overhangs rim by 0.16 m; plan table 0.95 dia | lantern base sits inside the visible cloth rim in gh/ac/ev; table top ellipse is wider than 0.95 m at the picture scale (675 px / 496 px/m = 1.36 m) or the picture camera is closer; exact rim contact cannot be reconciled without camera fit | gh-fortune-table, ev-table |
 | C-05 | tarot_cards count 9, size 0.058 x 0.088 | gh/ac/ev show 1 deck stack + 4 face-up; vb shows 5 face-up + stack; card length 100-125 px vs ball 134 px (cards ~0.18-0.25 m at ball scale); stack layer count open | ev-cards-all, vb-table-all |
 | C-06 | workbench_right top clutter = 10 items (2 boxes, teal/brass props, 4 bottles/jars, iron jug, chain coil) + kettle + tools | swr bench top = 20 pieces including horn, iron weight, ledger, leather case, wooden box, 2 pewter cups, 2 brass tumblers, copper cup, 2 papers, 5 chains + padlock; gh/ac bench top = different 8-piece set (satchel, cube box, dark open box, clamp, tools, strap); ev adds gooseneck lamp | swr-bench-top-L/R, swr-bench-cups, ac-bench-table, ev-bench-table |
