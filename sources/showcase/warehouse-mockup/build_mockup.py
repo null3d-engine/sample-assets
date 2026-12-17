@@ -1408,10 +1408,10 @@ def setup_world(state):
 
 def build_lights(state):
     if state == "afternoon":
-        add_sun("sun", (-0.82, 0.15, -0.51), 7.2, (1.0, 0.95, 0.86), 1.2)
+        add_sun("sun", (-0.82, 0.15, -0.51), 7.2, (1.0, 0.97, 0.93), 1.2)
         # soft bounce from the sunlit right-hand floor and wall toward the left wall, bench and roof underside
-        for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 280, 64), (0.5, (3.4, 0.5, 0.6), 280, 64), (5.5, (3.4, 5.5, 0.6), 110, 64), (5.0, (4.2, 4.2, 0.0), 760, 42)]):
-            add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, (1.0, 0.92, 0.82), cone, 0.65, 0.5)
+        for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 280, 64), (0.5, (3.4, 0.5, 0.6), 280, 64), (5.5, (3.4, 5.5, 0.6), 110, 64), (6.2, (5.5, 6.7, 0.0), 1020, 28)]):
+            add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, (0.75, 0.88, 1.0), cone, 0.65, 0.06 if i == 3 else 0.5)
     else:
         add_sun("sun", (0.74, 0.12, -0.48), 0.35, (1.0, 0.40, 0.12), 1.5)
         warm = (1.0, 0.72, 0.40)
