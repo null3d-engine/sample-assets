@@ -45,7 +45,7 @@ plates x +/-4.08 (0.221 wide), z 4.82; S23 upper chord x +/-5.457 (0.221
 wide), z 3.28, lower chord x +/-5.95, strut run 0.493, rise 0.43, 41.1 deg;
 S06 inward run 1.4025 rise 0.97 = 34.7 deg, outward run 1.105 rise 0.36 =
 18.0 deg; S12 purlins final x +/-3.360 and +/-2.301, centre z 5.914 and 7.212
-(unchanged z; plane minus 0.171; s on 9.41 m slope = 3.88/5.55); S13 common
+(unchanged z; plane minus 0.171; true slope coordinates s = (5.95-x_f)/cos50.8 = 4.10 and 5.77, fractions 0.4353 and 0.6133 of 9.41 m); S13 common
 rafters keep y bay-centre offsets +/-0.90 and +/-1.75 (fractions 0.1875,
 0.3393, 0.6607, 0.8125 of the 5.6 m y bay; y is not compressed), vertical
 depth 0.20; S15 roof windows final x 3.81..5.10, z 3.96..5.54; S16 stage final x +/-3.145, y -13.85..-9.6, z 0.55; S17 steps
@@ -497,10 +497,10 @@ crystal ball, cabinet glass from window/sky only.
 | E2 | sky dusk | world sky through windows | outside, dim | very low (relative 0.04) | deep blue ~10000K+ | no crisp shadow | blue window panes and faint blue lift on gable/roof edge; ev |
 | E3 | stage spotlights left/right | spot on tripods | tripods (+/-2.5,-10.05,0.55), lamp heads at (+/-2.23,-10.18,1.97), aim points (+/-1.1,-13.0,1.45) so the cone axes meet the curtain inside x +/-1.2; ~800 W each in mock-up | narrow cone ~32 deg, strong warm (relative 1.0), casts sharp shadows | warm ~3000K | yes, crisp prop shadows on curtain/stage | two visible cones on red curtain, armchair and levitation box, warm rim on brass bodies; ev |
 | E4 | truss-hung lanterns (5: 3 seen, 1 aisle_b inferred plan, 1 entrance owner addition E14) | point/wide spot | stage apron (0.3,-8.4,~3.95), left of stage centre (1.1,-2.8,~4.15), right mid (-2.8,2.8,~3.75), entrance-centre (0.5,8.4,~3.45), aisle_b (-0.9,2.8,~4.15) | ~wide downward cone/point, 460-960 W each in mock-up, shadows yes soft | warm ~2700K | soft | round pools on floor/stage apron, bench side and entrance aisle; three chain-hung lanterns seen in ev plus E5/E14 additions |
-| E5 | fourth truss lantern (lighting plan) | point/wide spot | (-0.9, 2.8, ~4.15) | medium warm (relative 0.35) | warm ~2700K | soft | inferred from lighting-plan.md; not visible lit in ev |
+| E5 | fourth truss lantern (lighting plan) | point/wide spot | (-0.9, 2.8, ~4.15) | medium warm (relative 0.35), 960 W in mock-up | warm ~2700K | soft | inferred from lighting-plan.md; not visible lit in ev |
 | E6 | table candles x3 + table lantern | points (flames) | on fortune table at z ~1.2 (candles), lantern glass z ~0.95 | tiny points (relative 0.04 each candles, 0.12 lantern); 35 W candles, 330 W lantern in mock-up | ~1850K candles, ~2400K lantern | small soft/tight shadows | bright specular sparkle on crystal ball, glass cards, tablecloth and brass; ev |
 | E7 | workbench lamp | point/desk lamp | above right workbench: warm point at (-6.05, 0.24, 1.02) just below the shade rim (shade bottom 1.08), in the clear bay between bench clutter boxes, ~55 W in mock-up | small-medium (relative 0.25) | warm white ~2800K | yes | local pool on bench clutter, boxes and bottles, cabinet side; bench clutter clear under the shade; ev |
-| E8 | pier lantern | point | left post y=2.8 (4.47,2.8,2.55) | wide point (relative 0.3) | warm ~2700K | soft | warm pool on cape rack, hats, wall behind; ev |
+| E8 | pier lantern | point | left post y=2.8 (4.47,2.8,2.55) | wide point (relative 0.3), 430 W in mock-up | warm ~2700K | soft | warm pool on cape rack, hats, wall behind; ev |
 | E9 | door lanterns left/right | point/wall lantern | (+/-3.3,13.86,2.5) | medium (relative 0.2 each), 270 W in mock-up | warm ~2700K | soft | pools on loading doors and entrance wall; inferred from lighting-plan.md, not in pictures |
 | E10 | fixtures glow | emissive surfaces | flames, bulbs, lantern glass, spot lenses | emissive strength as source | as above | no | visible bright points and glows at each fixture; ev |
 | E11 | bounce and mist | diffuse bounce from pools | reflecting off floor/curtain/props | low relative | warm | soft | warm bounce on nearby surfaces only; dust haze only in sunset shafts and spotlight cones; dark gaps between every pool; ev |
@@ -568,8 +568,8 @@ Numbered questions for the author:
 5. Entrance chest table is a merge of an open chest table and a separate
    square box on a stand; split into two separate items or accept merge?
    (Current: accept merge; record.)
-6. Backdrops crate target moves to room side (-4.15, 2.05); confirm it
-   stays outside reserved aisle x [-2,2] and clear of post base. (Current: yes.)
+6. Backdrops crate target moves to room side base (-4.15, 2.05), final x -3.53; confirm it
+   stays outside reserved aisle final x [-1.4,1.4] and clear of post base. (Current: yes.)
 7. Representation tiers for distant/small props (roof-frame straps, shelf
    contents, small jars, wall hardware) are decided after the census: keep
    their rows and choose mesh, instanced copy, card or baked texture at the

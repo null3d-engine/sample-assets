@@ -1042,7 +1042,7 @@ def main():
     for state in STATES:
         build_scene(state)
         sc = bpy.context.scene
-        sc.view_settings.exposure = 3.55 if state == "afternoon" else 1.62
+        sc.view_settings.exposure = 3.55 if state == "afternoon" else 1.82
         SX = H.get("x_scale", 1.0)
         def _sx(p): return (p[0] * SX, p[1], p[2])
         cams = {k: make_camera(k, _sx(v["pos"]), _sx(v["target"]), v["lens"]) for k, v in LAYOUT["cameras"].items()}
