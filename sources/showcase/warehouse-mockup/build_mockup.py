@@ -85,7 +85,7 @@ def state_mats(state):
         emit_strength=1.6 if afternoon else 0.25)
     mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.5, 0.16), emit_strength=0.0 if afternoon else 28.0)
     mat("bulb_off", (0.12, 0.11, 0.10), 0.45)
-    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 3.8)
+    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 2.4)
     MATS["bulb_on"]["_on"] = not afternoon
     mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.48, 0.14), emit_strength=0.0 if afternoon else 3.2)
     mat("bulb_lamp", (0.03, 0.03, 0.03), 0.8, 0.0, 0.0, emit=(1.0, 0.74, 0.44), emit_strength=0.0 if afternoon else 0.5)
@@ -1544,12 +1544,12 @@ def build_lights(state):
                 add_point(f"skyfill_{sx}_{sy}", (sx * 4.37, sy, 5.5), 54, (0.34, 0.55, 1.0), 0.4)
         # pier lantern, floor lantern and work lamp
         add_point("lamp_pier", (4.08, 2.72, 2.45), 19, warm, 0.05)
-        add_point("lamp_pier_right", (-4.08, 2.72, 2.45), 5, warm, 0.05)
+        add_point("lamp_pier_right", (-4.08, 2.72, 2.45), 3, warm, 0.05)
         add_point("lamp_pier_left_stage", (3.70, -8.48, 2.37), 14, warm, 0.05)
         add_point("lamp_pier_right_stage", (-4.08, -8.48, 2.45), 5, warm, 0.05)
         fl = items["floor_lantern"]["pos"]
         add_point("lamp_floor_lantern", (fl[0] + 0.28, fl[1] - 0.15, 0.3), 3, warm, 0.05)
-        add_point("lamp_workbench", (-6.05, 0.24, 0.88), 4, (1.0, 0.88, 0.70), 0.04)
+        add_point("lamp_workbench", (-6.05, 0.24, 0.88), 3, (1.0, 0.88, 0.70), 0.04)
         add_point("bounce_evening_left", (4.8, 2.4, 1.1), 13, (0.72, 0.86, 1.0), 0.35)
         # door lanterns
         add_point("lamp_door_left", (3.3, 13.35, 2.45), 5, warm, 0.05)
