@@ -824,6 +824,11 @@ def build_item(it):
         mb.cyl((0.14, 0, -1.66), 0.014, 0.80, M["rope"], segs=6)
         mb.torus((0.14, 0, -2.08), 0.06, 0.014, M["iron"], axis='x', segs=10, sides=4)
         mb.finish(pos, yaw)
+    elif name == "backdrops_room_bundle":
+        cols = ["canvas_blue", "canvas_red", "canvas"]
+        for i, (dx, dy, h, r) in enumerate([(-0.10, 0.0, 2.25, 0.075), (0.0, -0.12, 2.50, 0.10), (0.08, 0.10, 2.35, 0.08)]):
+            mb.cyl((dx, dy, h / 2), r, h, M[cols[i]], segs=10)
+        mb.finish(pos, yaw, tilt_y=it.get("tilt_y", -11))
     elif name == "rolled_poles_left":
         import math as _m
         cols = ["canvas", "canvas_blue", "canvas_red"]

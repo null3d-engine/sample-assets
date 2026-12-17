@@ -2,6 +2,19 @@
 
 Version: cycle 3 (owner feedback 2026-12-17: hall reads too wide, evening too dark, post/beam props under-counted). Base values below are cycle-2 frame values; see the width amendment that follows.
 
+### Owner width amendment 2 (cycle 4, 2026-12-17)
+
+After the cycle-3 build the owner judged the hall still wider than needed.
+`hall.x_scale` is now 0.78 (was 0.85): multiply every base x in this plan by
+0.78, and every final-frame reference x by 0.78/0.85 = 0.9176. Final key
+values: hall 10.92 m wide, side walls x +/-5.46, inboard posts x +/-3.744
+(post spacing 7.488 m), clear wall-to-post-face aisle 5.46 - (3.744 - 0.133)
+= 1.85 m, stage 5.77 m wide (x +/-2.886), curtain 5.57 m, roof rise 7.29
+over run 5.46 (pitch 53.2 deg, slope 9.11 m); y, z and heights unchanged.
+Also added `backdrops_room_bundle`: three painted canvas/map rolls leaning on
+the room side of the right y2.8 post, base x -4.05 base, tilt -11 deg, top
+surfaces reaching post room face x -4.62; the wall-side bundle remains.
+
 ### Owner width amendment (cycle 3, 2026-12-17)
 
 The owner judged the mock-up warehouse wider than the concepts, with too

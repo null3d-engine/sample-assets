@@ -54,7 +54,7 @@ Files:
   the entrance shelf out of the side-left frame; round 4 passed with no
   blocker, major or minor fault open.
 
-Width: `hall.x_scale = 0.85` in `layout.json` compresses the whole hall and its contents in x at build time, making the hall 11.9 m wide as the owner asked; y, z and contacts are unchanged.
+Width: `hall.x_scale = 0.78` in `layout.json` compresses the whole hall and its contents in x at build time, making the hall 10.92 m wide as the owner asked; y, z and contacts are unchanged.
 
 Cameras:
 - hero (28 mm): stands at the entrance, looks down the aisle to the stage;

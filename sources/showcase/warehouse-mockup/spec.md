@@ -16,11 +16,11 @@ signed.
 ## Room dimensions (proposed, true size)
 | Surface | Size |
 | --- | --- |
-| Hall footprint | 11.9 m wide x 28 m long (owner cycle-3 width compression, x_scale 0.85 of the 14 m base; see scene-plan.md) |
-| Low brick side-wall top / eaves | 2.91 m (wall plate top 2.72 m, let into brick face rebate); side walls final x +/-5.95 |
-| Post heads | 5.2 m (sloping seat cut to principal rafter underside); inboard posts final x +/-4.08, spacing 8.16 m |
+| Hall footprint | 10.92 m wide x 28 m long (owner cycle-4 width compression, x_scale 0.78 of the 14 m base; see scene-plan.md) |
+| Low brick side-wall top / eaves | 2.91 m (wall plate top 2.72 m, let into brick face rebate); side walls final x +/-5.46 |
+| Post heads | 5.2 m (sloping seat cut to principal rafter underside); inboard posts final x +/-3.744, spacing 7.488 m |
 | Ridge | 10.2 m |
-| Roof pitch | 50.8 degrees each side after width compression (slope length 9.41 m; base 46.2 deg over 14 m) |
+| Roof pitch | 53.2 degrees each side after cycle-4 width compression (slope length 9.11 m; base 46.2 deg over 14 m) |
 | Timber trusses | 6 king-post trusses, 5 bays of 5.6 m; two large inboard posts per truss line at x = +/-4.8 m (about 2.2 m clear side aisles), each 0.36 m square with branched braces to the tie beam; purlins, common rafters, plank roof deck |
 | High arched roof windows | 1 per bay per slope = 5 per side, tall round-arched lights with iron glazing bars, set into the roof slope, 1.2 m wide x 2.2 m tall (mock-up stand-ins are rectangular) |
 | Gable windows | none; both gables are plain brick as the accepted concept pictures draw them |
@@ -115,7 +115,7 @@ sawing box, doves and any loose floor clutter beyond the listed cards.
 - Every prop GLB ships with LODs for the far half of the hall.
 
 ## Owner decisions (2026-12-16)
-1. Room 11.9 x 28 m after owner cycle-3 width compression (0.85 of the 14 m base); low brick walls top 2.91 m, post heads 5.2 m, ridge 10.2 m, roof pitch 50.8 degrees each side (synced to scene-plan.md cycle 3).
+1. Room 10.92 x 28 m after owner cycle-4 width compression (0.78 of the 14 m base); low brick walls top 2.91 m, post heads 5.2 m, ridge 10.2 m, roof pitch 53.2 degrees each side (synced to scene-plan.md cycle 4).
 2. Inventory accepted as listed.
 3. View-only scene with free-flying camera; no clickable props.
 4. Budget proposal accepted.

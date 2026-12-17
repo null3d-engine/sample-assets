@@ -31,7 +31,7 @@
     "post_x": 4.8,
     "wall_top": 2.91,
     "post_top": 5.2,
-    "x_scale": 0.85
+    "x_scale": 0.78
   },
   "items": [
     {
@@ -1578,6 +1578,23 @@
       ],
       "tier": "standard",
       "support": "trunk_i"
+    },
+    {
+      "id": "backdrops_room_bundle",
+      "pos": [
+        -4.05,
+        2.55,
+        0.0
+      ],
+      "yaw": 0,
+      "size": [
+        0.55,
+        0.5,
+        2.5
+      ],
+      "tier": "hero",
+      "support": "floor",
+      "tilt_y": -11
     }
   ],
   "cameras": {
