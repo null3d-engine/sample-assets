@@ -1595,6 +1595,150 @@
       "tier": "hero",
       "support": "floor",
       "tilt_y": -11
+    },
+    {
+      "id": "workbench_kettle_left",
+      "pos": [
+        5.85,
+        0.55,
+        0.92
+      ],
+      "yaw": 0,
+      "size": [
+        0.2,
+        0.2,
+        0.24
+      ],
+      "tier": "standard",
+      "support": "workbench_left"
+    },
+    {
+      "id": "workbench_kettle_right",
+      "pos": [
+        -5.85,
+        0.5,
+        0.92
+      ],
+      "yaw": 180,
+      "size": [
+        0.2,
+        0.2,
+        0.24
+      ],
+      "tier": "standard",
+      "support": "workbench_right"
+    },
+    {
+      "id": "bench_tools_left",
+      "pos": [
+        5.85,
+        -0.25,
+        0.92
+      ],
+      "yaw": 20,
+      "size": [
+        0.24,
+        0.16,
+        0.03
+      ],
+      "tier": "blender",
+      "support": "workbench_left"
+    },
+    {
+      "id": "bench_tools_right",
+      "pos": [
+        -5.85,
+        -0.45,
+        0.92
+      ],
+      "yaw": -15,
+      "size": [
+        0.24,
+        0.16,
+        0.03
+      ],
+      "tier": "blender",
+      "support": "workbench_right"
+    },
+    {
+      "id": "table_beads",
+      "pos": [
+        -2.0,
+        9.3,
+        0.78
+      ],
+      "yaw": 0,
+      "size": [
+        0.16,
+        0.14,
+        0.03
+      ],
+      "tier": "blender",
+      "support": "fortune_table"
+    },
+    {
+      "id": "table_key",
+      "pos": [
+        -2.35,
+        9.25,
+        0.78
+      ],
+      "yaw": 35,
+      "size": [
+        0.14,
+        0.06,
+        0.02
+      ],
+      "tier": "blender",
+      "support": "fortune_table"
+    },
+    {
+      "id": "cabinet_clock",
+      "pos": [
+        -6.35,
+        -5.45,
+        1.12
+      ],
+      "yaw": 0,
+      "size": [
+        0.16,
+        0.1,
+        0.24
+      ],
+      "tier": "background",
+      "support": "vanishing_cabinet"
+    },
+    {
+      "id": "side_table_book",
+      "pos": [
+        -6.5,
+        -8.6,
+        0.8
+      ],
+      "yaw": 20,
+      "size": [
+        0.24,
+        0.18,
+        0.05
+      ],
+      "tier": "background",
+      "support": "side_table"
+    },
+    {
+      "id": "hatbox_left_entrance",
+      "pos": [
+        5.5,
+        6.2,
+        0.0
+      ],
+      "yaw": 0,
+      "size": [
+        0.37,
+        0.37,
+        0.3
+      ],
+      "tier": "background",
+      "support": "floor"
     }
   ],
   "cameras": {

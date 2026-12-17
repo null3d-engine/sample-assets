@@ -875,6 +875,41 @@ def build_item(it):
         mb.torus((0, 0, -0.30), 0.11, 0.025, M["rope"], axis='x', segs=14, sides=5)
         mb.beam((0.01, 0.06, -0.36), (0.02, 0.12, -0.72), 0.045, 0.04, M["rope"])
         mb.finish(pos, yaw)
+    elif name.startswith("workbench_kettle"):
+        mb.cyl((0, 0, 0.10), 0.10, 0.18, M["iron"], segs=12, r2=0.085)
+        mb.cyl((0, 0, 0.20), 0.055, 0.025, M["brass"], segs=10)
+        mb.sphere((0, 0, 0.225), 0.018, M["brass"], segs=8, rings=5)
+        mb.beam((0.08, 0, 0.14), (0.19, 0, 0.19), 0.035, 0.03, M["iron"])
+        mb.torus((-0.02, 0, 0.20), 0.085, 0.012, M["iron"], axis='x', segs=12, sides=4)
+        mb.finish(pos, yaw)
+    elif name.startswith("bench_tools"):
+        for dx, dy, a in ((-0.06, 0.0, 0.2), (0.02, 0.07, -0.5), (0.08, -0.05, 0.9)):
+            mb.beam((dx, dy, 0.01), (dx + 0.16 * cos(a), dy + 0.16 * sin(a), 0.01), 0.018, 0.018, M["iron"])
+            mb.beam((dx, dy, 0.02), (dx + 0.05 * cos(a), dy + 0.05 * sin(a), 0.02), 0.035, 0.03, M["wood_furn"])
+        mb.finish(pos, yaw)
+    elif name.startswith("table_beads"):
+        for k in range(8):
+            ang = k * 0.7
+            mb.sphere((0.06 * cos(ang), 0.05 * sin(ang), 0.012), 0.015, M["brass"], segs=6, rings=4)
+        mb.finish(pos, yaw)
+    elif name.startswith("table_key"):
+        mb.beam((0, 0, 0.008), (0.11, 0.02, 0.008), 0.012, 0.008, M["brass"])
+        mb.torus((0.115, 0.022, 0.008), 0.02, 0.005, M["brass"], axis='z', segs=10, sides=4)
+        mb.finish(pos, yaw)
+    elif name == "cabinet_clock":
+        mb.box((0, 0, 0.11), (0.16, 0.10, 0.22), M["wood_furn"])
+        mb.cyl((0, -0.055, 0.13), 0.06, 0.015, M["brass"], axis='y', segs=12)
+        mb.box((-0.04, 0, 0.24), (0.03, 0.06, 0.05), M["brass"])
+        mb.finish(pos, yaw)
+    elif name == "side_table_book":
+        mb.box((0, 0, 0.025), (0.24, 0.18, 0.05), M["leather"])
+        mb.box((0.01, 0, 0.052), (0.21, 0.15, 0.006), M["paper"])
+        mb.finish(pos, yaw)
+    elif name == "hatbox_left_entrance":
+        mb.cyl((0, 0, 0.14), 0.18, 0.28, M["leather"], segs=14)
+        mb.cyl((0, 0, 0.29), 0.185, 0.03, M["leather"], segs=14)
+        mb.torus((0, 0, 0.20), 0.182, 0.01, M["brass"], segs=14, sides=4)
+        mb.finish(pos, yaw)
     else:
         return None
 
