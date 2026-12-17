@@ -993,19 +993,19 @@ def build_item(it):
             mb.torus((0, sy / 2, h * 0.55), 0.05, 0.012, M["brass"], axis='x', segs=10)
         mb.finish(pos, yaw)
     elif name == "crate_left_2":
-        # strapped leather-covered chest with a rope coil on top
+        # strapped leather-covered chest seated on the floor, rope coil on top
         sx, sy, sz = it["size"]
-        mb.box((0, 0, sz * 0.5), (sx * 0.96, sy * 0.96, sz * 0.84), M["leather"])
+        mb.box((0, 0, sz * 0.42), (sx * 0.96, sy * 0.96, sz * 0.84), M["leather"])
         mb.box((0, 0, sz * 0.92), (sx, sy, sz * 0.16), M["leather"])
         for k in (-1, 0, 1):
             by = k * sy * 0.30
-            mb.box((0, by, sz * 0.5), (sx + 0.02, 0.06, sz + 0.02), M["trunk_dark"])
+            mb.box((0, by, (sz + 0.01) / 2), (sx + 0.02, 0.06, sz + 0.01), M["trunk_dark"])
             for zs in (0.26, 0.46, 0.78):
                 mb.box((-sx / 2 - 0.012, by, sz * zs), (0.025, 0.045, 0.045), M["brass"])
-            mb.box((-sx / 2 - 0.012, by, sz * 0.66), (0.035, 0.10, 0.11), M["brass"])
+            mb.box((-sx / 2 - 0.012, by, sz * 0.84), (0.035, 0.10, 0.11), M["brass"])
         for cx in (-sx / 2 + 0.03, sx / 2 - 0.03):
             for cy in (-sy / 2 + 0.03, sy / 2 - 0.03):
-                for cz in (0.05, sz - 0.05):
+                for cz in (0.045, sz - 0.045):
                     mb.box((cx, cy, cz), (0.075, 0.075, 0.09), M["brass"])
         mb.finish(pos, yaw)
     elif name.startswith("crate"):
@@ -1019,6 +1019,12 @@ def build_item(it):
             mb.box((-sx / 2, e * sy * 0.44, sz * 0.5), (0.04, 0.06, sz), M["wood_furn"])
             mb.box((0, e * sy * 0.47, sz * 0.22), (sx, 0.035, 0.06), M["wood_furn"])
             mb.box((0, e * sy * 0.47, sz * 0.78), (sx, 0.035, 0.06), M["wood_furn"])
+        if name == "crate_left_3":
+            zc = (sz + 0.015) / 2
+            mb.box((0, 0, zc), (0.05, sy + 0.03, sz + 0.015), M["rope"])
+            mb.box((0, 0, zc), (sx + 0.03, 0.05, sz + 0.015), M["rope"])
+            for bx in (-sx * 0.28, sx * 0.28):
+                mb.box((bx, sy * 0.49, sz * 0.72), (0.05, 0.025, 0.06), M["brass"])
         if name == "crate_stage_left":
             for ex in (-sx * 0.44, sx * 0.44):
                 mb.box((ex, 0, sz * 0.5), (0.035, sy * 0.98, sz * 0.98), M["brass"])
