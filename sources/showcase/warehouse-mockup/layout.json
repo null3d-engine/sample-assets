@@ -1,4913 +1,4913 @@
 {
-  "hall": {
-    "width": 14.0,
-    "length": 28.0,
-    "ridge": 10.2,
-    "trusses": 6,
-    "bays": 5,
-    "bay_length": 5.6,
-    "post_inset": 2.2,
-    "roof_window": {
-      "per_bay": 3,
-      "width": 1.34,
-      "height": 1.93,
-      "s0": 2.829,
-      "s1": 4.759,
-      "frame": 0.12,
-      "bars": 2
-    },
-    "stage": {
-      "width": 7.4,
-      "front_y": -9.6,
-      "back_y": -13.85,
-      "height": 0.55
-    },
-    "clear_aisle": {
-      "x": [
-        -1.647,
-        1.647
-      ],
-      "y": [
-        -9.0,
-        12.5
-      ]
-    },
-    "post_x": 4.8,
-    "wall_top": 2.91,
-    "post_top": 5.2,
-    "x_scale": 0.78
+ "hall": {
+  "width": 14.0,
+  "length": 28.0,
+  "ridge": 10.2,
+  "trusses": 6,
+  "bays": 5,
+  "bay_length": 5.6,
+  "post_inset": 2.2,
+  "roof_window": {
+   "per_bay": 3,
+   "width": 1.34,
+   "height": 1.93,
+   "s0": 2.829,
+   "s1": 4.759,
+   "frame": 0.12,
+   "bars": 2
   },
-  "items": [
-    {
-      "id": "armchair",
-      "pos": [
-        1.1,
-        -11.0,
-        0.55
-      ],
-      "yaw": 0,
-      "size": [
-        0.95,
-        0.85,
-        1.35
-      ],
-      "tier": "hero",
-      "support": "stage"
-    },
-    {
-      "id": "levitation_box",
-      "pos": [
-        -0.9,
-        -11.3,
-        0.55
-      ],
-      "yaw": 0,
-      "size": [
-        1.82,
-        0.66,
-        1.22
-      ],
-      "tier": "hero",
-      "support": "stage"
-    },
-    {
-      "id": "stage_spotlight_left",
-      "pos": [
-        3.15,
-        -10.05,
-        0.55
-      ],
-      "yaw": -25,
-      "size": [
-        0.75,
-        0.75,
-        1.87
-      ],
-      "tier": "standard",
-      "aim": [
-        1.3,
-        -8.2,
-        1.6
-      ],
-      "support": "stage",
-      "beam_target": [
-        1.1,
-        -13.0,
-        1.45
-      ]
-    },
-    {
-      "id": "stage_spotlight_right",
-      "pos": [
-        -3.15,
-        -10.05,
-        0.55
-      ],
-      "yaw": 25,
-      "size": [
-        0.75,
-        0.75,
-        1.87
-      ],
-      "tier": "standard",
-      "aim": [
-        -1.3,
-        -8.2,
-        1.6
-      ],
-      "support": "stage",
-      "beam_target": [
-        -1.1,
-        -13.0,
-        1.45
-      ]
-    },
-    {
-      "id": "cape_rack",
-      "pos": [
-        3.88,
-        5.73,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.95,
-        0.95,
-        1.9
-      ],
-      "tier": "hero",
-      "support": "floor"
-    },
-    {
-      "id": "workbench_left",
-      "pos": [
-        3.72,
-        3.0,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.85,
-        2.2,
-        0.92
-      ],
-      "tier": "standard",
-      "support": "floor",
-      "room_side": -1
-    },
-    {
-      "id": "workbench_right",
-      "pos": [
-        -6.0,
-        0.2,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.85,
-        2.2,
-        0.92
-      ],
-      "tier": "standard",
-      "support": "floor",
-      "room_side": 1
-    },
-    {
-      "id": "vanishing_cabinet",
-      "pos": [
-        -6.35,
-        -5.6,
-        0.0
-      ],
-      "yaw": -90,
-      "size": [
-        1.0,
-        0.55,
-        2.05
-      ],
-      "tier": "hero",
-      "support": "floor"
-    },
-    {
-      "id": "backdrops_bundle",
-      "pos": [
-        -3.78,
-        5.9,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        1.28,
-        0.36,
-        2.04
-      ],
-      "tier": "hero",
-      "support": "floor"
-    },
-    {
-      "id": "fortune_table",
-      "pos": [
-        -2.32,
-        9.6,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        1.32,
-        1.32,
-        0.78
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "crystal_ball",
-      "pos": [
-        -2.36,
-        9.78,
-        0.78
-      ],
-      "yaw": 0,
-      "size": [
-        0.28,
-        0.28,
-        0.36
-      ],
-      "tier": "standard",
-      "support": "fortune_table"
-    },
-    {
-      "id": "candlestick_a",
-      "pos": [
-        -2.05,
-        9.62,
-        0.78
-      ],
-      "yaw": 0,
-      "size": [
-        0.12,
-        0.12,
-        0.38
-      ],
-      "tier": "repeat",
-      "support": "fortune_table"
-    },
-    {
-      "id": "candlestick_b",
-      "pos": [
-        -2.58,
-        9.78,
-        0.78
-      ],
-      "yaw": 0,
-      "size": [
-        0.12,
-        0.12,
-        0.38
-      ],
-      "tier": "repeat",
-      "support": "fortune_table"
-    },
-    {
-      "id": "table_lantern",
-      "pos": [
-        -2.85,
-        9.5,
-        0.78
-      ],
-      "yaw": 15,
-      "size": [
-        0.3,
-        0.3,
-        0.4
-      ],
-      "tier": "standard",
-      "support": "fortune_table"
-    },
-    {
-      "id": "tarot_cards",
-      "pos": [
-        -2.32,
-        9.6,
-        0.78
-      ],
-      "yaw": 0,
-      "size": [
-        0.75,
-        0.5,
-        0.01
-      ],
-      "tier": "blender",
-      "support": "fortune_table"
-    },
-    {
-      "id": "trunk_d",
-      "pos": [
-        5.05,
-        6.95,
-        0.0
-      ],
-      "yaw": -6,
-      "size": [
-        0.85,
-        0.55,
-        1.1
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "trunk_a",
-      "pos": [
-        3.15,
-        9.0,
-        0.0
-      ],
-      "yaw": 12,
-      "size": [
-        0.85,
-        0.55,
-        0.55
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "trunk_b",
-      "pos": [
-        3.15,
-        9.0,
-        0.55
-      ],
-      "yaw": -8,
-      "size": [
-        0.8,
-        0.52,
-        0.26
-      ],
-      "tier": "standard",
-      "support": "trunk_a"
-    },
-    {
-      "id": "suitcase_a",
-      "pos": [
-        2.41,
-        9.25,
-        0.0
-      ],
-      "yaw": 10,
-      "size": [
-        0.42,
-        0.22,
-        0.65
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "suitcase_b",
-      "pos": [
-        -5.65,
-        10.2,
-        0.0
-      ],
-      "yaw": -20,
-      "size": [
-        0.62,
-        0.4,
-        0.2
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "crate_left_1",
-      "pos": [
-        5.55,
-        6.4,
-        0.0
-      ],
-      "yaw": 10,
-      "size": [
-        0.65,
-        0.5,
-        0.5
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "crate_left_2",
-      "pos": [
-        2.82,
-        2.52,
-        0.0
-      ],
-      "yaw": -15,
-      "size": [
-        0.65,
-        0.5,
-        0.5
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "crate_right_1",
-      "pos": [
-        -2.8,
-        4.8,
-        0.0
-      ],
-      "yaw": 18,
-      "size": [
-        0.65,
-        0.5,
-        0.5
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "crate_right_2",
-      "pos": [
-        -6.05,
-        7.0,
-        0.0
-      ],
-      "yaw": -12,
-      "size": [
-        0.65,
-        0.5,
-        0.5
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "ladder_left",
-      "pos": [
-        6.537,
-        -4.55,
-        0.0
-      ],
-      "yaw": 90,
-      "size": [
-        0.5,
-        0.14,
-        2.45
-      ],
-      "tier": "blender",
-      "support": "floor",
-      "tilt_x": 10
-    },
-    {
-      "id": "ladder_right",
-      "pos": [
-        -6.35,
-        10.3,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.55,
-        0.7,
-        1.8
-      ],
-      "tier": "blender",
-      "support": "floor"
-    },
-    {
-      "id": "frames_left",
-      "pos": [
-        4.78,
-        5.25,
-        0.0
-      ],
-      "yaw": 90,
-      "size": [
-        0.55,
-        0.14,
-        0.95
-      ],
-      "tier": "background",
-      "support": "floor",
-      "tilt_x": 8.5
-    },
-    {
-      "id": "frames_right",
-      "pos": [
-        -6.825,
-        11.2,
-        0.0
-      ],
-      "yaw": -90,
-      "size": [
-        0.8,
-        0.18,
-        1.25
-      ],
-      "tier": "background",
-      "support": "floor",
-      "tilt_x": 8.5
-    },
-    {
-      "id": "chains_left",
-      "pos": [
-        6.92,
-        4.3,
-        1.9
-      ],
-      "yaw": 90,
-      "size": [
-        1.4,
-        0.06,
-        0.9
-      ],
-      "tier": "blender",
-      "support": "wall"
-    },
-    {
-      "id": "hoop_right",
-      "pos": [
-        -6.9,
-        4.1,
-        1.55
-      ],
-      "yaw": 0,
-      "size": [
-        0.05,
-        0.78,
-        0.78
-      ],
-      "tier": "blender",
-      "support": "wall"
-    },
-    {
-      "id": "pier_lantern",
-      "pos": [
-        4.47,
-        2.8,
-        2.55
-      ],
-      "yaw": 0,
-      "size": [
-        0.28,
-        0.28,
-        0.42
-      ],
-      "tier": "standard",
-      "support": "post"
-    },
-    {
-      "id": "workbench_lamp",
-      "pos": [
-        -6.05,
-        0.04,
-        0.92
-      ],
-      "yaw": 0,
-      "size": [
-        0.25,
-        0.25,
-        0.35
-      ],
-      "tier": "standard",
-      "support": "workbench_right"
-    },
-    {
-      "id": "hanging_lantern_stage",
-      "pos": [
-        0.3,
-        -8.4,
-        4.95
-      ],
-      "yaw": 0,
-      "size": [
-        0.35,
-        0.35,
-        1.55
-      ],
-      "tier": "standard",
-      "support": "truss",
-      "drop": 1.0
-    },
-    {
-      "id": "hanging_lantern_aisle_a",
-      "pos": [
-        1.1,
-        -2.8,
-        4.95
-      ],
-      "yaw": 0,
-      "size": [
-        0.35,
-        0.35,
-        1.35
-      ],
-      "tier": "standard",
-      "support": "truss",
-      "drop": 0.8
-    },
-    {
-      "id": "hanging_lantern_aisle_b",
-      "pos": [
-        -0.9,
-        2.8,
-        4.95
-      ],
-      "yaw": 0,
-      "size": [
-        0.35,
-        0.35,
-        1.35
-      ],
-      "tier": "standard",
-      "support": "truss",
-      "drop": 0.8
-    },
-    {
-      "id": "hanging_lantern_work",
-      "pos": [
-        -2.8,
-        2.8,
-        4.95
-      ],
-      "yaw": 0,
-      "size": [
-        0.35,
-        0.35,
-        3.85
-      ],
-      "tier": "standard",
-      "support": "purlin",
-      "drop": 1.2
-    },
-    {
-      "id": "door_lantern_left",
-      "pos": [
-        3.3,
-        13.86,
-        2.5
-      ],
-      "yaw": 0,
-      "size": [
-        0.26,
-        0.26,
-        0.4
-      ],
-      "tier": "standard",
-      "support": "wall"
-    },
-    {
-      "id": "door_lantern_right",
-      "pos": [
-        -3.3,
-        13.86,
-        2.5
-      ],
-      "yaw": 0,
-      "size": [
-        0.26,
-        0.26,
-        0.4
-      ],
-      "tier": "standard",
-      "support": "wall"
-    },
-    {
-      "id": "human_scale_figure",
-      "pos": [
-        2.1,
-        -4.2,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.55,
-        0.35,
-        1.8
-      ],
-      "tier": "mockup",
-      "support": "floor"
-    },
-    {
-      "id": "wall_shelf_left_a",
-      "pos": [
-        6.985,
-        1.6,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        1.2,
-        1.95
-      ],
-      "tier": "background",
-      "support": "wall"
-    },
-    {
-      "id": "wall_shelf_left_b",
-      "pos": [
-        6.985,
-        6.8,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        1.4,
-        2.1
-      ],
-      "tier": "background",
-      "support": "wall"
-    },
-    {
-      "id": "rope_coil_left",
-      "pos": [
-        2.82,
-        2.52,
-        0.5
-      ],
-      "yaw": 0,
-      "size": [
-        0.36,
-        0.36,
-        0.12
-      ],
-      "tier": "blender",
-      "support": "crate_left_2"
-    },
-    {
-      "id": "frames_left_b",
-      "pos": [
-        6.84,
-        -6.15,
-        0.0
-      ],
-      "yaw": 90,
-      "size": [
-        0.75,
-        0.18,
-        1.05
-      ],
-      "tier": "background",
-      "support": "floor",
-      "tilt_x": 8.5
-    },
-    {
-      "id": "trunk_e",
-      "pos": [
-        -5.75,
-        -7.9,
-        0.0
-      ],
-      "yaw": 18,
-      "size": [
-        0.85,
-        0.55,
-        0.48
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "trunk_f",
-      "pos": [
-        -5.75,
-        -7.9,
-        0.48
-      ],
-      "yaw": -8,
-      "size": [
-        0.78,
-        0.5,
-        0.42
-      ],
-      "tier": "standard",
-      "support": "trunk_e"
-    },
-    {
-      "id": "suitcase_c",
-      "pos": [
-        -5.2,
-        -6.7,
-        0.0
-      ],
-      "yaw": 35,
-      "size": [
-        0.62,
-        0.4,
-        0.2
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "wall_shelf_right_a",
-      "pos": [
-        -6.985,
-        -4.4,
-        0.0
-      ],
-      "yaw": 180,
-      "size": [
-        0.45,
-        1.3,
-        2.2
-      ],
-      "tier": "background",
-      "support": "wall"
-    },
-    {
-      "id": "rope_coil_right",
-      "pos": [
-        -2.8,
-        4.8,
-        0.5
-      ],
-      "yaw": 0,
-      "size": [
-        0.36,
-        0.36,
-        0.12
-      ],
-      "tier": "blender",
-      "support": "crate_right_1"
-    },
-    {
-      "id": "chains_right_b",
-      "pos": [
-        -6.92,
-        8.8,
-        1.7
-      ],
-      "yaw": 90,
-      "size": [
-        1.3,
-        0.06,
-        0.85
-      ],
-      "tier": "blender",
-      "support": "wall"
-    },
-    {
-      "id": "frames_right_b",
-      "pos": [
-        -6.84,
-        -2.2,
-        0.0
-      ],
-      "yaw": -90,
-      "size": [
-        0.75,
-        0.18,
-        1.1
-      ],
-      "tier": "background",
-      "support": "floor",
-      "tilt_x": 8.5
-    },
-    {
-      "id": "candlestick_c",
-      "pos": [
-        -1.97,
-        9.85,
-        0.78
-      ],
-      "yaw": 0,
-      "size": [
-        0.12,
-        0.12,
-        0.38
-      ],
-      "tier": "repeat",
-      "support": "fortune_table"
-    },
-    {
-      "id": "prop_table",
-      "pos": [
-        5.0,
-        -5.8,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.6,
-        1.4,
-        0.85
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "arch_lantern",
-      "pos": [
-        5.0,
-        -5.8,
-        0.85
-      ],
-      "yaw": 0,
-      "size": [
-        0.4,
-        0.3,
-        0.55
-      ],
-      "tier": "background",
-      "support": "prop_table"
-    },
-    {
-      "id": "chair_left",
-      "pos": [
-        4.1,
-        -6.6,
-        0.0
-      ],
-      "yaw": -35,
-      "size": [
-        0.5,
-        0.5,
-        0.95
-      ],
-      "tier": "background",
-      "support": "floor"
-    },
-    {
-      "id": "diamond_box",
-      "pos": [
-        -4.5,
-        -9.3,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.5,
-        0.4,
-        1.5
-      ],
-      "tier": "background",
-      "support": "floor"
-    },
-    {
-      "id": "side_table",
-      "pos": [
-        -6.55,
-        -9.0,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.6,
-        1.2,
-        0.8
-      ],
-      "tier": "background",
-      "support": "floor"
-    },
-    {
-      "id": "trunk_g",
-      "pos": [
-        5.33,
-        5.5,
-        0.0
-      ],
-      "yaw": 6,
-      "size": [
-        0.85,
-        0.55,
-        0.95
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "birdcage_resting",
-      "pos": [
-        5.33,
-        5.5,
-        0.95
-      ],
-      "yaw": 0,
-      "size": [
-        0.4,
-        0.4,
-        0.6
-      ],
-      "tier": "standard",
-      "support": "trunk_g"
-    },
-    {
-      "id": "trunk_c",
-      "pos": [
-        3.15,
-        9.0,
-        0.81
-      ],
-      "yaw": 14,
-      "size": [
-        0.62,
-        0.44,
-        0.24
-      ],
-      "tier": "standard",
-      "support": "trunk_b"
-    },
-    {
-      "id": "trunk_h",
-      "pos": [
-        -6.1,
-        9.4,
-        0.0
-      ],
-      "yaw": -10,
-      "size": [
-        0.85,
-        0.55,
-        0.48
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "trunk_i",
-      "pos": [
-        -6.1,
-        9.4,
-        0.48
-      ],
-      "yaw": 7,
-      "size": [
-        0.75,
-        0.48,
-        0.4
-      ],
-      "tier": "standard",
-      "support": "trunk_h"
-    },
-    {
-      "id": "hoop_entrance",
-      "pos": [
-        -6.9,
-        10.3,
-        2.15
-      ],
-      "yaw": 0,
-      "size": [
-        0.05,
-        0.55,
-        0.55
-      ],
-      "tier": "blender",
-      "support": "wall"
-    },
-    {
-      "id": "stool_right_a",
-      "pos": [
-        -6.15,
-        -4.4,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.42,
-        0.42,
-        0.5
-      ],
-      "tier": "background",
-      "support": "floor"
-    },
-    {
-      "id": "stool_right_b",
-      "pos": [
-        -5.2,
-        -0.75,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.42,
-        0.42,
-        0.5
-      ],
-      "tier": "background",
-      "support": "floor"
-    },
-    {
-      "id": "floor_lantern",
-      "pos": [
-        -6.05,
-        4.15,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.3,
-        0.42
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "entrance_chest_table",
-      "pos": [
-        -6.7,
-        4.25,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.5,
-        0.95,
-        0.85
-      ],
-      "tier": "background",
-      "support": "floor"
-    },
-    {
-      "id": "post_rope",
-      "pos": [
-        -4.59,
-        -2.8,
-        1.55
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.3,
-        0.3
-      ],
-      "tier": "blender",
-      "support": "post"
-    },
-    {
-      "id": "rope_floor_left",
-      "pos": [
-        2.34,
-        2.16,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.34,
-        0.34,
-        0.1
-      ],
-      "tier": "blender",
-      "support": "floor"
-    },
-    {
-      "id": "rope_floor_right",
-      "pos": [
-        -5.45,
-        -5.15,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.34,
-        0.34,
-        0.1
-      ],
-      "tier": "blender",
-      "support": "floor"
-    },
-    {
-      "id": "chains_floor_left",
-      "pos": [
-        4.9,
-        6.3,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.42,
-        0.3,
-        0.08
-      ],
-      "tier": "blender",
-      "support": "floor"
-    },
-    {
-      "id": "chains_floor_right",
-      "pos": [
-        -5.5,
-        8.1,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.42,
-        0.3,
-        0.08
-      ],
-      "tier": "blender",
-      "support": "floor"
-    },
-    {
-      "id": "hooks_wall_left",
-      "pos": [
-        6.88,
-        5.2,
-        1.95
-      ],
-      "yaw": 90,
-      "size": [
-        0.5,
-        0.05,
-        0.8
-      ],
-      "tier": "blender",
-      "support": "wall"
-    },
-    {
-      "id": "hooks_wall_right",
-      "pos": [
-        -6.88,
-        8.9,
-        2.0
-      ],
-      "yaw": -90,
-      "size": [
-        0.5,
-        0.05,
-        0.8
-      ],
-      "tier": "blender",
-      "support": "wall"
-    },
-    {
-      "id": "chains_left_b",
-      "pos": [
-        6.92,
-        8.6,
-        1.75
-      ],
-      "yaw": 90,
-      "size": [
-        1.4,
-        0.06,
-        0.9
-      ],
-      "tier": "blender",
-      "support": "wall"
-    },
-    {
-      "id": "hooks_wall_left_b",
-      "pos": [
-        6.88,
-        9.45,
-        1.95
-      ],
-      "yaw": 90,
-      "size": [
-        0.5,
-        0.05,
-        0.8
-      ],
-      "tier": "blender",
-      "support": "wall"
-    },
-    {
-      "id": "pulley_right",
-      "pos": [
-        -6.42,
-        2.86,
-        3.37
-      ],
-      "yaw": 0,
-      "size": [
-        0.2,
-        0.2,
-        2.08
-      ],
-      "tier": "background",
-      "support": "principal_rafter_truss_y_2.8"
-    },
-    {
-      "id": "post_rope_left",
-      "pos": [
-        4.59,
-        -2.8,
-        1.55
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.3,
-        0.3
-      ],
-      "tier": "blender",
-      "support": "post"
-    },
-    {
-      "id": "crate_left_3",
-      "pos": [
-        3.25,
-        5.1,
-        0.0
-      ],
-      "yaw": -8,
-      "size": [
-        0.55,
-        0.45,
-        0.45
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "crate_stage_left",
-      "pos": [
-        3.35,
-        -10.0,
-        0.55
-      ],
-      "yaw": 12,
-      "size": [
-        0.65,
-        0.45,
-        0.5
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "rolled_poles_left",
-      "pos": [
-        5.9,
-        -7.1,
-        0.0
-      ],
-      "yaw": 90,
-      "size": [
-        0.5,
-        0.3,
-        2.4
-      ],
-      "tier": "background",
-      "support": "wall",
-      "tilt_x": 25
-    },
-    {
-      "id": "tub_left",
-      "pos": [
-        5.15,
-        -7.35,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.5,
-        0.5,
-        0.45
-      ],
-      "tier": "background",
-      "support": "floor"
-    },
-    {
-      "id": "chair_left_2",
-      "pos": [
-        5.75,
-        -7.9,
-        0.0
-      ],
-      "yaw": 25,
-      "size": [
-        0.5,
-        0.5,
-        0.95
-      ],
-      "tier": "background",
-      "support": "floor"
-    },
-    {
-      "id": "bench_jug_left",
-      "pos": [
-        3.95,
-        3.75,
-        0.92
-      ],
-      "yaw": 0,
-      "size": [
-        0.18,
-        0.18,
-        0.26
-      ],
-      "tier": "blender",
-      "support": "workbench_left"
-    },
-    {
-      "id": "ladder_right_b",
-      "pos": [
-        -6.3,
-        2.9,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.55,
-        0.7,
-        1.6
-      ],
-      "tier": "blender",
-      "support": "floor"
-    },
-    {
-      "id": "post_rope_right_b",
-      "pos": [
-        -4.59,
-        -8.4,
-        1.55
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.3,
-        0.5
-      ],
-      "tier": "blender",
-      "support": "post"
-    },
-    {
-      "id": "post_rope_left_stage",
-      "pos": [
-        4.59,
-        -8.4,
-        1.55
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.3,
-        0.5
-      ],
-      "tier": "blender",
-      "support": "post"
-    },
-    {
-      "id": "post_chain_ring_right",
-      "pos": [
-        -4.59,
-        8.4,
-        2.55
-      ],
-      "yaw": 0,
-      "size": [
-        0.2,
-        0.2,
-        0.85
-      ],
-      "tier": "blender",
-      "support": "post"
-    },
-    {
-      "id": "post_ladle_left",
-      "pos": [
-        4.59,
-        -2.8,
-        1.98
-      ],
-      "yaw": 0,
-      "size": [
-        0.12,
-        0.12,
-        0.3
-      ],
-      "tier": "blender",
-      "support": "post"
-    },
-    {
-      "id": "beam_rope_left",
-      "pos": [
-        2.6,
-        2.8,
-        4.95
-      ],
-      "yaw": 0,
-      "size": [
-        0.24,
-        0.16,
-        0.72
-      ],
-      "tier": "blender",
-      "support": "truss"
-    },
-    {
-      "id": "beam_rope_right",
-      "pos": [
-        -2.6,
-        -2.8,
-        4.95
-      ],
-      "yaw": 0,
-      "size": [
-        0.24,
-        0.16,
-        0.72
-      ],
-      "tier": "blender",
-      "support": "truss"
-    },
-    {
-      "id": "pier_lantern_right",
-      "pos": [
-        -4.47,
-        2.8,
-        2.55
-      ],
-      "yaw": 180,
-      "size": [
-        0.28,
-        0.28,
-        0.42
-      ],
-      "tier": "standard",
-      "support": "post"
-    },
-    {
-      "id": "hanging_lantern_entrance",
-      "pos": [
-        0.5,
-        8.4,
-        4.95
-      ],
-      "yaw": 0,
-      "size": [
-        0.35,
-        0.35,
-        1.55
-      ],
-      "tier": "standard",
-      "support": "truss",
-      "drop": 1.5
-    },
-    {
-      "id": "birdcage_hanging_left_entrance",
-      "pos": [
-        5.71,
-        4.75,
-        3.15
-      ],
-      "yaw": 0,
-      "size": [
-        0.42,
-        0.42,
-        0.97
-      ],
-      "tier": "standard",
-      "support": "common_rafter_y_4.667",
-      "drop": 0.69
-    },
-    {
-      "id": "birdcage_hanging_left_mid",
-      "pos": [
-        4.84,
-        0.9,
-        4.97
-      ],
-      "yaw": 0,
-      "size": [
-        0.42,
-        0.42,
-        0.92
-      ],
-      "tier": "standard",
-      "support": "rafter",
-      "drop": 2.67
-    },
-    {
-      "id": "birdcage_hanging_right",
-      "pos": [
-        -4.45,
-        2.38,
-        4.69
-      ],
-      "yaw": 0,
-      "size": [
-        0.42,
-        0.42,
-        1.97
-      ],
-      "tier": "standard",
-      "support": "plate",
-      "drop": 2.45
-    },
-    {
-      "id": "birdcage_resting_right",
-      "pos": [
-        -6.1,
-        9.4,
-        0.88
-      ],
-      "yaw": 0,
-      "size": [
-        0.4,
-        0.4,
-        0.62
-      ],
-      "tier": "standard",
-      "support": "trunk_i"
-    },
-    {
-      "id": "workbench_kettle_left",
-      "pos": [
-        3.86,
-        3.45,
-        0.92
-      ],
-      "yaw": 0,
-      "size": [
-        0.2,
-        0.2,
-        0.24
-      ],
-      "tier": "standard",
-      "support": "workbench_left"
-    },
-    {
-      "id": "workbench_kettle_right",
-      "pos": [
-        -5.85,
-        0.5,
-        0.92
-      ],
-      "yaw": 180,
-      "size": [
-        0.2,
-        0.2,
-        0.24
-      ],
-      "tier": "standard",
-      "support": "workbench_right"
-    },
-    {
-      "id": "bench_tools_left",
-      "pos": [
-        3.8,
-        2.3,
-        0.92
-      ],
-      "yaw": 20,
-      "size": [
-        0.24,
-        0.16,
-        0.03
-      ],
-      "tier": "blender",
-      "support": "workbench_left"
-    },
-    {
-      "id": "bench_tools_right",
-      "pos": [
-        -5.85,
-        -0.45,
-        0.92
-      ],
-      "yaw": -15,
-      "size": [
-        0.24,
-        0.16,
-        0.03
-      ],
-      "tier": "blender",
-      "support": "workbench_right"
-    },
-    {
-      "id": "table_beads",
-      "pos": [
-        -2.2,
-        9.5,
-        0.78
-      ],
-      "yaw": 0,
-      "size": [
-        0.16,
-        0.14,
-        0.03
-      ],
-      "tier": "blender",
-      "support": "fortune_table"
-    },
-    {
-      "id": "table_key",
-      "pos": [
-        -2.5,
-        9.4,
-        0.78
-      ],
-      "yaw": 35,
-      "size": [
-        0.14,
-        0.06,
-        0.02
-      ],
-      "tier": "blender",
-      "support": "fortune_table"
-    },
-    {
-      "id": "cabinet_clock",
-      "pos": [
-        -6.52,
-        -5.25,
-        1.6
-      ],
-      "yaw": 0,
-      "size": [
-        0.16,
-        0.1,
-        0.24
-      ],
-      "tier": "background",
-      "support": "vanishing_cabinet"
-    },
-    {
-      "id": "side_table_book",
-      "pos": [
-        -6.5,
-        -8.6,
-        0.8
-      ],
-      "yaw": 20,
-      "size": [
-        0.24,
-        0.18,
-        0.05
-      ],
-      "tier": "background",
-      "support": "side_table"
-    },
-    {
-      "id": "pier_lantern_left_stage",
-      "pos": [
-        4.47,
-        -8.4,
-        2.55
-      ],
-      "yaw": 0,
-      "size": [
-        0.28,
-        0.28,
-        0.42
-      ],
-      "tier": "standard",
-      "support": "post"
-    },
-    {
-      "id": "pier_lantern_right_stage",
-      "pos": [
-        -4.47,
-        -8.4,
-        2.55
-      ],
-      "yaw": 180,
-      "size": [
-        0.28,
-        0.28,
-        0.42
-      ],
-      "tier": "standard",
-      "support": "post"
-    },
-    {
-      "id": "wall_shelf_left_a_contents_p01",
-      "pos": [
-        6.877,
-        1.3,
-        0.27
-      ],
-      "yaw": 0,
-      "size": [
-        0.324,
-        0.3,
-        0.26
-      ],
-      "tier": "background",
-      "support": "wall_shelf_left_a",
-      "material": "trunk_red",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_left_a_contents_p02",
-      "pos": [
-        6.877,
-        1.74,
-        0.25
-      ],
-      "yaw": 0,
-      "size": [
-        0.324,
-        0.34,
-        0.22
-      ],
-      "tier": "background",
-      "support": "wall_shelf_left_a",
-      "material": "leather",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_left_a_contents_p03",
-      "pos": [
-        6.877,
-        1.36,
-        0.69
-      ],
-      "yaw": 0,
-      "size": [
-        0.324,
-        0.32,
-        0.24
-      ],
-      "tier": "background",
-      "support": "wall_shelf_left_a",
-      "material": "canvas",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_left_a_contents_p04",
-      "pos": [
-        6.877,
-        1.8,
-        0.72
-      ],
-      "yaw": 0,
-      "size": [
-        0.324,
-        0.28,
-        0.3
-      ],
-      "tier": "background",
-      "support": "wall_shelf_left_a",
-      "material": "trunk_teal",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_left_a_contents_p05",
-      "pos": [
-        6.877,
-        1.55,
-        1.14
-      ],
-      "yaw": 0,
-      "size": [
-        0.324,
-        0.36,
-        0.28
-      ],
-      "tier": "background",
-      "support": "wall_shelf_left_a",
-      "material": "wood_furn",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_left_a_contents_p06",
-      "pos": [
-        6.877,
-        1.66,
-        1.56
-      ],
-      "yaw": 0,
-      "size": [
-        0.324,
-        0.3,
-        0.26
-      ],
-      "tier": "background",
-      "support": "wall_shelf_left_a",
-      "material": "trunk_red",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_left_b_contents_p01",
-      "pos": [
-        6.877,
-        6.44,
-        0.28
-      ],
-      "yaw": 0,
-      "size": [
-        0.324,
-        0.3,
-        0.28
-      ],
-      "tier": "background",
-      "support": "wall_shelf_left_b",
-      "material": "leather",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_left_b_contents_p02",
-      "pos": [
-        6.877,
-        6.88,
-        0.26
-      ],
-      "yaw": 0,
-      "size": [
-        0.324,
-        0.34,
-        0.24
-      ],
-      "tier": "background",
-      "support": "wall_shelf_left_b",
-      "material": "trunk_red",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_left_b_contents_p03",
-      "pos": [
-        6.877,
-        6.5,
-        0.7
-      ],
-      "yaw": 0,
-      "size": [
-        0.324,
-        0.32,
-        0.26
-      ],
-      "tier": "background",
-      "support": "wall_shelf_left_b",
-      "material": "wood_furn",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_left_b_contents_p04",
-      "pos": [
-        6.877,
-        6.94,
-        0.72
-      ],
-      "yaw": 0,
-      "size": [
-        0.324,
-        0.3,
-        0.3
-      ],
-      "tier": "background",
-      "support": "wall_shelf_left_b",
-      "material": "canvas",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_left_b_contents_p05",
-      "pos": [
-        6.877,
-        6.52,
-        1.12
-      ],
-      "yaw": 0,
-      "size": [
-        0.324,
-        0.3,
-        0.24
-      ],
-      "tier": "background",
-      "support": "wall_shelf_left_b",
-      "material": "trunk_teal",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_left_b_contents_p06",
-      "pos": [
-        6.877,
-        6.96,
-        1.14
-      ],
-      "yaw": 0,
-      "size": [
-        0.324,
-        0.34,
-        0.28
-      ],
-      "tier": "background",
-      "support": "wall_shelf_left_b",
-      "material": "leather",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_left_b_contents_p07",
-      "pos": [
-        6.877,
-        6.8,
-        1.58
-      ],
-      "yaw": 0,
-      "size": [
-        0.324,
-        0.32,
-        0.3
-      ],
-      "tier": "background",
-      "support": "wall_shelf_left_b",
-      "material": "trunk_red",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_right_a_contents_p01",
-      "pos": [
-        -6.877,
-        -4.06,
-        0.27
-      ],
-      "yaw": 180,
-      "size": [
-        0.324,
-        0.32,
-        0.26
-      ],
-      "tier": "background",
-      "support": "wall_shelf_right_a",
-      "material": "trunk_teal",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_right_a_contents_p02",
-      "pos": [
-        -6.877,
-        -4.5,
-        0.26
-      ],
-      "yaw": 180,
-      "size": [
-        0.324,
-        0.3,
-        0.24
-      ],
-      "tier": "background",
-      "support": "wall_shelf_right_a",
-      "material": "wood_furn",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_right_a_contents_p03",
-      "pos": [
-        -6.877,
-        -4.12,
-        0.71
-      ],
-      "yaw": 180,
-      "size": [
-        0.324,
-        0.3,
-        0.28
-      ],
-      "tier": "background",
-      "support": "wall_shelf_right_a",
-      "material": "trunk_red",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_right_a_contents_p04",
-      "pos": [
-        -6.877,
-        -4.56,
-        0.68
-      ],
-      "yaw": 180,
-      "size": [
-        0.324,
-        0.34,
-        0.22
-      ],
-      "tier": "background",
-      "support": "wall_shelf_right_a",
-      "material": "leather",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_right_a_contents_p05",
-      "pos": [
-        -6.877,
-        -4.42,
-        1.14
-      ],
-      "yaw": 180,
-      "size": [
-        0.324,
-        0.36,
-        0.28
-      ],
-      "tier": "background",
-      "support": "wall_shelf_right_a",
-      "material": "canvas",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "wall_shelf_right_a_contents_p06",
-      "pos": [
-        -6.877,
-        -4.36,
-        1.56
-      ],
-      "yaw": 180,
-      "size": [
-        0.324,
-        0.3,
-        0.26
-      ],
-      "tier": "background",
-      "support": "wall_shelf_right_a",
-      "material": "wood_furn",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_top_clutter_p01",
-      "pos": [
-        3.77,
-        2.42,
-        1.03
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.5,
-        0.22
-      ],
-      "tier": "standard",
-      "support": "workbench_left",
-      "material": "trunk_red",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_top_clutter_p02",
-      "pos": [
-        3.64,
-        3.43,
-        1.01
-      ],
-      "yaw": 0,
-      "size": [
-        0.4,
-        0.52,
-        0.18
-      ],
-      "tier": "standard",
-      "support": "workbench_left",
-      "material": "wood_furn",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_top_clutter_p03",
-      "pos": [
-        3.84,
-        3.82,
-        0.99
-      ],
-      "yaw": 0,
-      "size": [
-        0.32,
-        0.28,
-        0.14
-      ],
-      "tier": "standard",
-      "support": "workbench_left",
-      "material": "leather",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_top_clutter_p04",
-      "pos": [
-        3.72,
-        2.95,
-        0.95
-      ],
-      "yaw": 0,
-      "size": [
-        0.32,
-        0.32,
-        0.06
-      ],
-      "tier": "standard",
-      "support": "workbench_left",
-      "material": "canvas",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_top_clutter_p05",
-      "pos": [
-        3.5,
-        3.72,
-        1.02
-      ],
-      "yaw": 0,
-      "size": [
-        0.07,
-        0.07,
-        0.2
-      ],
-      "tier": "standard",
-      "support": "workbench_left",
-      "material": "brass",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_top_clutter_p06",
-      "pos": [
-        3.56,
-        3.82,
-        0.995
-      ],
-      "yaw": 0,
-      "size": [
-        0.056,
-        0.056,
-        0.15
-      ],
-      "tier": "standard",
-      "support": "workbench_left",
-      "material": "iron",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_top_clutter_p07",
-      "pos": [
-        3.92,
-        2.88,
-        1.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.18,
-        0.18,
-        0.16
-      ],
-      "tier": "standard",
-      "support": "workbench_left",
-      "material": "trunk_teal",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_top_clutter_p08",
-      "pos": [
-        3.54,
-        2.9,
-        1.01
-      ],
-      "yaw": 0,
-      "size": [
-        0.08,
-        0.08,
-        0.18
-      ],
-      "tier": "standard",
-      "support": "workbench_left",
-      "material": "brass",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_top_clutter_p09",
-      "pos": [
-        3.98,
-        3.2,
-        0.98
-      ],
-      "yaw": 0,
-      "size": [
-        0.09,
-        0.09,
-        0.12
-      ],
-      "tier": "standard",
-      "support": "workbench_left",
-      "material": "brass",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_top_clutter_p10",
-      "pos": [
-        3.97,
-        3.36,
-        0.975
-      ],
-      "yaw": 0,
-      "size": [
-        0.08,
-        0.08,
-        0.11
-      ],
-      "tier": "standard",
-      "support": "workbench_left",
-      "material": "leather",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_lower_contents_p01",
-      "pos": [
-        3.67,
-        2.35,
-        0.405
-      ],
-      "yaw": 0,
-      "size": [
-        0.42,
-        0.35,
-        0.2
-      ],
-      "tier": "background",
-      "support": "workbench_left",
-      "material": "leather",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_lower_contents_p02",
-      "pos": [
-        3.77,
-        3.55,
-        0.415
-      ],
-      "yaw": 0,
-      "size": [
-        0.4,
-        0.42,
-        0.22
-      ],
-      "tier": "background",
-      "support": "workbench_left",
-      "material": "trunk_teal",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_lower_contents_p03",
-      "pos": [
-        3.68,
-        2.88,
-        0.395
-      ],
-      "yaw": 0,
-      "size": [
-        0.36,
-        0.38,
-        0.18
-      ],
-      "tier": "background",
-      "support": "workbench_left",
-      "material": "wood_furn",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_lower_contents_p04",
-      "pos": [
-        3.62,
-        2.15,
-        0.385
-      ],
-      "yaw": 0,
-      "size": [
-        0.07,
-        0.07,
-        0.16
-      ],
-      "tier": "background",
-      "support": "workbench_left",
-      "material": "brass",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_left_lower_contents_p05",
-      "pos": [
-        3.8,
-        3.15,
-        0.375
-      ],
-      "yaw": 0,
-      "size": [
-        0.06,
-        0.06,
-        0.14
-      ],
-      "tier": "background",
-      "support": "workbench_left",
-      "material": "iron",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_top_clutter_p01",
-      "pos": [
-        -5.95,
-        -0.38,
-        1.03
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.5,
-        0.22
-      ],
-      "tier": "standard",
-      "support": "workbench_right",
-      "material": "trunk_red",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_top_clutter_p02",
-      "pos": [
-        -6.08,
-        0.63,
-        1.01
-      ],
-      "yaw": 0,
-      "size": [
-        0.4,
-        0.52,
-        0.18
-      ],
-      "tier": "standard",
-      "support": "workbench_right",
-      "material": "wood_furn",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_top_clutter_p03",
-      "pos": [
-        -5.88,
-        1.02,
-        0.99
-      ],
-      "yaw": 0,
-      "size": [
-        0.32,
-        0.28,
-        0.14
-      ],
-      "tier": "standard",
-      "support": "workbench_right",
-      "material": "leather",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_top_clutter_p04",
-      "pos": [
-        -6.0,
-        0.15,
-        0.95
-      ],
-      "yaw": 0,
-      "size": [
-        0.32,
-        0.32,
-        0.06
-      ],
-      "tier": "standard",
-      "support": "workbench_right",
-      "material": "canvas",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_top_clutter_p05",
-      "pos": [
-        -6.22,
-        0.92,
-        1.02
-      ],
-      "yaw": 0,
-      "size": [
-        0.07,
-        0.07,
-        0.2
-      ],
-      "tier": "standard",
-      "support": "workbench_right",
-      "material": "brass",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_top_clutter_p06",
-      "pos": [
-        -6.16,
-        1.02,
-        0.995
-      ],
-      "yaw": 0,
-      "size": [
-        0.056,
-        0.056,
-        0.15
-      ],
-      "tier": "standard",
-      "support": "workbench_right",
-      "material": "iron",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_top_clutter_p07",
-      "pos": [
-        -5.8,
-        0.08,
-        1.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.18,
-        0.18,
-        0.16
-      ],
-      "tier": "standard",
-      "support": "workbench_right",
-      "material": "trunk_teal",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_top_clutter_p08",
-      "pos": [
-        -6.18,
-        0.1,
-        1.01
-      ],
-      "yaw": 0,
-      "size": [
-        0.08,
-        0.08,
-        0.18
-      ],
-      "tier": "standard",
-      "support": "workbench_right",
-      "material": "brass",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_top_clutter_p09",
-      "pos": [
-        -5.74,
-        0.4,
-        0.98
-      ],
-      "yaw": 0,
-      "size": [
-        0.09,
-        0.09,
-        0.12
-      ],
-      "tier": "standard",
-      "support": "workbench_right",
-      "material": "brass",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_top_clutter_p10",
-      "pos": [
-        -5.75,
-        0.56,
-        0.975
-      ],
-      "yaw": 0,
-      "size": [
-        0.08,
-        0.08,
-        0.11
-      ],
-      "tier": "standard",
-      "support": "workbench_right",
-      "material": "leather",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_lower_contents_p01",
-      "pos": [
-        -6.05,
-        -0.45,
-        0.405
-      ],
-      "yaw": 0,
-      "size": [
-        0.42,
-        0.35,
-        0.2
-      ],
-      "tier": "background",
-      "support": "workbench_right",
-      "material": "leather",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_lower_contents_p02",
-      "pos": [
-        -5.95,
-        0.75,
-        0.415
-      ],
-      "yaw": 0,
-      "size": [
-        0.4,
-        0.42,
-        0.22
-      ],
-      "tier": "background",
-      "support": "workbench_right",
-      "material": "trunk_teal",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_lower_contents_p03",
-      "pos": [
-        -6.04,
-        0.08,
-        0.395
-      ],
-      "yaw": 0,
-      "size": [
-        0.36,
-        0.38,
-        0.18
-      ],
-      "tier": "background",
-      "support": "workbench_right",
-      "material": "wood_furn",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_lower_contents_p04",
-      "pos": [
-        -6.1,
-        -0.65,
-        0.385
-      ],
-      "yaw": 0,
-      "size": [
-        0.07,
-        0.07,
-        0.16
-      ],
-      "tier": "background",
-      "support": "workbench_right",
-      "material": "brass",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "workbench_right_lower_contents_p05",
-      "pos": [
-        -5.92,
-        0.35,
-        0.375
-      ],
-      "yaw": 0,
-      "size": [
-        0.06,
-        0.06,
-        0.14
-      ],
-      "tier": "background",
-      "support": "workbench_right",
-      "material": "iron",
-      "shape": "cyl",
-      "piece": true
-    },
-    {
-      "id": "vanishing_cabinet_curios_p01",
-      "pos": [
-        -6.52,
-        -5.38,
-        0.76
-      ],
-      "yaw": -90,
-      "size": [
-        0.2,
-        0.14,
-        0.24
-      ],
-      "tier": "background",
-      "support": "vanishing_cabinet",
-      "material": "brass",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "vanishing_cabinet_curios_p02",
-      "pos": [
-        -6.52,
-        -5.6,
-        0.73
-      ],
-      "yaw": -90,
-      "size": [
-        0.16,
-        0.14,
-        0.18
-      ],
-      "tier": "background",
-      "support": "vanishing_cabinet",
-      "material": "trunk_teal",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "vanishing_cabinet_curios_p03",
-      "pos": [
-        -6.52,
-        -5.82,
-        0.77
-      ],
-      "yaw": -90,
-      "size": [
-        0.18,
-        0.14,
-        0.26
-      ],
-      "tier": "background",
-      "support": "vanishing_cabinet",
-      "material": "wood_furn",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "vanishing_cabinet_curios_p04",
-      "pos": [
-        -6.52,
-        -5.38,
-        1.22
-      ],
-      "yaw": -90,
-      "size": [
-        0.18,
-        0.14,
-        0.2
-      ],
-      "tier": "background",
-      "support": "vanishing_cabinet",
-      "material": "trunk_teal",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "vanishing_cabinet_curios_p05",
-      "pos": [
-        -6.52,
-        -5.62,
-        1.2
-      ],
-      "yaw": -90,
-      "size": [
-        0.22,
-        0.14,
-        0.16
-      ],
-      "tier": "background",
-      "support": "vanishing_cabinet",
-      "material": "brass",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "vanishing_cabinet_curios_p06",
-      "pos": [
-        -6.52,
-        -5.84,
-        1.23
-      ],
-      "yaw": -90,
-      "size": [
-        0.14,
-        0.14,
-        0.22
-      ],
-      "tier": "background",
-      "support": "vanishing_cabinet",
-      "material": "wood_furn",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "vanishing_cabinet_curios_p07",
-      "pos": [
-        -6.52,
-        -5.45,
-        1.72
-      ],
-      "yaw": -90,
-      "size": [
-        0.2,
-        0.14,
-        0.24
-      ],
-      "tier": "background",
-      "support": "vanishing_cabinet",
-      "material": "brass",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "vanishing_cabinet_curios_p08",
-      "pos": [
-        -6.52,
-        -5.78,
-        1.7
-      ],
-      "yaw": -90,
-      "size": [
-        0.16,
-        0.14,
-        0.2
-      ],
-      "tier": "background",
-      "support": "vanishing_cabinet",
-      "material": "trunk_teal",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "prop_table_boxes_p01",
-      "pos": [
-        5.02,
-        -5.35,
-        0.94
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.28,
-        0.18
-      ],
-      "tier": "background",
-      "support": "prop_table",
-      "material": "trunk_red",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "prop_table_boxes_p02",
-      "pos": [
-        5.04,
-        -6.25,
-        0.92
-      ],
-      "yaw": 0,
-      "size": [
-        0.26,
-        0.24,
-        0.14
-      ],
-      "tier": "background",
-      "support": "prop_table",
-      "material": "leather",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "entrance_chest_contents_p01",
-      "pos": [
-        -6.68,
-        4.07,
-        1.08
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.34,
-        0.1
-      ],
-      "tier": "background",
-      "support": "entrance_chest_table",
-      "material": "paper",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "entrance_chest_contents_p02",
-      "pos": [
-        -6.68,
-        4.05,
-        1.13
-      ],
-      "yaw": 0,
-      "size": [
-        0.26,
-        0.3,
-        0.06
-      ],
-      "tier": "background",
-      "support": "entrance_chest_table",
-      "material": "leather",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "entrance_chest_contents_p03",
-      "pos": [
-        -6.66,
-        4.03,
-        1.19
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.16,
-        0.08
-      ],
-      "tier": "background",
-      "support": "entrance_chest_table",
-      "material": "brass",
-      "shape": "box",
-      "piece": true
-    },
-    {
-      "id": "hook_rail_chains_left_a_pieces_p01",
-      "pos": [
-        6.76,
-        5.02,
-        1.66
-      ],
-      "yaw": 90,
-      "size": [
-        0.08,
-        0.08,
-        0.48
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_left",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": true,
-      "padlock": false
-    },
-    {
-      "id": "hook_rail_chains_left_a_pieces_p02",
-      "pos": [
-        6.76,
-        5.092,
-        1.61
-      ],
-      "yaw": 90,
-      "size": [
-        0.08,
-        0.08,
-        0.58
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_left",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": false,
-      "padlock": true
-    },
-    {
-      "id": "hook_rail_chains_left_a_pieces_p03",
-      "pos": [
-        6.76,
-        5.164,
-        1.64
-      ],
-      "yaw": 90,
-      "size": [
-        0.08,
-        0.08,
-        0.52
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_left",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": true,
-      "padlock": false
-    },
-    {
-      "id": "hook_rail_chains_left_a_pieces_p04",
-      "pos": [
-        6.76,
-        5.236,
-        1.58
-      ],
-      "yaw": 90,
-      "size": [
-        0.08,
-        0.08,
-        0.64
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_left",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": false,
-      "padlock": true
-    },
-    {
-      "id": "hook_rail_chains_left_a_pieces_p05",
-      "pos": [
-        6.76,
-        5.308,
-        1.625
-      ],
-      "yaw": 90,
-      "size": [
-        0.08,
-        0.08,
-        0.55
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_left",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": false,
-      "padlock": true
-    },
-    {
-      "id": "hook_rail_chains_left_a_pieces_p06",
-      "pos": [
-        6.76,
-        5.38,
-        1.69
-      ],
-      "yaw": 90,
-      "size": [
-        0.08,
-        0.08,
-        0.42
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_left",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": true,
-      "padlock": false
-    },
-    {
-      "id": "hook_rail_chains_left_b_pieces_p01",
-      "pos": [
-        6.76,
-        9.27,
-        1.69
-      ],
-      "yaw": 90,
-      "size": [
-        0.08,
-        0.08,
-        0.42
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_left_b",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": true,
-      "padlock": false
-    },
-    {
-      "id": "hook_rail_chains_left_b_pieces_p02",
-      "pos": [
-        6.76,
-        9.342,
-        1.625
-      ],
-      "yaw": 90,
-      "size": [
-        0.08,
-        0.08,
-        0.55
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_left_b",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": false,
-      "padlock": true
-    },
-    {
-      "id": "hook_rail_chains_left_b_pieces_p03",
-      "pos": [
-        6.76,
-        9.414,
-        1.6
-      ],
-      "yaw": 90,
-      "size": [
-        0.08,
-        0.08,
-        0.6
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_left_b",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": false,
-      "padlock": true
-    },
-    {
-      "id": "hook_rail_chains_left_b_pieces_p04",
-      "pos": [
-        6.76,
-        9.486,
-        1.675
-      ],
-      "yaw": 90,
-      "size": [
-        0.08,
-        0.08,
-        0.45
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_left_b",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": true,
-      "padlock": false
-    },
-    {
-      "id": "hook_rail_chains_left_b_pieces_p05",
-      "pos": [
-        6.76,
-        9.558,
-        1.61
-      ],
-      "yaw": 90,
-      "size": [
-        0.08,
-        0.08,
-        0.58
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_left_b",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": false,
-      "padlock": true
-    },
-    {
-      "id": "hook_rail_chains_left_b_pieces_p06",
-      "pos": [
-        6.76,
-        9.63,
-        1.65
-      ],
-      "yaw": 90,
-      "size": [
-        0.08,
-        0.08,
-        0.5
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_left_b",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": true,
-      "padlock": false
-    },
-    {
-      "id": "hook_rail_chains_right_b_pieces_p01",
-      "pos": [
-        -6.76,
-        9.08,
-        1.7
-      ],
-      "yaw": -90,
-      "size": [
-        0.08,
-        0.08,
-        0.5
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_right",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": true,
-      "padlock": false
-    },
-    {
-      "id": "hook_rail_chains_right_b_pieces_p02",
-      "pos": [
-        -6.76,
-        9.008,
-        1.64
-      ],
-      "yaw": -90,
-      "size": [
-        0.08,
-        0.08,
-        0.62
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_right",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": false,
-      "padlock": true
-    },
-    {
-      "id": "hook_rail_chains_right_b_pieces_p03",
-      "pos": [
-        -6.76,
-        8.936,
-        1.725
-      ],
-      "yaw": -90,
-      "size": [
-        0.08,
-        0.08,
-        0.45
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_right",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": true,
-      "padlock": false
-    },
-    {
-      "id": "hook_rail_chains_right_b_pieces_p04",
-      "pos": [
-        -6.76,
-        8.864,
-        1.66
-      ],
-      "yaw": -90,
-      "size": [
-        0.08,
-        0.08,
-        0.58
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_right",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": false,
-      "padlock": true
-    },
-    {
-      "id": "hook_rail_chains_right_b_pieces_p05",
-      "pos": [
-        -6.76,
-        8.792,
-        1.69
-      ],
-      "yaw": -90,
-      "size": [
-        0.08,
-        0.08,
-        0.52
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_right",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": true,
-      "padlock": false
-    },
-    {
-      "id": "hook_rail_chains_right_b_pieces_p06",
-      "pos": [
-        -6.76,
-        8.72,
-        1.75
-      ],
-      "yaw": -90,
-      "size": [
-        0.08,
-        0.08,
-        0.4
-      ],
-      "tier": "blender",
-      "support": "hooks_wall_right",
-      "material": "iron",
-      "shape": "chain",
-      "piece": true,
-      "ring": false,
-      "padlock": true
-    },
-    {
-      "id": "truss_joint_straps_p01",
-      "pos": [
-        -4.8,
-        -14.0,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.12,
-        0.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "tie_end",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p02",
-      "pos": [
-        -4.8,
-        -14.0,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.36,
-        0.52
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "post_bracket",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p03",
-      "pos": [
-        -4.8,
-        -14.0,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.12,
-        0.42
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "plate_strap",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p04",
-      "pos": [
-        4.8,
-        -14.0,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.12,
-        0.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "tie_end",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p05",
-      "pos": [
-        4.8,
-        -14.0,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.36,
-        0.52
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "post_bracket",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p06",
-      "pos": [
-        4.8,
-        -14.0,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.12,
-        0.42
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "plate_strap",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p07",
-      "pos": [
-        0,
-        -14.0,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.1,
-        1.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "king",
-      "side": 0,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p08",
-      "pos": [
-        -4.8,
-        -8.4,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.12,
-        0.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "tie_end",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p09",
-      "pos": [
-        -4.8,
-        -8.4,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.36,
-        0.52
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "post_bracket",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p10",
-      "pos": [
-        -4.8,
-        -8.4,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.12,
-        0.42
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "plate_strap",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p11",
-      "pos": [
-        4.8,
-        -8.4,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.12,
-        0.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "tie_end",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p12",
-      "pos": [
-        4.8,
-        -8.4,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.36,
-        0.52
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "post_bracket",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p13",
-      "pos": [
-        4.8,
-        -8.4,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.12,
-        0.42
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "plate_strap",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p14",
-      "pos": [
-        0,
-        -8.4,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.1,
-        1.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "king",
-      "side": 0,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p15",
-      "pos": [
-        -4.8,
-        -2.8,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.12,
-        0.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "tie_end",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p16",
-      "pos": [
-        -4.8,
-        -2.8,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.36,
-        0.52
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "post_bracket",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p17",
-      "pos": [
-        -4.8,
-        -2.8,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.12,
-        0.42
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "plate_strap",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p18",
-      "pos": [
-        4.8,
-        -2.8,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.12,
-        0.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "tie_end",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p19",
-      "pos": [
-        4.8,
-        -2.8,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.36,
-        0.52
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "post_bracket",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p20",
-      "pos": [
-        4.8,
-        -2.8,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.12,
-        0.42
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "plate_strap",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p21",
-      "pos": [
-        0,
-        -2.8,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.1,
-        1.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "king",
-      "side": 0,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p22",
-      "pos": [
-        -4.8,
-        2.8,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.12,
-        0.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "tie_end",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p23",
-      "pos": [
-        -4.8,
-        2.8,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.36,
-        0.52
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "post_bracket",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p24",
-      "pos": [
-        -4.8,
-        2.8,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.12,
-        0.42
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "plate_strap",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p25",
-      "pos": [
-        4.8,
-        2.8,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.12,
-        0.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "tie_end",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p26",
-      "pos": [
-        4.8,
-        2.8,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.36,
-        0.52
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "post_bracket",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p27",
-      "pos": [
-        4.8,
-        2.8,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.12,
-        0.42
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "plate_strap",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p28",
-      "pos": [
-        0,
-        2.8,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.1,
-        1.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "king",
-      "side": 0,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p29",
-      "pos": [
-        -4.8,
-        8.4,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.12,
-        0.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "tie_end",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p30",
-      "pos": [
-        -4.8,
-        8.4,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.36,
-        0.52
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "post_bracket",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p31",
-      "pos": [
-        -4.8,
-        8.4,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.12,
-        0.42
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "plate_strap",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p32",
-      "pos": [
-        4.8,
-        8.4,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.12,
-        0.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "tie_end",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p33",
-      "pos": [
-        4.8,
-        8.4,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.36,
-        0.52
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "post_bracket",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p34",
-      "pos": [
-        4.8,
-        8.4,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.12,
-        0.42
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "plate_strap",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p35",
-      "pos": [
-        0,
-        8.4,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.1,
-        1.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "king",
-      "side": 0,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p36",
-      "pos": [
-        -4.8,
-        14.0,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.12,
-        0.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "tie_end",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p37",
-      "pos": [
-        -4.8,
-        14.0,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.36,
-        0.52
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "post_bracket",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p38",
-      "pos": [
-        -4.8,
-        14.0,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.12,
-        0.42
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "plate_strap",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p39",
-      "pos": [
-        4.8,
-        14.0,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.3,
-        0.12,
-        0.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "tie_end",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p40",
-      "pos": [
-        4.8,
-        14.0,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.36,
-        0.52
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "post_bracket",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p41",
-      "pos": [
-        4.8,
-        14.0,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.12,
-        0.42
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "plate_strap",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p42",
-      "pos": [
-        0,
-        14.0,
-        0
-      ],
-      "yaw": 0,
-      "size": [
-        0.14,
-        0.1,
-        1.55
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "king",
-      "side": 0,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p43",
-      "pos": [
-        -4.655,
-        -12.4,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p44",
-      "pos": [
-        -4.655,
-        -10.0,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p45",
-      "pos": [
-        -4.655,
-        -6.8,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p46",
-      "pos": [
-        -4.655,
-        -4.4,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p47",
-      "pos": [
-        -4.655,
-        -1.2,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p48",
-      "pos": [
-        -4.655,
-        1.2,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p49",
-      "pos": [
-        -4.655,
-        4.4,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p50",
-      "pos": [
-        -4.655,
-        6.8,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p51",
-      "pos": [
-        -4.655,
-        10.0,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p52",
-      "pos": [
-        -4.655,
-        12.4,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": -1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p53",
-      "pos": [
-        4.655,
-        -12.4,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p54",
-      "pos": [
-        4.655,
-        -10.0,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p55",
-      "pos": [
-        4.655,
-        -6.8,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p56",
-      "pos": [
-        4.655,
-        -4.4,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p57",
-      "pos": [
-        4.655,
-        -1.2,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p58",
-      "pos": [
-        4.655,
-        1.2,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p59",
-      "pos": [
-        4.655,
-        4.4,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p60",
-      "pos": [
-        4.655,
-        6.8,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p61",
-      "pos": [
-        4.655,
-        10.0,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "truss_joint_straps_p62",
-      "pos": [
-        4.655,
-        12.4,
-        4.82
-      ],
-      "yaw": 0,
-      "size": [
-        0.03,
-        0.1,
-        0.18
-      ],
-      "tier": "shell",
-      "support": "shell_trusses",
-      "material": "iron",
-      "shape": "strap",
-      "kind": "girder",
-      "side": 1,
-      "piece": true
-    },
-    {
-      "id": "trunk_brown_left",
-      "pos": [
-        4.45,
-        -5.35,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.5,
-        0.38,
-        0.28
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "crate_rope_left",
-      "pos": [
-        4.05,
-        -5.95,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.4,
-        0.34,
-        0.3
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "plank_left",
-      "pos": [
-        6.82,
-        4.2,
-        0.0
-      ],
-      "yaw": 90,
-      "size": [
-        0.34,
-        0.04,
-        1.15
-      ],
-      "tier": "background",
-      "support": "wall",
-      "tilt_x": 8.5
-    },
-    {
-      "id": "ladder_short_left",
-      "pos": [
-        6.468,
-        -5.15,
-        0.0
-      ],
-      "yaw": 90,
-      "size": [
-        0.4,
-        0.1,
-        2.0
-      ],
-      "tier": "blender",
-      "support": "wall",
-      "tilt_x": 14
-    },
-    {
-      "id": "easel_left",
-      "pos": [
-        6.59,
-        -6.7,
-        0.0
-      ],
-      "yaw": 90,
-      "size": [
-        0.32,
-        0.1,
-        2.0
-      ],
-      "tier": "blender",
-      "support": "wall",
-      "tilt_x": 11
-    },
-    {
-      "id": "crate_under_prop",
-      "pos": [
-        5.02,
-        -6.199,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.55,
-        0.3,
-        0.3
-      ],
-      "tier": "background",
-      "support": "floor"
-    },
-    {
-      "id": "trunk_under_prop",
-      "pos": [
-        5.02,
-        -5.8605,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.45,
-        0.26,
-        0.24
-      ],
-      "tier": "background",
-      "support": "floor"
-    },
-    {
-      "id": "can_oil_prop",
-      "pos": [
-        5.02,
-        -5.354,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.18,
-        0.18,
-        0.24
-      ],
-      "tier": "background",
-      "support": "floor"
-    },
-    {
-      "id": "drawer_cabinet_left",
-      "pos": [
-        6.55,
-        2.4,
-        0.0
-      ],
-      "yaw": 90,
-      "size": [
-        0.35,
-        0.3,
-        0.58
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "tall_chest_left",
-      "pos": [
-        6.55,
-        1.88,
-        0.0
-      ],
-      "yaw": 90,
-      "size": [
-        0.28,
-        0.22,
-        0.52
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "case_red_left",
-      "pos": [
-        6.55,
-        1.88,
-        0.52
-      ],
-      "yaw": 90,
-      "size": [
-        0.12,
-        0.22,
-        0.4
-      ],
-      "tier": "standard",
-      "support": "tall_chest_left"
-    },
-    {
-      "id": "stave_bin_prop",
-      "pos": [
-        5.02,
-        -5.566,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.2,
-        0.2,
-        0.28
-      ],
-      "tier": "background",
-      "support": "floor"
-    },
-    {
-      "id": "box_tower_left",
-      "pos": [
-        6.5,
-        -7.95,
-        0.0
-      ],
-      "yaw": 0,
-      "size": [
-        0.5,
-        0.5,
-        1.8
-      ],
-      "tier": "standard",
-      "support": "floor"
-    },
-    {
-      "id": "flight_case_right",
-      "pos": [
-        -6.45,
-        12.3,
-        0.0
-      ],
-      "yaw": -90,
-      "size": [
-        1.1,
-        0.6,
-        0.75
-      ],
-      "tier": "standard",
-      "support": "floor"
-    }
-  ],
-  "cameras": {
-    "hero": {
-      "pos": [
-        0,
-        13.45,
-        2.1
-      ],
-      "target": [
-        0,
-        -9.0,
-        2.1
-      ],
-      "lens": 24
-    },
-    "back": {
-      "pos": [
-        0.0,
-        -8.9,
-        1.7
-      ],
-      "target": [
-        0.0,
-        13.5,
-        2.5
-      ],
-      "lens": 24
-    },
-    "side_right": {
-      "pos": [
-        5.0,
-        -5.0,
-        1.6
-      ],
-      "target": [
-        -6.6,
-        2.0,
-        2.3
-      ],
-      "lens": 16
-    },
-    "side_left": {
-      "pos": [
-        -1.5,
-        10.8,
-        1.7
-      ],
-      "target": [
-        5.5,
-        -0.5,
-        2.4
-      ],
-      "lens": 22
-    }
+  "stage": {
+   "width": 7.4,
+   "front_y": -9.6,
+   "back_y": -13.85,
+   "height": 0.55
+  },
+  "clear_aisle": {
+   "x": [
+    -1.647,
+    1.647
+   ],
+   "y": [
+    -9.0,
+    12.5
+   ]
+  },
+  "post_x": 4.8,
+  "wall_top": 2.91,
+  "post_top": 5.2,
+  "x_scale": 0.78
+ },
+ "items": [
+  {
+   "id": "armchair",
+   "pos": [
+    1.1,
+    -11.0,
+    0.55
+   ],
+   "yaw": 0,
+   "size": [
+    0.95,
+    0.85,
+    1.35
+   ],
+   "tier": "hero",
+   "support": "stage"
+  },
+  {
+   "id": "levitation_box",
+   "pos": [
+    -0.9,
+    -11.3,
+    0.55
+   ],
+   "yaw": 0,
+   "size": [
+    1.82,
+    0.66,
+    1.22
+   ],
+   "tier": "hero",
+   "support": "stage"
+  },
+  {
+   "id": "stage_spotlight_left",
+   "pos": [
+    3.15,
+    -10.05,
+    0.55
+   ],
+   "yaw": -25,
+   "size": [
+    0.75,
+    0.75,
+    1.87
+   ],
+   "tier": "standard",
+   "aim": [
+    1.3,
+    -8.2,
+    1.6
+   ],
+   "support": "stage",
+   "beam_target": [
+    1.1,
+    -13.0,
+    1.45
+   ]
+  },
+  {
+   "id": "stage_spotlight_right",
+   "pos": [
+    -3.15,
+    -10.05,
+    0.55
+   ],
+   "yaw": 25,
+   "size": [
+    0.75,
+    0.75,
+    1.87
+   ],
+   "tier": "standard",
+   "aim": [
+    -1.3,
+    -8.2,
+    1.6
+   ],
+   "support": "stage",
+   "beam_target": [
+    -1.1,
+    -13.0,
+    1.45
+   ]
+  },
+  {
+   "id": "cape_rack",
+   "pos": [
+    3.88,
+    5.73,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.95,
+    0.95,
+    1.9
+   ],
+   "tier": "hero",
+   "support": "floor"
+  },
+  {
+   "id": "workbench_left",
+   "pos": [
+    3.72,
+    3.0,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.85,
+    2.2,
+    0.92
+   ],
+   "tier": "standard",
+   "support": "floor",
+   "room_side": -1
+  },
+  {
+   "id": "workbench_right",
+   "pos": [
+    -6.0,
+    0.2,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.85,
+    2.2,
+    0.92
+   ],
+   "tier": "standard",
+   "support": "floor",
+   "room_side": 1
+  },
+  {
+   "id": "vanishing_cabinet",
+   "pos": [
+    -6.35,
+    -5.6,
+    0.0
+   ],
+   "yaw": -90,
+   "size": [
+    1.0,
+    0.55,
+    2.05
+   ],
+   "tier": "hero",
+   "support": "floor"
+  },
+  {
+   "id": "backdrops_bundle",
+   "pos": [
+    -3.78,
+    5.9,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    1.28,
+    0.36,
+    2.04
+   ],
+   "tier": "hero",
+   "support": "floor"
+  },
+  {
+   "id": "fortune_table",
+   "pos": [
+    -2.32,
+    9.6,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    1.32,
+    1.32,
+    0.78
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "crystal_ball",
+   "pos": [
+    -2.36,
+    9.78,
+    0.78
+   ],
+   "yaw": 0,
+   "size": [
+    0.28,
+    0.28,
+    0.36
+   ],
+   "tier": "standard",
+   "support": "fortune_table"
+  },
+  {
+   "id": "candlestick_a",
+   "pos": [
+    -2.05,
+    9.62,
+    0.78
+   ],
+   "yaw": 0,
+   "size": [
+    0.12,
+    0.12,
+    0.38
+   ],
+   "tier": "repeat",
+   "support": "fortune_table"
+  },
+  {
+   "id": "candlestick_b",
+   "pos": [
+    -2.58,
+    9.78,
+    0.78
+   ],
+   "yaw": 0,
+   "size": [
+    0.12,
+    0.12,
+    0.38
+   ],
+   "tier": "repeat",
+   "support": "fortune_table"
+  },
+  {
+   "id": "table_lantern",
+   "pos": [
+    -2.85,
+    9.5,
+    0.78
+   ],
+   "yaw": 15,
+   "size": [
+    0.3,
+    0.3,
+    0.4
+   ],
+   "tier": "standard",
+   "support": "fortune_table"
+  },
+  {
+   "id": "tarot_cards",
+   "pos": [
+    -2.32,
+    9.6,
+    0.78
+   ],
+   "yaw": 0,
+   "size": [
+    0.75,
+    0.5,
+    0.01
+   ],
+   "tier": "blender",
+   "support": "fortune_table"
+  },
+  {
+   "id": "trunk_d",
+   "pos": [
+    5.05,
+    6.95,
+    0.0
+   ],
+   "yaw": -6,
+   "size": [
+    0.85,
+    0.55,
+    1.1
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "trunk_a",
+   "pos": [
+    3.15,
+    9.0,
+    0.0
+   ],
+   "yaw": 12,
+   "size": [
+    0.85,
+    0.55,
+    0.55
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "trunk_b",
+   "pos": [
+    3.15,
+    9.0,
+    0.55
+   ],
+   "yaw": -8,
+   "size": [
+    0.8,
+    0.52,
+    0.26
+   ],
+   "tier": "standard",
+   "support": "trunk_a"
+  },
+  {
+   "id": "suitcase_a",
+   "pos": [
+    2.41,
+    9.25,
+    0.0
+   ],
+   "yaw": 10,
+   "size": [
+    0.42,
+    0.22,
+    0.65
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "suitcase_b",
+   "pos": [
+    -5.65,
+    10.2,
+    0.0
+   ],
+   "yaw": -20,
+   "size": [
+    0.62,
+    0.4,
+    0.2
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "crate_left_1",
+   "pos": [
+    5.55,
+    6.4,
+    0.0
+   ],
+   "yaw": 10,
+   "size": [
+    0.65,
+    0.5,
+    0.5
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "crate_left_2",
+   "pos": [
+    2.82,
+    2.52,
+    0.0
+   ],
+   "yaw": -15,
+   "size": [
+    0.55,
+    0.85,
+    0.52
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "crate_right_1",
+   "pos": [
+    -2.8,
+    4.8,
+    0.0
+   ],
+   "yaw": 18,
+   "size": [
+    0.65,
+    0.5,
+    0.5
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "crate_right_2",
+   "pos": [
+    -6.05,
+    7.0,
+    0.0
+   ],
+   "yaw": -12,
+   "size": [
+    0.65,
+    0.5,
+    0.5
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "ladder_left",
+   "pos": [
+    6.537,
+    -4.55,
+    0.0
+   ],
+   "yaw": 90,
+   "size": [
+    0.5,
+    0.14,
+    2.45
+   ],
+   "tier": "blender",
+   "support": "floor",
+   "tilt_x": 10
+  },
+  {
+   "id": "ladder_right",
+   "pos": [
+    -6.35,
+    10.3,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.55,
+    0.7,
+    1.8
+   ],
+   "tier": "blender",
+   "support": "floor"
+  },
+  {
+   "id": "frames_left",
+   "pos": [
+    4.78,
+    5.25,
+    0.0
+   ],
+   "yaw": 90,
+   "size": [
+    0.55,
+    0.14,
+    0.95
+   ],
+   "tier": "background",
+   "support": "floor",
+   "tilt_x": 8.5
+  },
+  {
+   "id": "frames_right",
+   "pos": [
+    -6.825,
+    11.2,
+    0.0
+   ],
+   "yaw": -90,
+   "size": [
+    0.8,
+    0.18,
+    1.25
+   ],
+   "tier": "background",
+   "support": "floor",
+   "tilt_x": 8.5
+  },
+  {
+   "id": "chains_left",
+   "pos": [
+    6.92,
+    4.3,
+    1.9
+   ],
+   "yaw": 90,
+   "size": [
+    1.4,
+    0.06,
+    0.9
+   ],
+   "tier": "blender",
+   "support": "wall"
+  },
+  {
+   "id": "hoop_right",
+   "pos": [
+    -6.9,
+    4.1,
+    1.55
+   ],
+   "yaw": 0,
+   "size": [
+    0.05,
+    0.78,
+    0.78
+   ],
+   "tier": "blender",
+   "support": "wall"
+  },
+  {
+   "id": "pier_lantern",
+   "pos": [
+    4.47,
+    2.8,
+    2.55
+   ],
+   "yaw": 0,
+   "size": [
+    0.28,
+    0.28,
+    0.42
+   ],
+   "tier": "standard",
+   "support": "post"
+  },
+  {
+   "id": "workbench_lamp",
+   "pos": [
+    -6.05,
+    0.04,
+    0.92
+   ],
+   "yaw": 0,
+   "size": [
+    0.25,
+    0.25,
+    0.35
+   ],
+   "tier": "standard",
+   "support": "workbench_right"
+  },
+  {
+   "id": "hanging_lantern_stage",
+   "pos": [
+    0.3,
+    -8.4,
+    4.95
+   ],
+   "yaw": 0,
+   "size": [
+    0.35,
+    0.35,
+    1.55
+   ],
+   "tier": "standard",
+   "support": "truss",
+   "drop": 1.0
+  },
+  {
+   "id": "hanging_lantern_aisle_a",
+   "pos": [
+    1.1,
+    -2.8,
+    4.95
+   ],
+   "yaw": 0,
+   "size": [
+    0.35,
+    0.35,
+    1.35
+   ],
+   "tier": "standard",
+   "support": "truss",
+   "drop": 0.8
+  },
+  {
+   "id": "hanging_lantern_aisle_b",
+   "pos": [
+    -0.9,
+    2.8,
+    4.95
+   ],
+   "yaw": 0,
+   "size": [
+    0.35,
+    0.35,
+    1.35
+   ],
+   "tier": "standard",
+   "support": "truss",
+   "drop": 0.8
+  },
+  {
+   "id": "hanging_lantern_work",
+   "pos": [
+    -2.8,
+    2.8,
+    4.95
+   ],
+   "yaw": 0,
+   "size": [
+    0.35,
+    0.35,
+    3.85
+   ],
+   "tier": "standard",
+   "support": "purlin",
+   "drop": 1.2
+  },
+  {
+   "id": "door_lantern_left",
+   "pos": [
+    3.3,
+    13.86,
+    2.5
+   ],
+   "yaw": 0,
+   "size": [
+    0.26,
+    0.26,
+    0.4
+   ],
+   "tier": "standard",
+   "support": "wall"
+  },
+  {
+   "id": "door_lantern_right",
+   "pos": [
+    -3.3,
+    13.86,
+    2.5
+   ],
+   "yaw": 0,
+   "size": [
+    0.26,
+    0.26,
+    0.4
+   ],
+   "tier": "standard",
+   "support": "wall"
+  },
+  {
+   "id": "human_scale_figure",
+   "pos": [
+    2.1,
+    -4.2,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.55,
+    0.35,
+    1.8
+   ],
+   "tier": "mockup",
+   "support": "floor"
+  },
+  {
+   "id": "wall_shelf_left_a",
+   "pos": [
+    6.985,
+    1.6,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    1.2,
+    1.95
+   ],
+   "tier": "background",
+   "support": "wall"
+  },
+  {
+   "id": "wall_shelf_left_b",
+   "pos": [
+    6.985,
+    6.8,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    1.4,
+    2.1
+   ],
+   "tier": "background",
+   "support": "wall"
+  },
+  {
+   "id": "rope_coil_left",
+   "pos": [
+    2.82,
+    2.52,
+    0.52
+   ],
+   "yaw": 0,
+   "size": [
+    0.36,
+    0.36,
+    0.12
+   ],
+   "tier": "blender",
+   "support": "crate_left_2"
+  },
+  {
+   "id": "frames_left_b",
+   "pos": [
+    6.84,
+    -6.15,
+    0.0
+   ],
+   "yaw": 90,
+   "size": [
+    0.75,
+    0.18,
+    1.05
+   ],
+   "tier": "background",
+   "support": "floor",
+   "tilt_x": 8.5
+  },
+  {
+   "id": "trunk_e",
+   "pos": [
+    -5.75,
+    -7.9,
+    0.0
+   ],
+   "yaw": 18,
+   "size": [
+    0.85,
+    0.55,
+    0.48
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "trunk_f",
+   "pos": [
+    -5.75,
+    -7.9,
+    0.48
+   ],
+   "yaw": -8,
+   "size": [
+    0.78,
+    0.5,
+    0.42
+   ],
+   "tier": "standard",
+   "support": "trunk_e"
+  },
+  {
+   "id": "suitcase_c",
+   "pos": [
+    -5.2,
+    -6.7,
+    0.0
+   ],
+   "yaw": 35,
+   "size": [
+    0.62,
+    0.4,
+    0.2
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "wall_shelf_right_a",
+   "pos": [
+    -6.985,
+    -4.4,
+    0.0
+   ],
+   "yaw": 180,
+   "size": [
+    0.45,
+    1.3,
+    2.2
+   ],
+   "tier": "background",
+   "support": "wall"
+  },
+  {
+   "id": "rope_coil_right",
+   "pos": [
+    -2.8,
+    4.8,
+    0.5
+   ],
+   "yaw": 0,
+   "size": [
+    0.36,
+    0.36,
+    0.12
+   ],
+   "tier": "blender",
+   "support": "crate_right_1"
+  },
+  {
+   "id": "chains_right_b",
+   "pos": [
+    -6.92,
+    8.8,
+    1.7
+   ],
+   "yaw": 90,
+   "size": [
+    1.3,
+    0.06,
+    0.85
+   ],
+   "tier": "blender",
+   "support": "wall"
+  },
+  {
+   "id": "frames_right_b",
+   "pos": [
+    -6.84,
+    -2.2,
+    0.0
+   ],
+   "yaw": -90,
+   "size": [
+    0.75,
+    0.18,
+    1.1
+   ],
+   "tier": "background",
+   "support": "floor",
+   "tilt_x": 8.5
+  },
+  {
+   "id": "candlestick_c",
+   "pos": [
+    -1.97,
+    9.85,
+    0.78
+   ],
+   "yaw": 0,
+   "size": [
+    0.12,
+    0.12,
+    0.38
+   ],
+   "tier": "repeat",
+   "support": "fortune_table"
+  },
+  {
+   "id": "prop_table",
+   "pos": [
+    5.0,
+    -5.8,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.6,
+    1.4,
+    0.85
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "arch_lantern",
+   "pos": [
+    5.0,
+    -5.8,
+    0.85
+   ],
+   "yaw": 0,
+   "size": [
+    0.4,
+    0.3,
+    0.55
+   ],
+   "tier": "background",
+   "support": "prop_table"
+  },
+  {
+   "id": "chair_left",
+   "pos": [
+    4.1,
+    -6.6,
+    0.0
+   ],
+   "yaw": -35,
+   "size": [
+    0.5,
+    0.5,
+    0.95
+   ],
+   "tier": "background",
+   "support": "floor"
+  },
+  {
+   "id": "diamond_box",
+   "pos": [
+    -4.5,
+    -9.3,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.5,
+    0.4,
+    1.5
+   ],
+   "tier": "background",
+   "support": "floor"
+  },
+  {
+   "id": "side_table",
+   "pos": [
+    -6.55,
+    -9.0,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.6,
+    1.2,
+    0.8
+   ],
+   "tier": "background",
+   "support": "floor"
+  },
+  {
+   "id": "trunk_g",
+   "pos": [
+    5.33,
+    5.5,
+    0.0
+   ],
+   "yaw": 6,
+   "size": [
+    0.85,
+    0.55,
+    0.95
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "birdcage_resting",
+   "pos": [
+    5.33,
+    5.5,
+    0.95
+   ],
+   "yaw": 0,
+   "size": [
+    0.4,
+    0.4,
+    0.6
+   ],
+   "tier": "standard",
+   "support": "trunk_g"
+  },
+  {
+   "id": "trunk_c",
+   "pos": [
+    3.15,
+    9.0,
+    0.81
+   ],
+   "yaw": 14,
+   "size": [
+    0.62,
+    0.44,
+    0.24
+   ],
+   "tier": "standard",
+   "support": "trunk_b"
+  },
+  {
+   "id": "trunk_h",
+   "pos": [
+    -6.1,
+    9.4,
+    0.0
+   ],
+   "yaw": -10,
+   "size": [
+    0.85,
+    0.55,
+    0.48
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "trunk_i",
+   "pos": [
+    -6.1,
+    9.4,
+    0.48
+   ],
+   "yaw": 7,
+   "size": [
+    0.75,
+    0.48,
+    0.4
+   ],
+   "tier": "standard",
+   "support": "trunk_h"
+  },
+  {
+   "id": "hoop_entrance",
+   "pos": [
+    -6.9,
+    10.3,
+    2.15
+   ],
+   "yaw": 0,
+   "size": [
+    0.05,
+    0.55,
+    0.55
+   ],
+   "tier": "blender",
+   "support": "wall"
+  },
+  {
+   "id": "stool_right_a",
+   "pos": [
+    -6.15,
+    -4.4,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.42,
+    0.42,
+    0.5
+   ],
+   "tier": "background",
+   "support": "floor"
+  },
+  {
+   "id": "stool_right_b",
+   "pos": [
+    -5.2,
+    -0.75,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.42,
+    0.42,
+    0.5
+   ],
+   "tier": "background",
+   "support": "floor"
+  },
+  {
+   "id": "floor_lantern",
+   "pos": [
+    -6.05,
+    4.15,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.3,
+    0.42
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "entrance_chest_table",
+   "pos": [
+    -6.7,
+    4.25,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.5,
+    0.95,
+    0.85
+   ],
+   "tier": "background",
+   "support": "floor"
+  },
+  {
+   "id": "post_rope",
+   "pos": [
+    -4.59,
+    -2.8,
+    1.55
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "tier": "blender",
+   "support": "post"
+  },
+  {
+   "id": "rope_floor_left",
+   "pos": [
+    2.34,
+    2.16,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.34,
+    0.34,
+    0.1
+   ],
+   "tier": "blender",
+   "support": "floor"
+  },
+  {
+   "id": "rope_floor_right",
+   "pos": [
+    -5.45,
+    -5.15,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.34,
+    0.34,
+    0.1
+   ],
+   "tier": "blender",
+   "support": "floor"
+  },
+  {
+   "id": "chains_floor_left",
+   "pos": [
+    4.9,
+    6.3,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.42,
+    0.3,
+    0.08
+   ],
+   "tier": "blender",
+   "support": "floor"
+  },
+  {
+   "id": "chains_floor_right",
+   "pos": [
+    -5.5,
+    8.1,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.42,
+    0.3,
+    0.08
+   ],
+   "tier": "blender",
+   "support": "floor"
+  },
+  {
+   "id": "hooks_wall_left",
+   "pos": [
+    6.88,
+    5.2,
+    1.95
+   ],
+   "yaw": 90,
+   "size": [
+    0.5,
+    0.05,
+    0.8
+   ],
+   "tier": "blender",
+   "support": "wall"
+  },
+  {
+   "id": "hooks_wall_right",
+   "pos": [
+    -6.88,
+    8.9,
+    2.0
+   ],
+   "yaw": -90,
+   "size": [
+    0.5,
+    0.05,
+    0.8
+   ],
+   "tier": "blender",
+   "support": "wall"
+  },
+  {
+   "id": "chains_left_b",
+   "pos": [
+    6.92,
+    8.6,
+    1.75
+   ],
+   "yaw": 90,
+   "size": [
+    1.4,
+    0.06,
+    0.9
+   ],
+   "tier": "blender",
+   "support": "wall"
+  },
+  {
+   "id": "hooks_wall_left_b",
+   "pos": [
+    6.88,
+    9.45,
+    1.95
+   ],
+   "yaw": 90,
+   "size": [
+    0.5,
+    0.05,
+    0.8
+   ],
+   "tier": "blender",
+   "support": "wall"
+  },
+  {
+   "id": "pulley_right",
+   "pos": [
+    -6.42,
+    2.86,
+    3.37
+   ],
+   "yaw": 0,
+   "size": [
+    0.2,
+    0.2,
+    2.08
+   ],
+   "tier": "background",
+   "support": "principal_rafter_truss_y_2.8"
+  },
+  {
+   "id": "post_rope_left",
+   "pos": [
+    4.59,
+    -2.8,
+    1.55
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "tier": "blender",
+   "support": "post"
+  },
+  {
+   "id": "crate_left_3",
+   "pos": [
+    3.25,
+    5.1,
+    0.0
+   ],
+   "yaw": -8,
+   "size": [
+    0.48,
+    0.45,
+    0.45
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "crate_stage_left",
+   "pos": [
+    3.35,
+    -10.0,
+    0.55
+   ],
+   "yaw": 12,
+   "size": [
+    0.65,
+    0.45,
+    0.5
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "rolled_poles_left",
+   "pos": [
+    5.9,
+    -7.1,
+    0.0
+   ],
+   "yaw": 90,
+   "size": [
+    0.5,
+    0.3,
+    2.4
+   ],
+   "tier": "background",
+   "support": "wall",
+   "tilt_x": 25
+  },
+  {
+   "id": "tub_left",
+   "pos": [
+    5.15,
+    -7.35,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.5,
+    0.5,
+    0.45
+   ],
+   "tier": "background",
+   "support": "floor"
+  },
+  {
+   "id": "chair_left_2",
+   "pos": [
+    5.75,
+    -7.9,
+    0.0
+   ],
+   "yaw": 25,
+   "size": [
+    0.5,
+    0.5,
+    0.95
+   ],
+   "tier": "background",
+   "support": "floor"
+  },
+  {
+   "id": "bench_jug_left",
+   "pos": [
+    3.95,
+    3.75,
+    0.92
+   ],
+   "yaw": 0,
+   "size": [
+    0.18,
+    0.18,
+    0.26
+   ],
+   "tier": "blender",
+   "support": "workbench_left"
+  },
+  {
+   "id": "ladder_right_b",
+   "pos": [
+    -6.3,
+    2.9,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.55,
+    0.7,
+    1.6
+   ],
+   "tier": "blender",
+   "support": "floor"
+  },
+  {
+   "id": "post_rope_right_b",
+   "pos": [
+    -4.59,
+    -8.4,
+    1.55
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.3,
+    0.5
+   ],
+   "tier": "blender",
+   "support": "post"
+  },
+  {
+   "id": "post_rope_left_stage",
+   "pos": [
+    4.59,
+    -8.4,
+    1.55
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.3,
+    0.5
+   ],
+   "tier": "blender",
+   "support": "post"
+  },
+  {
+   "id": "post_chain_ring_right",
+   "pos": [
+    -4.59,
+    8.4,
+    2.55
+   ],
+   "yaw": 0,
+   "size": [
+    0.2,
+    0.2,
+    0.85
+   ],
+   "tier": "blender",
+   "support": "post"
+  },
+  {
+   "id": "post_ladle_left",
+   "pos": [
+    4.59,
+    -2.8,
+    1.98
+   ],
+   "yaw": 0,
+   "size": [
+    0.12,
+    0.12,
+    0.3
+   ],
+   "tier": "blender",
+   "support": "post"
+  },
+  {
+   "id": "beam_rope_left",
+   "pos": [
+    2.6,
+    2.8,
+    4.95
+   ],
+   "yaw": 0,
+   "size": [
+    0.24,
+    0.16,
+    0.72
+   ],
+   "tier": "blender",
+   "support": "truss"
+  },
+  {
+   "id": "beam_rope_right",
+   "pos": [
+    -2.6,
+    -2.8,
+    4.95
+   ],
+   "yaw": 0,
+   "size": [
+    0.24,
+    0.16,
+    0.72
+   ],
+   "tier": "blender",
+   "support": "truss"
+  },
+  {
+   "id": "pier_lantern_right",
+   "pos": [
+    -4.47,
+    2.8,
+    2.55
+   ],
+   "yaw": 180,
+   "size": [
+    0.28,
+    0.28,
+    0.42
+   ],
+   "tier": "standard",
+   "support": "post"
+  },
+  {
+   "id": "hanging_lantern_entrance",
+   "pos": [
+    0.5,
+    8.4,
+    4.95
+   ],
+   "yaw": 0,
+   "size": [
+    0.35,
+    0.35,
+    1.55
+   ],
+   "tier": "standard",
+   "support": "truss",
+   "drop": 1.5
+  },
+  {
+   "id": "birdcage_hanging_left_entrance",
+   "pos": [
+    5.71,
+    4.75,
+    3.15
+   ],
+   "yaw": 0,
+   "size": [
+    0.42,
+    0.42,
+    0.97
+   ],
+   "tier": "standard",
+   "support": "common_rafter_y_4.667",
+   "drop": 0.69
+  },
+  {
+   "id": "birdcage_hanging_left_mid",
+   "pos": [
+    4.84,
+    0.9,
+    4.97
+   ],
+   "yaw": 0,
+   "size": [
+    0.42,
+    0.42,
+    0.92
+   ],
+   "tier": "standard",
+   "support": "rafter",
+   "drop": 2.67
+  },
+  {
+   "id": "birdcage_hanging_right",
+   "pos": [
+    -4.45,
+    2.38,
+    4.69
+   ],
+   "yaw": 0,
+   "size": [
+    0.42,
+    0.42,
+    1.97
+   ],
+   "tier": "standard",
+   "support": "plate",
+   "drop": 2.45
+  },
+  {
+   "id": "birdcage_resting_right",
+   "pos": [
+    -6.1,
+    9.4,
+    0.88
+   ],
+   "yaw": 0,
+   "size": [
+    0.4,
+    0.4,
+    0.62
+   ],
+   "tier": "standard",
+   "support": "trunk_i"
+  },
+  {
+   "id": "workbench_kettle_left",
+   "pos": [
+    3.86,
+    3.45,
+    0.92
+   ],
+   "yaw": 0,
+   "size": [
+    0.2,
+    0.2,
+    0.24
+   ],
+   "tier": "standard",
+   "support": "workbench_left"
+  },
+  {
+   "id": "workbench_kettle_right",
+   "pos": [
+    -5.85,
+    0.5,
+    0.92
+   ],
+   "yaw": 180,
+   "size": [
+    0.2,
+    0.2,
+    0.24
+   ],
+   "tier": "standard",
+   "support": "workbench_right"
+  },
+  {
+   "id": "bench_tools_left",
+   "pos": [
+    3.8,
+    2.3,
+    0.92
+   ],
+   "yaw": 20,
+   "size": [
+    0.24,
+    0.16,
+    0.03
+   ],
+   "tier": "blender",
+   "support": "workbench_left"
+  },
+  {
+   "id": "bench_tools_right",
+   "pos": [
+    -5.85,
+    -0.45,
+    0.92
+   ],
+   "yaw": -15,
+   "size": [
+    0.24,
+    0.16,
+    0.03
+   ],
+   "tier": "blender",
+   "support": "workbench_right"
+  },
+  {
+   "id": "table_beads",
+   "pos": [
+    -2.2,
+    9.5,
+    0.78
+   ],
+   "yaw": 0,
+   "size": [
+    0.16,
+    0.14,
+    0.03
+   ],
+   "tier": "blender",
+   "support": "fortune_table"
+  },
+  {
+   "id": "table_key",
+   "pos": [
+    -2.5,
+    9.4,
+    0.78
+   ],
+   "yaw": 35,
+   "size": [
+    0.14,
+    0.06,
+    0.02
+   ],
+   "tier": "blender",
+   "support": "fortune_table"
+  },
+  {
+   "id": "cabinet_clock",
+   "pos": [
+    -6.52,
+    -5.25,
+    1.6
+   ],
+   "yaw": 0,
+   "size": [
+    0.16,
+    0.1,
+    0.24
+   ],
+   "tier": "background",
+   "support": "vanishing_cabinet"
+  },
+  {
+   "id": "side_table_book",
+   "pos": [
+    -6.5,
+    -8.6,
+    0.8
+   ],
+   "yaw": 20,
+   "size": [
+    0.24,
+    0.18,
+    0.05
+   ],
+   "tier": "background",
+   "support": "side_table"
+  },
+  {
+   "id": "pier_lantern_left_stage",
+   "pos": [
+    4.47,
+    -8.4,
+    2.55
+   ],
+   "yaw": 0,
+   "size": [
+    0.28,
+    0.28,
+    0.42
+   ],
+   "tier": "standard",
+   "support": "post"
+  },
+  {
+   "id": "pier_lantern_right_stage",
+   "pos": [
+    -4.47,
+    -8.4,
+    2.55
+   ],
+   "yaw": 180,
+   "size": [
+    0.28,
+    0.28,
+    0.42
+   ],
+   "tier": "standard",
+   "support": "post"
+  },
+  {
+   "id": "wall_shelf_left_a_contents_p01",
+   "pos": [
+    6.877,
+    1.3,
+    0.27
+   ],
+   "yaw": 0,
+   "size": [
+    0.324,
+    0.3,
+    0.26
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_a",
+   "material": "trunk_red",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_a_contents_p02",
+   "pos": [
+    6.877,
+    1.74,
+    0.25
+   ],
+   "yaw": 0,
+   "size": [
+    0.324,
+    0.34,
+    0.22
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_a",
+   "material": "leather",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_a_contents_p03",
+   "pos": [
+    6.877,
+    1.36,
+    0.69
+   ],
+   "yaw": 0,
+   "size": [
+    0.324,
+    0.32,
+    0.24
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_a",
+   "material": "canvas",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_a_contents_p04",
+   "pos": [
+    6.877,
+    1.8,
+    0.72
+   ],
+   "yaw": 0,
+   "size": [
+    0.324,
+    0.28,
+    0.3
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_a",
+   "material": "trunk_teal",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_a_contents_p05",
+   "pos": [
+    6.877,
+    1.55,
+    1.14
+   ],
+   "yaw": 0,
+   "size": [
+    0.324,
+    0.36,
+    0.28
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_a",
+   "material": "wood_furn",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_a_contents_p06",
+   "pos": [
+    6.877,
+    1.66,
+    1.56
+   ],
+   "yaw": 0,
+   "size": [
+    0.324,
+    0.3,
+    0.26
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_a",
+   "material": "trunk_red",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_b_contents_p01",
+   "pos": [
+    6.877,
+    6.44,
+    0.28
+   ],
+   "yaw": 0,
+   "size": [
+    0.324,
+    0.3,
+    0.28
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_b",
+   "material": "leather",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_b_contents_p02",
+   "pos": [
+    6.877,
+    6.88,
+    0.26
+   ],
+   "yaw": 0,
+   "size": [
+    0.324,
+    0.34,
+    0.24
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_b",
+   "material": "trunk_red",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_b_contents_p03",
+   "pos": [
+    6.877,
+    6.5,
+    0.7
+   ],
+   "yaw": 0,
+   "size": [
+    0.324,
+    0.32,
+    0.26
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_b",
+   "material": "wood_furn",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_b_contents_p04",
+   "pos": [
+    6.877,
+    6.94,
+    0.72
+   ],
+   "yaw": 0,
+   "size": [
+    0.324,
+    0.3,
+    0.3
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_b",
+   "material": "canvas",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_b_contents_p05",
+   "pos": [
+    6.877,
+    6.52,
+    1.12
+   ],
+   "yaw": 0,
+   "size": [
+    0.324,
+    0.3,
+    0.24
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_b",
+   "material": "trunk_teal",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_b_contents_p06",
+   "pos": [
+    6.877,
+    6.96,
+    1.14
+   ],
+   "yaw": 0,
+   "size": [
+    0.324,
+    0.34,
+    0.28
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_b",
+   "material": "leather",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_b_contents_p07",
+   "pos": [
+    6.877,
+    6.8,
+    1.58
+   ],
+   "yaw": 0,
+   "size": [
+    0.324,
+    0.32,
+    0.3
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_b",
+   "material": "trunk_red",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_right_a_contents_p01",
+   "pos": [
+    -6.877,
+    -4.06,
+    0.27
+   ],
+   "yaw": 180,
+   "size": [
+    0.324,
+    0.32,
+    0.26
+   ],
+   "tier": "background",
+   "support": "wall_shelf_right_a",
+   "material": "trunk_teal",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_right_a_contents_p02",
+   "pos": [
+    -6.877,
+    -4.5,
+    0.26
+   ],
+   "yaw": 180,
+   "size": [
+    0.324,
+    0.3,
+    0.24
+   ],
+   "tier": "background",
+   "support": "wall_shelf_right_a",
+   "material": "wood_furn",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_right_a_contents_p03",
+   "pos": [
+    -6.877,
+    -4.12,
+    0.71
+   ],
+   "yaw": 180,
+   "size": [
+    0.324,
+    0.3,
+    0.28
+   ],
+   "tier": "background",
+   "support": "wall_shelf_right_a",
+   "material": "trunk_red",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_right_a_contents_p04",
+   "pos": [
+    -6.877,
+    -4.56,
+    0.68
+   ],
+   "yaw": 180,
+   "size": [
+    0.324,
+    0.34,
+    0.22
+   ],
+   "tier": "background",
+   "support": "wall_shelf_right_a",
+   "material": "leather",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_right_a_contents_p05",
+   "pos": [
+    -6.877,
+    -4.42,
+    1.14
+   ],
+   "yaw": 180,
+   "size": [
+    0.324,
+    0.36,
+    0.28
+   ],
+   "tier": "background",
+   "support": "wall_shelf_right_a",
+   "material": "canvas",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_right_a_contents_p06",
+   "pos": [
+    -6.877,
+    -4.36,
+    1.56
+   ],
+   "yaw": 180,
+   "size": [
+    0.324,
+    0.3,
+    0.26
+   ],
+   "tier": "background",
+   "support": "wall_shelf_right_a",
+   "material": "wood_furn",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_top_clutter_p01",
+   "pos": [
+    3.77,
+    2.42,
+    1.03
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.5,
+    0.22
+   ],
+   "tier": "standard",
+   "support": "workbench_left",
+   "material": "trunk_red",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_top_clutter_p02",
+   "pos": [
+    3.64,
+    3.43,
+    1.01
+   ],
+   "yaw": 0,
+   "size": [
+    0.4,
+    0.52,
+    0.18
+   ],
+   "tier": "standard",
+   "support": "workbench_left",
+   "material": "wood_furn",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_top_clutter_p03",
+   "pos": [
+    3.84,
+    3.82,
+    0.99
+   ],
+   "yaw": 0,
+   "size": [
+    0.32,
+    0.28,
+    0.14
+   ],
+   "tier": "standard",
+   "support": "workbench_left",
+   "material": "leather",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_top_clutter_p04",
+   "pos": [
+    3.72,
+    2.95,
+    0.95
+   ],
+   "yaw": 0,
+   "size": [
+    0.32,
+    0.32,
+    0.06
+   ],
+   "tier": "standard",
+   "support": "workbench_left",
+   "material": "canvas",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_top_clutter_p05",
+   "pos": [
+    3.5,
+    3.72,
+    1.02
+   ],
+   "yaw": 0,
+   "size": [
+    0.07,
+    0.07,
+    0.2
+   ],
+   "tier": "standard",
+   "support": "workbench_left",
+   "material": "brass",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_top_clutter_p06",
+   "pos": [
+    3.56,
+    3.82,
+    0.995
+   ],
+   "yaw": 0,
+   "size": [
+    0.056,
+    0.056,
+    0.15
+   ],
+   "tier": "standard",
+   "support": "workbench_left",
+   "material": "iron",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_top_clutter_p07",
+   "pos": [
+    3.92,
+    2.88,
+    1.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.18,
+    0.18,
+    0.16
+   ],
+   "tier": "standard",
+   "support": "workbench_left",
+   "material": "trunk_teal",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_top_clutter_p08",
+   "pos": [
+    3.54,
+    2.9,
+    1.01
+   ],
+   "yaw": 0,
+   "size": [
+    0.08,
+    0.08,
+    0.18
+   ],
+   "tier": "standard",
+   "support": "workbench_left",
+   "material": "brass",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_top_clutter_p09",
+   "pos": [
+    3.98,
+    3.2,
+    0.98
+   ],
+   "yaw": 0,
+   "size": [
+    0.09,
+    0.09,
+    0.12
+   ],
+   "tier": "standard",
+   "support": "workbench_left",
+   "material": "brass",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_top_clutter_p10",
+   "pos": [
+    3.97,
+    3.36,
+    0.975
+   ],
+   "yaw": 0,
+   "size": [
+    0.08,
+    0.08,
+    0.11
+   ],
+   "tier": "standard",
+   "support": "workbench_left",
+   "material": "leather",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_lower_contents_p01",
+   "pos": [
+    3.67,
+    2.35,
+    0.405
+   ],
+   "yaw": 0,
+   "size": [
+    0.42,
+    0.35,
+    0.2
+   ],
+   "tier": "background",
+   "support": "workbench_left",
+   "material": "leather",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_lower_contents_p02",
+   "pos": [
+    3.77,
+    3.55,
+    0.415
+   ],
+   "yaw": 0,
+   "size": [
+    0.4,
+    0.42,
+    0.22
+   ],
+   "tier": "background",
+   "support": "workbench_left",
+   "material": "trunk_teal",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_lower_contents_p03",
+   "pos": [
+    3.68,
+    2.88,
+    0.395
+   ],
+   "yaw": 0,
+   "size": [
+    0.36,
+    0.38,
+    0.18
+   ],
+   "tier": "background",
+   "support": "workbench_left",
+   "material": "wood_furn",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_lower_contents_p04",
+   "pos": [
+    3.62,
+    2.15,
+    0.385
+   ],
+   "yaw": 0,
+   "size": [
+    0.07,
+    0.07,
+    0.16
+   ],
+   "tier": "background",
+   "support": "workbench_left",
+   "material": "brass",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_left_lower_contents_p05",
+   "pos": [
+    3.8,
+    3.15,
+    0.375
+   ],
+   "yaw": 0,
+   "size": [
+    0.06,
+    0.06,
+    0.14
+   ],
+   "tier": "background",
+   "support": "workbench_left",
+   "material": "iron",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_top_clutter_p01",
+   "pos": [
+    -5.95,
+    -0.38,
+    1.03
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.5,
+    0.22
+   ],
+   "tier": "standard",
+   "support": "workbench_right",
+   "material": "trunk_red",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_top_clutter_p02",
+   "pos": [
+    -6.08,
+    0.63,
+    1.01
+   ],
+   "yaw": 0,
+   "size": [
+    0.4,
+    0.52,
+    0.18
+   ],
+   "tier": "standard",
+   "support": "workbench_right",
+   "material": "wood_furn",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_top_clutter_p03",
+   "pos": [
+    -5.88,
+    1.02,
+    0.99
+   ],
+   "yaw": 0,
+   "size": [
+    0.32,
+    0.28,
+    0.14
+   ],
+   "tier": "standard",
+   "support": "workbench_right",
+   "material": "leather",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_top_clutter_p04",
+   "pos": [
+    -6.0,
+    0.15,
+    0.95
+   ],
+   "yaw": 0,
+   "size": [
+    0.32,
+    0.32,
+    0.06
+   ],
+   "tier": "standard",
+   "support": "workbench_right",
+   "material": "canvas",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_top_clutter_p05",
+   "pos": [
+    -6.22,
+    0.92,
+    1.02
+   ],
+   "yaw": 0,
+   "size": [
+    0.07,
+    0.07,
+    0.2
+   ],
+   "tier": "standard",
+   "support": "workbench_right",
+   "material": "brass",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_top_clutter_p06",
+   "pos": [
+    -6.16,
+    1.02,
+    0.995
+   ],
+   "yaw": 0,
+   "size": [
+    0.056,
+    0.056,
+    0.15
+   ],
+   "tier": "standard",
+   "support": "workbench_right",
+   "material": "iron",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_top_clutter_p07",
+   "pos": [
+    -5.8,
+    0.08,
+    1.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.18,
+    0.18,
+    0.16
+   ],
+   "tier": "standard",
+   "support": "workbench_right",
+   "material": "trunk_teal",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_top_clutter_p08",
+   "pos": [
+    -6.18,
+    0.1,
+    1.01
+   ],
+   "yaw": 0,
+   "size": [
+    0.08,
+    0.08,
+    0.18
+   ],
+   "tier": "standard",
+   "support": "workbench_right",
+   "material": "brass",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_top_clutter_p09",
+   "pos": [
+    -5.74,
+    0.4,
+    0.98
+   ],
+   "yaw": 0,
+   "size": [
+    0.09,
+    0.09,
+    0.12
+   ],
+   "tier": "standard",
+   "support": "workbench_right",
+   "material": "brass",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_top_clutter_p10",
+   "pos": [
+    -5.75,
+    0.56,
+    0.975
+   ],
+   "yaw": 0,
+   "size": [
+    0.08,
+    0.08,
+    0.11
+   ],
+   "tier": "standard",
+   "support": "workbench_right",
+   "material": "leather",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_lower_contents_p01",
+   "pos": [
+    -6.05,
+    -0.45,
+    0.405
+   ],
+   "yaw": 0,
+   "size": [
+    0.42,
+    0.35,
+    0.2
+   ],
+   "tier": "background",
+   "support": "workbench_right",
+   "material": "leather",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_lower_contents_p02",
+   "pos": [
+    -5.95,
+    0.75,
+    0.415
+   ],
+   "yaw": 0,
+   "size": [
+    0.4,
+    0.42,
+    0.22
+   ],
+   "tier": "background",
+   "support": "workbench_right",
+   "material": "trunk_teal",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_lower_contents_p03",
+   "pos": [
+    -6.04,
+    0.08,
+    0.395
+   ],
+   "yaw": 0,
+   "size": [
+    0.36,
+    0.38,
+    0.18
+   ],
+   "tier": "background",
+   "support": "workbench_right",
+   "material": "wood_furn",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_lower_contents_p04",
+   "pos": [
+    -6.1,
+    -0.65,
+    0.385
+   ],
+   "yaw": 0,
+   "size": [
+    0.07,
+    0.07,
+    0.16
+   ],
+   "tier": "background",
+   "support": "workbench_right",
+   "material": "brass",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "workbench_right_lower_contents_p05",
+   "pos": [
+    -5.92,
+    0.35,
+    0.375
+   ],
+   "yaw": 0,
+   "size": [
+    0.06,
+    0.06,
+    0.14
+   ],
+   "tier": "background",
+   "support": "workbench_right",
+   "material": "iron",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "vanishing_cabinet_curios_p01",
+   "pos": [
+    -6.52,
+    -5.38,
+    0.76
+   ],
+   "yaw": -90,
+   "size": [
+    0.2,
+    0.14,
+    0.24
+   ],
+   "tier": "background",
+   "support": "vanishing_cabinet",
+   "material": "brass",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "vanishing_cabinet_curios_p02",
+   "pos": [
+    -6.52,
+    -5.6,
+    0.73
+   ],
+   "yaw": -90,
+   "size": [
+    0.16,
+    0.14,
+    0.18
+   ],
+   "tier": "background",
+   "support": "vanishing_cabinet",
+   "material": "trunk_teal",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "vanishing_cabinet_curios_p03",
+   "pos": [
+    -6.52,
+    -5.82,
+    0.77
+   ],
+   "yaw": -90,
+   "size": [
+    0.18,
+    0.14,
+    0.26
+   ],
+   "tier": "background",
+   "support": "vanishing_cabinet",
+   "material": "wood_furn",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "vanishing_cabinet_curios_p04",
+   "pos": [
+    -6.52,
+    -5.38,
+    1.22
+   ],
+   "yaw": -90,
+   "size": [
+    0.18,
+    0.14,
+    0.2
+   ],
+   "tier": "background",
+   "support": "vanishing_cabinet",
+   "material": "trunk_teal",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "vanishing_cabinet_curios_p05",
+   "pos": [
+    -6.52,
+    -5.62,
+    1.2
+   ],
+   "yaw": -90,
+   "size": [
+    0.22,
+    0.14,
+    0.16
+   ],
+   "tier": "background",
+   "support": "vanishing_cabinet",
+   "material": "brass",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "vanishing_cabinet_curios_p06",
+   "pos": [
+    -6.52,
+    -5.84,
+    1.23
+   ],
+   "yaw": -90,
+   "size": [
+    0.14,
+    0.14,
+    0.22
+   ],
+   "tier": "background",
+   "support": "vanishing_cabinet",
+   "material": "wood_furn",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "vanishing_cabinet_curios_p07",
+   "pos": [
+    -6.52,
+    -5.45,
+    1.72
+   ],
+   "yaw": -90,
+   "size": [
+    0.2,
+    0.14,
+    0.24
+   ],
+   "tier": "background",
+   "support": "vanishing_cabinet",
+   "material": "brass",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "vanishing_cabinet_curios_p08",
+   "pos": [
+    -6.52,
+    -5.78,
+    1.7
+   ],
+   "yaw": -90,
+   "size": [
+    0.16,
+    0.14,
+    0.2
+   ],
+   "tier": "background",
+   "support": "vanishing_cabinet",
+   "material": "trunk_teal",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "prop_table_boxes_p01",
+   "pos": [
+    5.02,
+    -5.35,
+    0.94
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.28,
+    0.18
+   ],
+   "tier": "background",
+   "support": "prop_table",
+   "material": "trunk_red",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "prop_table_boxes_p02",
+   "pos": [
+    5.04,
+    -6.25,
+    0.92
+   ],
+   "yaw": 0,
+   "size": [
+    0.26,
+    0.24,
+    0.14
+   ],
+   "tier": "background",
+   "support": "prop_table",
+   "material": "leather",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "entrance_chest_contents_p01",
+   "pos": [
+    -6.68,
+    4.07,
+    1.08
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.34,
+    0.1
+   ],
+   "tier": "background",
+   "support": "entrance_chest_table",
+   "material": "paper",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "entrance_chest_contents_p02",
+   "pos": [
+    -6.68,
+    4.05,
+    1.13
+   ],
+   "yaw": 0,
+   "size": [
+    0.26,
+    0.3,
+    0.06
+   ],
+   "tier": "background",
+   "support": "entrance_chest_table",
+   "material": "leather",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "entrance_chest_contents_p03",
+   "pos": [
+    -6.66,
+    4.03,
+    1.19
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.16,
+    0.08
+   ],
+   "tier": "background",
+   "support": "entrance_chest_table",
+   "material": "brass",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "hook_rail_chains_left_a_pieces_p01",
+   "pos": [
+    6.76,
+    5.02,
+    1.66
+   ],
+   "yaw": 90,
+   "size": [
+    0.08,
+    0.08,
+    0.48
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_left",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": true,
+   "padlock": false
+  },
+  {
+   "id": "hook_rail_chains_left_a_pieces_p02",
+   "pos": [
+    6.76,
+    5.092,
+    1.61
+   ],
+   "yaw": 90,
+   "size": [
+    0.08,
+    0.08,
+    0.58
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_left",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": false,
+   "padlock": true
+  },
+  {
+   "id": "hook_rail_chains_left_a_pieces_p03",
+   "pos": [
+    6.76,
+    5.164,
+    1.64
+   ],
+   "yaw": 90,
+   "size": [
+    0.08,
+    0.08,
+    0.52
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_left",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": true,
+   "padlock": false
+  },
+  {
+   "id": "hook_rail_chains_left_a_pieces_p04",
+   "pos": [
+    6.76,
+    5.236,
+    1.58
+   ],
+   "yaw": 90,
+   "size": [
+    0.08,
+    0.08,
+    0.64
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_left",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": false,
+   "padlock": true
+  },
+  {
+   "id": "hook_rail_chains_left_a_pieces_p05",
+   "pos": [
+    6.76,
+    5.308,
+    1.625
+   ],
+   "yaw": 90,
+   "size": [
+    0.08,
+    0.08,
+    0.55
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_left",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": false,
+   "padlock": true
+  },
+  {
+   "id": "hook_rail_chains_left_a_pieces_p06",
+   "pos": [
+    6.76,
+    5.38,
+    1.69
+   ],
+   "yaw": 90,
+   "size": [
+    0.08,
+    0.08,
+    0.42
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_left",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": true,
+   "padlock": false
+  },
+  {
+   "id": "hook_rail_chains_left_b_pieces_p01",
+   "pos": [
+    6.76,
+    9.27,
+    1.69
+   ],
+   "yaw": 90,
+   "size": [
+    0.08,
+    0.08,
+    0.42
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_left_b",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": true,
+   "padlock": false
+  },
+  {
+   "id": "hook_rail_chains_left_b_pieces_p02",
+   "pos": [
+    6.76,
+    9.342,
+    1.625
+   ],
+   "yaw": 90,
+   "size": [
+    0.08,
+    0.08,
+    0.55
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_left_b",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": false,
+   "padlock": true
+  },
+  {
+   "id": "hook_rail_chains_left_b_pieces_p03",
+   "pos": [
+    6.76,
+    9.414,
+    1.6
+   ],
+   "yaw": 90,
+   "size": [
+    0.08,
+    0.08,
+    0.6
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_left_b",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": false,
+   "padlock": true
+  },
+  {
+   "id": "hook_rail_chains_left_b_pieces_p04",
+   "pos": [
+    6.76,
+    9.486,
+    1.675
+   ],
+   "yaw": 90,
+   "size": [
+    0.08,
+    0.08,
+    0.45
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_left_b",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": true,
+   "padlock": false
+  },
+  {
+   "id": "hook_rail_chains_left_b_pieces_p05",
+   "pos": [
+    6.76,
+    9.558,
+    1.61
+   ],
+   "yaw": 90,
+   "size": [
+    0.08,
+    0.08,
+    0.58
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_left_b",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": false,
+   "padlock": true
+  },
+  {
+   "id": "hook_rail_chains_left_b_pieces_p06",
+   "pos": [
+    6.76,
+    9.63,
+    1.65
+   ],
+   "yaw": 90,
+   "size": [
+    0.08,
+    0.08,
+    0.5
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_left_b",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": true,
+   "padlock": false
+  },
+  {
+   "id": "hook_rail_chains_right_b_pieces_p01",
+   "pos": [
+    -6.76,
+    9.08,
+    1.7
+   ],
+   "yaw": -90,
+   "size": [
+    0.08,
+    0.08,
+    0.5
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_right",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": true,
+   "padlock": false
+  },
+  {
+   "id": "hook_rail_chains_right_b_pieces_p02",
+   "pos": [
+    -6.76,
+    9.008,
+    1.64
+   ],
+   "yaw": -90,
+   "size": [
+    0.08,
+    0.08,
+    0.62
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_right",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": false,
+   "padlock": true
+  },
+  {
+   "id": "hook_rail_chains_right_b_pieces_p03",
+   "pos": [
+    -6.76,
+    8.936,
+    1.725
+   ],
+   "yaw": -90,
+   "size": [
+    0.08,
+    0.08,
+    0.45
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_right",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": true,
+   "padlock": false
+  },
+  {
+   "id": "hook_rail_chains_right_b_pieces_p04",
+   "pos": [
+    -6.76,
+    8.864,
+    1.66
+   ],
+   "yaw": -90,
+   "size": [
+    0.08,
+    0.08,
+    0.58
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_right",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": false,
+   "padlock": true
+  },
+  {
+   "id": "hook_rail_chains_right_b_pieces_p05",
+   "pos": [
+    -6.76,
+    8.792,
+    1.69
+   ],
+   "yaw": -90,
+   "size": [
+    0.08,
+    0.08,
+    0.52
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_right",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": true,
+   "padlock": false
+  },
+  {
+   "id": "hook_rail_chains_right_b_pieces_p06",
+   "pos": [
+    -6.76,
+    8.72,
+    1.75
+   ],
+   "yaw": -90,
+   "size": [
+    0.08,
+    0.08,
+    0.4
+   ],
+   "tier": "blender",
+   "support": "hooks_wall_right",
+   "material": "iron",
+   "shape": "chain",
+   "piece": true,
+   "ring": false,
+   "padlock": true
+  },
+  {
+   "id": "truss_joint_straps_p01",
+   "pos": [
+    -4.8,
+    -14.0,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.12,
+    0.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "tie_end",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p02",
+   "pos": [
+    -4.8,
+    -14.0,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.36,
+    0.52
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "post_bracket",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p03",
+   "pos": [
+    -4.8,
+    -14.0,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.12,
+    0.42
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "plate_strap",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p04",
+   "pos": [
+    4.8,
+    -14.0,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.12,
+    0.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "tie_end",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p05",
+   "pos": [
+    4.8,
+    -14.0,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.36,
+    0.52
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "post_bracket",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p06",
+   "pos": [
+    4.8,
+    -14.0,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.12,
+    0.42
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "plate_strap",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p07",
+   "pos": [
+    0,
+    -14.0,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.1,
+    1.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "king",
+   "side": 0,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p08",
+   "pos": [
+    -4.8,
+    -8.4,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.12,
+    0.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "tie_end",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p09",
+   "pos": [
+    -4.8,
+    -8.4,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.36,
+    0.52
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "post_bracket",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p10",
+   "pos": [
+    -4.8,
+    -8.4,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.12,
+    0.42
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "plate_strap",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p11",
+   "pos": [
+    4.8,
+    -8.4,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.12,
+    0.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "tie_end",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p12",
+   "pos": [
+    4.8,
+    -8.4,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.36,
+    0.52
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "post_bracket",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p13",
+   "pos": [
+    4.8,
+    -8.4,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.12,
+    0.42
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "plate_strap",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p14",
+   "pos": [
+    0,
+    -8.4,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.1,
+    1.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "king",
+   "side": 0,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p15",
+   "pos": [
+    -4.8,
+    -2.8,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.12,
+    0.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "tie_end",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p16",
+   "pos": [
+    -4.8,
+    -2.8,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.36,
+    0.52
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "post_bracket",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p17",
+   "pos": [
+    -4.8,
+    -2.8,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.12,
+    0.42
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "plate_strap",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p18",
+   "pos": [
+    4.8,
+    -2.8,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.12,
+    0.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "tie_end",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p19",
+   "pos": [
+    4.8,
+    -2.8,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.36,
+    0.52
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "post_bracket",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p20",
+   "pos": [
+    4.8,
+    -2.8,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.12,
+    0.42
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "plate_strap",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p21",
+   "pos": [
+    0,
+    -2.8,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.1,
+    1.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "king",
+   "side": 0,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p22",
+   "pos": [
+    -4.8,
+    2.8,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.12,
+    0.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "tie_end",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p23",
+   "pos": [
+    -4.8,
+    2.8,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.36,
+    0.52
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "post_bracket",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p24",
+   "pos": [
+    -4.8,
+    2.8,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.12,
+    0.42
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "plate_strap",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p25",
+   "pos": [
+    4.8,
+    2.8,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.12,
+    0.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "tie_end",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p26",
+   "pos": [
+    4.8,
+    2.8,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.36,
+    0.52
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "post_bracket",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p27",
+   "pos": [
+    4.8,
+    2.8,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.12,
+    0.42
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "plate_strap",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p28",
+   "pos": [
+    0,
+    2.8,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.1,
+    1.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "king",
+   "side": 0,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p29",
+   "pos": [
+    -4.8,
+    8.4,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.12,
+    0.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "tie_end",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p30",
+   "pos": [
+    -4.8,
+    8.4,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.36,
+    0.52
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "post_bracket",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p31",
+   "pos": [
+    -4.8,
+    8.4,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.12,
+    0.42
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "plate_strap",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p32",
+   "pos": [
+    4.8,
+    8.4,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.12,
+    0.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "tie_end",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p33",
+   "pos": [
+    4.8,
+    8.4,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.36,
+    0.52
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "post_bracket",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p34",
+   "pos": [
+    4.8,
+    8.4,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.12,
+    0.42
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "plate_strap",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p35",
+   "pos": [
+    0,
+    8.4,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.1,
+    1.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "king",
+   "side": 0,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p36",
+   "pos": [
+    -4.8,
+    14.0,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.12,
+    0.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "tie_end",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p37",
+   "pos": [
+    -4.8,
+    14.0,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.36,
+    0.52
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "post_bracket",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p38",
+   "pos": [
+    -4.8,
+    14.0,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.12,
+    0.42
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "plate_strap",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p39",
+   "pos": [
+    4.8,
+    14.0,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.12,
+    0.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "tie_end",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p40",
+   "pos": [
+    4.8,
+    14.0,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.36,
+    0.52
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "post_bracket",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p41",
+   "pos": [
+    4.8,
+    14.0,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.12,
+    0.42
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "plate_strap",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p42",
+   "pos": [
+    0,
+    14.0,
+    0
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.1,
+    1.55
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "king",
+   "side": 0,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p43",
+   "pos": [
+    -4.655,
+    -12.4,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p44",
+   "pos": [
+    -4.655,
+    -10.0,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p45",
+   "pos": [
+    -4.655,
+    -6.8,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p46",
+   "pos": [
+    -4.655,
+    -4.4,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p47",
+   "pos": [
+    -4.655,
+    -1.2,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p48",
+   "pos": [
+    -4.655,
+    1.2,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p49",
+   "pos": [
+    -4.655,
+    4.4,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p50",
+   "pos": [
+    -4.655,
+    6.8,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p51",
+   "pos": [
+    -4.655,
+    10.0,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p52",
+   "pos": [
+    -4.655,
+    12.4,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": -1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p53",
+   "pos": [
+    4.655,
+    -12.4,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p54",
+   "pos": [
+    4.655,
+    -10.0,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p55",
+   "pos": [
+    4.655,
+    -6.8,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p56",
+   "pos": [
+    4.655,
+    -4.4,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p57",
+   "pos": [
+    4.655,
+    -1.2,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p58",
+   "pos": [
+    4.655,
+    1.2,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p59",
+   "pos": [
+    4.655,
+    4.4,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p60",
+   "pos": [
+    4.655,
+    6.8,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p61",
+   "pos": [
+    4.655,
+    10.0,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "truss_joint_straps_p62",
+   "pos": [
+    4.655,
+    12.4,
+    4.82
+   ],
+   "yaw": 0,
+   "size": [
+    0.03,
+    0.1,
+    0.18
+   ],
+   "tier": "shell",
+   "support": "shell_trusses",
+   "material": "iron",
+   "shape": "strap",
+   "kind": "girder",
+   "side": 1,
+   "piece": true
+  },
+  {
+   "id": "trunk_brown_left",
+   "pos": [
+    4.45,
+    -5.35,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.5,
+    0.38,
+    0.28
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "crate_rope_left",
+   "pos": [
+    4.05,
+    -5.95,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.4,
+    0.34,
+    0.3
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "plank_left",
+   "pos": [
+    6.82,
+    4.2,
+    0.0
+   ],
+   "yaw": 90,
+   "size": [
+    0.34,
+    0.04,
+    1.15
+   ],
+   "tier": "background",
+   "support": "wall",
+   "tilt_x": 8.5
+  },
+  {
+   "id": "ladder_short_left",
+   "pos": [
+    6.468,
+    -5.15,
+    0.0
+   ],
+   "yaw": 90,
+   "size": [
+    0.4,
+    0.1,
+    2.0
+   ],
+   "tier": "blender",
+   "support": "wall",
+   "tilt_x": 14
+  },
+  {
+   "id": "easel_left",
+   "pos": [
+    6.59,
+    -6.7,
+    0.0
+   ],
+   "yaw": 90,
+   "size": [
+    0.32,
+    0.1,
+    2.0
+   ],
+   "tier": "blender",
+   "support": "wall",
+   "tilt_x": 11
+  },
+  {
+   "id": "crate_under_prop",
+   "pos": [
+    5.02,
+    -6.199,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.55,
+    0.3,
+    0.3
+   ],
+   "tier": "background",
+   "support": "floor"
+  },
+  {
+   "id": "trunk_under_prop",
+   "pos": [
+    5.02,
+    -5.8605,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.45,
+    0.26,
+    0.24
+   ],
+   "tier": "background",
+   "support": "floor"
+  },
+  {
+   "id": "can_oil_prop",
+   "pos": [
+    5.02,
+    -5.354,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.18,
+    0.18,
+    0.24
+   ],
+   "tier": "background",
+   "support": "floor"
+  },
+  {
+   "id": "drawer_cabinet_left",
+   "pos": [
+    6.55,
+    2.4,
+    0.0
+   ],
+   "yaw": 90,
+   "size": [
+    0.35,
+    0.3,
+    0.58
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "tall_chest_left",
+   "pos": [
+    6.55,
+    1.88,
+    0.0
+   ],
+   "yaw": 90,
+   "size": [
+    0.28,
+    0.22,
+    0.52
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "case_red_left",
+   "pos": [
+    6.55,
+    1.88,
+    0.52
+   ],
+   "yaw": 90,
+   "size": [
+    0.12,
+    0.22,
+    0.4
+   ],
+   "tier": "standard",
+   "support": "tall_chest_left"
+  },
+  {
+   "id": "stave_bin_prop",
+   "pos": [
+    5.02,
+    -5.566,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.2,
+    0.2,
+    0.28
+   ],
+   "tier": "background",
+   "support": "floor"
+  },
+  {
+   "id": "box_tower_left",
+   "pos": [
+    6.5,
+    -7.95,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.5,
+    0.5,
+    1.8
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "flight_case_right",
+   "pos": [
+    -6.45,
+    12.3,
+    0.0
+   ],
+   "yaw": -90,
+   "size": [
+    1.1,
+    0.6,
+    0.75
+   ],
+   "tier": "standard",
+   "support": "floor"
   }
+ ],
+ "cameras": {
+  "hero": {
+   "pos": [
+    0,
+    13.45,
+    2.1
+   ],
+   "target": [
+    0,
+    -9.0,
+    2.1
+   ],
+   "lens": 24
+  },
+  "back": {
+   "pos": [
+    0.0,
+    -8.9,
+    1.7
+   ],
+   "target": [
+    0.0,
+    13.5,
+    2.5
+   ],
+   "lens": 24
+  },
+  "side_right": {
+   "pos": [
+    5.0,
+    -5.0,
+    1.6
+   ],
+   "target": [
+    -6.6,
+    2.0,
+    2.3
+   ],
+   "lens": 16
+  },
+  "side_left": {
+   "pos": [
+    -1.5,
+    10.8,
+    1.7
+   ],
+   "target": [
+    5.5,
+    -0.5,
+    2.4
+   ],
+   "lens": 22
+  }
+ }
 }
