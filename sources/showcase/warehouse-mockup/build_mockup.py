@@ -6,7 +6,7 @@ adds the planned fixtures, and renders the judged cameras for afternoon and even
 """
 import bpy, json, math, os, sys
 from mathutils import Vector, Matrix, Euler, Quaternion
-from math import radians, sin, cos, pi
+from math import radians, sin, cos, tan, pi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "mockup")
@@ -50,7 +50,7 @@ def define_materials():
     mat("rope", (0.54, 0.45, 0.28), 0.92)
     mat("roofdeck", (0.115, 0.075, 0.045), 0.82)
     mat("timber", (0.145, 0.09, 0.052), 0.72)
-    mat("floor", (0.34, 0.235, 0.145), 0.58)
+    mat("floor", (0.46, 0.28, 0.13), 0.58)
     mat("stagewood", (0.21, 0.14, 0.085), 0.62)
     mat("velvet", (0.31, 0.022, 0.03), 0.94)
     mat("velvet_dark", (0.17, 0.015, 0.02), 0.95)
@@ -59,11 +59,16 @@ def define_materials():
     mat("brass", (0.58, 0.38, 0.12), 0.32, 0.95)
     mat("leather", (0.23, 0.105, 0.05), 0.6)
     mat("trunk_teal", (0.055, 0.15, 0.16), 0.6)
+    mat("trunk_dark", (0.026, 0.05, 0.045), 0.58)
+    mat("crate_green", (0.16, 0.20, 0.17), 0.62)
     mat("trunk_red", (0.22, 0.05, 0.04), 0.62)
     mat("canvas", (0.52, 0.43, 0.30), 0.86)
     mat("canvas_red", (0.36, 0.13, 0.11), 0.85)
     mat("canvas_blue", (0.14, 0.24, 0.34), 0.85)
     mat("canvas_green", (0.16, 0.24, 0.15), 0.85)
+    mat("canvas_tan", (0.42, 0.28, 0.15), 0.84)
+    mat("alum", (0.60, 0.62, 0.64), 0.35, 0.0, 0.9)
+    mat("slate", (0.07, 0.08, 0.09), 0.55)
     mat("iron", (0.055, 0.055, 0.06), 0.5, 0.9)
     mat("glass", (0.9, 0.95, 0.95), 0.04, 0.0, 0.96)
     mat("cloth_tan", (0.34, 0.26, 0.16), 0.9)
@@ -78,9 +83,11 @@ def state_mats(state):
         emit=(0.55, 0.72, 1.0) if afternoon else (0.12, 0.2, 0.42),
         emit_strength=1.6 if afternoon else 0.25)
     mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.5, 0.16), emit_strength=0.0 if afternoon else 28.0)
-    mat("bulb_off", (0.5, 0.45, 0.35), 0.3)
-    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.62, 0.28), emit_strength=0.0 if afternoon else 30.0)
+    mat("bulb_off", (0.12, 0.11, 0.10), 0.45)
+    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.78, 0.50), emit_strength=0.0 if afternoon else 1.05)
     MATS["bulb_on"]["_on"] = not afternoon
+    mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.82, 0.58), emit_strength=0.0 if afternoon else 1.15)
+    MATS["lens_on"]["_on"] = not afternoon
 
 # ---------- mesh builder ----------
 class MB:
@@ -175,6 +182,23 @@ class MB:
                 nj = (j + 1) % sides
                 faces.append((i * sides + j, ni * sides + j, ni * sides + nj, i * sides + nj))
         self.raw(pts, faces, m)
+    def cyl_between(self, p1, p2, r, m, segs=12):
+        p1 = Vector(p1); p2 = Vector(p2); d = p2 - p1
+        if d.length < 1e-6: return
+        z = d.normalized()
+        ref = Vector((0, 0, 1)) if abs(z.z) < 0.9 else Vector((1, 0, 0))
+        x = z.cross(ref).normalized(); y = z.cross(x).normalized()
+        ring1, ring2 = [], []
+        for i in range(segs):
+            a = 2 * pi * i / segs
+            off = x * (cos(a) * r) + y * (sin(a) * r)
+            ring1.append(tuple(p1 + off)); ring2.append(tuple(p2 + off))
+        pts = ring1 + ring2
+        faces = [tuple(reversed(range(segs))), tuple(range(segs, 2 * segs))]
+        for i in range(segs):
+            j = (i + 1) % segs
+            faces.append((i, j, segs + j, segs + i))
+        self.raw(pts, faces, m)
     def beam(self, p1, p2, w, h, m):
         p1 = Vector(p1); p2 = Vector(p2)
         d = p2 - p1; length = d.length
@@ -236,6 +260,12 @@ def build_shell():
         x = sx * (hw - 0.015)
         mb.box((x, yc, 1.15), (0.03, 1.5, 2.0), MATS[mname])
         mb.cyl((x, yc, 2.15), 0.75, 0.03, MATS[mname], axis='x', segs=18)
+    # brick pilasters with caps at every truss line on both side walls
+    for k in range(H["trusses"]):
+        yt = -hl + H["bay_length"] * k
+        for sx in (-1, 1):
+            mb.box((sx * (hw - 0.075), yt, 1.36), (0.15, 0.35, 2.72), MATS["brick"])
+            mb.box((sx * (hw - 0.10), yt, 2.68), (0.20, 0.45, 0.08), MATS["brick"])
     mb.finish()
 
     # roof slopes with window openings
@@ -250,14 +280,17 @@ def build_shell():
     mb = MB("shell_roof")
     rw = H["roof_window"]
     s0, s1 = rw["s0"], rw["s1"]
-    centres = [-hl + H["bay_length"] * (k + 0.5) for k in range(H["bays"])]
+    nper = rw.get("per_bay", 3)
     half = rw["width"] / 2
+    centres = [-hl + H["bay_length"] * (k + (j + 0.5) / nper) for k in range(H["bays"]) for j in range(nper)]
     sbands = [(0, s0, "full"), (s0, s1, "holes"), (s1, SL, "full")]
     for sign in (-1, 1):
         for (sa, sb, mode) in sbands:
             if mode == "full":
                 ya, yb = -hl, hl
                 quad = [p_on(sign, sa, ya), p_on(sign, sb, ya), p_on(sign, sb, yb), p_on(sign, sa, yb)]
+                if sign < 0:
+                    quad = quad[::-1]
                 mb.raw(quad, [(0, 1, 2, 3)], MATS["roofdeck"])
             else:
                 edges = [-hl]
@@ -269,16 +302,49 @@ def build_shell():
                     if yb - ya < 1e-4:
                         continue
                     quad = [p_on(sign, sa, ya), p_on(sign, sb, ya), p_on(sign, sb, yb), p_on(sign, sa, yb)]
+                    if sign < 0:
+                        quad = quad[::-1]
                     mb.raw(quad, [(0, 1, 2, 3)], MATS["roofdeck"])
-        # mullion bars in each roof window
+        # single round-arched timber-framed windows, 3x3 panes with 2 vertical and 2 horizontal iron bars
+        fr = rw.get("frame", 0.12)
+        s_spring = s1 - half
         for c in centres:
-            for fy in (-0.2, 0.2):
-                p1 = p_on(sign, s0, c + fy, 0.02); p2 = p_on(sign, s1, c + fy, 0.02)
-                mb.beam(p1, p2, 0.04, 0.04, MATS["iron"])
-            for fs in (0.25, 0.5, 0.75, 0.92):
-                s = s0 + (s1 - s0) * fs
-                p1 = p_on(sign, s, c - half, 0.02); p2 = p_on(sign, s, c + half, 0.02)
-                mb.beam(p1, p2, 0.04, 0.04, MATS["iron"])
+            # timber sill, jambs and arch ring on the roof plane
+            mb.beam(p_on(sign, s0 + fr / 2, c - half, 0.03), p_on(sign, s0 + fr / 2, c + half, 0.03), 0.10, fr, MATS["timber"])
+            for sv in (-1, 1):
+                v = sv * (half - fr / 2)
+                mb.beam(p_on(sign, s0, c + v, 0.03), p_on(sign, s_spring, c + v, 0.03), 0.10, fr, MATS["timber"])
+            nseg = 12
+            for i in range(nseg):
+                a0 = math.pi * i / nseg
+                a1 = math.pi * (i + 1) / nseg
+                rm = half - fr / 2
+                p1 = p_on(sign, s_spring + rm * math.sin(a0), c + rm * math.cos(a0), 0.03)
+                p2 = p_on(sign, s_spring + rm * math.sin(a1), c + rm * math.cos(a1), 0.03)
+                mb.beam(p1, p2, 0.10, fr, MATS["timber"])
+            # spandrel panels fill the deck rectangle outside the arch
+            for sv in (-1, 1):
+                corner = p_on(sign, s1, c + sv * half, 0.065)
+                pts = [corner]
+                for i in range(nseg + 1):
+                    a = math.pi / 2 * i / nseg
+                    pts.append(p_on(sign, s_spring + half * math.sin(a), c + sv * half * math.cos(a), 0.065))
+                if sign > 0:
+                    pts = pts[::-1]
+                faces = [(0, i, i + 1) for i in range(1, len(pts) - 1)]
+                mb.raw(pts, faces, MATS["roofdeck"])
+            # 2 vertical iron bars (3 columns)
+            inner = half - fr
+            vbar = half / 3.0
+            for sv in (-1, 1):
+                v = sv * vbar
+                s_top = s_spring + math.sqrt(max(inner * inner - v * v, 0.0))
+                mb.beam(p_on(sign, s0 + fr, c + v, 0.02), p_on(sign, s_top, c + v, 0.02), 0.045, 0.045, MATS["iron"])
+            # 2 horizontal iron bars (3 rows)
+            straight_h = (s_spring - (s0 + fr))
+            for hf in (1.0 / 3.0, 2.0 / 3.0):
+                sh = (s0 + fr) + straight_h * hf
+                mb.beam(p_on(sign, sh, c - inner, 0.02), p_on(sign, sh, c + inner, 0.02), 0.045, 0.045, MATS["iron"])
     mb.finish()
 
     # trusses, purlins, braces: low brick walls (top 2.91), post heads at 5.2,
@@ -294,22 +360,22 @@ def build_shell():
         mb.beam((hw, y, WT), (0, y, R), 0.22, 0.26, MATS["timber"])
         # king post
         mb.beam((0, y, 5.05), (0, y, R - 0.15), 0.2, 0.22, MATS["timber"])
-        # struts
-        mb.beam((-3.0, y, 5.05), (0, y, 8.1), 0.16, 0.18, MATS["timber"])
-        mb.beam((3.0, y, 5.05), (0, y, 8.1), 0.16, 0.18, MATS["timber"])
+        # struts rooted on the king post just above the tie, rising outward to the principal rafters
+        for sx in (-1, 1):
+            mb.beam((sx * 0.08, y, 5.41), (sx * 2.50, y, 7.41), 0.12, 0.16, MATS["timber"])
         # inboard posts to post head 5.2 with base blocks
         for sx in (-1, 1):
             px = sx * 4.8
             mb.box((px, y, PT / 2), (0.36, 0.36, PT), MATS["timber"])
             mb.box((px, y, 0.08), (0.5, 0.5, 0.16), MATS["timber"])
-            # inward brace to tie beam; outward brace to outer rafter underside
-            mb.beam((px, y, 4.15), (sx * 3.15, y, 5.05), 0.16, 0.2, MATS["timber"])
-            mb.beam((px, y, 3.30), (sx * 6.10, y, 3.66), 0.16, 0.2, MATS["timber"])
+            # two longitudinal knee braces per post, +y and -y, springing to the S22 girder underside
+            for sy in (-1, 1):
+                mb.beam((px, y + sy * 0.10, 3.59), (px, y + sy * 0.95, 4.69), 0.16, 0.20, MATS["timber"])
     # common rafters between the trusses (concept density: 4 per bay per slope)
     for k in range(H["bays"]):
         y0 = -hl + H["bay_length"] * k
-        # bay-centre offsets +/-0.90 and +/-1.75 flank the 1.2 m roof windows
-        for frac in (0.1875, 0.3393, 0.6607, 0.8125):
+        # common rafters sit in the gaps between the three roof windows per bay
+        for frac in (0.0355, 0.3333, 0.6667, 0.9645):
             y = y0 + H["bay_length"] * frac
             for sx in (-1, 1):
                 mb.beam((sx * hw, y, E), (0, y, R), 0.11, 0.14, MATS["timber"])
@@ -324,18 +390,15 @@ def build_shell():
         # S23 upper chord under common rafters
         mb.box((sx * 6.42, 0, 3.28), (0.26, L, 0.26), MATS["timber"])
         for k in range(H["bays"]):
-            yc = -hl + H["bay_length"] * (k + 0.5)
-            # inclined king strut from lower chord top to upper chord underside
-            mb.beam((sx * 7.00, yc, 2.72), (sx * 6.42, yc, 3.15), 0.22, 0.22, MATS["timber"])
-            mb.box((sx * 6.42, yc, 3.18), (0.30, 0.32, 0.30), MATS["iron"])
-            mb.box((sx * 7.00, yc, 2.70), (0.28, 0.30, 0.28), MATS["iron"])
-            for dy in (-0.7, 0.7):
-                mb.beam((sx * 7.00, yc, 2.72), (sx * 6.42, yc + dy, 3.15), 0.14, 0.16, MATS["timber"])
+            # double-chord girder: short spacer blocks every bay/11 along the bay
+            for j in range(11):
+                yb = -hl + H["bay_length"] * k + H["bay_length"] * (j + 0.5) / 11.0
+                mb.beam((sx * 7.00, yb, 2.72), (sx * 6.42, yb, 3.15), 0.22, 0.22, MATS["timber"])
     # purlins and ridge; ridge cap closes the deck apex
     mb.beam((0, -hl, R - 0.2), (0, hl, R - 0.2), 0.18, 0.18, MATS["timber"])
     mb.box((0, 0, R + 0.09), (0.5, L, 0.14), MATS["timber"])
     for sign in (-1, 1):
-        for s in (4.4, 6.2):
+        for s in (2.45, 5.35):
             x = sign * (hw - hw * s / SL); z = E + (R - E) * s / SL - 0.171
             mb.beam((x, -hl, z), (x, hl, z), 0.14, 0.14, MATS["timber"])
     mb.finish()
@@ -366,20 +429,17 @@ def build_shell():
     mb = MB("shell_curtains")
     for x in [i * 0.24 - 3.48 for i in range(30)]:
         mb.box((x, -13.68 + (0.025 if int((x + 4) / 0.24) % 2 else -0.025), 1.925), (0.2, 0.05, 2.75), MATS["velvet"])
-    mb.box((0, -13.66, 3.12), (7.15, 0.1, 0.56), MATS["velvet_dark"])
+    # gathered heading strip under the rail (no swagged pelmet)
+    mb.box((0, -13.66, 3.22), (7.15, 0.1, 0.16), MATS["velvet_dark"])
     # curtain rail spanning the stage opening, bracketed back to the gable
     mb.beam((-3.56, -13.78, 3.42), (3.56, -13.78, 3.42), 0.06, 0.06, MATS["iron"])
     for sx in (-1, 1):
         mb.beam((sx * 3.5, -13.78, 3.42), (sx * 3.5, -13.95, 3.42), 0.06, 0.06, MATS["iron"])
-    for k in range(6):
-        cx = -2.9 + k * 1.16
-        mb.sphere((cx, -13.58, 3.08), 0.40, MATS["velvet"], segs=12, rings=5, scale=(1.25, 0.16, 0.55))
-        mb.box((cx, -13.55, 2.90), (0.9, 0.04, 0.07), MATS["rope"])
     for sx in (-1, 1):
-        # gathered leg at the stage front corner, tied back at z ~2.12
-        mb.cyl((sx * 3.25, -10.1, 1.95), 0.24, 2.8, MATS["velvet"], segs=10, r2=0.30)
-        mb.cyl((sx * 3.25, -10.1, 2.12), 0.27, 0.1, MATS["rope"], segs=10)
-        mb.cyl((sx * 3.32, -10.1, 1.92), 0.07, 0.28, MATS["rope"], segs=8, r2=0.02)
+        # gathered leg at the stage front corner, tied back at z ~1.72
+        mb.cyl((sx * 3.25, -10.1, 1.75), 0.24, 3.0, MATS["velvet"], segs=10, r2=0.30)
+        mb.cyl((sx * 3.25, -10.1, 1.72), 0.27, 0.1, MATS["rope"], segs=10)
+        mb.cyl((sx * 3.32, -10.1, 1.52), 0.07, 0.28, MATS["rope"], segs=8, r2=0.02)
     mb.finish()
 
     # loading doors
@@ -403,10 +463,311 @@ def build_human(pos, yaw=0):
     mb.finish(pos, yaw)
 
 # ---------- item builders ----------
+ALLOWED_IDS = {
+    'arch_lantern',
+    'armchair',
+    'backdrops_bundle',
+    'beam_rope_left',
+    'beam_rope_right',
+    'bench_jug_left',
+    'bench_tools_left',
+    'bench_tools_right',
+    'birdcage_hanging_left_entrance',
+    'birdcage_hanging_left_mid',
+    'birdcage_hanging_right',
+    'birdcage_resting',
+    'birdcage_resting_right',
+    'cabinet_clock',
+    'candlestick_a',
+    'candlestick_b',
+    'candlestick_c',
+    'cape_rack',
+    'chains_floor_left',
+    'chains_floor_right',
+    'chains_left',
+    'chains_left_b',
+    'chains_right_b',
+    'chair_left',
+    'chair_left_2',
+    'crate_left_1',
+    'crate_left_2',
+    'crate_left_3',
+    'crate_right_1',
+    'crate_right_2',
+    'crate_stage_left',
+    'crystal_ball',
+    'diamond_box',
+    'door_lantern_left',
+    'door_lantern_right',
+    'entrance_chest_contents_p01',
+    'entrance_chest_contents_p02',
+    'entrance_chest_contents_p03',
+    'entrance_chest_table',
+    'floor_lantern',
+    'fortune_table',
+    'frames_left',
+    'frames_left_b',
+    'frames_right',
+    'frames_right_b',
+    'hanging_lantern_aisle_a',
+    'hanging_lantern_aisle_b',
+    'hanging_lantern_entrance',
+    'hanging_lantern_stage',
+    'hanging_lantern_work',
+    'hook_rail_chains_left_a_pieces_p01',
+    'hook_rail_chains_left_a_pieces_p02',
+    'hook_rail_chains_left_a_pieces_p03',
+    'hook_rail_chains_left_a_pieces_p04',
+    'hook_rail_chains_left_a_pieces_p05',
+    'hook_rail_chains_left_a_pieces_p06',
+    'hook_rail_chains_left_b_pieces_p01',
+    'hook_rail_chains_left_b_pieces_p02',
+    'hook_rail_chains_left_b_pieces_p03',
+    'hook_rail_chains_left_b_pieces_p04',
+    'hook_rail_chains_left_b_pieces_p05',
+    'hook_rail_chains_left_b_pieces_p06',
+    'hook_rail_chains_right_b_pieces_p01',
+    'hook_rail_chains_right_b_pieces_p02',
+    'hook_rail_chains_right_b_pieces_p03',
+    'hook_rail_chains_right_b_pieces_p04',
+    'hook_rail_chains_right_b_pieces_p05',
+    'hook_rail_chains_right_b_pieces_p06',
+    'hooks_wall_left',
+    'hooks_wall_left_b',
+    'hooks_wall_right',
+    'hoop_entrance',
+    'hoop_right',
+    'human_scale_figure',
+    'ladder_left',
+    'ladder_right',
+    'ladder_right_b',
+    'levitation_box',
+    'pier_lantern',
+    'pier_lantern_left_stage',
+    'pier_lantern_right',
+    'pier_lantern_right_stage',
+    'post_chain_ring_right',
+    'post_ladle_left',
+    'post_rope',
+    'post_rope_left',
+    'post_rope_left_stage',
+    'post_rope_right_b',
+    'prop_table',
+    'prop_table_boxes_p01',
+    'prop_table_boxes_p02',
+    'pulley_right',
+    'rolled_poles_left',
+    'rope_coil_left',
+    'rope_coil_right',
+    'rope_floor_left',
+    'rope_floor_right',
+    'side_table',
+    'side_table_book',
+    'stage_spotlight_left',
+    'stage_spotlight_right',
+    'stool_right_a',
+    'stool_right_b',
+    'suitcase_a',
+    'suitcase_b',
+    'suitcase_c',
+    'table_beads',
+    'table_key',
+    'table_lantern',
+    'tarot_cards',
+    'trunk_a',
+    'trunk_b',
+    'trunk_c',
+    'trunk_d',
+    'trunk_e',
+    'trunk_f',
+    'trunk_g',
+    'trunk_h',
+    'trunk_i',
+    'truss_joint_straps_p01',
+    'truss_joint_straps_p02',
+    'truss_joint_straps_p03',
+    'truss_joint_straps_p04',
+    'truss_joint_straps_p05',
+    'truss_joint_straps_p06',
+    'truss_joint_straps_p07',
+    'truss_joint_straps_p08',
+    'truss_joint_straps_p09',
+    'truss_joint_straps_p10',
+    'truss_joint_straps_p11',
+    'truss_joint_straps_p12',
+    'truss_joint_straps_p13',
+    'truss_joint_straps_p14',
+    'truss_joint_straps_p15',
+    'truss_joint_straps_p16',
+    'truss_joint_straps_p17',
+    'truss_joint_straps_p18',
+    'truss_joint_straps_p19',
+    'truss_joint_straps_p20',
+    'truss_joint_straps_p21',
+    'truss_joint_straps_p22',
+    'truss_joint_straps_p23',
+    'truss_joint_straps_p24',
+    'truss_joint_straps_p25',
+    'truss_joint_straps_p26',
+    'truss_joint_straps_p27',
+    'truss_joint_straps_p28',
+    'truss_joint_straps_p29',
+    'truss_joint_straps_p30',
+    'truss_joint_straps_p31',
+    'truss_joint_straps_p32',
+    'truss_joint_straps_p33',
+    'truss_joint_straps_p34',
+    'truss_joint_straps_p35',
+    'truss_joint_straps_p36',
+    'truss_joint_straps_p37',
+    'truss_joint_straps_p38',
+    'truss_joint_straps_p39',
+    'truss_joint_straps_p40',
+    'truss_joint_straps_p41',
+    'truss_joint_straps_p42',
+    'truss_joint_straps_p43',
+    'truss_joint_straps_p44',
+    'truss_joint_straps_p45',
+    'truss_joint_straps_p46',
+    'truss_joint_straps_p47',
+    'truss_joint_straps_p48',
+    'truss_joint_straps_p49',
+    'truss_joint_straps_p50',
+    'truss_joint_straps_p51',
+    'truss_joint_straps_p52',
+    'truss_joint_straps_p53',
+    'truss_joint_straps_p54',
+    'truss_joint_straps_p55',
+    'truss_joint_straps_p56',
+    'truss_joint_straps_p57',
+    'truss_joint_straps_p58',
+    'truss_joint_straps_p59',
+    'truss_joint_straps_p60',
+    'truss_joint_straps_p61',
+    'truss_joint_straps_p62',
+    'tub_left',
+    'vanishing_cabinet',
+    'vanishing_cabinet_curios_p01',
+    'vanishing_cabinet_curios_p02',
+    'vanishing_cabinet_curios_p03',
+    'vanishing_cabinet_curios_p04',
+    'vanishing_cabinet_curios_p05',
+    'vanishing_cabinet_curios_p06',
+    'vanishing_cabinet_curios_p07',
+    'vanishing_cabinet_curios_p08',
+    'wall_shelf_left_a',
+    'wall_shelf_left_a_contents_p01',
+    'wall_shelf_left_a_contents_p02',
+    'wall_shelf_left_a_contents_p03',
+    'wall_shelf_left_a_contents_p04',
+    'wall_shelf_left_a_contents_p05',
+    'wall_shelf_left_a_contents_p06',
+    'wall_shelf_left_b',
+    'wall_shelf_left_b_contents_p01',
+    'wall_shelf_left_b_contents_p02',
+    'wall_shelf_left_b_contents_p03',
+    'wall_shelf_left_b_contents_p04',
+    'wall_shelf_left_b_contents_p05',
+    'wall_shelf_left_b_contents_p06',
+    'wall_shelf_left_b_contents_p07',
+    'wall_shelf_right_a',
+    'wall_shelf_right_a_contents_p01',
+    'wall_shelf_right_a_contents_p02',
+    'wall_shelf_right_a_contents_p03',
+    'wall_shelf_right_a_contents_p04',
+    'wall_shelf_right_a_contents_p05',
+    'wall_shelf_right_a_contents_p06',
+    'workbench_kettle_left',
+    'workbench_kettle_right',
+    'workbench_lamp',
+    'workbench_left',
+    'workbench_left_lower_contents_p01',
+    'workbench_left_lower_contents_p02',
+    'workbench_left_lower_contents_p03',
+    'workbench_left_lower_contents_p04',
+    'workbench_left_lower_contents_p05',
+    'workbench_left_top_clutter_p01',
+    'workbench_left_top_clutter_p02',
+    'workbench_left_top_clutter_p03',
+    'workbench_left_top_clutter_p04',
+    'workbench_left_top_clutter_p05',
+    'workbench_left_top_clutter_p06',
+    'workbench_left_top_clutter_p07',
+    'workbench_left_top_clutter_p08',
+    'workbench_left_top_clutter_p09',
+    'workbench_left_top_clutter_p10',
+    'workbench_right',
+    'workbench_right_lower_contents_p01',
+    'workbench_right_lower_contents_p02',
+    'workbench_right_lower_contents_p03',
+    'workbench_right_lower_contents_p04',
+    'workbench_right_lower_contents_p05',
+    'workbench_right_top_clutter_p01',
+    'workbench_right_top_clutter_p02',
+    'workbench_right_top_clutter_p03',
+    'workbench_right_top_clutter_p04',
+    'workbench_right_top_clutter_p05',
+    'workbench_right_top_clutter_p06',
+    'workbench_right_top_clutter_p07',
+    'workbench_right_top_clutter_p08',
+    'workbench_right_top_clutter_p09',
+    'workbench_right_top_clutter_p10',
+}
+
+BUILT_IDS = set()
+
+
 def build_item(it):
     name = it["id"]; pos = it["pos"]; yaw = it.get("yaw", 0)
+    BUILT_IDS.add(name)
     mb = MB(name)
     M = MATS
+    if it.get("piece"):
+        shape = it.get("shape", "box")
+        sx, sy, sz = it["size"]; mat = M[it["material"]]
+        if shape == "box":
+            mb.box((0, 0, 0), (sx, sy, sz), mat)
+        elif shape == "cyl":
+            mb.cyl((0, 0, 0), sx / 2, sz, mat, segs=10)
+        elif shape == "strap":
+            kind = it.get("kind"); sx = it.get("side", 1); fy = 0.15
+            if kind == "tie_end":
+                ta = (-sx * 0.46, fy, 4.92); tb = (-sx * 0.24, fy, 5.38)
+                mb.beam(ta, tb, 0.03, 0.09, mat)
+                for i in range(6):
+                    t = (i + 0.5) / 6.0
+                    mb.box((ta[0] + (tb[0] - ta[0]) * t, fy + 0.02, ta[2] + (tb[2] - ta[2]) * t),
+                           (0.04, 0.025, 0.04), mat)
+            elif kind == "post_bracket":
+                mb.box((-sx * 0.14, fy, 5.10), (0.09, 0.03, 0.46), mat)
+                mb.box((0, fy, 4.88), (0.09, 0.03, 0.40), mat)
+                mb.box((0, fy, 4.62), (0.20, 0.03, 0.34), mat)
+                mb.box((-sx * 0.115, 0, 4.62), (0.03, 0.30, 0.34), mat)
+                mb.box((-sx * 0.18, fy, 4.78), (0.40, 0.03, 0.10), mat)
+                for bx in (-0.05, 0.05):
+                    for bz in (4.54, 4.70):
+                        mb.box((bx, fy + 0.02, bz), (0.04, 0.025, 0.04), mat)
+            elif kind == "plate_strap":
+                mb.box((-sx * 0.22, 0.145, 4.82), (0.10, 0.03, 0.38), mat)
+                for bz in (4.72, 4.92):
+                    mb.box((-sx * 0.22, 0.165, bz), (0.04, 0.025, 0.04), mat)
+            elif kind == "king":
+                mb.box((0, 0.135, 5.42), (0.10, 0.03, 1.55), mat)
+                for bz in (4.76, 5.58, 5.86):
+                    mb.box((0, 0.155, bz), (0.045, 0.025, 0.045), mat)
+            elif kind == "girder":
+                mb.box((0, 0, 0), (0.10, 0.03, 0.18), mat)
+        elif shape == "chain":
+            nlink = max(2, int(sz / 0.075))
+            for j in range(nlink):
+                z = sz / 2 - 0.04 - j * 0.075
+                mb.torus((0, 0, z), 0.038, 0.01, mat, axis=('x' if j % 2 else 'z'), segs=8, sides=4)
+            if it.get("ring"):
+                mb.torus((0.02, 0, -sz / 2 - 0.04), 0.055, 0.013, mat, axis='x', segs=10, sides=4)
+            if it.get("padlock"):
+                mb.box((0, 0.01, -sz / 2 + 0.03), (0.05, 0.05, 0.07), M["brass"])
+        mb.finish(pos, yaw)
+        return
     if name == "armchair":
         mb.box((0, 0, 0.34), (0.66, 0.62, 0.2), M["velvet"])
         mb.box((0, -0.31, 0.86), (0.78, 0.16, 0.98), M["velvet"])
@@ -419,13 +780,20 @@ def build_item(it):
         mb.box((0, 0.02, 0.47), (0.62, 0.58, 0.1), M["velvet"])
         mb.finish(pos, yaw)
     elif name == "levitation_box":
-        for sx in (-0.75, 0.75):
-            mb.box((sx, 0, 0.2), (0.08, 0.5, 0.4), M["wood_furn"])
-            mb.box((sx, 0, 0.03), (0.12, 0.6, 0.06), M["wood_furn"])
-        mb.box((0, 0, 0.53), (1.78, 0.62, 0.44), M["wood_furn"])
-        mb.box((0, 0, 0.77), (1.82, 0.66, 0.05), M["trunk_red"])
-        for bx in (-0.6, 0, 0.6):
-            mb.box((bx, 0, 0.53), (0.06, 0.65, 0.47), M["brass"])
+        # sideboard with brass trim on a six-leg console table, about 1.2 m tall
+        for sx in (-0.8, 0.0, 0.8):
+            for sy in (-0.25, 0.25):
+                mb.box((sx, sy, 0.40), (0.08, 0.08, 0.80), M["wood_furn"])
+        mb.box((0, 0, 0.24), (1.6, 0.46, 0.05), M["wood_furn"])
+        mb.box((0, 0, 0.82), (1.82, 0.66, 0.06), M["wood_furn"])
+        mb.box((0, 0, 0.72), (1.7, 0.56, 0.14), M["wood_furn"])
+        mb.box((0, 0, 1.02), (1.60, 0.52, 0.34), M["wood_furn"])
+        mb.box((0, 0, 1.20), (1.66, 0.56, 0.05), M["trunk_red"])
+        for bx in (-0.55, 0.0, 0.55):
+            mb.box((bx, 0, 1.02), (0.06, 0.56, 0.36), M["brass"])
+        for bx in (-0.80, 0.80):
+            for by in (-0.26, 0.26):
+                mb.box((bx, by, 1.02), (0.05, 0.05, 0.36), M["brass"])
         for sx in (-0.87, 0.87):
             for sy in (-0.29, 0.29):
                 mb.box((sx, sy, 0.53), (0.06, 0.06, 0.46), M["brass"])
@@ -433,12 +801,12 @@ def build_item(it):
     elif name.startswith("stage_spotlight"):
         for i in range(3):
             a = 2 * pi * i / 3 + 0.4
-            mb.beam((0, 0, 1.32), (0.42 * cos(a), 0.42 * sin(a), 0.02), 0.035, 0.035, M["iron"])
-        mb.cyl((0, 0, 1.32), 0.06, 0.12, M["brass"])
+            mb.beam((0, 0, 1.46), (0.42 * cos(a), 0.42 * sin(a), 0.02), 0.035, 0.035, M["iron"])
+        mb.cyl((0, 0, 1.46), 0.06, 0.12, M["brass"])
         aim = Vector(it["aim"]) - Vector(pos)
         d = aim.normalized()
-        head = Vector((0, 0, 1.48))
-        mb.beam((0, 0, 1.32), head, 0.05, 0.05, M["iron"])
+        head = Vector((0, 0, 1.65))
+        mb.beam((0, 0, 1.46), head, 0.05, 0.05, M["iron"])
         end = head + d * 0.2
         mb.cyl(tuple(end), 0.165, 0.42, M["brass"], axis='x', segs=14)  # placeholder; replaced below
         # remove placeholder by building oriented barrel properly: use beam-like cylinder via sphere? simpler:
@@ -451,9 +819,9 @@ def build_item(it):
         mb = MB(name)
         for i in range(3):
             a = 2 * pi * i / 3 + 0.4
-            mb.beam((0, 0, 1.32), (0.42 * cos(a), 0.42 * sin(a), 0.02), 0.035, 0.035, M["iron"])
-        mb.cyl((0, 0, 1.32), 0.06, 0.12, M["brass"])
-        mb.beam((0, 0, 1.32), tuple(head), 0.05, 0.05, M["iron"])
+            mb.beam((0, 0, 1.46), (0.42 * cos(a), 0.42 * sin(a), 0.02), 0.035, 0.035, M["iron"])
+        mb.cyl((0, 0, 1.46), 0.06, 0.12, M["brass"])
+        mb.beam((0, 0, 1.46), tuple(head), 0.05, 0.05, M["iron"])
         # oriented barrel: construct along direction d using local frame
         q = d.to_track_quat('X', 'Z').to_matrix()
         def op(local):
@@ -473,7 +841,7 @@ def build_item(it):
         mb.raw(ring, faces, M["brass"])
         # lens at front
         lens = [op((0.225, 0.14 * cos(2 * pi * i / 12), 0.14 * sin(2 * pi * i / 12))) for i in range(12)]
-        mb.raw(lens, [tuple(range(12))], M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"])
+        mb.raw(lens, [tuple(range(12))], M["lens_on"] if M["lens_on"]["_on"] else M["bulb_off"])
         mb.finish(pos, yaw)
     elif name == "cape_rack":
         for i in range(4):
@@ -491,7 +859,7 @@ def build_item(it):
             mb.box((cx, 0.05, 1.5), (w, 0.12, 0.2), M["black"])
         mb.box((0.12, 0.11, 0.85), (0.16, 0.02, 0.7), M["trunk_red"])
         mb.finish(pos, yaw)
-    elif name.startswith("workbench"):
+    elif name in ("workbench_left", "workbench_right"):
         top = 0.92
         room = it.get("room_side", -1 if pos[0] > 0 else 1)
         mb.box((0, 0, top - 0.04), (0.85, 2.2, 0.08), M["wood_furn"])
@@ -499,32 +867,21 @@ def build_item(it):
             for sy in (-1.0, 1.0):
                 mb.box((sx, sy, (top - 0.08) / 2), (0.08, 0.08, top - 0.08), M["wood_furn"])
         mb.box((0, 0, 0.28), (0.72, 1.9, 0.05), M["wood_furn"])
-        # bench-top and lower-shelf clutter: boxes, cases, bottles, jars, cups
-        mb.box((0.05, -0.58, top + 0.11), (0.45, 0.5, 0.22), M["trunk_red"])
-        mb.box((-0.08, 0.43, top + 0.09), (0.4, 0.52, 0.18), M["wood_furn"])
-        mb.box((0.12, 0.82, top + 0.07), (0.32, 0.28, 0.14), M["leather"])
-        mb.torus((0.0, -0.05, top + 0.03), 0.16, 0.025, M["canvas"], axis='z')
-        for (bx, by_, bz, br, bh, bm) in [(-0.22, 0.72, top + 0.13, 0.035, 0.2, "brass"),
-                                           (-0.16, 0.82, top + 0.1, 0.028, 0.15, "iron"),
-                                           (0.2, -0.12, top + 0.08, 0.09, 0.16, "trunk_teal"),
-                                           (-0.18, -0.1, top + 0.1, 0.04, 0.18, "brass")]:
-            mb.cyl((bx, by_, bz), br, bh, M[bm], segs=8)
-        for (bx, by_, bw, bd, bh, bm) in [(-0.05, -0.65, 0.42, 0.35, 0.2, "leather"),
-                                           (0.05, 0.55, 0.4, 0.42, 0.22, "trunk_teal"),
-                                           (-0.04, -0.12, 0.36, 0.38, 0.18, "wood_furn")]:
-            mb.box((bx, by_, 0.305 + bh / 2), (bw, bd, bh), M[bm])
-        for (bx, by_, bz, br, bh, bm) in [(-0.1, -0.85, 0.51, 0.035, 0.16, "brass"),
-                                           (0.08, 0.15, 0.5, 0.03, 0.14, "iron")]:
-            mb.cyl((bx, by_, bz), br, bh, M[bm], segs=8)
-        # chain drapes with padlocks from the room-side front edge to the floor
+        # chain heap on the bench top, drapes over the room-side front edge, floor coils and padlocks
         fx = room * 0.435
-        for yy, links, pad in [(-0.62, 10, True), (0.05, 10, True), (0.7, 9, False)]:
+        for yy, links, pad in [(-0.62, 11, True), (0.05, 10, True), (0.7, 9, False)]:
+            for j in range(4):
+                mb.torus((room * (0.30 - 0.05 * (j % 2)), yy + 0.03 * (j - 1.5), top + 0.03 + 0.02 * (j % 2)),
+                         0.05, 0.012, M["iron"], axis=('x' if j % 2 else 'y'), segs=8, sides=4)
             for k in range(links):
                 z = top - 0.08 - k * 0.085
                 mb.torus((fx + room * 0.02, yy, z), 0.042, 0.011, M["iron"],
                          axis=('x' if k % 2 else 'y'), segs=8, sides=4)
+            for j in range(3):
+                mb.torus((fx + room * (0.14 + 0.04 * j), yy + 0.03 * (j - 1), 0.025 + 0.02 * (j % 2)),
+                         0.09 - 0.015 * j, 0.02, M["iron"], axis='z', segs=10, sides=4)
             if pad:
-                mb.box((fx + room * 0.03, yy, 0.06), (0.07, 0.08, 0.1), M["brass"])
+                mb.box((fx + room * 0.20, yy + 0.04, 0.06), (0.07, 0.08, 0.1), M["brass"])
         # chain pile and trailing rope at the bench foot
         for i in range(3):
             mb.torus((room * (0.64 + 0.02 * i), -0.25 + 0.06 * i, 0.025 + 0.025 * i),
@@ -540,23 +897,23 @@ def build_item(it):
         mb.box((0, -0.205, 1.04), (0.84, 0.03, 1.75), M["trunk_red"])
         for z in (0.62, 1.1, 1.58):
             mb.box((0, -0.18, z), (0.88, 0.05, 0.04), M["wood_furn"])
-        for z, w in [(0.9, 0.2), (1.35, 0.15), (1.75, 0.18)]:
-            mb.box((-0.2, -0.17, z + 0.11), (w, 0.14, 0.2), M["brass"] if z > 1.2 else M["trunk_teal"])
-            mb.box((0.18, -0.17, z + 0.09), (0.14, 0.12, 0.16), M["wood_furn"])
         mb.box((0, 0.255, 1.04), (0.86, 0.02, 1.75), M["glass"])
         mb.box((0, 0.27, 1.04), (0.04, 0.04, 1.8), M["wood_furn"])
         mb.finish(pos, yaw)
     elif name == "backdrops_bundle":
-        cols = ["canvas", "canvas_red", "canvas_blue", "canvas_green", "canvas"]
-        specs = [(-0.28, 0.0, 0.11, 2.62, 0.10), (-0.13, 0.08, 0.10, 2.72, 0.06), (0.02, 0.03, 0.115, 2.66, 0.0),
-                 (0.17, 0.08, 0.10, 2.55, 0.08), (0.3, 0.02, 0.09, 2.45, 0.12)]
-        for (x, y, r, h, lean) in specs:
-            top = (x + lean * 0.4, y - h * sin(radians(11)), h)
-            mb.beam((x, y, 0.0), top, r * 2, r * 2, M[cols[specs.index((x, y, r, h, lean)) % len(cols)]])
+        cols = ["canvas", "canvas_red", "canvas_blue", "canvas_green", "canvas", "canvas_blue"]
+        specs = [(-0.541, 0.102, 1.86), (-0.328, 0.111, 2.04), (-0.098, 0.119, 1.97),
+                 (0.132, 0.111, 1.91), (0.345, 0.102, 1.85), (0.541, 0.094, 1.80)]
+        for i, (x, r, h) in enumerate(specs):
+            mb.cyl_between((x, 0.0, 0.0), (x, 0.03 * i, h), r, M[cols[i % len(cols)]])
+            for bz in (1.2, 1.6):
+                if bz < h - 0.05:
+                    ty = 0.03 * i * bz / h
+                    mb.torus((x, ty, bz), r + 0.006, 0.012, M["rope"], axis='z', segs=12, sides=4)
         mb.finish(pos, yaw)
     elif name == "fortune_table":
-        mb.cyl((0, 0, 0.76), 0.475, 0.045, M["cloth_tan"], segs=22)
-        mb.cyl((0, 0, 0.52), 0.53, 0.52, M["cloth_tan"], segs=22, r2=0.475)
+        mb.cyl((0, 0, 0.76), 0.66, 0.045, M["cloth_tan"], segs=22)
+        mb.cyl((0, 0, 0.52), 0.675, 0.52, M["cloth_tan"], segs=22, r2=0.66)
         mb.cyl((0, 0, 0.25), 0.075, 0.5, M["wood_furn"])
         mb.cyl((0, 0, 0.025), 0.3, 0.05, M["wood_furn"], segs=16)
         mb.finish(pos, yaw)
@@ -590,21 +947,34 @@ def build_item(it):
             mb.box((x, y, 0.002), (0.058, 0.088, 0.003), M["paper"], rot=(0, 0, a))
         mb.finish(pos, yaw)
     elif name.startswith(("trunk_", "suitcase_")):
-        col = M["leather"] if (name.startswith("suitcase") or name in ("trunk_g", "trunk_h", "trunk_i")) else (M["trunk_red"] if name in ("trunk_a", "trunk_b", "trunk_c") else M["trunk_teal"])
+        if name.startswith("suitcase") or name in ("trunk_b", "trunk_c", "trunk_f"):
+            col = M["leather"]
+        elif name in ("trunk_a", "trunk_d", "trunk_e", "trunk_g", "trunk_h", "trunk_i"):
+            col = M["trunk_dark"]
+        else:
+            col = M["trunk_red"]
         sx, sy, sz = it["size"]
         h = sz
+        strap = M["wood_furn"] if col == M["leather"] else M["leather"]
         mb.box((0, 0, h * 0.5), (sx * 0.96, sy * 0.96, h * 0.86), col)
         mb.box((0, 0, h * 0.93), (sx, sy, h * 0.14), col)
         for cxp in (-sx / 2, sx / 2):
             for cyp in (-sy / 2, sy / 2):
                 mb.box((cxp, cyp, h * 0.5), (0.045, 0.045, h * 0.95), M["brass"])
         for bx in (-sx * 0.25, sx * 0.25):
-            mb.box((bx, 0, h * 0.5), (0.05, sy * 0.98, h * 0.9), M["leather"] if col != M["leather"] else M["wood_furn"])
-        mb.torus((0, sy / 2, h * 0.55), 0.05, 0.012, M["brass"], axis='x', segs=10)
+            mb.box((bx, 0, h * 0.5), (0.05, sy * 0.98, h * 0.9), strap)
+        if sz > sx * 1.2:
+            # upright case: handle on top edge and latches on the front
+            mb.torus((0, 0, h + 0.045), 0.055, 0.012, M["brass"], axis='y', segs=10)
+            for bx in (-sx * 0.22, sx * 0.22):
+                mb.box((bx, sy / 2, h * 0.74), (0.05, 0.02, 0.06), M["brass"])
+        else:
+            mb.torus((0, sy / 2, h * 0.55), 0.05, 0.012, M["brass"], axis='x', segs=10)
         mb.finish(pos, yaw)
     elif name.startswith("crate"):
         sx, sy, sz = it["size"]
-        mb.box((0, 0, sz / 2), (sx * 0.9, sy * 0.9, sz * 0.9), M["canvas"])
+        body = M["crate_green"] if name == "crate_stage_left" else M["wood_furn"]
+        mb.box((0, 0, sz / 2), (sx * 0.9, sy * 0.9, sz * 0.9), body)
         for e in (-1, 1):
             mb.box((e * sx * 0.44, sy / 2, sz * 0.5), (0.06, 0.04, sz), M["wood_furn"])
             mb.box((e * sx * 0.44, -sy / 2, sz * 0.5), (0.06, 0.04, sz), M["wood_furn"])
@@ -635,23 +1005,31 @@ def build_item(it):
             mb.finish(pos, yaw)
     elif name.startswith("frames"):
         sx, sy, sz = it["size"]
+        fmat, pmat = (M["alum"], M["slate"]) if name == "frames_left" else (M["wood_furn"], M["canvas"])
         for i, (dx, w, h, yoff) in enumerate([(-0.22, 0.42, sz, 0.0), (0.12, 0.36, sz * 0.86, 0.05), (0.3, 0.26, sz * 0.7, 0.09)]):
-            mb.box((dx, yoff, h / 2), (w, 0.05, h), M["wood_furn"])
-            mb.box((dx, yoff - 0.032, h / 2), (w * 0.75, 0.02, h * 0.82), M["canvas"])
+            mb.box((dx, yoff, h / 2), (w, 0.05, h), fmat)
+            mb.box((dx, yoff - 0.032, h / 2), (w * 0.78, 0.02, h * 0.84), pmat)
         mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
-    elif name.startswith("chains"):
+    elif name.startswith(("chains_left", "chains_right")):
         sx, sy, sz = it["size"]
         import random
-        random.seed(hash(name) % 1000)
+        random.seed(sum((i + 1) * ord(ch) for i, ch in enumerate(name)) % 100000)
+        mb.box((0, 0, 0.04), (sx + 0.12, 0.06, 0.10), M["wood_furn"])
         for i in range(6):
             x = -sx / 2 + sx * (i + 0.5) / 6
             length = random.uniform(0.45, 0.95)
             for k in range(int(length / 0.09)):
                 mb.torus((x, 0, -k * 0.09 - 0.05), 0.045, 0.012, M["iron"], axis=('x' if k % 2 else 'z'), segs=8, sides=4)
             mb.box((x, -0.02, 0.02), (0.03, 0.06, 0.05), M["iron"])
+            if i in (0, 2, 4):
+                mb.box((x, -0.02, -length + 0.03), (0.045, 0.05, 0.07), M["brass"])
+            if i in (1, 5):
+                mb.torus((x, -0.02, -length - 0.02), 0.05, 0.012, M["iron"], axis='y', segs=10, sides=4)
         mb.finish(pos, yaw)
     elif name.startswith("hoop"):
-        mb.torus((0, 0, 0), 0.25, 0.025, M["iron"], axis='x', segs=20, sides=6)
+        radii = ((0.253, M["iron"]),) if name == "hoop_entrance" else ((0.38, M["iron"]), (0.30, M["brass"]))
+        for rr, mm in radii:
+            mb.torus((0, 0, 0), rr, 0.022, mm, axis='x', segs=22, sides=6)
         mb.finish(pos, yaw)
     elif name.startswith("birdcage_resting"):
         # same body as the hanging cage, base ring underside at local z = 0, dome top at 0.62
@@ -668,6 +1046,12 @@ def build_item(it):
         mb.finish(pos, yaw)
     elif name.startswith("birdcage"):
         drop = it.get("drop", 1.2)
+        if name == "birdcage_hanging_left_entrance":
+            # curved hook arm from the S23 chord inboard to the chain top
+            mb.beam((0, 0, 0.0), (0.71, 0, 0.13), 0.035, 0.045, M["iron"])
+        elif name == "birdcage_hanging_right":
+            # hook arm outboard to the S22 post-line plate underside
+            mb.beam((0, 0, 0.0), (-0.35, 0, 0.13), 0.035, 0.045, M["iron"])
         # dome top sits exactly at anchor - drop; cage body extends 0.62 below it
         cage_top = -drop - 0.26
         chain_len = -cage_top - 0.02
@@ -720,21 +1104,13 @@ def build_item(it):
         mb.finish(pos, yaw)
     elif name.startswith("wall_shelf"):
         sx, sy, sz = it["size"]
-        mb.box((0, 0, sz / 2), (0.03, sy, sz), M["wood_furn"])
+        # grey steel frame uprights and four shelf boards
+        mb.box((0, 0, sz / 2), (0.03, sy, sz), M["iron"])
         for ey in (-sy / 2, sy / 2):
-            mb.box((-sx * 0.25, ey, sz / 2), (sx, 0.05, sz), M["wood_furn"])
-        levels = [0.12, 0.55, 0.98, 1.41, 1.84]
+            mb.box((-sx * 0.25, ey, sz / 2), (sx, 0.05, sz), M["iron"])
+        levels = [0.12, 0.55, 0.98, 1.41]
         for lz in levels:
-            mb.box((-sx * 0.22, 0, lz), (sx, sy, 0.04), M["wood_furn"])
-        cols = ["trunk_red", "trunk_teal", "canvas", "leather", "wood_furn"]
-        import random
-        random.seed(hash(name) % 1000)
-        for li, lz in enumerate(levels[:-1]):
-            yy = -sy / 2 + 0.18
-            while yy < sy / 2 - 0.12:
-                bw = random.uniform(0.18, 0.34); bh = random.uniform(0.14, min(0.32, levels[li + 1] - lz - 0.08))
-                mb.box((-sx * 0.24, yy + bw / 2, lz + 0.02 + bh / 2), (sx * 0.72, bw * 0.92, bh), M[cols[random.randrange(len(cols))]])
-                yy += bw + random.uniform(0.05, 0.12)
+            mb.box((-sx * 0.22, 0, lz), (sx, sy, 0.04), M["iron"])
         mb.finish(pos, yaw)
     elif name.startswith(("rope_coil", "rope_floor")):
         for i, (r, z) in enumerate([(0.17, 0.025), (0.155, 0.06), (0.135, 0.095)]):
@@ -781,8 +1157,6 @@ def build_item(it):
             for ey in (-sy / 2 + 0.08, sy / 2 - 0.08):
                 mb.box((ex, ey, (sz - 0.08) / 2), (0.07, 0.07, sz - 0.08), M["wood_furn"])
         mb.box((0, 0, 0.22), (sx * 0.85, sy * 0.9, 0.05), M["wood_furn"])
-        mb.box((0.02, 0.45, sz + 0.09), (0.3, 0.28, 0.18), M["trunk_red"])
-        mb.box((0.04, -0.45, sz + 0.07), (0.26, 0.24, 0.14), M["leather"])
         mb.finish(pos, yaw)
     elif name == "arch_lantern":
         mb.cyl((0, 0, 0.04), 0.12, 0.08, M["wood_furn"], segs=10)
@@ -811,30 +1185,30 @@ def build_item(it):
             for ey in (-sy / 2 + 0.07, sy / 2 - 0.07):
                 mb.box((ex, ey, (sz - 0.08) / 2), (0.06, 0.06, sz - 0.08), M["wood_furn"])
         mb.box((0.02, -0.18, sz + 0.09), (0.36, 0.42, 0.18), M["leather"])
-        mb.box((0.02, -0.18, sz + 0.2), (0.38, 0.44, 0.04), M["wood_furn"])
         mb.box((0.0, 0.28, sz + 0.2), (0.32, 0.3, 0.4), M["wood_furn"])
         mb.box((0.0, 0.435, sz + 0.2), (0.22, 0.02, 0.22), M["brass"])
         mb.finish(pos, yaw)
     elif name == "pulley_right":
-        mb.cyl((0, 0, -0.47), 0.014, 0.94, M["rope"], segs=6)
-        mb.box((0, 0, -1.10), (0.2, 0.14, 0.32), M["wood_furn"])
-        mb.cyl((0, 0, -1.10), 0.11, 0.06, M["wood_furn"], axis='x', segs=14)
-        mb.torus((0, 0, -1.10), 0.12, 0.02, M["iron"], axis='x', segs=14, sides=4)
-        mb.cyl((-0.14, 0, -1.64), 0.014, 0.76, M["rope"], segs=6)
-        mb.cyl((0.14, 0, -1.66), 0.014, 0.80, M["rope"], segs=6)
-        mb.torus((0.14, 0, -2.08), 0.06, 0.014, M["iron"], axis='x', segs=10, sides=4)
+        mb.cyl((0, 0, -0.37), 0.014, 0.74, M["rope"], segs=6)
+        mb.box((0, 0, -0.90), (0.2, 0.14, 0.32), M["wood_furn"])
+        mb.cyl((0, 0, -0.90), 0.11, 0.06, M["wood_furn"], axis='x', segs=14)
+        mb.torus((0, 0, -0.90), 0.12, 0.02, M["iron"], axis='x', segs=14, sides=4)
+        mb.cyl((-0.14, 0, -1.15), 0.014, 0.52, M["rope"], segs=6)
+        mb.cyl((0.14, 0, -1.17), 0.014, 0.56, M["rope"], segs=6)
+        mb.torus((0.14, 0, -1.45), 0.06, 0.014, M["iron"], axis='x', segs=10, sides=4)
         mb.finish(pos, yaw)
-    elif name == "backdrops_room_bundle":
-        cols = ["canvas_blue", "canvas_red", "canvas"]
-        for i, (dx, dy, h, r) in enumerate([(-0.10, 0.0, 2.25, 0.075), (0.0, -0.12, 2.50, 0.10), (0.08, 0.10, 2.35, 0.08)]):
-            mb.cyl((dx, dy, h / 2), r, h, M[cols[i]], segs=10)
-        mb.finish(pos, yaw, tilt_y=it.get("tilt_y", -11))
     elif name == "rolled_poles_left":
-        import math as _m
-        cols = ["canvas", "canvas_blue", "canvas_red"]
-        for i, (dx, h, r) in enumerate([(-0.14, 2.2, 0.075), (0.0, 2.4, 0.085), (0.14, 2.3, 0.07)]):
-            mb.cyl((dx, 0.02 * i, h / 2), r, h, M[cols[i]], segs=10)
-        mb.finish(pos, yaw, tilt_y=it.get("tilt_y", 25))
+        cols = ["canvas_tan", "canvas_blue", "canvas"]
+        for i, (dx, h, r) in enumerate([(-0.16, 2.2, 0.075), (0.0, 2.4, 0.085), (0.155, 2.3, 0.07)]):
+            lift = r * tan(radians(25))  # keep the tilted base rim on the floor
+            hh = h - lift  # keep the top at its original height so wall contact holds
+            mb.cyl((dx, 0.0, lift + hh / 2), r, hh, M[cols[i]], segs=10)
+            if i == 1:
+                # dark painted motif band around the middle roll
+                mb.cyl((dx, 0.0, lift + hh * 0.56), r + 0.003, 0.34, M["trunk_dark"], segs=10)
+            for bz in (0.7, 1.6):
+                mb.torus((dx, 0.0, bz + lift), r + 0.006, 0.012, M["rope"], axis='z', segs=12, sides=4)
+        mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 25))
     elif name == "tub_left":
         mb.cyl((0, 0, 0.225), 0.23, 0.45, M["wood_furn"], segs=12, r2=0.25)
         for z in (0.1, 0.35):
@@ -883,7 +1257,7 @@ def build_item(it):
         mb.torus((-0.02, 0, 0.20), 0.085, 0.012, M["iron"], axis='x', segs=12, sides=4)
         mb.finish(pos, yaw)
     elif name.startswith("bench_tools"):
-        for dx, dy, a in ((-0.06, 0.0, 0.2), (0.02, 0.07, -0.5), (0.08, -0.05, 0.9)):
+        for dx, dy, a in ((-0.06, 0.0, 0.2), (0.02, 0.07, -0.5), (0.08, -0.05, 0.9), (-0.03, 0.04, -0.9), (0.04, -0.03, 0.4)):
             mb.beam((dx, dy, 0.01), (dx + 0.16 * cos(a), dy + 0.16 * sin(a), 0.01), 0.018, 0.018, M["iron"])
             mb.beam((dx, dy, 0.02), (dx + 0.05 * cos(a), dy + 0.05 * sin(a), 0.02), 0.035, 0.03, M["wood_furn"])
         mb.finish(pos, yaw)
@@ -905,20 +1279,22 @@ def build_item(it):
         mb.box((0, 0, 0.025), (0.24, 0.18, 0.05), M["leather"])
         mb.box((0.01, 0, 0.052), (0.21, 0.15, 0.006), M["paper"])
         mb.finish(pos, yaw)
-    elif name == "hatbox_left_entrance":
-        mb.cyl((0, 0, 0.14), 0.18, 0.28, M["leather"], segs=14)
-        mb.cyl((0, 0, 0.29), 0.185, 0.03, M["leather"], segs=14)
-        mb.torus((0, 0, 0.20), 0.182, 0.01, M["brass"], segs=14, sides=4)
-        mb.finish(pos, yaw)
+
     else:
-        return None
+        raise RuntimeError(f"no builder handler for layout item {name!r}")
 
 def build_items():
+    all_ids = [it["id"] for it in LAYOUT["items"]]
+    assert len(all_ids) == len(set(all_ids)), "duplicate layout ids: " + str(sorted({i for i in all_ids if all_ids.count(i) > 1}))
     for it in LAYOUT["items"]:
         if it["id"] == "human_scale_figure":
+            BUILT_IDS.add(it["id"])
             build_human(it["pos"], it.get("yaw", 0))
         else:
             build_item(it)
+    ids = {it["id"] for it in LAYOUT["items"]}
+    assert ids == ALLOWED_IDS, f"layout ids differ from allowed set: new {sorted(ids - ALLOWED_IDS)}, removed {sorted(ALLOWED_IDS - ids)}"
+    assert BUILT_IDS == ids, f"built ids differ: missing {sorted(ids - BUILT_IDS)}, extra {sorted(BUILT_IDS - ids)}"
 
 # ---------- lights and world ----------
 def add_point(name, loc, power, color, radius=0.05):
@@ -949,38 +1325,50 @@ def setup_world(state):
     world.use_nodes = True
     bg = world.node_tree.nodes["Background"]
     if state == "afternoon":
-        bg.inputs[0].default_value = (0.52, 0.68, 0.95, 1.0); bg.inputs[1].default_value = 3.0
+        bg.inputs[0].default_value = (0.52, 0.68, 0.95, 1.0); bg.inputs[1].default_value = 2.6
     else:
-        bg.inputs[0].default_value = (0.035, 0.055, 0.13, 1.0); bg.inputs[1].default_value = 0.10
+        bg.inputs[0].default_value = (0.06, 0.11, 0.34, 1.0); bg.inputs[1].default_value = 0.20
 
 def build_lights(state):
     if state == "afternoon":
-        add_sun("sun", (-0.82, 0.15, -0.51), 10.0, (1.0, 0.95, 0.86), 1.2)
+        add_sun("sun", (-0.82, 0.15, -0.51), 11.5, (1.0, 0.95, 0.86), 1.2)
     else:
-        add_sun("sun", (0.74, 0.12, -0.48), 0.65, (1.0, 0.40, 0.12), 1.5)
-        warm = (1.0, 0.68, 0.36)
-        # stage spots
-        add_spot("spot_stage_left", (2.23, -10.18, 1.97), (1.1, -13.0, 1.45), 800, (1.0, 0.78, 0.52), 32, 0.45, 0.06)
-        add_spot("spot_stage_right", (-2.23, -10.18, 1.97), (-1.1, -13.0, 1.45), 800, (1.0, 0.78, 0.52), 32, 0.45, 0.06)
-        # hanging lanterns
-        add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.33), 460, warm, 0.06)
-        add_point("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.33), 960, warm, 0.06)
-        add_point("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.33), 960, warm, 0.06)
-        add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.33), 840, warm, 0.06)
-        add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.33), 640, warm, 0.06)
+        add_sun("sun", (0.74, 0.12, -0.48), 0.35, (1.0, 0.40, 0.12), 1.5)
+        warm = (1.0, 0.72, 0.40)
+        items = {it["id"]: it for it in LAYOUT["items"]}
+        # stage spots: light at the fixture head, beam target from the registry
+        for side in ("left", "right"):
+            it = items[f"stage_spotlight_{side}"]
+            p0 = Vector(it["pos"]); tgt = Vector(it["beam_target"])
+            d = (tgt - p0).normalized()
+            loc = (p0.x + d.x * 0.35, p0.y + d.y * 0.35, 1.97)
+            add_spot(f"spot_stage_{side}", loc, tuple(tgt), 780, (1.0, 0.93, 0.70), 32, 0.45, 0.06)
+        # hanging lanterns (point lights sit just below each lantern body)
+        add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.68), 15, warm, 0.06)
+        add_point("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.68), 21, warm, 0.06)
+        add_point("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.68), 21, warm, 0.06)
+        add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.68), 17, warm, 0.06)
+        add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.68), 13, warm, 0.06)
         # fortune table
-        add_point("lamp_candle_a", (-2.50, 9.40, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_candle_b", (-1.82, 9.42, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_candle_c", (-1.9, 9.18, 0.78 + 0.44), 35, (1.0, 0.55, 0.22), 0.02)
-        add_point("lamp_table_lantern", (-1.88, 9.72, 0.78 + 0.16), 330, warm, 0.05)
+        add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.44), 12, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_b", (-2.58, 9.78, 0.78 + 0.44), 12, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_candle_c", (-1.97, 9.85, 0.78 + 0.44), 12, (1.0, 0.55, 0.22), 0.02)
+        add_point("lamp_table_lantern", (-2.72, 9.34, 1.32), 5, warm, 0.05)
+        # cool sky fill inside the roof-window band (bay centres, base coordinates)
+        for sy in (-11.2, -5.6, 0.0, 5.6, 11.2):
+            for sx in (-1, 1):
+                add_point(f"skyfill_{sx}_{sy}", (sx * 4.37, sy, 5.5), 44, (0.42, 0.62, 1.0), 0.4)
         # pier lantern, floor lantern and work lamp
-        add_point("lamp_pier", (4.47, 2.8, 2.55), 430, warm, 0.05)
-        add_point("lamp_pier_right", (-4.47, 2.8, 2.55), 430, warm, 0.05)
-        add_point("lamp_floor_lantern", (-6.05, 2.95, 0.25), 130, warm, 0.05)
-        add_point("lamp_workbench", (-6.05, 0.24, 1.02), 55, (1.0, 0.85, 0.65), 0.04)
+        add_point("lamp_pier", (4.08, 2.72, 2.45), 5, warm, 0.05)
+        add_point("lamp_pier_right", (-4.08, 2.72, 2.45), 5, warm, 0.05)
+        add_point("lamp_pier_left_stage", (4.08, -8.48, 2.45), 5, warm, 0.05)
+        add_point("lamp_pier_right_stage", (-4.08, -8.48, 2.45), 5, warm, 0.05)
+        fl = items["floor_lantern"]["pos"]
+        add_point("lamp_floor_lantern", (fl[0] + 0.28, fl[1] - 0.15, 0.3), 3, warm, 0.05)
+        add_point("lamp_workbench", (-6.05, 0.24, 1.02), 9, (1.0, 0.88, 0.70), 0.04)
         # door lanterns
-        add_point("lamp_door_left", (3.3, 13.7, 2.5), 270, warm, 0.05)
-        add_point("lamp_door_right", (-3.3, 13.7, 2.5), 270, warm, 0.05)
+        add_point("lamp_door_left", (3.3, 13.35, 2.45), 5, warm, 0.05)
+        add_point("lamp_door_right", (-3.3, 13.35, 2.45), 5, warm, 0.05)
 
 # ---------- cameras and render ----------
 def make_camera(name, pos, target, lens):
@@ -1082,7 +1470,7 @@ def main():
     for state in STATES:
         build_scene(state)
         sc = bpy.context.scene
-        sc.view_settings.exposure = 3.55 if state == "afternoon" else 1.82
+        sc.view_settings.exposure = 3.05 if state == "afternoon" else 1.86
         SX = H.get("x_scale", 1.0)
         def _sx(p): return (p[0] * SX, p[1], p[2])
         cams = {k: make_camera(k, _sx(v["pos"]), _sx(v["target"]), v["lens"]) for k, v in LAYOUT["cameras"].items()}
@@ -1104,8 +1492,8 @@ def main():
             render_view(top, os.path.join(RENDERS, f"{state}_top_plan.png"))
             tr = bpy.data.objects.get("shell_trusses")
             if tr: tr.hide_render = False
-            cut = make_camera("cutaway", (8.5 * SX, 14.5, 8.0), (0, -3.0, 1.2), 20)
-            sc.view_settings.exposure = 0.4
+            cut = make_camera("cutaway", (1.5, 12.5, 4.2), (0, -6.0, 1.4), 20)
+            sc.view_settings.exposure = 0.4 if state == "afternoon" else 1.0
             render_view(cut, os.path.join(RENDERS, f"{state}_cutaway.png"))
             sc.view_settings.exposure = saved_exp
             for o in bpy.data.objects:
@@ -1121,7 +1509,21 @@ def main():
                     for i in range(len(o.data.materials)):
                         o.data.materials[i] = grey
             sc.render.resolution_x = 1280; sc.render.resolution_y = 720
+            # neutral clay shading: turn off designed fixtures, light with even neutral world
+            saved_lights = []
+            for o in bpy.data.objects:
+                if o.type == 'LIGHT':
+                    saved_lights.append((o, o.hide_render)); o.hide_render = True
+            wbg = sc.world.node_tree.nodes["Background"] if sc.world and sc.world.use_nodes else None
+            saved_bg = None
+            if wbg:
+                saved_bg = (tuple(wbg.inputs[0].default_value), wbg.inputs[1].default_value)
+                wbg.inputs[0].default_value = (0.8, 0.8, 0.8, 1.0); wbg.inputs[1].default_value = 0.85
             render_view(cams["hero"], os.path.join(RENDERS, f"{state}_grey_hero.png"))
+            if wbg and saved_bg:
+                wbg.inputs[0].default_value = saved_bg[0]; wbg.inputs[1].default_value = saved_bg[1]
+            for o, hr in saved_lights:
+                o.hide_render = hr
             for o, mats in saved:
                 for i, m in enumerate(mats):
                     o.data.materials[i] = m
