@@ -1515,7 +1515,7 @@ def build_lights(state):
         # soft bounce from the sunlit right-hand floor and wall toward the left wall, bench and roof underside
         for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 280, 64), (0.5, (3.4, 0.5, 0.6), 280, 64), (5.5, (3.4, 5.5, 0.6), 110, 64), (6.2, (5.5, 6.7, 0.0), 1045, 29)]):
             add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, (0.75, 0.88, 1.0), cone, 0.65, 0.06 if i == 3 else 0.5)
-        add_spot("bounce_spot_leftfill", (-1.2, 3.6, 1.5), (5.8, 4.6, 1.3), 100, (0.72, 0.86, 1.0), 70, 0.7, 0.5)
+        add_spot("bounce_spot_leftfill", (-1.2, 3.6, 1.5), (4.6, 4.6, 0.65), 70, (0.72, 0.86, 1.0), 66, 0.7, 0.5)
     else:
         add_sun("sun", (0.74, 0.12, -0.48), 0.35, (1.0, 0.40, 0.12), 1.5)
         warm = (1.0, 0.72, 0.40)
@@ -1531,8 +1531,8 @@ def build_lights(state):
         add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.68), 15, warm, 0.06)
         add_spot("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.68), (0.6, -3.6, 0.0), 200, warm, 46, 0.6, 0.25)
         add_spot("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.68), (-0.28, 3.5, 0.0), 240, warm, 46, 0.6, 0.25)
-        add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.68), 14, warm, 0.06)
-        add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.68), 9, warm, 0.06)
+        add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.68), 12, warm, 0.06)
+        add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.68), 8, warm, 0.06)
         # fortune table
         add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.44), 3.4, (1.0, 0.55, 0.22), 0.02)
         add_point("lamp_candle_b", (-2.58, 9.78, 0.78 + 0.44), 3.4, (1.0, 0.55, 0.22), 0.02)
