@@ -1186,14 +1186,14 @@ def build_item(it):
             mb.box((sx * 0.38, 0.02, 0.56), (0.10, 0.64, 0.24), M["gilt"])
             # cabriole front leg with carved knee and gilded scroll foot
             p0 = (sx * 0.34, 0.24, 0.42); p1 = (sx * 0.37, 0.31, 0.28)
-            p2 = (sx * 0.31, 0.25, 0.13); p3 = (sx * 0.33, 0.30, 0.045)
+            p2 = (sx * 0.31, 0.25, 0.13); p3 = (sx * 0.33, 0.30, 0.032)
             mb.cyl_between(p0, p1, 0.045, M["gilt"], segs=8)
             mb.cyl_between(p1, p2, 0.040, M["gilt"], segs=8)
             mb.cyl_between(p2, p3, 0.032, M["gilt"], segs=8)
-            mb.torus((sx * 0.33, 0.31, 0.045), 0.035, 0.018, M["gilt"], axis='x', segs=10, sides=4)
-            mb.sphere((sx * 0.33, 0.31, 0.035), 0.030, M["gilt"], segs=8, rings=5)
+            mb.torus((sx * 0.33, 0.31, 0.053), 0.035, 0.018, M["gilt"], axis='x', segs=10, sides=4)
+            mb.sphere((sx * 0.33, 0.31, 0.030), 0.030, M["gilt"], segs=8, rings=5)
             # dark wood raked rear leg
-            mb.beam((sx * 0.32, -0.26, 0.42), (sx * 0.33, -0.34, 0.0), 0.05, 0.05, M["wood_furn"])
+            mb.beam((sx * 0.32, -0.26, 0.42), (sx * 0.33, -0.34, 0.005), 0.05, 0.05, M["wood_furn"])
         mb.finish(pos, yaw)
     elif name == "levitation_box":
         # sideboard with brass trim on a four-leg turned console table, no lower shelf
