@@ -177,13 +177,13 @@
    "id": "vanishing_cabinet",
    "pos": [
     -6.35,
-    -5.65,
+    -5.6,
     0.0
    ],
-   "yaw": -30,
+   "yaw": -50,
    "size": [
-    1.0,
     0.55,
+    1.0,
     2.27
    ],
    "tier": "hero",
@@ -416,11 +416,11 @@
   {
    "id": "crate_right_1",
    "pos": [
-    -2.8,
-    4.8,
+    -2.83,
+    6.33,
     0.0
    ],
-   "yaw": 18,
+   "yaw": 15,
    "size": [
     0.65,
     0.5,
@@ -532,8 +532,8 @@
    "id": "hoop_right",
    "pos": [
     -6.9,
-    4.1,
-    1.55
+    5.37,
+    1.6
    ],
    "yaw": 0,
    "size": [
@@ -809,7 +809,7 @@
    "id": "wall_shelf_right_a",
    "pos": [
     -6.985,
-    -4.4,
+    -0.7,
     0.0
    ],
    "yaw": 180,
@@ -824,11 +824,11 @@
   {
    "id": "rope_coil_right",
    "pos": [
-    -2.8,
-    4.8,
+    -2.83,
+    6.33,
     0.5
    ],
-   "yaw": 0,
+   "yaw": 15,
    "size": [
     0.36,
     0.36,
@@ -856,15 +856,15 @@
   {
    "id": "frames_right_b",
    "pos": [
-    -6.84,
-    -2.2,
+    -6.76,
+    2.2,
     0.0
    ],
    "yaw": -90,
    "size": [
     0.75,
     0.18,
-    1.1
+    1.6
    ],
    "tier": "background",
    "support": "floor",
@@ -1113,8 +1113,8 @@
   {
    "id": "floor_lantern",
    "pos": [
-    -6.05,
-    4.15,
+    -4.42,
+    8.15,
     0.0
    ],
    "yaw": 0,
@@ -1130,7 +1130,7 @@
    "id": "entrance_chest_table",
    "pos": [
     -6.35,
-    5.63,
+    6.0,
     0.0
    ],
    "yaw": 0,
@@ -1498,8 +1498,8 @@
   {
    "id": "ladder_right_b",
    "pos": [
-    -6.3,
-    2.55,
+    -6.4,
+    4.72,
     0.0
    ],
    "yaw": 0,
@@ -1726,9 +1726,9 @@
   {
    "id": "birdcage_resting_right",
    "pos": [
-    -6.1,
-    9.4,
-    0.88
+    -6.45,
+    12.3,
+    0.75
    ],
    "yaw": 0,
    "size": [
@@ -1737,7 +1737,7 @@
     0.63
    ],
    "tier": "standard",
-   "support": "trunk_i"
+   "support": "flight_case_right"
   },
   {
    "id": "workbench_kettle_left",
@@ -1838,11 +1838,11 @@
   {
    "id": "cabinet_clock",
    "pos": [
-    -6.57,
-    -5.431,
+    -6.1,
+    -5.338,
     1.6
    ],
-   "yaw": 150,
+   "yaw": -140,
    "size": [
     0.16,
     0.1,
@@ -1854,8 +1854,8 @@
   {
    "id": "side_table_book",
    "pos": [
-    -6.4,
-    -8.58,
+    -6.36,
+    -8.5,
     0.8
    ],
    "yaw": 20,
@@ -2166,7 +2166,7 @@
    "id": "wall_shelf_right_a_contents_p01",
    "pos": [
     -6.877,
-    -4.06,
+    -0.36,
     0.27
    ],
    "yaw": 180,
@@ -2177,7 +2177,7 @@
    ],
    "tier": "background",
    "support": "wall_shelf_right_a",
-   "material": "trunk_teal",
+   "material": "canvas",
    "shape": "box",
    "piece": true
   },
@@ -2185,7 +2185,7 @@
    "id": "wall_shelf_right_a_contents_p02",
    "pos": [
     -6.877,
-    -4.5,
+    -0.8,
     0.26
    ],
    "yaw": 180,
@@ -2196,7 +2196,7 @@
    ],
    "tier": "background",
    "support": "wall_shelf_right_a",
-   "material": "wood_furn",
+   "material": "wood_pale",
    "shape": "box",
    "piece": true
   },
@@ -2204,7 +2204,7 @@
    "id": "wall_shelf_right_a_contents_p03",
    "pos": [
     -6.877,
-    -4.12,
+    -0.42,
     0.71
    ],
    "yaw": 180,
@@ -2215,15 +2215,15 @@
    ],
    "tier": "background",
    "support": "wall_shelf_right_a",
-   "material": "trunk_red",
-   "shape": "box",
+   "material": "black",
+   "shape": "cyl",
    "piece": true
   },
   {
    "id": "wall_shelf_right_a_contents_p04",
    "pos": [
     -6.877,
-    -4.56,
+    -0.86,
     0.68
    ],
    "yaw": 180,
@@ -2242,7 +2242,7 @@
    "id": "wall_shelf_right_a_contents_p05",
    "pos": [
     -6.877,
-    -4.42,
+    -0.72,
     1.14
    ],
    "yaw": 180,
@@ -2253,7 +2253,7 @@
    ],
    "tier": "background",
    "support": "wall_shelf_right_a",
-   "material": "canvas",
+   "material": "wood_pale",
    "shape": "box",
    "piece": true
   },
@@ -2261,7 +2261,7 @@
    "id": "wall_shelf_right_a_contents_p06",
    "pos": [
     -6.877,
-    -4.36,
+    -0.66,
     1.56
    ],
    "yaw": 180,
@@ -2280,7 +2280,7 @@
    "id": "wall_shelf_right_a_contents_p07",
    "pos": [
     -6.877,
-    -4.88,
+    -1.18,
     0.68
    ],
    "yaw": 180,
@@ -2291,7 +2291,7 @@
    ],
    "tier": "background",
    "support": "wall_shelf_right_a",
-   "material": "trunk_red",
+   "material": "trunk_dark",
    "shape": "box",
    "piece": true
   },
@@ -2299,7 +2299,7 @@
    "id": "wall_shelf_right_a_contents_p08",
    "pos": [
     -6.877,
-    -3.98,
+    -0.28,
     1.09
    ],
    "yaw": 180,
@@ -2310,8 +2310,176 @@
    ],
    "tier": "background",
    "support": "wall_shelf_right_a",
-   "material": "brass",
+   "material": "wood_pale",
    "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_right_b",
+   "pos": [
+    -6.985,
+    9.4,
+    0.0
+   ],
+   "yaw": 180,
+   "size": [
+    0.45,
+    1.2,
+    1.9
+   ],
+   "tier": "background",
+   "support": "wall"
+  },
+  {
+   "id": "wall_shelf_right_b_contents_p01",
+   "pos": [
+    -6.877,
+    9.1,
+    0.27
+   ],
+   "yaw": 180,
+   "size": [
+    0.3,
+    0.34,
+    0.26
+   ],
+   "tier": "background",
+   "support": "wall_shelf_right_b",
+   "material": "canvas",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_right_b_contents_p02",
+   "pos": [
+    -6.877,
+    9.62,
+    0.26
+   ],
+   "yaw": 180,
+   "size": [
+    0.3,
+    0.34,
+    0.24
+   ],
+   "tier": "background",
+   "support": "wall_shelf_right_b",
+   "material": "wood_pale",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_right_b_contents_p03",
+   "pos": [
+    -6.877,
+    9.12,
+    0.66
+   ],
+   "yaw": 180,
+   "size": [
+    0.16,
+    0.16,
+    0.18
+   ],
+   "tier": "background",
+   "support": "wall_shelf_right_b",
+   "material": "brass",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_right_b_contents_p04",
+   "pos": [
+    -6.877,
+    9.52,
+    0.67
+   ],
+   "yaw": 180,
+   "size": [
+    0.14,
+    0.14,
+    0.2
+   ],
+   "tier": "background",
+   "support": "wall_shelf_right_b",
+   "material": "trunk_red",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_right_b_contents_p05",
+   "pos": [
+    -6.877,
+    9.3,
+    0.63
+   ],
+   "yaw": 180,
+   "size": [
+    0.11,
+    0.11,
+    0.12
+   ],
+   "tier": "background",
+   "support": "wall_shelf_right_b",
+   "material": "tin",
+   "shape": "cyl",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_right_b_contents_p06",
+   "pos": [
+    -6.877,
+    9.16,
+    1.1
+   ],
+   "yaw": 180,
+   "size": [
+    0.24,
+    0.3,
+    0.2
+   ],
+   "tier": "background",
+   "support": "wall_shelf_right_b",
+   "material": "leather",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_right_b_contents_p07",
+   "pos": [
+    -6.877,
+    9.62,
+    1.11
+   ],
+   "yaw": 180,
+   "size": [
+    0.24,
+    0.3,
+    0.22
+   ],
+   "tier": "background",
+   "support": "wall_shelf_right_b",
+   "material": "trunk_dark",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_right_b_contents_p08",
+   "pos": [
+    -6.877,
+    9.36,
+    1.56
+   ],
+   "yaw": 180,
+   "size": [
+    0.24,
+    0.24,
+    0.26
+   ],
+   "tier": "background",
+   "support": "wall_shelf_right_b",
+   "material": "steel",
+   "shape": "cyl",
    "piece": true
   },
   {
@@ -2887,15 +3055,15 @@
   {
    "id": "vanishing_cabinet_curios_p01",
    "pos": [
-    -6.516,
-    -5.497,
-    0.76
+    -6.251,
+    -5.438,
+    1.78
    ],
-   "yaw": -30,
+   "yaw": -50,
    "size": [
-    0.2,
-    0.2,
-    0.24
+    0.16,
+    0.16,
+    0.36
    ],
    "tier": "background",
    "support": "vanishing_cabinet",
@@ -2906,72 +3074,72 @@
   {
    "id": "vanishing_cabinet_curios_p02",
    "pos": [
-    -6.325,
-    -5.607,
-    0.73
+    -6.465,
+    -5.618,
+    1.72
    ],
-   "yaw": -30,
+   "yaw": -50,
    "size": [
-    0.16,
-    0.14,
-    0.18
+    0.12,
+    0.12,
+    0.24
    ],
    "tier": "background",
    "support": "vanishing_cabinet",
-   "material": "trunk_teal",
-   "shape": "box",
+   "material": "trunk_dark",
+   "shape": "cyl",
    "piece": true
   },
   {
    "id": "vanishing_cabinet_curios_p03",
    "pos": [
-    -6.134,
-    -5.717,
-    0.77
+    -6.427,
+    -5.508,
+    1.23
    ],
-   "yaw": -30,
+   "yaw": -50,
    "size": [
-    0.18,
-    0.14,
-    0.26
+    0.06,
+    0.64,
+    1.14
    ],
    "tier": "background",
    "support": "vanishing_cabinet",
-   "material": "wood_furn",
+   "material": "steel",
    "shape": "box",
    "piece": true
   },
   {
    "id": "vanishing_cabinet_curios_p04",
    "pos": [
-    -6.516,
-    -5.497,
-    1.22
+    -6.542,
+    -5.683,
+    1.18
    ],
-   "yaw": -30,
+   "yaw": -50,
    "size": [
-    0.18,
-    0.14,
-    0.2
+    0.26,
+    0.26,
+    0.12
    ],
    "tier": "background",
    "support": "vanishing_cabinet",
-   "material": "trunk_teal",
-   "shape": "box",
+   "material": "trunk_dark",
+   "shape": "cyl",
    "piece": true
   },
   {
    "id": "vanishing_cabinet_curios_p05",
    "pos": [
-    -6.313,
-    -5.625,
-    1.2
+    -6.235,
+    -5.425,
+    1.23
    ],
-   "yaw": -30,
+   "yaw": -50,
    "size": [
-    0.22,
-    0.22,
-    0.16
+    0.1,
+    0.1,
+    0.22
    ],
    "tier": "background",
    "support": "vanishing_cabinet",
@@ -2982,34 +3150,15 @@
   {
    "id": "vanishing_cabinet_curios_p06",
    "pos": [
-    -6.117,
-    -5.727,
-    1.23
+    -6.266,
+    -5.451,
+    0.7
    ],
-   "yaw": -30,
+   "yaw": -50,
    "size": [
-    0.14,
-    0.14,
-    0.22
-   ],
-   "tier": "background",
-   "support": "vanishing_cabinet",
-   "material": "wood_furn",
-   "shape": "box",
-   "piece": true
-  },
-  {
-   "id": "vanishing_cabinet_curios_p07",
-   "pos": [
-    -6.325,
-    -5.607,
-    1.72
-   ],
-   "yaw": -30,
-   "size": [
-    0.2,
-    0.2,
-    0.24
+    0.28,
+    0.28,
+    0.12
    ],
    "tier": "background",
    "support": "vanishing_cabinet",
@@ -3018,21 +3167,40 @@
    "piece": true
   },
   {
-   "id": "vanishing_cabinet_curios_p08",
+   "id": "vanishing_cabinet_curios_p07",
    "pos": [
-    -6.169,
-    -5.697,
-    1.7
+    -6.481,
+    -5.631,
+    0.72
    ],
-   "yaw": -30,
+   "yaw": -50,
    "size": [
-    0.16,
-    0.14,
-    0.2
+    0.2,
+    0.26,
+    0.16
    ],
    "tier": "background",
    "support": "vanishing_cabinet",
-   "material": "trunk_teal",
+   "material": "trunk_dark",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "vanishing_cabinet_curios_p08",
+   "pos": [
+    -6.631,
+    -5.732,
+    0.69
+   ],
+   "yaw": -50,
+   "size": [
+    0.16,
+    0.22,
+    0.1
+   ],
+   "tier": "background",
+   "support": "vanishing_cabinet",
+   "material": "paper",
    "shape": "box",
    "piece": true
   },
@@ -3077,53 +3245,53 @@
   {
    "id": "entrance_chest_contents_p01",
    "pos": [
-    -6.33,
-    5.45,
-    1.13
+    -6.45,
+    6.26,
+    1.055
    ],
    "yaw": 0,
    "size": [
-    0.3,
-    0.34,
-    0.1
+    0.07,
+    0.07,
+    0.13
    ],
    "tier": "background",
    "support": "entrance_chest_table",
-   "material": "paper",
-   "shape": "box",
+   "material": "glass",
+   "shape": "cyl",
    "piece": true
   },
   {
    "id": "entrance_chest_contents_p02",
    "pos": [
-    -6.33,
-    5.43,
-    1.21
+    -6.5,
+    6.08,
+    1.07
    ],
    "yaw": 0,
    "size": [
-    0.26,
-    0.3,
-    0.06
+    0.08,
+    0.08,
+    0.16
    ],
    "tier": "background",
    "support": "entrance_chest_table",
-   "material": "leather",
-   "shape": "box",
+   "material": "glass",
+   "shape": "cyl",
    "piece": true
   },
   {
    "id": "entrance_chest_contents_p03",
    "pos": [
-    -6.31,
-    5.41,
-    1.28
+    -6.44,
+    5.94,
+    1.025
    ],
    "yaw": 0,
    "size": [
-    0.14,
-    0.16,
-    0.08
+    0.12,
+    0.1,
+    0.07
    ],
    "tier": "background",
    "support": "entrance_chest_table",
