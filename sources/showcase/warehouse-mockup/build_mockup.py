@@ -246,6 +246,10 @@ def build_shell():
     # floor and walls
     mb = MB("shell_floor")
     mb.box((0, 0, -0.05), (W + 0.4, L + 0.4, 0.1), MATS["floor"])
+    # plank seams running the hall length at 0.4 m centres
+    for i in range(1, 35):
+        x = -hw + i * (W / 35.0)
+        mb.box((x, 0, 0.001), (0.012, L, 0.002), MATS["timber"])
     mb.finish()
     mb = MB("shell_walls")
     mb.box((-(hw + 0.25), 0, E / 2), (0.5, L + 0.5, E), MATS["brick"])
@@ -347,12 +351,12 @@ def build_shell():
             for sv in (-1, 1):
                 v = sv * vbar
                 s_top = s_spring + math.sqrt(max(inner * inner - v * v, 0.0))
-                mb.beam(p_on(sign, s0 + fr, c + v, 0.02), p_on(sign, s_top, c + v, 0.02), 0.045, 0.045, MATS["iron"])
+                mb.beam(p_on(sign, s0 + fr, c + v, 0.02), p_on(sign, s_top, c + v, 0.02), 0.06, 0.06, MATS["iron"])
             # 2 horizontal iron bars (3 rows)
             straight_h = (s_spring - (s0 + fr))
             for hf in (1.0 / 3.0, 2.0 / 3.0):
                 sh = (s0 + fr) + straight_h * hf
-                mb.beam(p_on(sign, sh, c - inner, 0.02), p_on(sign, sh, c + inner, 0.02), 0.045, 0.045, MATS["iron"])
+                mb.beam(p_on(sign, sh, c - inner, 0.02), p_on(sign, sh, c + inner, 0.02), 0.06, 0.06, MATS["iron"])
     mb.finish()
 
     # trusses, purlins, braces: low brick walls (top 2.91), post heads at 5.2,
@@ -379,14 +383,21 @@ def build_shell():
             # two longitudinal knee braces per post, +y and -y, springing to the S22 girder underside
             for sy in (-1, 1):
                 mb.beam((px, y + sy * 0.10, 3.59), (px, y + sy * 0.95, 4.69), 0.16, 0.20, MATS["timber"])
-    # common rafters between the trusses (concept density: 4 per bay per slope)
+    # dense common rafters at 0.4 m centres; those crossing a window run only below and above it
+    def slope_pt(sign, s, yy):
+        return (sign * (hw - hw * s / SL), yy, E + (R - E) * s / SL)
     for k in range(H["bays"]):
         y0 = -hl + H["bay_length"] * k
-        # common rafters sit in the gaps between the three roof windows per bay
-        for frac in (0.0355, 0.3333, 0.6667, 0.9645):
-            y = y0 + H["bay_length"] * frac
-            for sx in (-1, 1):
-                mb.beam((sx * hw, y, E), (0, y, R), 0.11, 0.14, MATS["timber"])
+        win_c = [y0 + H["bay_length"] * (j + 0.5) / nper for j in range(nper)]
+        for m in range(1, 14):
+            y = y0 + H["bay_length"] * m / 14.0
+            in_win = any(abs(y - c) < half + 0.02 for c in win_c)
+            for sign in (-1, 1):
+                if in_win:
+                    mb.beam((sign * hw, y, E), slope_pt(sign, s0, y), 0.07, 0.10, MATS["timber"])
+                    mb.beam(slope_pt(sign, s1, y), (0, y, R), 0.07, 0.10, MATS["timber"])
+                else:
+                    mb.beam((sign * hw, y, E), (0, y, R), 0.07, 0.10, MATS["timber"])
     # wall plates close the eaves junction; post-line plates link frame heads along the hall
     for sx in (-1, 1):
         # eaves closure strip seals the roof deck edge onto the brick wall top
@@ -937,14 +948,17 @@ def build_item(it):
         # two top hats on the room-side hooks
         for hx, hz in [(-0.20, 1.58), (0.22, 1.62)]:
             mb.cyl((hx, 0.26, hz), 0.15, 0.025, M["black"], segs=14)
-            mb.cyl((hx, 0.26, hz + 0.11), 0.095, 0.22, M["black"], segs=14)
+            mb.cyl((hx, 0.26, hz + 0.11), 0.095, 0.22, M["black"], segs=14, r2=0.08)
+            mb.cyl((hx, 0.26, hz + 0.04), 0.098, 0.03, M["rope"], segs=14)
         # three long coats hung on three hooks, crimson lining showing at the front opening
         for ang, h, w in [(0.785, 1.28, 0.32), (2.356, 1.18, 0.28), (3.927, 1.04, 0.24)]:
             cx, cy = 0.17 * cos(ang), 0.17 * sin(ang)
             ox, oy = cos(ang), sin(ang)
             mb.sphere((cx + 0.04 * ox, cy + 0.04 * oy, 1.64), w * 0.20, M["black"], segs=8, rings=5)
             mb.cyl((cx, cy, 1.62 - h / 2), w * 0.42, h, M["black"], segs=10, r2=w * 0.26)
-            mb.box((cx + ox * w * 0.34, cy + oy * w * 0.34, 1.62 - h * 0.48), (w * 0.24, 0.02, h * 0.78), M["trunk_red"], rot=(0, 0, ang - pi / 2))
+            for side in (-1, 1):
+                mb.box((cx + ox * w * 0.34 - oy * side * w * 0.16, cy + oy * w * 0.34 + ox * side * w * 0.16, 1.62 - h * 0.48),
+                       (w * 0.10, 0.02, h * 0.78), M["trunk_red"], rot=(0, 0, ang - pi / 2))
         mb.finish(pos, yaw)
     elif name in ("workbench_left", "workbench_right"):
         top = 0.92
@@ -977,7 +991,18 @@ def build_item(it):
         mb.finish(pos, yaw)
     elif name == "vanishing_cabinet":
         mb.box((0, 0, 0.09), (1.0, 0.55, 0.18), M["wood_furn"])
+        mb.box((0, 0, 0.035), (1.06, 0.60, 0.07), M["wood_furn"])
+        # two panelled lower doors with raised panels and brass keyhole escutcheons
+        for sx in (-1, 1):
+            mb.box((sx * 0.23, 0.283, 0.40), (0.40, 0.028, 0.40), M["wood_furn"])
+            mb.box((sx * 0.23, 0.300, 0.40), (0.28, 0.016, 0.28), M["wood_furn"])
+            mb.sphere((sx * 0.055, 0.308, 0.42), 0.022, M["brass"], segs=8, rings=5)
         mb.box((0, 0, 2.0), (1.06, 0.6, 0.1), M["wood_furn"])
+        # glazed door stiles and top rail framing the front glass
+        for sx in (-0.44, 0.44):
+            mb.box((sx, 0.255, 1.04), (0.045, 0.045, 1.82), M["wood_furn"])
+        mb.box((0, 0.255, 1.92), (0.88, 0.045, 0.06), M["wood_furn"])
+        mb.box((0, 0.255, 0.18), (0.88, 0.045, 0.06), M["wood_furn"])
         for sx in (-0.47, 0.47):
             mb.box((sx, 0, 1.04), (0.06, 0.55, 1.85), M["wood_furn"])
         mb.box((0, -0.245, 1.04), (0.94, 0.06, 1.85), M["velvet_dark"])
@@ -986,12 +1011,14 @@ def build_item(it):
             mb.box((0, -0.025, z), (0.88, 0.36, 0.04), M["wood_furn"])
         mb.box((0, 0.255, 1.04), (0.86, 0.02, 1.75), M["glass"])
         mb.box((0, 0.27, 1.04), (0.04, 0.04, 1.8), M["wood_furn"])
-        # carved stepped crest on the cornice
+        # carved scroll crest on the cornice: stepped base, two C-scrolls, centre rosette
         mb.box((0, 0, 2.08), (0.74, 0.42, 0.06), M["wood_furn"])
-        mb.box((0, 0, 2.13), (0.40, 0.30, 0.05), M["wood_furn"])
-        mb.sphere((0, 0, 2.19), 0.09, M["wood_furn"], segs=10, rings=6)
-        for sx in (-0.26, 0.26):
-            mb.sphere((sx, 0, 2.15), 0.055, M["brass"], segs=8, rings=5)
+        mb.box((0, 0, 2.125), (0.34, 0.30, 0.04), M["wood_furn"])
+        mb.torus((0, 0, 2.19), 0.075, 0.028, M["wood_furn"], axis='y', segs=12, sides=5)
+        for sx in (-1, 1):
+            mb.torus((sx * 0.20, 0, 2.145), 0.065, 0.025, M["wood_furn"], axis='y', segs=12, sides=5)
+            mb.torus((sx * 0.33, 0, 2.10), 0.045, 0.022, M["wood_furn"], axis='y', segs=10, sides=5)
+            mb.sphere((sx * 0.26, 0.02, 2.115), 0.03, M["wood_furn"], segs=8, rings=5)
         mb.finish(pos, yaw)
     elif name == "backdrops_bundle":
         # six rolled canvases in two groups that lean against each other, tops meeting mid-span
@@ -1328,19 +1355,28 @@ def build_item(it):
         drop = it.get("drop", 0.0)
         if name.startswith("hanging"):
             chain = drop
-            mb.cyl((0, 0, -chain / 2), 0.012, chain, M["iron"], segs=6)
             top = -chain
+            # linked chain hanger down to the roof finial
+            mb.cyl((0, 0, -chain / 2), 0.010, chain, M["iron"], segs=6)
+            for i in range(max(1, int(chain / 0.14))):
+                mb.torus((0, 0, -0.07 - 0.14 * i), 0.035, 0.010, M["iron"], axis=('x' if i % 2 else 'y'), segs=8, sides=4)
         else:
             top = 0.0
             mb.beam((0, 0, 0.0), (0, 0.25, 0.0), 0.03, 0.03, M["iron"])
-        mb.torus((0, 0, top - 0.04), 0.05, 0.01, M["iron"], axis='y', segs=10)
-        mb.cyl((0, 0, top - 0.15), 0.085, 0.05, M["brass"], segs=10, r2=0.04)
-        mb.cyl((0, 0, top - 0.33), 0.075, 0.28, M["glass"], segs=10)
-        mb.cyl((0, 0, top - 0.36), 0.03, 0.14, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
-        mb.cyl((0, 0, top - 0.48), 0.09, 0.04, M["brass"], segs=10)
-        for i in range(4):
-            a = pi / 2 * i + pi / 4
-            mb.beam((0.07 * cos(a), 0.07 * sin(a), top - 0.47), (0.07 * cos(a), 0.07 * sin(a), top - 0.18), 0.013, 0.013, M["brass"])
+        # square pagoda lantern: stepped eaves roof with finial, corner posts, glass box, drop finial
+        mb.sphere((0, 0, top + 0.01), 0.035, M["brass"], segs=8, rings=5)
+        mb.box((0, 0, top - 0.035), (0.10, 0.10, 0.05), M["brass"])
+        mb.box((0, 0, top - 0.085), (0.30, 0.30, 0.045), M["brass"])
+        mb.box((0, 0, top - 0.135), (0.38, 0.38, 0.03), M["brass"])
+        for cx in (-0.14, 0.14):
+            for cy in (-0.14, 0.14):
+                mb.beam((cx, cy, top - 0.50), (cx, cy, top - 0.15), 0.022, 0.022, M["brass"])
+        mb.box((0, 0, top - 0.16), (0.30, 0.30, 0.03), M["brass"])
+        mb.box((0, 0, top - 0.49), (0.30, 0.30, 0.035), M["brass"])
+        mb.box((0, 0, top - 0.325), (0.24, 0.24, 0.30), M["glass"])
+        mb.cyl((0, 0, top - 0.34), 0.03, 0.14, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
+        mb.box((0, 0, top - 0.535), (0.12, 0.12, 0.05), M["brass"])
+        mb.sphere((0, 0, top - 0.575), 0.035, M["brass"], segs=8, rings=5)
         mb.finish(pos, yaw)
     elif name.startswith("wall_shelf"):
         sx, sy, sz = it["size"]
@@ -1485,10 +1521,15 @@ def build_item(it):
         mb.finish(pos, yaw)
     elif name == "arch_lantern":
         mb.cyl((0, 0, 0.04), 0.12, 0.08, M["wood_furn"], segs=10)
-        mb.box((0, 0, 0.3), (0.34, 0.26, 0.44), M["black"])
-        mb.cyl((0, 0, 0.52), 0.16, 0.12, M["black"], axis='x', segs=12, r2=0.16)
-        mb.box((0, 0.132, 0.3), (0.24, 0.02, 0.32), M["brass"])
-        mb.cyl((0, 0, 0.3), 0.07, 0.02, M["brass"], axis='y', segs=12)
+        mb.box((0, 0, 0.32), (0.34, 0.26, 0.44), M["black"])
+        mb.box((0, 0, 0.56), (0.38, 0.30, 0.05), M["wood_furn"])
+        # arched brass tracery panel on the room face (-x): outer arch, mullion, keyhole niche
+        mb.torus((-0.172, 0, 0.40), 0.105, 0.014, M["brass"], axis='x', segs=14, sides=5)
+        for sy in (-0.105, 0.105):
+            mb.beam((-0.172, sy, 0.14), (-0.172, sy, 0.40), 0.03, 0.03, M["brass"])
+        mb.beam((-0.172, 0, 0.14), (-0.172, 0, 0.40), 0.03, 0.03, M["brass"])
+        mb.box((-0.178, 0, 0.20), (0.02, 0.10, 0.12), M["brass"])
+        mb.sphere((-0.19, 0, 0.21), 0.02, M["iron"], segs=8, rings=5)
         mb.finish(pos, yaw)
     elif name.startswith("chair_left"):
         mb.box((0, 0, 0.45), (0.44, 0.44, 0.05), M["wood_furn"])
@@ -1556,14 +1597,14 @@ def build_item(it):
     elif name.startswith("post_rope"):
         # coiled rope hank of five thick oval loops hanging on the post face
         for i in range(5):
-            ox = 0.04 + 0.012 * (i % 3)
+            ox = 0.0 + 0.012 * (i % 3)
             hw = 0.095 + 0.008 * (i % 2)
             zt, zb = 0.10 - 0.015 * (i % 2), -0.44 + 0.015 * (i % 2)
             mb.beam((ox, -hw, zb), (ox, -hw, zt), 0.05, 0.05, M["rope"])
             mb.beam((ox, hw, zb), (ox, hw, zt), 0.05, 0.05, M["rope"])
             mb.torus((ox, 0, zt), hw, 0.03, M["rope"], axis='x', segs=14, sides=5)
             mb.torus((ox, 0, zb), hw, 0.03, M["rope"], axis='x', segs=14, sides=5)
-        mb.beam((0.08, 0.04, 0.04), (0.10, 0.12, -0.30), 0.045, 0.04, M["rope"])
+        mb.beam((0.03, 0.04, 0.04), (0.06, 0.12, -0.30), 0.045, 0.04, M["rope"])
         mb.finish(pos, yaw)
     elif name.startswith("post_chain"):
         mb.box((0, 0, 0.0), (0.05, 0.07, 0.09), M["iron"])
