@@ -886,22 +886,6 @@
    "support": "floor"
   },
   {
-   "id": "suitcase_c",
-   "pos": [
-    -5.2,
-    -6.7,
-    0.0
-   ],
-   "yaw": 35,
-   "size": [
-    0.62,
-    0.4,
-    0.2
-   ],
-   "tier": "standard",
-   "support": "floor"
-  },
-  {
    "id": "wall_shelf_right_a",
    "pos": [
     -6.985,
@@ -1157,22 +1141,6 @@
    ],
    "tier": "standard",
    "support": "trunk_h"
-  },
-  {
-   "id": "hoop_entrance",
-   "pos": [
-    -6.9,
-    10.3,
-    2.15
-   ],
-   "yaw": 0,
-   "size": [
-    0.05,
-    0.55,
-    0.55
-   ],
-   "tier": "blender",
-   "support": "wall"
   },
   {
    "id": "stool_right_a",
@@ -1618,7 +1586,7 @@
    "size": [
     0.36,
     0.56,
-    1.06
+    0.96
    ],
    "tier": "standard",
    "support": "floor"
@@ -2878,7 +2846,7 @@
    ],
    "tier": "standard",
    "support": "workbench_right",
-   "material": "trunk_red",
+   "material": "wood_furn",
    "shape": "box",
    "piece": true
   },
@@ -2897,7 +2865,7 @@
    ],
    "tier": "standard",
    "support": "workbench_right",
-   "material": "wood_furn",
+   "material": "trunk_dark",
    "shape": "box",
    "piece": true
   },
@@ -2935,7 +2903,7 @@
    ],
    "tier": "standard",
    "support": "workbench_right",
-   "material": "canvas",
+   "material": "tin",
    "shape": "box",
    "piece": true
   },
@@ -2954,7 +2922,7 @@
    ],
    "tier": "standard",
    "support": "workbench_right",
-   "material": "brass",
+   "material": "iron",
    "shape": "cyl",
    "piece": true
   },
@@ -2973,7 +2941,7 @@
    ],
    "tier": "standard",
    "support": "workbench_right",
-   "material": "iron",
+   "material": "trunk_dark",
    "shape": "cyl",
    "piece": true
   },
@@ -2992,7 +2960,7 @@
    ],
    "tier": "standard",
    "support": "workbench_right",
-   "material": "trunk_teal",
+   "material": "tin",
    "shape": "cyl",
    "piece": true
   },
