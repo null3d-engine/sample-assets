@@ -2321,8 +2321,9 @@ def build_item(it):
                 fm, pm = M["wood_pale"], M["canvas"]
             if name == "frames_left" and i == 4:
                 fm, pm = M["wood_pale"], M["wood_pale"]
+            face_y = yoff + 0.032 if name in ("frames_right_b", "frames_right") else yoff - 0.032
             mb.box((dx, yoff, h / 2), (w, 0.05, h), fm)
-            mb.box((dx, yoff - 0.032, h / 2), (w * 0.78, 0.02, h * 0.84), pm)
+            mb.box((dx, face_y, h / 2), (w * 0.78, 0.02, h * 0.84), pm)
         mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
     elif name in ("chains_left", "chains_left_b", "chains_right_b"):
         sx, sy, sz = it["size"]
@@ -2761,6 +2762,7 @@ def build_item(it):
             p = R @ Vector((x, y, z))
             return (p.x, p.y, p.z)
         board(0.25, 0.04, 0.0, M["wood_furn"])
+        board(0.222, 0.008, 0.024, M["tin"])
         board(0.21, 0.016, 0.022, M["trunk_red"])
         # brass scrollwork inlays on the red face
         mb.beam(tp(0, 0.30), tp(0, 0.86), 0.018, 0.014, M["brass"])
