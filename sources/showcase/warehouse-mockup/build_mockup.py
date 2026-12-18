@@ -883,6 +883,7 @@ ALLOWED_IDS = {
     'truss_joint_straps_p62',
     'tub_left',
     'tub_right',
+    'crate_under_side_table',
     'vanishing_cabinet',
     'vanishing_cabinet_curios_p01',
     'vanishing_cabinet_curios_p02',
@@ -2614,21 +2615,27 @@ def build_item(it):
         mb.box((0.055, -0.172, 0.035), (0.05, 0.02, 0.035), M["brass"])
         mb.finish(pos, yaw)
     elif name == "side_table_ladder":
-        # light wood ladder leaning on the right wall behind the side table, 1.22 tall
+        # light wood ladder leaning on the right wall behind the side table, 1.22 tall, feet seated on the floor
         sx, sy, sz = it["size"]
         off = 0.2126 * sz
+        z0 = 0.0063
         for ey in (-0.22, 0.22):
-            mb.beam((0.0, ey, 0.0), (-off, ey, sz), 0.05, 0.06, M["wood_pale"])
+            mb.beam((0.0, ey, z0), (-off, ey, sz + z0), 0.05, 0.06, M["wood_pale"])
         for rz in (0.36, 0.68, 1.00):
             rx = -off * rz / sz
-            mb.box((rx, 0, rz), (0.04, 0.44, 0.05), M["wood_pale"])
+            mb.box((rx, 0, rz + z0), (0.04, 0.44, 0.05), M["wood_pale"])
         mb.finish(pos, yaw)
     elif name in ("side_table_panel", "side_table_board"):
+        # leaning panel/board: feet on floor, top back edge on the right wall; slate face on the room-side (-y local) face
         sx, sy, sz = it["size"]
-        mb.box((0, 0, sz / 2), (sx, sy, sz), M["wood_furn"])
+        tilt = it.get("tilt_x", -12)
+        a = radians(-tilt)
+        dz = (sy / 2) * tan(a)
+        mb.box((0, 0.006, sz / 2 + dz), (sx, sy - 0.012, sz), M["wood_furn"])
         face = M["slate"] if name == "side_table_panel" else M["wood_furn"]
-        mb.box((0, sy * 0.5 + 0.004, sz / 2), (sx * 0.80, 0.012, sz * 0.86), face)
-        mb.finish(pos, yaw, tilt_x=it.get("tilt_x", -12))
+        mb.box((0, -(sy * 0.5 - 0.006), sz / 2 + dz), (sx * 0.80, 0.012, sz * 0.86), face)
+        ox = dz * sin(a)
+        mb.finish((pos[0] + ox, pos[1], pos[2]), yaw, tilt_x=tilt)
     elif name == "floor_strap_pile":
         # folded dark iron frame spanning about 0.70 m: two crossed bars per layer,
         # three pale leather straps across the top and a small wheel knob at the end
@@ -2956,15 +2963,31 @@ def build_item(it):
         mb.cyl((0, 0, 0.44), 0.235, 0.02, M["leather"], segs=12)
         mb.finish(pos, yaw)
     elif name == "tub_right":
-        # small open staved wooden tub with two iron hoops under the right side table
+        # round banded staved wooden container with a round lid and two iron hoops under the right side table
         for k in range(12):
             ang = 2 * pi * k / 12
             mb.box((0.168 * cos(ang), 0.168 * sin(ang), 0.225), (0.02, 0.05, 0.45), M["wood_pale"], rot=(0, 0, ang))
         mb.cyl((0, 0, 0.015), 0.166, 0.03, M["wood_furn"], segs=14)
-        mb.cyl((0, 0, 0.36), 0.150, 0.15, M["trunk_dark"], segs=14)
+        mb.cyl((0, 0, 0.405), 0.170, 0.03, M["wood_furn"], segs=16)
+        mb.sphere((0, 0, 0.43), 0.020, M["wood_pale"], segs=10, rings=5, scale=(1, 1, 0.9))
         for z in (0.10, 0.34):
             mb.torus((0, 0, z), 0.173, 0.006, M["iron"], axis='z', segs=16, sides=4)
         mb.torus((0, 0, 0.442), 0.170, 0.008, M["wood_pale"], axis='z', segs=16, sides=4)
+        mb.finish(pos, yaw)
+    elif name == "crate_under_side_table":
+        # pale slatted wooden crate with a tin label plate and dark label on the room (+x) face under the right side table
+        sx, sy, sz = it["size"]
+        for ex in (-sx * 0.44, sx * 0.44):
+            for ey in (-sy * 0.44, sy * 0.44):
+                mb.box((ex, ey, 0), (0.035, 0.035, sz), M["wood_pale"])
+        for ez in (-sz * 0.32, 0.0, sz * 0.32):
+            for ey in (-sy * 0.46, sy * 0.46):
+                mb.box((0, ey, ez), (sx * 0.92, 0.018, sz * 0.24), M["wood_pale"])
+            for ex in (-sx * 0.46, sx * 0.46):
+                mb.box((ex, 0, ez), (0.018, sy * 0.92, sz * 0.24), M["wood_pale"])
+        mb.box((0, 0, -sz * 0.5 + 0.015), (sx * 0.9, sy * 0.9, 0.03), M["wood_furn"])
+        mb.box((sx * 0.5 - 0.005, 0, 0), (0.006, sy * 0.42, sz * 0.26), M["tin"])
+        mb.box((sx * 0.5 - 0.001, 0, 0), (0.002, sy * 0.26, sz * 0.12), M["trunk_dark"])
         mb.finish(pos, yaw)
     elif name == "horn_right":
         # brass bugle lying flat on the right bench top: flared bell toward -y, looped tube and mouthpiece toward +y
@@ -3046,11 +3069,11 @@ def build_item(it):
         mb.beam((0.01, 0.06, -0.36), (0.02, 0.12, -0.72), 0.045, 0.04, M["rope"])
         mb.finish(pos, yaw)
     elif name.startswith("workbench_kettle"):
-        mb.cyl((0, 0, 0.10), 0.10, 0.18, M["iron"], segs=12, r2=0.085)
-        mb.cyl((0, 0, 0.20), 0.055, 0.025, M["brass"], segs=10)
-        mb.sphere((0, 0, 0.225), 0.018, M["brass"], segs=8, rings=5)
-        mb.beam((0.08, 0, 0.14), (0.19, 0, 0.19), 0.035, 0.03, M["iron"])
-        mb.torus((-0.02, 0, 0.20), 0.085, 0.012, M["iron"], axis='x', segs=12, sides=4)
+        mb.cyl((0, 0, 0.09), 0.10, 0.18, M["iron"], segs=12, r2=0.085)
+        mb.cyl((0, 0, 0.19), 0.055, 0.025, M["brass"], segs=10)
+        mb.sphere((0, 0, 0.215), 0.018, M["brass"], segs=8, rings=5)
+        mb.beam((0.08, 0, 0.13), (0.19, 0, 0.18), 0.035, 0.03, M["iron"])
+        mb.torus((-0.02, 0, 0.19), 0.085, 0.012, M["iron"], axis='x', segs=12, sides=4)
         mb.finish(pos, yaw)
     elif name.startswith("bench_tools"):
         for dx, dy, a in ((-0.06, 0.0, 0.2), (0.02, 0.07, -0.5), (0.08, -0.05, 0.9), (-0.03, 0.04, -0.9), (0.04, -0.03, 0.4)):

@@ -633,9 +633,9 @@
    ],
    "yaw": 0,
    "size": [
-    0.05,
-    0.78,
-    0.78
+    0.155,
+    0.839,
+    0.891
    ],
    "tier": "blender",
    "support": "wall"
@@ -659,8 +659,8 @@
   {
    "id": "workbench_lamp",
    "pos": [
-    -6.05,
-    0.04,
+    -6.33,
+    1.2,
     0.92
    ],
    "yaw": 0,
@@ -1545,6 +1545,22 @@
    "support": "floor"
   },
   {
+   "id": "crate_under_side_table",
+   "pos": [
+    -6.25,
+    -9.34,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.24,
+    0.24
+   ],
+   "tier": "background",
+   "support": "floor"
+  },
+  {
    "id": "chair_left_2",
    "pos": [
     5.75,
@@ -1861,9 +1877,9 @@
    ],
    "yaw": 0,
    "size": [
+    0.296,
     0.2,
-    0.2,
-    0.24
+    0.287
    ],
    "tier": "standard",
    "support": "workbench_left"
@@ -1877,9 +1893,9 @@
    ],
    "yaw": 180,
    "size": [
+    0.296,
     0.2,
-    0.2,
-    0.24
+    0.287
    ],
    "tier": "standard",
    "support": "workbench_right"
@@ -1967,13 +1983,13 @@
   {
    "id": "side_table_ladder",
    "pos": [
-    -6.62,
+    -6.7113,
     -9.0,
     0.0
    ],
    "yaw": 0,
    "size": [
-    0.38,
+    0.318,
     0.5,
     1.22
    ],
