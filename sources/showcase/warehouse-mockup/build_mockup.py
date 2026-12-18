@@ -988,8 +988,9 @@ def build_item(it):
             for j in range(4):
                 mb.torus((room * (0.30 - 0.05 * (j % 2)), yy + 0.03 * (j - 1.5), top + 0.03 + 0.02 * (j % 2)),
                          0.05, 0.012, M["iron"], axis=('x' if j % 2 else 'y'), segs=8, sides=4)
+            mb.torus((fx + room * 0.02, yy, top + 0.005), 0.042, 0.011, M["iron"], axis='x', segs=8, sides=4)
             for k in range(links):
-                z = top - 0.08 - k * 0.085
+                z = top - 0.06 - k * 0.075
                 mb.torus((fx + room * 0.085, yy, z), 0.042, 0.011, M["iron"],
                          axis=('x' if k % 2 else 'y'), segs=8, sides=4)
             for j in range(3):
@@ -1059,8 +1060,8 @@ def build_item(it):
             base = (xb, y, lift); top = (xt, y, h)
             mb.cyl_between(base, top, r, M[col])
             # recessed wood end caps and a small top spindle peg along the roll axis
-            mb.cyl_between((xb + ux * 0.015, y, lift + uz * 0.015), (xb + ux * 0.055, y, lift + uz * 0.055), r * 0.82, M["wood_furn"], segs=12)
-            mb.cyl_between((xt - ux * 0.055, y, h - uz * 0.055), (xt - ux * 0.015, y, h - uz * 0.015), r * 0.82, M["wood_furn"], segs=12)
+            mb.cyl_between((xb - ux * 0.002, y, lift - uz * 0.002), (xb + ux * 0.038, y, lift + uz * 0.038), r * 0.55, M["wood_furn"], segs=12)
+            mb.cyl_between((xt - ux * 0.038, y, h - uz * 0.038), (xt + ux * 0.002, y, h + uz * 0.002), r * 0.55, M["wood_furn"], segs=12)
             # painted scene colour bands in two zones along the roll
             for (f0, f1, pc) in ((0.28, 0.50, pcols[(i * 2) % len(pcols)]), (0.58, 0.76, pcols[(i * 2 + 1) % len(pcols)])):
                 mb.cyl_between((xb + dx * f0, y, lift + (h - lift) * f0), (xb + dx * f1, y, lift + (h - lift) * f1), r + 0.004, M[pc])
@@ -1072,16 +1073,16 @@ def build_item(it):
                     mb.torus((tx, y, bz), r + 0.006, 0.012, M["rope"], axis='z', segs=12, sides=4)
         mb.finish(pos, yaw)
     elif name == "fortune_table":
-        mb.cyl((0, 0, 0.76), 0.66, 0.045, M["cloth_tan"], segs=22)
-        mb.cyl((0, 0, 0.52), 0.675, 0.52, M["cloth_tan"], segs=22, r2=0.66)
+        mb.cyl((0, 0, 0.76), 0.66, 0.045, M["cloth_tan"], segs=40)
+        mb.cyl((0, 0, 0.52), 0.675, 0.52, M["cloth_tan"], segs=40, r2=0.66)
         # vertical cloth fold relief around the skirt and tassel fringe at the hem
         for i in range(14):
             a = 2 * pi * i / 14 + 0.11
-            mb.cyl((0.665 * cos(a), 0.665 * sin(a), 0.51), 0.03, 0.50, M["cloth_tan"], segs=6)
-        mb.torus((0, 0, 0.275), 0.668, 0.02, M["rope"], axis='z', segs=26, sides=5)
+            mb.cyl((0.64 * cos(a), 0.64 * sin(a), 0.54), 0.03, 0.48, M["cloth_tan"], segs=6)
+        mb.torus((0, 0, 0.335), 0.662, 0.02, M["rope"], axis='z', segs=26, sides=5)
         for i in range(26):
             a = 2 * pi * i / 26
-            mb.cyl((0.67 * cos(a), 0.67 * sin(a), 0.225), 0.014, 0.08, M["rope"], segs=6, r2=0.006)
+            mb.cyl((0.662 * cos(a), 0.662 * sin(a), 0.285), 0.014, 0.08, M["rope"], segs=6, r2=0.006)
         mb.cyl((0, 0, 0.25), 0.075, 0.5, M["wood_furn"])
         mb.cyl((0, 0, 0.025), 0.3, 0.05, M["wood_furn"], segs=16)
         mb.finish(pos, yaw)
