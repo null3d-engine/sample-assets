@@ -115,11 +115,11 @@ def state_mats(state):
     mat("sky_pane", (0.75, 0.85, 1.0) if afternoon else (0.05, 0.08, 0.16), 0.5, 0.0, 0.0,
         emit=(0.55, 0.72, 1.0) if afternoon else (0.12, 0.2, 0.42),
         emit_strength=1.6 if afternoon else 0.25)
-    mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.5, 0.16), emit_strength=0.0 if afternoon else 0.8)
+    mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.5, 0.16), emit_strength=0.0 if afternoon else 14.0)
     mat("bulb_off", (0.12, 0.11, 0.10), 0.45)
-    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 2.2)
+    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 90.0)
     MATS["bulb_on"]["_on"] = not afternoon
-    mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.48, 0.14), emit_strength=0.0 if afternoon else 1.8)
+    mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.48, 0.14), emit_strength=0.0 if afternoon else 5.0)
     mat("bulb_lamp", (0.03, 0.03, 0.03), 0.8, 0.0, 0.0, emit=(1.0, 0.74, 0.44), emit_strength=0.0 if afternoon else 0.5)
     MATS["bulb_lamp"]["_on"] = not afternoon
     MATS["lens_on"]["_on"] = not afternoon
@@ -484,10 +484,18 @@ def build_shell():
         # struts rooted on the king post just above the tie, rising outward to the principal rafters
         for sx in (-1, 1):
             mb.beam((sx * 0.08, y, 5.41), (sx * 2.50, y, 7.41), 0.12, 0.16, MATS["timber"])
-        # inboard posts to post head 5.2 with base blocks
+        # inboard posts with a sloping head seat cut to the principal rafter underside, and base blocks
         for sx in (-1, 1):
             px = sx * 4.8
-            mb.box((px, y, PT / 2), (0.36, 0.36, PT), MATS["timber"])
+            xin, xout = px - sx * 0.18, px + sx * 0.18
+            S = H.get("x_scale", 1.0)
+            z_in = 10.012 - 1.3352 * abs(xin * S)
+            z_out = 10.012 - 1.3352 * abs(xout * S)
+            y0, y1 = y - 0.18, y + 0.18
+            pv = [(xin, y0, 0.0), (xout, y0, 0.0), (xout, y1, 0.0), (xin, y1, 0.0),
+                  (xin, y0, z_in), (xout, y0, z_out), (xout, y1, z_out), (xin, y1, z_in)]
+            pf = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+            mb.raw(pv, pf, MATS["timber"])
             # upper post extension above the tie/rafter joint
             mb.box((px, y, 6.00), (0.36, 0.36, 1.60), MATS["timber"])
             mb.box((px, y, 0.08), (0.5, 0.5, 0.16), MATS["timber"])
@@ -2894,17 +2902,18 @@ def setup_world(state):
     world.use_nodes = True
     bg = world.node_tree.nodes["Background"]
     if state == "afternoon":
-        bg.inputs[0].default_value = (0.52, 0.68, 0.95, 1.0); bg.inputs[1].default_value = 1.95
+        bg.inputs[0].default_value = (0.52, 0.68, 0.95, 1.0); bg.inputs[1].default_value = 2.02
     else:
-        bg.inputs[0].default_value = (0.06, 0.11, 0.34, 1.0); bg.inputs[1].default_value = 0.20
+        bg.inputs[0].default_value = (0.06, 0.11, 0.34, 1.0); bg.inputs[1].default_value = 0.88
 
 def build_lights(state):
     if state == "afternoon":
-        add_sun("sun", (-0.82, 0.15, -0.51), 8.1, (1.0, 0.97, 0.93), 1.2)
+        add_sun("sun", (-0.82, 0.15, -0.51), 8.2, (1.0, 0.97, 0.93), 1.2)
         # soft bounce from the sunlit right-hand floor and wall toward the left wall, bench and roof underside
-        for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 310, 64), (0.5, (3.4, 0.5, 0.6), 310, 64), (5.5, (3.4, 5.5, 0.6), 122, 64), (6.2, (5.5, 6.7, 0.0), 1045, 29)]):
+        for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 280, 64), (0.5, (3.4, 0.5, 0.6), 280, 64), (5.5, (3.4, 5.5, 0.6), 105, 64), (6.2, (5.5, 6.7, 0.0), 920, 29)]):
             add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, (0.75, 0.88, 1.0), cone, 0.65, 0.06 if i == 3 else 0.5)
-        add_spot("bounce_spot_leftfill", (-1.2, 3.6, 1.5), (4.6, 4.6, 0.65), 80, (0.72, 0.86, 1.0), 66, 0.7, 0.5)
+        add_spot("bounce_spot_leftfill", (-1.2, 3.6, 1.5), (4.6, 4.6, 0.65), 30, (0.72, 0.86, 1.0), 66, 0.7, 0.5)
+        add_spot("bounce_spot_wallfill", (-3.2, 1.2, 0.6), (5.0, 2.6, 1.5), 45, (0.85, 0.88, 0.95), 85, 0.8, 0.6)
     else:
         add_sun("sun", (0.74, 0.12, -0.48), 0.35, (1.0, 0.40, 0.12), 1.5)
         warm = (1.0, 0.72, 0.40)
@@ -2915,13 +2924,13 @@ def build_lights(state):
             p0 = Vector(it["pos"]); tgt = Vector(it["beam_target"])
             d = (tgt - p0).normalized()
             loc = (p0.x + d.x * 0.35, p0.y + d.y * 0.35, 1.97)
-            add_spot(f"spot_stage_{side}", loc, tuple(tgt), 500, (0.95, 1.0, 0.45), 24, 0.45, 0.10)
+            add_spot(f"spot_stage_{side}", loc, tuple(tgt), 980, (0.95, 1.0, 0.45), 24, 0.45, 0.10)
         # hanging lanterns (point lights sit just below each lantern body)
-        add_point("lamp_hang_stage", (3.05, -8.4, 4.95 - 1.0 - 0.82), 17, warm, 0.06)
+        add_point("lamp_hang_stage", (3.05, -8.4, 4.95 - 1.0 - 0.82), 46, warm, 0.06)
         add_spot("lamp_hang_aisle_a", (0.0, -2.8, 4.95 - 0.8 - 0.68), (0.6, -3.6, 0.0), 200, warm, 46, 0.6, 0.25)
         add_spot("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.68), (-0.28, 3.5, 0.0), 240, warm, 46, 0.6, 0.25)
         add_point("lamp_hang_work", (-4.82, 2.8, 4.99 - 1.2 - 0.82), 12, warm, 0.14)
-        add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.90), 6, warm, 0.05)
+        add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.90), 7, warm, 0.05)
         # fortune table
         add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.54), 2.8, (1.0, 0.55, 0.22), 0.08)
         add_point("lamp_candle_b", (-2.58, 9.78, 0.78 + 0.54), 2.8, (1.0, 0.55, 0.22), 0.08)
@@ -2930,18 +2939,19 @@ def build_lights(state):
         # cool sky fill inside the roof-window band (bay centres, base coordinates)
         for sy in (-11.2, -5.6, 0.0, 5.6, 11.2):
             for sx in (-1, 1):
-                add_point(f"skyfill_{sx}_{sy}", (sx * 4.37, sy, 5.5), 54, (0.34, 0.55, 1.0), 0.4)
+                # downward sky fill under each roof window; the entrance bay pair carries less so the foreground floor does not wash out
+                add_spot(f"skyfill_{sx}_{sy}", (sx * 4.37, sy, 5.5), (sx * 4.37, sy, 0.0), (42 if sy == 11.2 else 62), (0.34, 0.55, 1.0), 150, 0.7, 0.4)
         # pier lantern, floor lantern and work lamp
-        add_point("lamp_pier", (4.08, 2.72, 2.45), 9, warm, 0.18)
+        add_point("lamp_pier", (4.08, 2.72, 2.45), 20, warm, 0.18)
         add_point("lamp_pier_right", (-4.08, 2.72, 2.45), 3, warm, 0.05)
-        add_point("lamp_pier_left_stage", (3.70, -8.48, 2.37), 7, warm, 0.18)
+        add_point("lamp_pier_left_stage", (3.70, -8.48, 2.37), 20, warm, 0.18)
         add_point("lamp_pier_right_stage", (-4.08, -8.48, 2.45), 5, warm, 0.05)
         fl = items["floor_lantern"]["pos"]
         add_point("lamp_floor_lantern", (fl[0] + 0.18, fl[1] - 0.12, 0.3), 3, warm, 0.12)
         add_point("lamp_workbench", (-6.05, 0.24, 0.88), 3, (1.0, 0.88, 0.70), 0.04)
-        add_point("bounce_evening_left", (4.8, 2.4, 1.1), 22, (0.74, 0.92, 1.0), 0.35)
+        add_spot("bounce_evening_left", (3.2, 2.8, 2.6), (3.6, 3.2, 0.3), 250, (1.0, 0.86, 0.68), 120, 0.7, 0.3)
         # door lanterns
-        add_point("lamp_door_left", (3.3, 13.35, 2.45), 4.0, warm, 0.14)
+        add_point("lamp_door_left", (3.3, 13.35, 2.45), 3.0, warm, 0.14)
         add_point("lamp_door_right", (-3.3, 13.35, 2.45), 4.0, warm, 0.14)
 
 # ---------- cameras and render ----------
