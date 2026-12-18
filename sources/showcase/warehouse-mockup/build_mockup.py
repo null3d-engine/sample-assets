@@ -1737,6 +1737,8 @@ def build_item(it):
         mb.sphere((room * 0.445, dy_d, top - 0.15), 0.028, M["wood_pale"], segs=8, rings=5)
         # chain heap on the bench top, drapes over the room-side front edge, floor coils and padlocks
         fx = room * 0.435
+        ring_z1 = 0.102368 if name == "workbench_right" else 0.10
+        ring_z2 = 0.107243 if name == "workbench_right" else 0.10
         for yy, links, pad in [(-0.62, 15, True), (0.05, 15, True), (0.7, 15, False)]:
             for j in range(4):
                 mb.torus((room * (0.30 - 0.05 * (j % 2)), yy + 0.03 * (j - 1.5), top + 0.03 + 0.02 * (j % 2)),
@@ -1753,9 +1755,9 @@ def build_item(it):
             if pad:
                 mb.cyl((fx + room * 0.20, yy + 0.04, 0.06), 0.075, 0.12, M["iron"], segs=12)
                 mb.torus((fx + room * 0.20, yy + 0.04, 0.135), 0.032, 0.010, M["iron"], axis='x', segs=10, sides=4)
-                mb.torus((fx + room * 0.10, yy - 0.10, 0.10), 0.085, 0.020, M["iron"], axis='x', segs=14, sides=5)
+                mb.torus((fx + room * 0.10, yy - 0.10, ring_z1), 0.085, 0.020, M["iron"], axis='x', segs=14, sides=5)
             else:
-                mb.torus((fx + room * 0.08, yy - 0.09, 0.10), 0.090, 0.020, M["iron"], axis='x', segs=14, sides=5)
+                mb.torus((fx + room * 0.08, yy - 0.09, ring_z2), 0.090, 0.020, M["iron"], axis='x', segs=14, sides=5)
         # chain pile and trailing rope at the bench foot
         for i in range(3):
             mb.torus((room * (0.64 + 0.02 * i), -0.25 + 0.06 * i, 0.025 + 0.025 * i),
@@ -2188,9 +2190,10 @@ def build_item(it):
         else:
             # A-frame step-ladder with a box on a step
             half = sy / 2
+            z0 = 0.005852 if name == "ladder_right" else 0.006556
             for e in (-1, 1):
                 for ex in (-sx * 0.42, sx * 0.42):
-                    mb.beam((ex, e * half, 0.0), (ex * 0.7, 0.0, sz), 0.05, 0.06, M["wood_furn"])
+                    mb.beam((ex, e * half, z0), (ex * 0.7, 0.0, sz), 0.05, 0.06, M["wood_furn"])
                 for k in range(5):
                     z = 0.25 + k * (sz - 0.35) / 5
                     t = z / sz
@@ -2648,7 +2651,8 @@ def build_item(it):
     elif name.startswith("chains_floor"):
         for i in range(3):
             mb.torus((0.06 * (i - 1), 0.03 * i, 0.025 + 0.01 * i), 0.11 - 0.015 * i, 0.022, M["iron"], axis='z', segs=12, sides=5)
-        mb.beam((0.12, 0.02, 0.02), (0.28, 0.12, 0.015), 0.04, 0.04, M["iron"])
+        zb = 0.004993 if name == "chains_floor_right" else 0.0
+        mb.beam((0.12, 0.02, 0.02 + zb), (0.28, 0.12, 0.015 + zb), 0.04, 0.04, M["iron"])
         mb.finish(pos, yaw)
     elif name.startswith("hooks_wall"):
         ry = -1.0 if (pos[0] < 0 and sin(radians(yaw)) > 0) else 1.0
@@ -2708,7 +2712,7 @@ def build_item(it):
     elif name == "trestle_right":
         # leaning wooden ladder trestle with two rails, top batten and hanging rope
         for ey in (-0.22, 0.22):
-            mb.beam((0.0, ey, 0.0), (-0.195, ey, 2.0), 0.05, 0.07, M["wood_furn"])
+            mb.beam((0.0, ey, 0.003403), (-0.195, ey, 2.0), 0.05, 0.07, M["wood_furn"])
         mb.box((-0.195, 0, 1.90), (0.05, 0.48, 0.08), M["wood_furn"])
         for rz, rx in ((1.45, -0.141), (1.78, -0.174)):
             mb.box((rx, 0, rz), (0.04, 0.44, 0.05), M["wood_furn"])
@@ -2732,7 +2736,7 @@ def build_item(it):
         # black lacquered box with a brass-framed panel on a four-legged stand
         for ex in (-0.13, 0.13):
             for ey in (-0.21, 0.21):
-                mb.beam((ex * 1.15, ey * 1.15, 0.0), (ex, ey, 0.50), 0.045, 0.045, M["black"])
+                mb.beam((ex * 1.15, ey * 1.15, 0.001669), (ex, ey, 0.50), 0.045, 0.045, M["black"])
         for ey in (-0.21, 0.21):
             mb.box((0, ey, 0.20), (0.30, 0.04, 0.04), M["black"])
         mb.box((0, 0, 0.20), (0.04, 0.46, 0.04), M["black"])
