@@ -7681,18 +7681,18 @@
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_back.png",
-					"bytes": 1363511,
-					"sha256": "9fbf5d37d300c18389910432b1e77980b1550ce3164958193d26b31f24856336"
+					"bytes": 1363288,
+					"sha256": "6c14e8a1d86cfd9c2544fbc5d098f65c9743506306fbc26b564b5afbaf949632"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_cutaway.png",
-					"bytes": 1266364,
-					"sha256": "e5f14deb78e87f05e3084d81a9494264480bd4bc0d5c82b428d66aa74926db00"
+					"bytes": 1265715,
+					"sha256": "0d84f9c72805974036e379b5d27c8133cea7461e110f52d8cd471c2f1b77befa"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_grey_hero.png",
-					"bytes": 1176144,
-					"sha256": "c41e94184f3da7a9da9415ddc4dabfda3fb42a45405c66554388de1948c56094"
+					"bytes": 1175317,
+					"sha256": "8d7c6f47f803d779dd78baaf5d3b75b267b9e19e337b09eadd7e1ea44157bab9"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_hero.png",
@@ -7701,18 +7701,18 @@
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_side_left.png",
-					"bytes": 1391355,
-					"sha256": "9ec17096f82bf6ba5029b984a5e5d876f5bcaa9191ed480db0a3323db36f1a66"
+					"bytes": 1391345,
+					"sha256": "b576ee499e8779ce6da2c22748f978a785b8675ee82a04f468aa333d34053aee"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_side_right.png",
-					"bytes": 1301898,
-					"sha256": "9742d79b8e6a887c273cf7671fb747e3bd6680e6e84be84ca853b1d4f6cfd5d4"
+					"bytes": 1301906,
+					"sha256": "77ae34562f29a700c51e98ae244e4e3c5370cf08613379578c3bed036c4eace7"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_top_plan.png",
-					"bytes": 986476,
-					"sha256": "fcf84966cc613c111842837ed703ebf2aa210c7caa3dcec5d28d5b55d7a59fd9"
+					"bytes": 985920,
+					"sha256": "62991177bece8f4b0e509da41d7278b6cf7f85ee2b81d9d18cd0759b785f7d62"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/reuse.md",
