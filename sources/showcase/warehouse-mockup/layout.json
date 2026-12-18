@@ -732,8 +732,8 @@
    ],
    "yaw": 0,
    "size": [
-    0.4,
-    0.4,
+    0.396,
+    0.396,
     1.55
    ],
    "tier": "standard",
@@ -3471,9 +3471,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.08,
-    0.08,
-    0.48
+    0.148,
+    0.096,
+    0.602
    ],
    "tier": "blender",
    "support": "hooks_wall_left",
@@ -3481,7 +3481,8 @@
    "shape": "chain",
    "piece": true,
    "ring": true,
-   "padlock": false
+   "padlock": false,
+   "chain_len": 0.48
   },
   {
    "id": "hook_rail_chains_left_a_pieces_p02",
@@ -3492,9 +3493,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.08,
-    0.08,
-    0.58
+    0.11,
+    0.096,
+    0.678
    ],
    "tier": "blender",
    "support": "hooks_wall_left",
@@ -3502,7 +3503,8 @@
    "shape": "chain",
    "piece": true,
    "ring": false,
-   "padlock": true
+   "padlock": true,
+   "chain_len": 0.58
   },
   {
    "id": "hook_rail_chains_left_a_pieces_p03",
@@ -3513,9 +3515,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.08,
-    0.08,
-    0.52
+    0.148,
+    0.096,
+    0.642
    ],
    "tier": "blender",
    "support": "hooks_wall_left",
@@ -3523,7 +3525,8 @@
    "shape": "chain",
    "piece": true,
    "ring": true,
-   "padlock": false
+   "padlock": false,
+   "chain_len": 0.52
   },
   {
    "id": "hook_rail_chains_left_a_pieces_p04",
@@ -3534,9 +3537,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.08,
-    0.08,
-    0.64
+    0.11,
+    0.096,
+    0.738
    ],
    "tier": "blender",
    "support": "hooks_wall_left",
@@ -3544,7 +3547,8 @@
    "shape": "chain",
    "piece": true,
    "ring": false,
-   "padlock": true
+   "padlock": true,
+   "chain_len": 0.64
   },
   {
    "id": "hook_rail_chains_left_a_pieces_p05",
@@ -3555,9 +3559,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.08,
-    0.08,
-    0.55
+    0.11,
+    0.096,
+    0.648
    ],
    "tier": "blender",
    "support": "hooks_wall_left",
@@ -3565,7 +3569,8 @@
    "shape": "chain",
    "piece": true,
    "ring": false,
-   "padlock": true
+   "padlock": true,
+   "chain_len": 0.55
   },
   {
    "id": "hook_rail_chains_left_a_pieces_p06",
@@ -3576,9 +3581,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.08,
-    0.08,
-    0.42
+    0.148,
+    0.096,
+    0.542
    ],
    "tier": "blender",
    "support": "hooks_wall_left",
@@ -3586,7 +3591,8 @@
    "shape": "chain",
    "piece": true,
    "ring": true,
-   "padlock": false
+   "padlock": false,
+   "chain_len": 0.42
   },
   {
    "id": "hook_rail_chains_left_b_pieces_p01",
@@ -3597,9 +3603,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.08,
-    0.08,
-    0.42
+    0.148,
+    0.096,
+    0.542
    ],
    "tier": "blender",
    "support": "hooks_wall_left_b",
@@ -3607,7 +3613,8 @@
    "shape": "chain",
    "piece": true,
    "ring": true,
-   "padlock": false
+   "padlock": false,
+   "chain_len": 0.42
   },
   {
    "id": "hook_rail_chains_left_b_pieces_p02",
@@ -3618,9 +3625,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.08,
-    0.08,
-    0.55
+    0.11,
+    0.096,
+    0.648
    ],
    "tier": "blender",
    "support": "hooks_wall_left_b",
@@ -3628,7 +3635,8 @@
    "shape": "chain",
    "piece": true,
    "ring": false,
-   "padlock": true
+   "padlock": true,
+   "chain_len": 0.55
   },
   {
    "id": "hook_rail_chains_left_b_pieces_p03",
@@ -3639,9 +3647,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.08,
-    0.08,
-    0.6
+    0.11,
+    0.096,
+    0.698
    ],
    "tier": "blender",
    "support": "hooks_wall_left_b",
@@ -3649,7 +3657,8 @@
    "shape": "chain",
    "piece": true,
    "ring": false,
-   "padlock": true
+   "padlock": true,
+   "chain_len": 0.6
   },
   {
    "id": "hook_rail_chains_left_b_pieces_p04",
@@ -3660,9 +3669,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.08,
-    0.08,
-    0.45
+    0.148,
+    0.096,
+    0.572
    ],
    "tier": "blender",
    "support": "hooks_wall_left_b",
@@ -3670,7 +3679,8 @@
    "shape": "chain",
    "piece": true,
    "ring": true,
-   "padlock": false
+   "padlock": false,
+   "chain_len": 0.45
   },
   {
    "id": "hook_rail_chains_left_b_pieces_p05",
@@ -3681,9 +3691,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.08,
-    0.08,
-    0.58
+    0.11,
+    0.096,
+    0.678
    ],
    "tier": "blender",
    "support": "hooks_wall_left_b",
@@ -3691,7 +3701,8 @@
    "shape": "chain",
    "piece": true,
    "ring": false,
-   "padlock": true
+   "padlock": true,
+   "chain_len": 0.58
   },
   {
    "id": "hook_rail_chains_left_b_pieces_p06",
@@ -3702,9 +3713,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.08,
-    0.08,
-    0.5
+    0.148,
+    0.096,
+    0.622
    ],
    "tier": "blender",
    "support": "hooks_wall_left_b",
@@ -3712,7 +3723,8 @@
    "shape": "chain",
    "piece": true,
    "ring": true,
-   "padlock": false
+   "padlock": false,
+   "chain_len": 0.5
   },
   {
    "id": "hook_rail_chains_right_b_pieces_p01",
@@ -3723,9 +3735,9 @@
    ],
    "yaw": -90,
    "size": [
-    0.08,
-    0.08,
-    0.5
+    0.148,
+    0.096,
+    0.622
    ],
    "tier": "blender",
    "support": "hooks_wall_right",
@@ -3733,7 +3745,8 @@
    "shape": "chain",
    "piece": true,
    "ring": true,
-   "padlock": false
+   "padlock": false,
+   "chain_len": 0.5
   },
   {
    "id": "hook_rail_chains_right_b_pieces_p02",
@@ -3744,9 +3757,9 @@
    ],
    "yaw": -90,
    "size": [
-    0.08,
-    0.08,
-    0.62
+    0.11,
+    0.096,
+    0.718
    ],
    "tier": "blender",
    "support": "hooks_wall_right",
@@ -3754,7 +3767,8 @@
    "shape": "chain",
    "piece": true,
    "ring": false,
-   "padlock": true
+   "padlock": true,
+   "chain_len": 0.62
   },
   {
    "id": "hook_rail_chains_right_b_pieces_p03",
@@ -3765,9 +3779,9 @@
    ],
    "yaw": -90,
    "size": [
-    0.08,
-    0.08,
-    0.45
+    0.148,
+    0.096,
+    0.572
    ],
    "tier": "blender",
    "support": "hooks_wall_right",
@@ -3775,7 +3789,8 @@
    "shape": "chain",
    "piece": true,
    "ring": true,
-   "padlock": false
+   "padlock": false,
+   "chain_len": 0.45
   },
   {
    "id": "hook_rail_chains_right_b_pieces_p04",
@@ -3786,9 +3801,9 @@
    ],
    "yaw": -90,
    "size": [
-    0.08,
-    0.08,
-    0.58
+    0.11,
+    0.096,
+    0.678
    ],
    "tier": "blender",
    "support": "hooks_wall_right",
@@ -3796,7 +3811,8 @@
    "shape": "chain",
    "piece": true,
    "ring": false,
-   "padlock": true
+   "padlock": true,
+   "chain_len": 0.58
   },
   {
    "id": "hook_rail_chains_right_b_pieces_p05",
@@ -3807,9 +3823,9 @@
    ],
    "yaw": -90,
    "size": [
-    0.08,
-    0.08,
-    0.52
+    0.148,
+    0.096,
+    0.642
    ],
    "tier": "blender",
    "support": "hooks_wall_right",
@@ -3817,7 +3833,8 @@
    "shape": "chain",
    "piece": true,
    "ring": true,
-   "padlock": false
+   "padlock": false,
+   "chain_len": 0.52
   },
   {
    "id": "hook_rail_chains_right_b_pieces_p06",
@@ -3828,9 +3845,9 @@
    ],
    "yaw": -90,
    "size": [
-    0.08,
-    0.08,
-    0.4
+    0.11,
+    0.096,
+    0.498
    ],
    "tier": "blender",
    "support": "hooks_wall_right",
@@ -3838,7 +3855,8 @@
    "shape": "chain",
    "piece": true,
    "ring": false,
-   "padlock": true
+   "padlock": true,
+   "chain_len": 0.4
   },
   {
    "id": "truss_joint_straps_p01",

@@ -1454,15 +1454,16 @@ def build_item(it):
             elif kind == "girder":
                 mb.box((0, 0, 0), (0.03, 0.10, 0.18), mat)
         elif shape == "chain":
-            nlink = max(2, int(sz / 0.075))
+            clen = it.get("chain_len", sz)
+            nlink = max(2, int(clen / 0.075))
             for j in range(nlink):
-                z = sz / 2 - 0.04 - j * 0.075
+                z = clen / 2 - 0.04 - j * 0.075
                 mb.torus((0, 0, z), 0.038, 0.01, mat, axis=('x' if j % 2 else 'y'), segs=8, sides=4)
             if it.get("ring"):
-                mb.torus((0.02, 0, -sz / 2 - 0.04), 0.060, 0.014, mat, axis='x', segs=12, sides=4)
+                mb.torus((0.02, 0, -clen / 2 - 0.04), 0.060, 0.014, mat, axis='x', segs=12, sides=4)
             if it.get("padlock"):
-                mb.sphere((0, 0.01, -sz / 2 + 0.02), 0.055, M["alum"], segs=10, rings=5, scale=(0.35, 1.0, 1.5))
-                mb.box((0, 0.01, -sz / 2 - 0.055), (0.022, 0.012, 0.07), M["alum"])
+                mb.sphere((0, 0.01, -clen / 2 + 0.02), 0.055, M["alum"], segs=10, rings=5, scale=(0.35, 1.0, 1.5))
+                mb.box((0, 0.01, -clen / 2 - 0.055), (0.022, 0.012, 0.07), M["alum"])
         mb.finish(pos, yaw)
         return
     if name == "armchair":
