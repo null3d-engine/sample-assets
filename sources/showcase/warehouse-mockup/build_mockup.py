@@ -2545,12 +2545,12 @@ def build_item(it):
         mb.beam((sgn * 0.03, 0, 0.30), (sgn * 0.03, 0, 0.25), 0.022, 0.022, M["iron"])
         for i in range(5):
             ox = sgn * (0.0 + 0.012 * (i % 3))
-            hw = 0.102 + 0.004 * (i % 2)
-            zt, zb = 0.365 - 0.015 * (i % 2), -0.365 + 0.015 * (i % 2)
+            hw = 0.106 + 0.003 * (i % 2)
+            zt, zb = 0.261 - 0.012 * (i % 2), -0.261 + 0.012 * (i % 2)
             mb.beam((ox, -hw, zb), (ox, -hw, zt), 0.052, 0.052, M["rope"])
             mb.beam((ox, hw, zb), (ox, hw, zt), 0.052, 0.052, M["rope"])
-            mb.torus((ox, 0, zt), hw, 0.026, M["rope"], axis='x', segs=14, sides=5)
-            mb.torus((ox, 0, zb), hw, 0.026, M["rope"], axis='x', segs=14, sides=5)
+            mb.arc_torus((ox, 0, zt), hw, 0.026, M["rope"], 0, pi, axis='x', segs=8, sides=5)
+            mb.arc_torus((ox, 0, zb), hw, 0.026, M["rope"], pi, 2 * pi, axis='x', segs=8, sides=5)
         mb.beam((sgn * 0.03, 0.05, -0.10), (sgn * 0.06, 0.115, -0.34), 0.042, 0.038, M["rope"])
         mb.finish(pos, yaw)
     elif name.startswith("post_chain"):
