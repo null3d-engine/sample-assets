@@ -640,6 +640,7 @@ ALLOWED_IDS = {
     'birdcage_hanging_left_entrance',
     'birdcage_hanging_left_mid',
     'birdcage_hanging_right',
+    'owl_hanging_right',
     'birdcage_resting',
     'birdcage_resting_right',
     'box_tower_left',
@@ -1863,6 +1864,21 @@ def build_item(it):
             mb.beam((0.055, 0, 0.465), (-0.045, 0, 0.46), 0.026, 0.026, M["iron"])
             mb.beam((-0.045, 0, 0.46), (-0.072, 0, 0.425), 0.022, 0.022, M["iron"])
             mb.beam((-0.072, 0, 0.425), (-0.05, 0, 0.40), 0.018, 0.018, M["iron"])
+        mb.finish(pos, yaw)
+    elif name == "owl_hanging_right":
+        # small pale grey-white owl figurine with ear tufts, perched facing local -y (left in swr)
+        body = M["tin"]; wing = M["steel"]; face = M["candle"]
+        mb.sphere((0, 0.006, 0.028), 0.026, body, segs=10, rings=6, scale=(0.85, 1.25, 1.0))
+        mb.sphere((0, 0.020, 0.034), 0.024, wing, segs=10, rings=5, scale=(0.82, 1.05, 0.85))
+        mb.sphere((0, -0.014, 0.047), 0.018, body, segs=10, rings=6, scale=(1.0, 0.95, 0.95))
+        for ex in (-0.010, 0.010):
+            mb.beam((ex, -0.010, 0.055), (ex * 1.45, -0.006, 0.064), 0.010, 0.012, wing)
+        mb.sphere((0, -0.031, 0.048), 0.012, face, segs=8, rings=5, scale=(1.05, 0.45, 0.95))
+        for ex in (-0.006, 0.006):
+            mb.sphere((ex, -0.036, 0.050), 0.0032, M["black"], segs=6, rings=4)
+        mb.beam((0, -0.036, 0.043), (0, -0.048, 0.039), 0.008, 0.008, M["brass"])
+        for ex in (-0.010, 0.010):
+            mb.box((ex, -0.010, 0.005), (0.010, 0.020, 0.010), wing)
         mb.finish(pos, yaw)
     elif name.startswith("birdcage_resting"):
         build_cage(mb, M, 0.0)
