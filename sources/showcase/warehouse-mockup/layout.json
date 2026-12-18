@@ -665,9 +665,9 @@
    ],
    "yaw": 0,
    "size": [
-    0.25,
-    0.25,
-    0.35
+    0.3,
+    0.48,
+    0.44
    ],
    "tier": "standard",
    "support": "workbench_right"
@@ -1546,8 +1546,8 @@
   {
    "id": "bench_jug_left",
    "pos": [
-    3.95,
-    3.75,
+    3.97,
+    3.77,
     0.92
    ],
    "yaw": 0,
@@ -1822,8 +1822,8 @@
   {
    "id": "workbench_kettle_left",
    "pos": [
-    3.86,
-    3.45,
+    3.98,
+    3.56,
     0.92
    ],
    "yaw": 0,
@@ -2621,7 +2621,7 @@
   {
    "id": "workbench_left_top_clutter_p03",
    "pos": [
-    3.84,
+    3.7,
     3.82,
     0.99
    ],
@@ -2659,7 +2659,7 @@
   {
    "id": "workbench_left_top_clutter_p05",
    "pos": [
-    3.5,
+    3.48,
     3.72,
     1.02
    ],
@@ -2678,7 +2678,7 @@
   {
    "id": "workbench_left_top_clutter_p06",
    "pos": [
-    3.56,
+    3.5,
     3.82,
     0.995
    ],
