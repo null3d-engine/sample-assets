@@ -278,9 +278,9 @@
    ],
    "yaw": 15,
    "size": [
-    0.3,
-    0.3,
-    0.4
+    0.24,
+    0.24,
+    0.47
    ],
    "tier": "standard",
    "support": "fortune_table"
@@ -1183,9 +1183,9 @@
    ],
    "yaw": 0,
    "size": [
-    0.3,
-    0.3,
-    0.42
+    0.24,
+    0.22,
+    0.47
    ],
    "tier": "standard",
    "support": "floor"

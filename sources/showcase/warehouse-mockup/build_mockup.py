@@ -2653,17 +2653,20 @@ def build_item(it):
     elif name.startswith("post_rope"):
         # iron hook plate and five thick oval loops centred on the post face, with a loose tail
         sgn = 1.0 if pos[0] < 0 else -1.0
-        mb.box((sgn * 0.015, 0, 0.33), (0.03, 0.075, 0.075), M["iron"])
-        mb.beam((sgn * 0.03, 0, 0.30), (sgn * 0.03, 0, 0.25), 0.022, 0.022, M["iron"])
+        # item origin sits 0.03 m proud of the post face, so the face plane is at
+        # local x = -sgn * 0.03 and +sgn points away from the post into the room
+        face = -sgn * 0.03
+        mb.box((face + sgn * 0.015, 0, 0.33), (0.03, 0.075, 0.075), M["iron"])
+        mb.beam((face + sgn * 0.015, 0, 0.30), (face + sgn * 0.015, 0, 0.25), 0.022, 0.022, M["iron"])
         for i in range(5):
-            ox = sgn * (0.0 + 0.012 * (i % 3))
+            ox = face + sgn * (0.026 + 0.012 * (i % 3))
             hw = 0.106 + 0.003 * (i % 2)
             zt, zb = 0.261 - 0.012 * (i % 2), -0.261 + 0.012 * (i % 2)
             mb.beam((ox, -hw, zb), (ox, -hw, zt), 0.052, 0.052, M["rope"])
             mb.beam((ox, hw, zb), (ox, hw, zt), 0.052, 0.052, M["rope"])
             mb.arc_torus((ox, 0, zt), hw, 0.026, M["rope"], 0, pi, axis='x', segs=8, sides=5)
             mb.arc_torus((ox, 0, zb), hw, 0.026, M["rope"], pi, 2 * pi, axis='x', segs=8, sides=5)
-        mb.beam((sgn * 0.03, 0.05, -0.10), (sgn * 0.06, 0.115, -0.34), 0.042, 0.038, M["rope"])
+        mb.beam((sgn * 0.024, 0.05, -0.10), (sgn * 0.054, 0.115, -0.34), 0.042, 0.038, M["rope"])
         mb.finish(pos, yaw)
     elif name.startswith("post_chain"):
         # iron hook plate, five links, flat washer disc and a shield-shaped two-piece weight
