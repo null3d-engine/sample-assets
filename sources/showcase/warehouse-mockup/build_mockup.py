@@ -98,6 +98,7 @@ def define_materials():
     mat("slate", (0.07, 0.08, 0.09), 0.55)
     mat("iron", (0.055, 0.055, 0.06), 0.5, 0.9)
     mat("glass", (0.9, 0.95, 0.95), 0.04, 0.0, 0.96)
+    mat("crystal", (0.9, 0.95, 0.95), 0.04, 0.0, 0.96)
     mat("bronze", (0.20, 0.13, 0.07), 0.55, 0.55)
     mat("trunk_blue", (0.030, 0.045, 0.080), 0.58)
     mat("trunk_brown", (0.14, 0.065, 0.035), 0.60)
@@ -1915,7 +1916,7 @@ def build_item(it):
             mb.beam((0.07 * ox, 0.07 * oy, 0.11), (0.15 * ox, 0.15 * oy, 0.075), 0.025, 0.025, M["brass"])
             mb.beam((0.15 * ox, 0.15 * oy, 0.075), (0.11 * ox, 0.11 * oy, 0.02), 0.025, 0.025, M["brass"])
             mb.sphere((0.15 * ox, 0.15 * oy, 0.085), 0.025, M["brass"], segs=8, rings=5)
-        mb.sphere((0, 0, 0.22), 0.135, M["glass"], segs=24, rings=14)
+        mb.sphere((0, 0, 0.22), 0.135, M["crystal"], segs=24, rings=14)
         mb.finish(pos, yaw)
     elif name.startswith("candlestick"):
         if name == "candlestick_a":
