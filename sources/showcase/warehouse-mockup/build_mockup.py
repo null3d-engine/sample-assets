@@ -676,6 +676,8 @@ ALLOWED_IDS = {
     'entrance_chest_contents_p02',
     'entrance_chest_contents_p03',
     'entrance_chest_table',
+    'entrance_chest_table_chest',
+    'entrance_chest_table_trunk',
     'flight_case_right',
     'floor_lantern',
     'fortune_table',
@@ -1650,7 +1652,8 @@ def build_item(it):
             mb.box((0, e * sy * 0.47, sz * 0.22), (sx, 0.035, 0.06), M["wood_furn"])
             mb.box((0, e * sy * 0.47, sz * 0.78), (sx, 0.035, 0.06), M["wood_furn"])
         if name == "crate_right_1":
-            # thick corner battens, top rail, slat lines, U-shaped rope side handle through the slats, long rope tail
+            # thick corner battens, top rail, slat lines, U-shaped rope side handle through the slats;
+            # the trailing rope drop and floor loop are built under rope_coil_right
             for ex in (-1, 1):
                 for ey in (-1, 1):
                     mb.box((ex * sx * 0.455, ey * sy * 0.455, sz / 2), (0.075, 0.075, sz), M["wood_furn"])
@@ -1661,9 +1664,6 @@ def build_item(it):
             for rx in (-0.11, 0.11):
                 mb.beam((rx, -sy * 0.46, 0.36), (rx, -sy * 0.56, 0.33), 0.035, 0.035, M["rope"])
             mb.beam((-0.11, -sy * 0.56, 0.33), (0.11, -sy * 0.56, 0.33), 0.035, 0.035, M["rope"])
-            mb.beam((-0.14, -sy * 0.50, sz), (-0.24, -sy * 0.58, sz * 0.55), 0.04, 0.04, M["rope"])
-            mb.beam((-0.24, -sy * 0.58, sz * 0.55), (-0.30, -sy * 0.62, 0.03), 0.04, 0.04, M["rope"])
-            mb.beam((-0.30, -sy * 0.62, 0.03), (-0.62, -sy * 0.72, 0.025), 0.04, 0.04, M["rope"])
         if name == "crate_left_3":
             # loose rope coil and tail on top, two leather buckle straps down the front, single knob
             mb.torus((0.0, 0.0, sz + 0.03), 0.11, 0.024, M["rope"], axis='z', segs=14, sides=5)
@@ -1943,22 +1943,40 @@ def build_item(it):
         mb.finish(pos, yaw)
     elif name.startswith("wall_shelf"):
         sx, sy, sz = it["size"]
-        # grey steel angle frame: four posts, rails and visible bolt heads at the shelf joints
-        for py in (-sy / 2, sy / 2):
-            for px in (-sx * 0.46, sx * 0.46):
+        # steel angle-frame shelf: rear posts sit flush on the wall inner face at local x +0.015;
+        # boards, rails and front posts project sx toward the room (-x local)
+        be = 0.015
+        fe = be - sx
+        for px in (be - 0.0225, fe + 0.0225):
+            for py in (-sy / 2 + 0.0225, sy / 2 - 0.0225):
                 mb.box((px, py, sz / 2), (0.045, 0.045, sz), M["iron"])
         levels = [0.12, 0.55, 0.98, 1.41]
         for lz in levels:
-            mb.box((0, 0, lz), (sx, sy, 0.04), M["iron"])
-            mb.box((0, -sy / 2, lz + 0.025), (sx, 0.03, 0.05), M["iron"])
-            for py in (-sy / 2, sy / 2):
-                for px in (-sx * 0.44, sx * 0.44):
-                    mb.box((px, py + (0.026 if py < 0 else -0.026), lz + 0.03), (0.03, 0.018, 0.03), M["tin"])
+            mb.box((be - sx / 2, 0, lz), (sx - 0.02, sy - 0.045, 0.04), M["iron"])
+            for py in (-sy / 2 + 0.015, sy / 2 - 0.015):
+                mb.box((be - sx / 2, py, lz + 0.025), (sx - 0.02, 0.03, 0.05), M["iron"])
+                for px in (be - 0.0225, fe + 0.0225):
+                    mb.box((px, py - (0.026 if py > 0 else -0.026), lz + 0.03), (0.03, 0.018, 0.03), M["tin"])
         mb.finish(pos, yaw)
     elif name.startswith(("rope_coil", "rope_floor")):
         for i, (r, z) in enumerate([(0.17, 0.025), (0.155, 0.06), (0.135, 0.095)]):
             mb.torus((0.01 * (i - 1), -0.01 * i, z), r, 0.026, M["rope"], axis='z', segs=14, sides=5)
-        mb.beam((0.16, 0.02, 0.03), (0.3, 0.1, 0.02), 0.045, 0.04, M["rope"])
+        if name == "rope_coil_right":
+            # tail leaves the top coil, crosses the crate front-left (+x,+y local) corner and drops to a floor loop
+            p_leave = (0.10, 0.08, 0.025)
+            p_edge = (0.30, 0.23, 0.025)
+            p_drop = (0.34, 0.27, -0.25)
+            p_floor = (0.36, 0.28, -0.474)
+            lx0, ly0 = 0.62, 0.48
+            mb.beam((0.03, 0.02, 0.03), p_leave, 0.05, 0.05, M["rope"])
+            mb.beam(p_leave, p_edge, 0.05, 0.05, M["rope"])
+            mb.beam(p_edge, p_drop, 0.05, 0.05, M["rope"])
+            mb.beam(p_drop, p_floor, 0.05, 0.05, M["rope"])
+            mb.beam(p_floor, (lx0 - 0.19, ly0 - 0.02, -0.474), 0.05, 0.05, M["rope"])
+            for r, z, dx, dy in ((0.20, -0.474, 0.0, 0.0), (0.165, -0.44, -0.02, 0.03), (0.13, -0.406, 0.01, -0.01)):
+                mb.torus((lx0 + dx, ly0 + dy, z), r, 0.026, M["rope"], axis='z', segs=14, sides=5)
+        else:
+            mb.beam((0.16, 0.02, 0.03), (0.3, 0.1, 0.02), 0.045, 0.04, M["rope"])
         mb.finish(pos, yaw)
     elif name.startswith("chains_floor"):
         for i in range(3):
@@ -2212,20 +2230,24 @@ def build_item(it):
         for ex in (-sx / 2 + 0.045, sx / 2 - 0.045):
             for ey in (-sy / 2 + 0.06, sy / 2 - 0.06):
                 mb.box((ex, ey, (sz - 0.06) / 2), (0.055, 0.055, sz - 0.06), M["wood_furn"])
-        # flat dark leather trunk on the room side (+x): two brass latches and centre handle
-        mb.box((0.12, 0.08, sz + 0.10), (0.22, 0.62, 0.20), M["leather"])
-        mb.box((0.12, 0.08, sz + 0.185), (0.23, 0.63, 0.03), M["leather"])
-        for ly in (-0.16, 0.32):
-            mb.box((0.235, ly, sz + 0.15), (0.02, 0.05, 0.05), M["brass"])
-        mb.torus((0.238, 0.08, sz + 0.10), 0.045, 0.010, M["brass"], axis='x', segs=10, sides=4)
-        # open chest toward the wall side (-x): raised lid with a brown wood inner face, trinkets inside
-        mb.box((-0.135, 0.10, sz + 0.07), (0.22, 0.56, 0.14), M["leather"])
-        mb.box((-0.135, 0.10, sz + 0.132), (0.19, 0.52, 0.018), M["trunk_dark"])
-        for ly in (-0.13, 0.33):
-            mb.box((-0.022, ly, sz + 0.115), (0.016, 0.04, 0.04), M["brass"])
-        mb.torus((-0.006, 0.10, sz + 0.10), 0.035, 0.009, M["brass"], axis='x', segs=10, sides=4)
-        mb.box((-0.235, 0.10, sz + 0.335), (0.04, 0.56, 0.38), M["leather"], rot=(0, -0.16, 0))
-        mb.box((-0.203, 0.10, sz + 0.335), (0.014, 0.50, 0.32), M["wood_furn"], rot=(0, -0.16, 0))
+        mb.finish(pos, yaw)
+    elif name == "entrance_chest_table_trunk":
+        # flat dark leather trunk on the room side of the table top: two brass latches and centre drop handle
+        mb.box((0, 0, 0), (0.22, 0.62, 0.20), M["leather"])
+        mb.box((0, 0, 0.085), (0.22, 0.62, 0.03), M["leather"])
+        for ly in (-0.24, 0.24):
+            mb.box((0.115, ly, 0.05), (0.02, 0.05, 0.05), M["brass"])
+        mb.torus((0.118, 0, 0), 0.045, 0.010, M["brass"], axis='x', segs=10, sides=4)
+        mb.finish(pos, yaw)
+    elif name == "entrance_chest_table_chest":
+        # open chest toward the wall side: raised lid with a brown wood inner face and dark lining
+        mb.box((0.02, 0, -0.193), (0.22, 0.56, 0.14), M["leather"])
+        mb.box((0.02, 0, -0.131), (0.19, 0.52, 0.018), M["trunk_dark"])
+        for ly in (-0.23, 0.23):
+            mb.box((0.133, ly, -0.148), (0.016, 0.04, 0.04), M["brass"])
+        mb.torus((0.149, 0, -0.163), 0.035, 0.009, M["brass"], axis='x', segs=10, sides=4)
+        mb.box((-0.08, 0, 0.072), (0.04, 0.56, 0.38), M["leather"], rot=(0, -0.16, 0))
+        mb.box((-0.053, 0, 0.072), (0.014, 0.50, 0.32), M["wood_furn"], rot=(0, -0.16, 0))
         mb.finish(pos, yaw)
     elif name == "pulley_right":
         mb.cyl((0, 0, -0.37), 0.014, 0.74, M["rope"], segs=6)
