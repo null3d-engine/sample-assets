@@ -674,7 +674,7 @@ Confidence: cluster membership and counts `seen`; small exact positions
 
 Mist/dust: faint dust haze only in the sun beams from roof windows; no haze
 in dark areas. Afternoon mock-up: a scattering volume fills the hall interior
-(final x +/-5.2, y +/-13.6, z 0..9.5; forward anisotropy 0.80, colour
+(final x +/-7.2, y +/-15.7, z -0.55..10.05, larger than the falloff ellipsoid so the density reaches zero before every box face; forward anisotropy 0.80, colour
 (1.0, 0.97, 0.92)) whose density follows a squared ellipsoidal falloff centred
 at final (2.0, -6.8, 3.9) with radii (4.6, 7.6, 5.2) and peak 0.020, reaching
 zero at the falloff boundary so the stage-side sun shafts from the left roof

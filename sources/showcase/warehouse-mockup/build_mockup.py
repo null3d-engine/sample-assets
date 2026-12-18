@@ -1799,7 +1799,7 @@ def apply_x_scale(sx):
 
 def add_sun_shaft_volume():
     # thin scattering haze in the sunlit bay carries the afternoon shaft rays
-    cx, cy, cz = (0.0, 0.0, 4.75); sx, sy, sz = (10.4, 27.2, 9.5)
+    cx, cy, cz = (0.0, 0.0, 4.75); sx, sy, sz = (14.4, 31.4, 10.6)
     hx, hy, hz = 2.0, -6.8, 3.9
     rx, ry, rz = 4.6, 7.6, 5.2
     x0, x1 = cx - sx / 2, cx + sx / 2
