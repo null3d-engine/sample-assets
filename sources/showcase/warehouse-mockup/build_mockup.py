@@ -477,7 +477,8 @@ def build_shell():
         # fluted folds on the room-facing side of the drape
         for a in (-0.95, -0.48, 0.0, 0.48, 0.95):
             mb.cyl((sx * 3.25 + 0.26 * sin(a), -10.1 + 0.26 * cos(a), 1.78), 0.065, 2.42, MATS["velvet"], segs=6, r2=0.075)
-        mb.beam((sx * 3.50, -10.1 + 0.14, 2.02), (sx * 3.25, -10.1 + 0.31, 1.72), 0.03, 0.03, MATS["rope"])
+        mb.beam((sx * 3.46, -10.1 + 0.225, 2.02), (sx * 3.30, -10.1 + 0.36, 1.86), 0.03, 0.03, MATS["rope"])
+        mb.beam((sx * 3.30, -10.1 + 0.36, 1.86), (sx * 3.25, -10.1 + 0.31, 1.72), 0.03, 0.03, MATS["rope"])
         mb.cyl((sx * 3.25, -10.1, 1.72), 0.27, 0.1, MATS["rope"], segs=10)
         mb.torus((sx * 3.25, -10.1, 1.72), 0.31, 0.025, MATS["rope"], axis='z', segs=14, sides=5)
         # gold cord tail and tassel hanging clear on the room side of the tie-back
@@ -859,7 +860,7 @@ def build_item(it):
             mb.box((sx * 0.38, 0.02, 0.56), (0.10, 0.64, 0.24), M["gilt"])
             for sy in (-0.27, 0.27):
                 mb.cyl((sx * 0.34, sy, 0.17), 0.038, 0.30, M["gilt"], segs=8, r2=0.05)
-                mb.sphere((sx * 0.34, sy, 0.03), 0.035, M["gilt"], segs=8, rings=5)
+                mb.sphere((sx * 0.34, sy, 0.035), 0.035, M["gilt"], segs=8, rings=5)
         mb.finish(pos, yaw)
     elif name == "levitation_box":
         # sideboard with brass trim on a six-leg console table, about 1.2 m tall
@@ -951,13 +952,14 @@ def build_item(it):
             mb.cyl((hx, 0.26, hz + 0.11), 0.095, 0.22, M["black"], segs=14, r2=0.08)
             mb.cyl((hx, 0.26, hz + 0.04), 0.098, 0.03, M["rope"], segs=14)
         # three long coats hung on three hooks, crimson lining showing at the front opening
-        for ang, h, w in [(0.785, 1.28, 0.32), (2.356, 1.18, 0.28), (3.927, 1.04, 0.24)]:
+        hem = (0.36, 0.35, 0.34)
+        for ci, (ang, h, w) in enumerate([(0.785, 1.28, 0.32), (2.356, 1.18, 0.28), (3.927, 1.04, 0.24)]):
             cx, cy = 0.17 * cos(ang), 0.17 * sin(ang)
             ox, oy = cos(ang), sin(ang)
-            mb.sphere((cx + 0.04 * ox, cy + 0.04 * oy, 1.64), w * 0.20, M["black"], segs=8, rings=5)
-            mb.cyl((cx, cy, 1.62 - h / 2), w * 0.42, h, M["black"], segs=10, r2=w * 0.26)
+            mb.sphere((cx + 0.04 * ox, cy + 0.04 * oy, 1.48), w * 0.20, M["black"], segs=8, rings=5)
+            mb.cyl((cx, cy, 1.48 - h / 2), w * hem[ci], h, M["black"], segs=10, r2=w * 0.26)
             for side in (-1, 1):
-                mb.box((cx + ox * w * 0.34 - oy * side * w * 0.16, cy + oy * w * 0.34 + ox * side * w * 0.16, 1.62 - h * 0.48),
+                mb.box((cx + ox * w * 0.31 - oy * side * w * 0.16, cy + oy * w * 0.31 + ox * side * w * 0.16, 1.48 - h * 0.48),
                        (w * 0.10, 0.02, h * 0.78), M["trunk_red"], rot=(0, 0, ang - pi / 2))
         mb.finish(pos, yaw)
     elif name in ("workbench_left", "workbench_right"):
@@ -994,8 +996,8 @@ def build_item(it):
         mb.box((0, 0, 0.035), (1.06, 0.60, 0.07), M["wood_furn"])
         # two panelled lower doors with raised panels and brass keyhole escutcheons
         for sx in (-1, 1):
-            mb.box((sx * 0.23, 0.283, 0.40), (0.40, 0.028, 0.40), M["wood_furn"])
-            mb.box((sx * 0.23, 0.300, 0.40), (0.28, 0.016, 0.28), M["wood_furn"])
+            mb.box((sx * 0.23, 0.283, 0.41), (0.36, 0.028, 0.38), M["wood_furn"])
+            mb.box((sx * 0.23, 0.300, 0.41), (0.26, 0.016, 0.27), M["wood_furn"])
             mb.sphere((sx * 0.055, 0.308, 0.42), 0.022, M["brass"], segs=8, rings=5)
         mb.box((0, 0, 2.0), (1.06, 0.6, 0.1), M["wood_furn"])
         # glazed door stiles and top rail framing the front glass
@@ -1014,7 +1016,7 @@ def build_item(it):
         # carved scroll crest on the cornice: stepped base, two C-scrolls, centre rosette
         mb.box((0, 0, 2.08), (0.74, 0.42, 0.06), M["wood_furn"])
         mb.box((0, 0, 2.125), (0.34, 0.30, 0.04), M["wood_furn"])
-        mb.torus((0, 0, 2.19), 0.075, 0.028, M["wood_furn"], axis='y', segs=12, sides=5)
+        mb.torus((0, 0, 2.165), 0.075, 0.028, M["wood_furn"], axis='y', segs=12, sides=5)
         for sx in (-1, 1):
             mb.torus((sx * 0.20, 0, 2.145), 0.065, 0.025, M["wood_furn"], axis='y', segs=12, sides=5)
             mb.torus((sx * 0.33, 0, 2.10), 0.045, 0.022, M["wood_furn"], axis='y', segs=10, sides=5)
@@ -1596,15 +1598,16 @@ def build_item(it):
         mb.finish(pos, yaw)
     elif name.startswith("post_rope"):
         # coiled rope hank of five thick oval loops hanging on the post face
+        sgn = 1.0 if pos[0] < 0 else -1.0
         for i in range(5):
-            ox = 0.0 + 0.012 * (i % 3)
+            ox = sgn * (0.0 + 0.012 * (i % 3))
             hw = 0.095 + 0.008 * (i % 2)
             zt, zb = 0.10 - 0.015 * (i % 2), -0.44 + 0.015 * (i % 2)
             mb.beam((ox, -hw, zb), (ox, -hw, zt), 0.05, 0.05, M["rope"])
             mb.beam((ox, hw, zb), (ox, hw, zt), 0.05, 0.05, M["rope"])
             mb.torus((ox, 0, zt), hw, 0.03, M["rope"], axis='x', segs=14, sides=5)
             mb.torus((ox, 0, zb), hw, 0.03, M["rope"], axis='x', segs=14, sides=5)
-        mb.beam((0.03, 0.04, 0.04), (0.06, 0.12, -0.30), 0.045, 0.04, M["rope"])
+        mb.beam((sgn * 0.03, 0.04, 0.04), (sgn * 0.06, 0.12, -0.30), 0.045, 0.04, M["rope"])
         mb.finish(pos, yaw)
     elif name.startswith("post_chain"):
         mb.box((0, 0, 0.0), (0.05, 0.07, 0.09), M["iron"])
@@ -1705,17 +1708,17 @@ def setup_world(state):
     world.use_nodes = True
     bg = world.node_tree.nodes["Background"]
     if state == "afternoon":
-        bg.inputs[0].default_value = (0.52, 0.68, 0.95, 1.0); bg.inputs[1].default_value = 1.8
+        bg.inputs[0].default_value = (0.52, 0.68, 0.95, 1.0); bg.inputs[1].default_value = 1.95
     else:
         bg.inputs[0].default_value = (0.06, 0.11, 0.34, 1.0); bg.inputs[1].default_value = 0.20
 
 def build_lights(state):
     if state == "afternoon":
-        add_sun("sun", (-0.82, 0.15, -0.51), 7.8, (1.0, 0.97, 0.93), 1.2)
+        add_sun("sun", (-0.82, 0.15, -0.51), 8.1, (1.0, 0.97, 0.93), 1.2)
         # soft bounce from the sunlit right-hand floor and wall toward the left wall, bench and roof underside
-        for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 280, 64), (0.5, (3.4, 0.5, 0.6), 280, 64), (5.5, (3.4, 5.5, 0.6), 110, 64), (6.2, (5.5, 6.7, 0.0), 1045, 29)]):
+        for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 310, 64), (0.5, (3.4, 0.5, 0.6), 310, 64), (5.5, (3.4, 5.5, 0.6), 122, 64), (6.2, (5.5, 6.7, 0.0), 1045, 29)]):
             add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, (0.75, 0.88, 1.0), cone, 0.65, 0.06 if i == 3 else 0.5)
-        add_spot("bounce_spot_leftfill", (-1.2, 3.6, 1.5), (4.6, 4.6, 0.65), 70, (0.72, 0.86, 1.0), 66, 0.7, 0.5)
+        add_spot("bounce_spot_leftfill", (-1.2, 3.6, 1.5), (4.6, 4.6, 0.65), 80, (0.72, 0.86, 1.0), 66, 0.7, 0.5)
     else:
         add_sun("sun", (0.74, 0.12, -0.48), 0.35, (1.0, 0.40, 0.12), 1.5)
         warm = (1.0, 0.72, 0.40)
@@ -1728,11 +1731,11 @@ def build_lights(state):
             loc = (p0.x + d.x * 0.35, p0.y + d.y * 0.35, 1.97)
             add_spot(f"spot_stage_{side}", loc, tuple(tgt), 820, (0.95, 1.0, 0.45), 24, 0.45, 0.06)
         # hanging lanterns (point lights sit just below each lantern body)
-        add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.68), 15, warm, 0.06)
+        add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.82), 17, warm, 0.06)
         add_spot("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.68), (0.6, -3.6, 0.0), 200, warm, 46, 0.6, 0.25)
         add_spot("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.68), (-0.28, 3.5, 0.0), 240, warm, 46, 0.6, 0.25)
-        add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.68), 12, warm, 0.06)
-        add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.68), 8, warm, 0.06)
+        add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.82), 14, warm, 0.06)
+        add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.82), 9, warm, 0.06)
         # fortune table
         add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.44), 3.4, (1.0, 0.55, 0.22), 0.02)
         add_point("lamp_candle_b", (-2.58, 9.78, 0.78 + 0.44), 3.4, (1.0, 0.55, 0.22), 0.02)
@@ -1750,7 +1753,7 @@ def build_lights(state):
         fl = items["floor_lantern"]["pos"]
         add_point("lamp_floor_lantern", (fl[0] + 0.28, fl[1] - 0.15, 0.3), 3, warm, 0.05)
         add_point("lamp_workbench", (-6.05, 0.24, 0.88), 3, (1.0, 0.88, 0.70), 0.04)
-        add_point("bounce_evening_left", (4.8, 2.4, 1.1), 15, (0.74, 0.92, 1.0), 0.35)
+        add_point("bounce_evening_left", (4.8, 2.4, 1.1), 18, (0.74, 0.92, 1.0), 0.35)
         # door lanterns
         add_point("lamp_door_left", (3.3, 13.35, 2.45), 5, warm, 0.05)
         add_point("lamp_door_right", (-3.3, 13.35, 2.45), 5, warm, 0.05)
