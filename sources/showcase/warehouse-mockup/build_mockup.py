@@ -1337,36 +1337,36 @@ def build_item(it):
             return
         if name.startswith("workbench_right_lower_contents_p"):
             idx = int(name[-2:]) - 1
-            fx = -sx * 0.5
+            fx = sx * 0.5  # right bench room side is +x (yaw 0)
             if idx == 0:
-                # brown leather suitcase with lid seam, brass latches, corner caps and centre handle
+                # brown leather suitcase with lid seam, brass latches, corner caps and centre handle on the room (+x) face
                 mb.box((0, 0, -sz * 0.06), (sx * 0.97, sy * 0.97, sz * 0.88), M["leather"])
                 mb.box((0, 0, sz * 0.44), (sx, sy, sz * 0.12), M["leather"])
                 mb.box((0, 0, sz * 0.38), (sx * 0.999, sy * 0.999, 0.016), M["wood_furn"])
                 for ey in (-sy * 0.24, sy * 0.24):
-                    mb.box((fx + 0.008, ey, sz * 0.32), (0.016, 0.06, 0.07), M["brass"])
-                mb.beam((fx + 0.006, -sy * 0.11, sz * 0.24), (fx + 0.006, sy * 0.11, sz * 0.24), 0.012, 0.028, M["leather"])
+                    mb.box((fx - 0.008, ey, sz * 0.32), (0.016, 0.06, 0.07), M["brass"])
+                mb.beam((fx - 0.006, -sy * 0.11, sz * 0.24), (fx - 0.006, sy * 0.11, sz * 0.24), 0.012, 0.028, M["leather"])
                 for ey in (-1, 1):
                     for ez in (-1, 1):
-                        mb.box((fx + 0.020, ey * sy * 0.40, ez * sz * 0.36), (0.03, 0.04, 0.04), M["brass"])
+                        mb.box((fx - 0.020, ey * sy * 0.40, ez * sz * 0.36), (0.03, 0.04, 0.04), M["brass"])
             elif idx == 1:
-                # teal-painted trunk with lid seam, brass latches and centre handle
+                # teal-painted trunk with lid seam, brass latches and centre handle on the room (+x) face
                 mb.box((0, 0, -sz * 0.07), (sx * 0.97, sy * 0.97, sz * 0.86), mat)
                 mb.box((0, 0, sz * 0.43), (sx, sy, sz * 0.14), mat)
                 mb.box((0, 0, sz * 0.36), (sx * 0.999, sy * 0.999, 0.016), M["wood_furn"])
                 for ey in (-sy * 0.28, sy * 0.28):
-                    mb.box((fx + 0.008, ey, sz * 0.30), (0.016, 0.055, 0.065), M["brass"])
-                mb.beam((fx + 0.006, -sy * 0.11, sz * 0.22), (fx + 0.006, sy * 0.11, sz * 0.22), 0.012, 0.028, M["leather"])
+                    mb.box((fx - 0.008, ey, sz * 0.30), (0.016, 0.055, 0.065), M["brass"])
+                mb.beam((fx - 0.006, -sy * 0.11, sz * 0.22), (fx - 0.006, sy * 0.11, sz * 0.22), 0.012, 0.028, M["leather"])
                 for ey in (-1, 1):
                     for ez in (-1, 1):
-                        mb.box((fx + 0.020, ey * sy * 0.40, ez * sz * 0.36), (0.03, 0.04, 0.04), M["brass"])
+                        mb.box((fx - 0.020, ey * sy * 0.40, ez * sz * 0.36), (0.03, 0.04, 0.04), M["brass"])
             elif idx == 2:
-                # wooden box with plank lid seam, iron corner straps and brass front latch
+                # wooden box with plank lid seam, iron corner straps and brass front latch on the room (+x) face
                 mb.box((0, 0, -sz * 0.02), (sx * 0.96, sy * 0.96, sz * 0.96), mat)
                 mb.box((0, 0, sz * 0.44), (sx, sy, sz * 0.12), M["wood_pale"])
                 for ey in (-sy * 0.42, sy * 0.42):
-                    mb.box((fx + 0.008, ey, 0), (0.016, 0.03, sz * 0.96), M["iron"])
-                mb.box((fx + 0.008, 0, sz * 0.30), (0.016, 0.06, 0.07), M["brass"])
+                    mb.box((fx - 0.008, ey, 0), (0.016, 0.03, sz * 0.96), M["iron"])
+                mb.box((fx - 0.008, 0, sz * 0.30), (0.016, 0.06, 0.07), M["brass"])
             elif idx == 3:
                 # brass cylindrical canister with flanged lid rim and knob
                 mb.cyl((0, 0, -sz * 0.05), sx * 0.40, sz * 0.90, mat, segs=14)
