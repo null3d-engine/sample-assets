@@ -898,6 +898,8 @@ def build_item(it):
         mb.cyl((0, 0, 1.46), 0.06, 0.12, M["brass"])
         aim = Vector(it["aim"]) - Vector(pos)
         d = aim.normalized()
+        # local mesh is turned by the fixture yaw, so express the aim in the local frame
+        d = (Matrix.Rotation(-radians(yaw), 3, 'Z') @ d).normalized()
         head = Vector((0, 0, 1.65))
         mb.beam((0, 0, 1.46), head, 0.05, 0.05, M["iron"])
         end = head + d * 0.2
@@ -989,8 +991,8 @@ def build_item(it):
                 mb.torus((room * (0.30 - 0.05 * (j % 2)), yy + 0.03 * (j - 1.5), top + 0.03 + 0.02 * (j % 2)),
                          0.05, 0.012, M["iron"], axis=('x' if j % 2 else 'y'), segs=8, sides=4)
             for k in range(links):
-                z = top - 0.06 - k * 0.060
-                lx = 0.47 if k == 0 else (0.50 if k == 1 else 0.52)
+                z = top - 0.06 - k * 0.054
+                lx = 0.476 if k == 0 else 0.490
                 mb.torus((room * lx, yy, z), 0.042, 0.011, M["iron"],
                          axis=('x' if k % 2 else 'y'), segs=8, sides=4)
             for j in range(3):
