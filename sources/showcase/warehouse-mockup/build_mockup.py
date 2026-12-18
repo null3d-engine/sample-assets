@@ -1731,6 +1731,32 @@ def apply_x_scale(sx):
                 d.x *= sx; d.normalize()
                 o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
 
+def add_sun_shaft_volume():
+    # thin scattering haze in the sunlit bay carries the afternoon shaft rays
+    cx, cy, cz = (0.0, 0.0, 4.75); sx, sy, sz = (10.4, 27.2, 9.5)
+    x0, x1 = cx - sx / 2, cx + sx / 2
+    y0, y1 = cy - sy / 2, cy + sy / 2
+    z0, z1 = cz - sz / 2, cz + sz / 2
+    verts = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
+             (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
+    faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+    me = bpy.data.meshes.new("sun_shaft_volume")
+    me.from_pydata(verts, [], faces)
+    ob = bpy.data.objects.new("sun_shaft_volume", me)
+    bpy.context.scene.collection.objects.link(ob)
+    mat = bpy.data.materials.new("sun_shaft_haze")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    scat = nt.nodes.new("ShaderNodeVolumeScatter")
+    scat.inputs["Color"].default_value = (1.0, 0.97, 0.92, 1.0)
+    scat.inputs["Density"].default_value = 0.0018
+    scat.inputs["Anisotropy"].default_value = 0.55
+    nt.links.new(scat.outputs["Volume"], out.inputs["Volume"])
+    me.materials.append(mat)
+
+
 def build_scene(state):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     define_materials()
@@ -1742,6 +1768,8 @@ def build_scene(state):
     setup_world(state)
     build_lights(state)
     apply_x_scale(H.get("x_scale", 1.0))
+    if state == "afternoon":
+        add_sun_shaft_volume()
     setup_render()
 
 def main():
@@ -1758,7 +1786,9 @@ def main():
         for v in views:
             render_view(cams[v], os.path.join(RENDERS, f"{('preview_' if PREVIEW else '')}{state}_{v}.png"))
         if ONLY is None:
-            # top plan and cutaway (roof hidden)
+            # top plan, cutaway and grey pass show the geometry without the afternoon haze
+            vol = bpy.data.objects.get("sun_shaft_volume")
+            if vol: vol.hide_render = True
             for name in ("shell_roof", "shell_trusses"):
                 o = bpy.data.objects.get(name)
                 if o: o.hide_render = True

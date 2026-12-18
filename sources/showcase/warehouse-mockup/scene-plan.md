@@ -673,7 +673,11 @@ Confidence: cluster membership and counts `seen`; small exact positions
 | A4 | all practicals | off | - | 0 | - | - | flames/lenses/lanterns dark; stage spots dark |
 
 Mist/dust: faint dust haze only in the sun beams from roof windows; no haze
-in dark areas. Dark gaps: left mid stage bay, ceiling corners, behind stage
+in dark areas. Afternoon mock-up: a thin scattering volume fills the hall
+interior (final x +/-5.2, y +/-13.6, z 0..9.5; density 0.0018, forward
+anisotropy 0.55, colour (1.0, 0.97, 0.92)) so the left roof-slope sun shafts
+show as visible rays over the stage bay; the top plan, cutaway and grey pass
+render without the volume; the evening state has no volume. Dark gaps: left mid stage bay, ceiling corners, behind stage
 curtain wings, under benches. Reflection: glints on brass/lantern glass,
 crystal ball, cabinet glass from window/sky only.
 
