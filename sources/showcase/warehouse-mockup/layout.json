@@ -594,7 +594,7 @@
   {
    "id": "frames_right",
    "pos": [
-    -6.825,
+    -6.789,
     11.2,
     0.0
    ],
@@ -1153,7 +1153,7 @@
    "size": [
     0.42,
     0.42,
-    0.5
+    0.57
    ],
    "tier": "background",
    "support": "floor"
@@ -1169,25 +1169,9 @@
    "size": [
     0.42,
     0.42,
-    0.5
+    0.57
    ],
    "tier": "background",
-   "support": "floor"
-  },
-  {
-   "id": "floor_lantern",
-   "pos": [
-    -4.42,
-    8.15,
-    0.0
-   ],
-   "yaw": 0,
-   "size": [
-    0.24,
-    0.22,
-    0.47
-   ],
-   "tier": "standard",
    "support": "floor"
   },
   {
@@ -1528,6 +1512,22 @@
    "support": "floor"
   },
   {
+   "id": "tub_right",
+   "pos": [
+    -6.25,
+    -9.0,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.36,
+    0.36,
+    0.45
+   ],
+   "tier": "background",
+   "support": "floor"
+  },
+  {
    "id": "chair_left_2",
    "pos": [
     5.75,
@@ -1585,7 +1585,7 @@
    "yaw": 180,
    "size": [
     0.36,
-    0.56,
+    0.58,
     0.96
    ],
    "tier": "standard",
@@ -1605,6 +1605,22 @@
     1.15
    ],
    "tier": "standard",
+   "support": "floor"
+  },
+  {
+   "id": "planks_right",
+   "pos": [
+    -6.9,
+    6.82,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.283,
+    0.62,
+    1.99
+   ],
+   "tier": "background",
    "support": "floor"
   },
   {
@@ -1838,8 +1854,8 @@
   {
    "id": "workbench_kettle_right",
    "pos": [
-    -5.85,
-    0.5,
+    -6.2,
+    -0.78,
     0.92
    ],
    "yaw": 180,
@@ -1870,11 +1886,11 @@
   {
    "id": "bench_tools_right",
    "pos": [
-    -5.85,
-    -0.45,
+    -6.3,
+    -0.35,
     0.92
    ],
-   "yaw": -15,
+   "yaw": 90,
    "size": [
     0.24,
     0.16,
@@ -2307,8 +2323,8 @@
    ],
    "yaw": 180,
    "size": [
-    0.324,
-    0.3,
+    0.18,
+    0.18,
     0.28
    ],
    "tier": "background",
@@ -2869,7 +2885,7 @@
    "id": "workbench_right_top_clutter_p01",
    "pos": [
     -5.95,
-    -0.38,
+    -0.33,
     1.03
    ],
    "yaw": 0,
@@ -2887,8 +2903,8 @@
   {
    "id": "workbench_right_top_clutter_p02",
    "pos": [
-    -6.08,
-    0.63,
+    -6.13,
+    0.64,
     1.01
    ],
    "yaw": 0,
@@ -2907,7 +2923,7 @@
    "id": "workbench_right_top_clutter_p03",
    "pos": [
     -5.88,
-    1.02,
+    1.08,
     0.99
    ],
    "yaw": 0,
@@ -2925,8 +2941,8 @@
   {
    "id": "workbench_right_top_clutter_p04",
    "pos": [
-    -6.0,
-    0.15,
+    -5.75,
+    0.34,
     0.95
    ],
    "yaw": 0,
@@ -2944,8 +2960,8 @@
   {
    "id": "workbench_right_top_clutter_p05",
    "pos": [
-    -6.22,
-    0.92,
+    -6.25,
+    1.0,
     1.02
    ],
    "yaw": 0,
@@ -2963,8 +2979,8 @@
   {
    "id": "workbench_right_top_clutter_p06",
    "pos": [
-    -6.16,
-    1.02,
+    -6.14,
+    1.13,
     0.995
    ],
    "yaw": 0,
@@ -2982,8 +2998,8 @@
   {
    "id": "workbench_right_top_clutter_p07",
    "pos": [
-    -5.8,
-    0.08,
+    -5.76,
+    0.06,
     1.0
    ],
    "yaw": 0,
@@ -3001,8 +3017,8 @@
   {
    "id": "workbench_right_top_clutter_p08",
    "pos": [
-    -6.18,
-    0.1,
+    -6.21,
+    0.21,
     1.01
    ],
    "yaw": 0,
@@ -3020,8 +3036,8 @@
   {
    "id": "workbench_right_top_clutter_p09",
    "pos": [
-    -5.74,
-    0.4,
+    -5.73,
+    0.57,
     0.98
    ],
    "yaw": 0,
@@ -3040,7 +3056,7 @@
    "id": "workbench_right_top_clutter_p10",
    "pos": [
     -5.75,
-    0.56,
+    0.7,
     0.975
    ],
    "yaw": 0,
@@ -3054,6 +3070,22 @@
    "material": "leather",
    "shape": "cyl",
    "piece": true
+  },
+  {
+   "id": "horn_right",
+   "pos": [
+    -5.72,
+    -0.74,
+    0.97
+   ],
+   "yaw": 0,
+   "size": [
+    0.14,
+    0.28,
+    0.1
+   ],
+   "tier": "standard",
+   "support": "workbench_right"
   },
   {
    "id": "workbench_right_lower_contents_p01",
@@ -3078,7 +3110,7 @@
    "id": "workbench_right_lower_contents_p02",
    "pos": [
     -5.95,
-    0.75,
+    0.73,
     0.415
    ],
    "yaw": 0,
@@ -3116,7 +3148,7 @@
    "id": "workbench_right_lower_contents_p04",
    "pos": [
     -6.1,
-    -0.65,
+    -0.7,
     0.385
    ],
    "yaw": 0,
