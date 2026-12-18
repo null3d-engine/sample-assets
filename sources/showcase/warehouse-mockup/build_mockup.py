@@ -1737,8 +1737,8 @@ def build_item(it):
         mb.sphere((room * 0.445, dy_d, top - 0.15), 0.028, M["wood_pale"], segs=8, rings=5)
         # chain heap on the bench top, drapes over the room-side front edge, floor coils and padlocks
         fx = room * 0.435
-        ring_z1 = 0.102368 if name == "workbench_right" else 0.10
-        ring_z2 = 0.107243 if name == "workbench_right" else 0.10
+        ring_z1 = 0.102368 if name in ("workbench_left", "workbench_right") else 0.10
+        ring_z2 = 0.107243 if name in ("workbench_left", "workbench_right") else 0.10
         for yy, links, pad in [(-0.62, 15, True), (0.05, 15, True), (0.7, 15, False)]:
             for j in range(4):
                 mb.torus((room * (0.30 - 0.05 * (j % 2)), yy + 0.03 * (j - 1.5), top + 0.03 + 0.02 * (j % 2)),
@@ -2182,8 +2182,9 @@ def build_item(it):
         if name in ("ladder_left", "ladder_short_left", "ladder_stage_left"):
             nr = 7 if name == "ladder_left" else (4 if name == "ladder_short_left" else 5)
             pale = name in ("ladder_short_left", "ladder_stage_left")
+            zcut = 0.035 * tan(radians(it.get("tilt_x", 0))) + 1e-6
             for e in (-1, 1):
-                mb.box((e * sx * 0.42, 0, sz / 2), (0.055, 0.07, sz), M["wood_pale"] if pale else M["wood_furn"])
+                mb.box((e * sx * 0.42, 0, (sz + zcut) / 2), (0.055, 0.07, sz - zcut), M["wood_pale"] if pale else M["wood_furn"])
             for i in range(nr):
                 mb.cyl((0, 0, 0.25 + i * (sz - 0.5) / (nr - 1)), 0.025, sx * 0.84, M["wood_pale"] if pale else M["wood_furn"], axis='x', segs=8)
             mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
@@ -2205,8 +2206,9 @@ def build_item(it):
             mb.finish(pos, yaw)
     elif name == "canvas_stretcher_left":
         sx, sy, sz = it["size"]
+        zcut = 0.025 * tan(radians(it.get("tilt_x", 0))) + 1e-6
         for ex in (-sx * 0.46, sx * 0.46):
-            mb.box((ex, 0, sz / 2), (0.05, 0.05, sz), M["wood_pale"])
+            mb.box((ex, 0, (sz + zcut) / 2), (0.05, 0.05, sz - zcut), M["wood_pale"])
         for ez in (0.03, sz - 0.03, sz * 0.52):
             mb.box((0, 0, ez), (sx, 0.05, 0.05), M["wood_pale"])
         for ex in (-sx * 0.16, sx * 0.16):
@@ -2215,8 +2217,10 @@ def build_item(it):
         mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
     elif name == "boards_wall_left":
         sx, sy, sz = it["size"]
+        tshift = tan(radians(it.get("tilt_x", 0)))
         for dx, w, h, yo in [(-0.135, 0.30, sz * 0.84, 0.02), (0.035, 0.32, sz, 0.0), (0.17, 0.24, sz * 0.74, 0.05)]:
-            mb.box((dx, yo, h / 2), (w, 0.035, h), M["wood_furn"])
+            zcut = max(0.0, (0.0175 - yo) * tshift + 1e-6)
+            mb.box((dx, yo, (h + zcut) / 2), (w, 0.035, h - zcut), M["wood_furn"])
         mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
     elif name == "plank_left":
         sx, sy, sz = it["size"]
@@ -2296,6 +2300,12 @@ def build_item(it):
         # pale curved wooden board with brass studs along both side edges, leaning on the stack
         pts = [(-0.12, 0.0), (-0.15, 0.14), (-0.155, 0.28), (-0.14, 0.40), (-0.10, 0.50), (-0.03, 0.58),
                (0.04, 0.64), (0.10, 0.70), (0.15, 0.78), (0.17, 0.88)]
+        # lift the bottom curve point until the lowest end corner of the first beam sits on floor z 0
+        fx = abs(pts[1][0] - pts[0][0]); fz = pts[1][1]
+        seat = 0.0
+        for _ in range(5):
+            seat = 0.015 * fx / (fx * fx + (fz - seat) ** 2) ** 0.5
+        pts[0] = (pts[0][0], seat + 1e-6)
         for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
             mb.beam((x0, 0, z0), (x1, 0, z1), 0.42, 0.03, M["wood_pale"])
         for (x0, z0) in pts[1:-1]:
@@ -2651,7 +2661,7 @@ def build_item(it):
     elif name.startswith("chains_floor"):
         for i in range(3):
             mb.torus((0.06 * (i - 1), 0.03 * i, 0.025 + 0.01 * i), 0.11 - 0.015 * i, 0.022, M["iron"], axis='z', segs=12, sides=5)
-        zb = 0.004993 if name == "chains_floor_right" else 0.0
+        zb = 0.004994 if name == "chains_floor_left" else (0.004993 if name == "chains_floor_right" else 0.0)
         mb.beam((0.12, 0.02, 0.02 + zb), (0.28, 0.12, 0.015 + zb), 0.04, 0.04, M["iron"])
         mb.finish(pos, yaw)
     elif name.startswith("hooks_wall"):
