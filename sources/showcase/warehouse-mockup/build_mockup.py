@@ -990,7 +990,7 @@ def build_item(it):
                          0.05, 0.012, M["iron"], axis=('x' if j % 2 else 'y'), segs=8, sides=4)
             for k in range(links):
                 z = top - 0.08 - k * 0.085
-                mb.torus((fx + room * 0.02, yy, z), 0.042, 0.011, M["iron"],
+                mb.torus((fx + room * 0.085, yy, z), 0.042, 0.011, M["iron"],
                          axis=('x' if k % 2 else 'y'), segs=8, sides=4)
             for j in range(3):
                 mb.torus((fx + room * (0.14 + 0.04 * j), yy + 0.03 * (j - 1), 0.025 + 0.02 * (j % 2)),
@@ -1008,6 +1008,8 @@ def build_item(it):
         mb.box((0, 0, 0.035), (1.06, 0.60, 0.07), M["wood_furn"])
         # two panelled lower doors with raised panels and brass keyhole escutcheons
         for sx in (-1, 1):
+            for hz in (0.27, 0.55):
+                mb.box((sx * 0.415, 0.298, hz), (0.05, 0.02, 0.06), M["brass"])
             mb.box((sx * 0.23, 0.283, 0.41), (0.36, 0.028, 0.38), M["wood_furn"])
             mb.box((sx * 0.23, 0.300, 0.41), (0.26, 0.016, 0.27), M["wood_furn"])
             mb.sphere((sx * 0.055, 0.308, 0.42), 0.022, M["brass"], segs=8, rings=5)
@@ -1072,24 +1074,43 @@ def build_item(it):
     elif name == "fortune_table":
         mb.cyl((0, 0, 0.76), 0.66, 0.045, M["cloth_tan"], segs=22)
         mb.cyl((0, 0, 0.52), 0.675, 0.52, M["cloth_tan"], segs=22, r2=0.66)
+        # vertical cloth fold relief around the skirt and tassel fringe at the hem
+        for i in range(14):
+            a = 2 * pi * i / 14 + 0.11
+            mb.cyl((0.665 * cos(a), 0.665 * sin(a), 0.51), 0.03, 0.50, M["cloth_tan"], segs=6)
+        mb.torus((0, 0, 0.275), 0.668, 0.02, M["rope"], axis='z', segs=26, sides=5)
+        for i in range(26):
+            a = 2 * pi * i / 26
+            mb.cyl((0.67 * cos(a), 0.67 * sin(a), 0.225), 0.014, 0.08, M["rope"], segs=6, r2=0.006)
         mb.cyl((0, 0, 0.25), 0.075, 0.5, M["wood_furn"])
         mb.cyl((0, 0, 0.025), 0.3, 0.05, M["wood_furn"], segs=16)
         mb.finish(pos, yaw)
     elif name == "crystal_ball":
-        mb.cyl((0, 0, 0.01), 0.12, 0.02, M["brass"], segs=16)
-        mb.cyl((0, 0, 0.06), 0.05, 0.1, M["brass"]); mb.torus((0, 0, 0.12), 0.075, 0.015, M["brass"], segs=14)
+        mb.torus((0, 0, 0.015), 0.11, 0.015, M["brass"], axis='z', segs=16, sides=5)
+        mb.cyl((0, 0, 0.06), 0.045, 0.10, M["brass"]); mb.torus((0, 0, 0.12), 0.075, 0.015, M["brass"], axis='z', segs=14)
+        # four S-scrolled legs sweeping out from the cup to the base ring
+        for i in range(4):
+            a = pi / 2 * i + pi / 4
+            ox, oy = cos(a), sin(a)
+            mb.beam((0.07 * ox, 0.07 * oy, 0.11), (0.15 * ox, 0.15 * oy, 0.075), 0.025, 0.025, M["brass"])
+            mb.beam((0.15 * ox, 0.15 * oy, 0.075), (0.11 * ox, 0.11 * oy, 0.02), 0.025, 0.025, M["brass"])
+            mb.sphere((0.15 * ox, 0.15 * oy, 0.085), 0.025, M["brass"], segs=8, rings=5)
         mb.sphere((0, 0, 0.22), 0.135, M["glass"], segs=16, rings=10)
         mb.finish(pos, yaw)
     elif name.startswith("candlestick"):
-        mb.cyl((0, 0, 0.012), 0.055, 0.024, M["brass"], segs=12)
+        mb.cyl((0, 0, 0.011), 0.07, 0.022, M["brass"], segs=12)
+        mb.cyl((0, 0, 0.03), 0.05, 0.02, M["brass"], segs=12)
         mb.cyl((0, 0, 0.11), 0.016, 0.18, M["brass"])
-        mb.cyl((0, 0, 0.22), 0.032, 0.03, M["brass"])
+        mb.sphere((0, 0, 0.09), 0.032, M["brass"], segs=10, rings=6)
+        mb.sphere((0, 0, 0.145), 0.028, M["brass"], segs=10, rings=6)
+        mb.cyl((0, 0, 0.205), 0.045, 0.02, M["brass"], segs=12)
+        mb.cyl((0, 0, 0.225), 0.032, 0.03, M["brass"])
         mb.cyl((0, 0, 0.32), 0.019, 0.18, M["candle"], segs=10)
         mb.cyl((0, 0, 0.425), 0.011, 0.045, M["flame"], segs=6, r2=0.0)
         mb.finish(pos, yaw)
     elif name in ("table_lantern", "floor_lantern"):
         mb.cyl((0, 0, 0.015), 0.11, 0.03, M["brass"], segs=12)
-        mb.cyl((0, 0, 0.16), 0.085, 0.26, M["glass"], segs=10)
+        mb.sphere((0, 0, 0.17), 0.10, M["glass"], segs=14, rings=9)
         mb.cyl((0, 0, 0.12), 0.02, 0.09, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
         mb.cyl((0, 0, 0.31), 0.1, 0.05, M["brass"], segs=12, r2=0.06)
         mb.torus((0, 0, 0.39), 0.07, 0.012, M["brass"], axis='y', segs=12)
