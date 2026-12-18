@@ -294,9 +294,25 @@
    ],
    "yaw": 0,
    "size": [
-    0.75,
-    0.5,
-    0.01
+    0.62,
+    0.22,
+    0.03
+   ],
+   "tier": "blender",
+   "support": "fortune_table"
+  },
+  {
+   "id": "fortune_dishes",
+   "pos": [
+    -2.03,
+    9.28,
+    0.78
+   ],
+   "yaw": 0,
+   "size": [
+    0.34,
+    0.26,
+    0.03
    ],
    "tier": "blender",
    "support": "fortune_table"
@@ -718,10 +734,10 @@
    "size": [
     0.38,
     0.38,
-    3.85
+    1.55
    ],
    "tier": "standard",
-   "support": "purlin",
+   "support": "tie beam",
    "drop": 1.2
   },
   {
@@ -1279,8 +1295,8 @@
    ],
    "yaw": 0,
    "size": [
-    0.12,
-    0.28,
+    0.11,
+    0.27,
     0.79
    ],
    "tier": "blender",
@@ -1425,7 +1441,7 @@
    "size": [
     0.2,
     0.2,
-    1.52
+    1.25
    ],
    "tier": "background",
    "support": "principal_rafter_truss_y_2.8"
@@ -1439,9 +1455,9 @@
    ],
    "yaw": 20,
    "size": [
-    0.365,
-    0.489,
-    0.1
+    0.7,
+    0.32,
+    0.12
    ],
    "tier": "standard",
    "support": "floor"
@@ -1471,8 +1487,8 @@
    ],
    "yaw": 0,
    "size": [
-    0.12,
-    0.28,
+    0.11,
+    0.27,
     0.79
    ],
    "tier": "blender",
@@ -1632,8 +1648,8 @@
    ],
    "yaw": 0,
    "size": [
-    0.12,
-    0.28,
+    0.11,
+    0.27,
     0.79
    ],
    "tier": "blender",
@@ -1648,8 +1664,8 @@
    ],
    "yaw": 0,
    "size": [
-    0.12,
-    0.28,
+    0.11,
+    0.27,
     0.79
    ],
    "tier": "blender",
