@@ -847,8 +847,8 @@ def build_item(it):
         for bx in (-0.55, 0.0, 0.55):
             mb.box((bx, 0, 1.02), (0.06, 0.56, 0.36), M["brass"])
         # two drawer fronts with brass pulls on the room face (+y)
-        for bx in (-0.30, 0.30):
-            mb.box((bx, 0.275, 1.03), (0.50, 0.03, 0.24), M["wood_furn"])
+        for bx in (-0.29, 0.29):
+            mb.box((bx, 0.275, 1.03), (0.44, 0.03, 0.24), M["wood_furn"])
             mb.box((bx, 0.293, 1.05), (0.18, 0.02, 0.025), M["brass"])
         for bx in (-0.80, 0.80):
             for by in (-0.26, 0.26):
@@ -955,7 +955,7 @@ def build_item(it):
         mb.box((0, -0.245, 1.04), (0.94, 0.06, 1.85), M["velvet_dark"])
         mb.box((0, -0.205, 1.04), (0.84, 0.03, 1.75), M["trunk_red"])
         for z in (0.62, 1.1, 1.58):
-            mb.box((0, -0.18, z), (0.88, 0.05, 0.04), M["wood_furn"])
+            mb.box((0, -0.025, z), (0.88, 0.36, 0.04), M["wood_furn"])
         mb.box((0, 0.255, 1.04), (0.86, 0.02, 1.75), M["glass"])
         mb.box((0, 0.27, 1.04), (0.04, 0.04, 1.8), M["wood_furn"])
         # carved stepped crest on the cornice
@@ -966,19 +966,31 @@ def build_item(it):
             mb.sphere((sx, 0, 2.15), 0.055, M["brass"], segs=8, rings=5)
         mb.finish(pos, yaw)
     elif name == "backdrops_bundle":
-        cols = ["canvas_red", "canvas", "canvas_blue", "canvas_green", "canvas_red", "canvas"]
-        specs = [(-0.541, 0.102, 1.86), (-0.328, 0.111, 2.04), (-0.098, 0.119, 1.97),
-                 (0.132, 0.111, 1.91), (0.345, 0.102, 1.85), (0.541, 0.094, 1.80)]
-        for i, (x, r, h) in enumerate(specs):
-            mb.cyl_between((x, 0.0, 0.0), (x, 0.03 * i, h), r, M[cols[i % len(cols)]])
-            # wood end caps recessed into each canvas roll, top and bottom
-            mb.cyl((x, 0.0, 0.02), r * 0.82, 0.04, M["wood_furn"], segs=12)
-            mb.cyl((x, 0.03 * i, h - 0.02), r * 0.82, 0.04, M["wood_furn"], segs=12)
-            mb.cyl((x, 0.03 * i, h + 0.025), 0.03, 0.05, M["wood_furn"], segs=8)
-            for bz in (1.2, 1.6):
+        # six rolled canvases in two groups that lean against each other, tops meeting mid-span
+        # (xb, y, h, r, xt, colour)
+        # each pair meets at the top of its shorter roll: group B top x = group A axis there - radii sum
+        rolls = [
+            (0.52, -0.24, 1.80, 0.094, 0.10, "canvas"),
+            (0.48,  0.00, 2.04, 0.105, 0.10, "canvas_green"),
+            (0.36,  0.24, 1.86, 0.098, 0.10, "canvas_red"),
+            (-0.48, -0.24, 1.91, 0.110, -0.104, "canvas_blue"),
+            (-0.44,  0.00, 1.97, 0.115, -0.107, "canvas"),
+            (-0.40,  0.24, 1.85, 0.102, -0.099, "canvas_red"),
+        ]
+        for xb, y, h, r, xt, col in rolls:
+            base = (xb, y, 0.0); top = (xt, y, h)
+            dx, dz = xt - xb, h
+            ln = math.hypot(dx, dz)
+            ux, uz = dx / ln, dz / ln
+            mb.cyl_between(base, top, r, M[col])
+            # recessed wood end caps and a small top spindle peg along the roll axis
+            mb.cyl_between((xb, y, 0.0), (xb + ux * 0.04, y, uz * 0.04), r * 0.82, M["wood_furn"], segs=12)
+            mb.cyl_between((xt - ux * 0.04, y, h - uz * 0.04), top, r * 0.82, M["wood_furn"], segs=12)
+            mb.cyl_between(top, (xt + ux * 0.05, y, h + uz * 0.05), 0.03, M["wood_furn"], segs=8)
+            for bz in (1.0, 1.35):
                 if bz < h - 0.05:
-                    ty = 0.03 * i * bz / h
-                    mb.torus((x, ty, bz), r + 0.006, 0.012, M["rope"], axis='z', segs=12, sides=4)
+                    tx = xb + dx * bz / h
+                    mb.torus((tx, y, bz), r + 0.006, 0.012, M["rope"], axis='z', segs=12, sides=4)
         mb.finish(pos, yaw)
     elif name == "fortune_table":
         mb.cyl((0, 0, 0.76), 0.66, 0.045, M["cloth_tan"], segs=22)
@@ -1212,10 +1224,11 @@ def build_item(it):
         for rr, mm in radii:
             mb.torus((0, 0, 0), rr, 0.022, mm, axis='x', segs=22, sides=6)
         if name != "hoop_entrance":
-            # iron hook above the ring and a leather strap binding the two bands at the top
-            mb.beam((-0.04, 0, 0.41), (-0.04, 0.0, 0.55), 0.03, 0.03, M["iron"])
-            mb.torus((-0.04, 0.0, 0.37), 0.045, 0.012, M["iron"], axis='x', segs=10, sides=4)
-            mb.box((0, 0, 0.385), (0.075, 0.06, 0.035), M["leather"])
+            # wall nail and iron hook reaching the ring top, leather strap binding both bands
+            mb.sphere((-0.095, 0, 0.51), 0.025, M["iron"], segs=8, rings=5)
+            mb.beam((-0.095, 0, 0.51), (-0.02, 0, 0.42), 0.03, 0.03, M["iron"])
+            mb.torus((-0.02, 0, 0.385), 0.035, 0.012, M["iron"], axis='x', segs=10, sides=4)
+            mb.box((0, 0, 0.36), (0.075, 0.06, 0.14), M["leather"])
         mb.finish(pos, yaw)
     elif name.startswith("birdcage_resting"):
         # same body as the hanging cage, base ring underside at local z = 0, dome top at 0.62
@@ -1734,6 +1747,7 @@ def apply_x_scale(sx):
 def add_sun_shaft_volume():
     # thin scattering haze in the sunlit bay carries the afternoon shaft rays
     cx, cy, cz = (0.0, 0.0, 4.75); sx, sy, sz = (10.4, 27.2, 9.5)
+    hx, hy, hz, hr = 2.2, -6.5, 3.9, 5.0
     x0, x1 = cx - sx / 2, cx + sx / 2
     y0, y1 = cy - sy / 2, cy + sy / 2
     z0, z1 = cz - sz / 2, cz + sz / 2
@@ -1751,8 +1765,23 @@ def add_sun_shaft_volume():
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     scat = nt.nodes.new("ShaderNodeVolumeScatter")
     scat.inputs["Color"].default_value = (1.0, 0.97, 0.92, 1.0)
-    scat.inputs["Density"].default_value = 0.0018
     scat.inputs["Anisotropy"].default_value = 0.55
+    # density falls from a peak in the stage-side sunlit bay to zero at the falloff radius
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1.0 / hr, 1.0 / hr, 1.0 / hr)
+    mp.inputs["Location"].default_value = (-hx / hr, -hy / hr, -hz / hr)
+    gr = nt.nodes.new("ShaderNodeTexGradient")
+    gr.gradient_type = 'SPHERICAL'
+    sq = nt.nodes.new("ShaderNodeMath"); sq.operation = 'MULTIPLY'
+    pk = nt.nodes.new("ShaderNodeMath"); pk.operation = 'MULTIPLY'
+    pk.inputs[1].default_value = 0.06
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], gr.inputs["Vector"])
+    nt.links.new(gr.outputs["Fac"], sq.inputs[0])
+    nt.links.new(gr.outputs["Fac"], sq.inputs[1])
+    nt.links.new(sq.outputs["Value"], pk.inputs[0])
+    nt.links.new(pk.outputs["Value"], scat.inputs["Density"])
     nt.links.new(scat.outputs["Volume"], out.inputs["Volume"])
     me.materials.append(mat)
 
