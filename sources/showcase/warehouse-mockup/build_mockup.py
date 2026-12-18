@@ -45,10 +45,15 @@ def mat(name, color, rough=0.8, metal=0.0, trans=0.0, emit=None, emit_strength=0
 def define_materials():
     MATS.clear()
     mat("brick", (0.30, 0.155, 0.105), 0.88)
-    mat("brick_recess", (0.17, 0.085, 0.058), 0.92)
+    mat("brick_arch", (0.36, 0.20, 0.135), 0.86)
+    mat("brick_pale", (0.46, 0.38, 0.30), 0.9)
     mat("brick_blind", (0.26, 0.132, 0.09), 0.9)
+    mat("door_navy", (0.028, 0.035, 0.058), 0.72)
+    mat("door_navy_panel", (0.045, 0.055, 0.085), 0.7)
+    mat("door_frame", (0.018, 0.02, 0.028), 0.78)
     mat("rope", (0.54, 0.45, 0.28), 0.92)
     mat("roofdeck", (0.115, 0.075, 0.045), 0.82)
+    mat("roofslat", (0.21, 0.14, 0.085), 0.86)
     mat("timber", (0.145, 0.09, 0.052), 0.72)
     mat("floor", (0.46, 0.28, 0.13), 0.58)
     mat("stagewood", (0.21, 0.14, 0.085), 0.62)
@@ -272,14 +277,29 @@ def build_shell():
         faces = [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)]
         if sy > 0:
             faces = [(0, 2, 1), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)]
-        mb.raw(verts, faces, MATS["brick"])
-    # only the stage-flank brick recesses and one shallow blind arch behind
-    # the right workbench, as the concepts draw them
-    for sx, yc, mname in [(1, -11.2, "brick_recess"), (-1, -11.2, "brick_recess"),
-                          (-1, 0.2, "brick_blind")]:
-        x = sx * (hw - 0.015)
-        mb.box((x, yc, 1.15), (0.03, 1.5, 2.0), MATS[mname])
-        mb.cyl((x, yc, 2.15), 0.75, 0.03, MATS[mname], axis='x', segs=18)
+        mb.raw(verts, faces, MATS["brick_pale" if sy < 0 else "brick"])
+    # stage flank openings: closed dark blue-black panelled door on the right wall,
+    # vertical dark boards on the left wall, both in dark timber frames
+    for sx in (1, -1):
+        yc = -11.2
+        xf = sx * (hw - 0.03)
+        for dy in (-0.70, 0.70):
+            mb.box((xf, yc + dy, 1.45), (0.06, 0.10, 2.90), MATS["door_frame"])
+        mb.box((xf, yc, 2.85), (0.06, 1.50, 0.10), MATS["door_frame"])
+        mb.box((sx * (hw - 0.0225), yc, 1.45), (0.025, 1.30, 2.70), MATS["door_navy"])
+        if sx < 0:
+            for py in (-0.30, 0.30):
+                for pz in (0.49, 1.13, 1.77, 2.41):
+                    mb.box((sx * (hw - 0.05), yc + py, pz), (0.03, 0.50, 0.54), MATS["door_navy_panel"])
+        else:
+            mb.box((sx * (hw - 0.028), yc, 1.45), (0.02, 1.28, 2.64), MATS["black"])
+            for i in range(5):
+                by = yc - 0.51 + i * 0.26
+                mb.box((sx * (hw - 0.045), by, 1.45), (0.035, 0.24, 2.64), MATS["door_navy"])
+    # shallow blind same-brick arch on the right wall behind the workbench
+    x = -(hw - 0.015)
+    mb.box((x, 0.2, 1.15), (0.03, 1.5, 2.0), MATS["brick_blind"])
+    mb.cyl((x, 0.2, 2.15), 0.75, 0.03, MATS["brick_blind"], axis='x', segs=18)
     # brick pilasters with caps at every truss line on both side walls
     for k in range(H["trusses"]):
         yt = -hl + H["bay_length"] * k
@@ -365,6 +385,38 @@ def build_shell():
             for hf in (1.0 / 3.0, 2.0 / 3.0):
                 sh = (s0 + fr) + straight_h * hf
                 mb.beam(p_on(sign, sh, c - inner, 0.02), p_on(sign, sh, c + inner, 0.02), 0.06, 0.06, MATS["iron"])
+        # slatted soffit boards across the slope between the common rafters, with dark gaps
+        slat_w = 0.09; slat_t = 0.035; slat_pitch = 0.15
+        nx = sign * (R - E) / SL; nz = hw / SL
+        tx = -sign * hw / SL; tz = (R - E) / SL
+        for i in range(int(SL / slat_pitch)):
+            s = (i + 0.5) * slat_pitch
+            if s + slat_w / 2 <= s0 or s - slat_w / 2 >= s1:
+                segs = [(-hl, hl)]
+            elif s - slat_w / 2 >= s0 and s + slat_w / 2 <= s1:
+                segs = []
+                for k in range(H["bays"]):
+                    y0 = -hl + H["bay_length"] * k
+                    ya = y0 + 0.02
+                    for j in range(nper):
+                        c = y0 + H["bay_length"] * (j + 0.5) / nper
+                        segs.append((ya, c - half - 0.02))
+                        ya = c + half + 0.02
+                    segs.append((ya, y0 + H["bay_length"] - 0.02))
+                segs = [(a, b) for (a, b) in segs if b - a > 0.05]
+            else:
+                continue
+            mx = sign * (hw - hw * s / SL); mz = E + (R - E) * s / SL
+            cx = mx + nx * (-0.025); cz = mz + nz * (-0.025)
+            for (ya, yb) in segs:
+                ym = 0.5 * (ya + yb); hy = 0.5 * (yb - ya)
+                pts = []
+                for dy in (-hy, hy):
+                    for dt in (-slat_w / 2, slat_w / 2):
+                        for dn in (-slat_t / 2, slat_t / 2):
+                            pts.append((cx + tx * dt + nx * dn, ym + dy, cz + tz * dt + nz * dn))
+                faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+                mb.raw(pts, faces, MATS["roofslat"])
     mb.finish()
 
     # trusses, purlins, braces: low brick walls (top 2.91), post heads at 5.2,
@@ -387,6 +439,8 @@ def build_shell():
         for sx in (-1, 1):
             px = sx * 4.8
             mb.box((px, y, PT / 2), (0.36, 0.36, PT), MATS["timber"])
+            # upper post extension above the tie/rafter joint
+            mb.box((px, y, 6.00), (0.36, 0.36, 1.60), MATS["timber"])
             mb.box((px, y, 0.08), (0.5, 0.5, 0.16), MATS["timber"])
             # two longitudinal knee braces per post, +y and -y, springing to the S22 girder underside
             for sy in (-1, 1):
@@ -506,15 +560,34 @@ def build_shell():
         mb.cyl((sx * 3.25, -9.76, 1.285), 0.038, 0.31, MATS["rope"], segs=8, r2=0.060)
     mb.finish()
 
-    # loading doors
+    # loading doors: closed dark oak leaves with notices, kick rails, latch plates and
+    # a radial brick arch ring
     mb = MB("shell_doors")
     for sx in (-1, 1):
         cx = sx * 1.4
-        mb.box((cx, hl - 0.03, 1.15), (2.2, 0.1, 2.3), MATS["doorwood"])
-        mb.cyl((cx, hl - 0.03, 2.3), 1.1, 0.1, MATS["doorwood"], axis='y', segs=16)
-        mb.box((cx, hl - 0.1, 1.15), (0.08, 0.06, 2.5), MATS["iron"])
-        for z in (0.5, 1.2, 1.9):
-            mb.box((cx, hl - 0.09, z), (2.1, 0.05, 0.09), MATS["iron"])
+        raw = hl - 0.03
+        mb.box((cx, raw, 1.15), (2.2, 0.1, 2.3), MATS["doorwood"])
+        mb.cyl((cx, raw, 2.3), 1.1, 0.1, MATS["doorwood"], axis='y', segs=16)
+        for i in range(1, 8):
+            x = cx - 1.1 + i * 2.2 / 8.0
+            mb.box((x, raw - 0.052, 1.15), (0.035 if i == 4 else 0.01, 0.012, 2.3), MATS["black"])
+        mb.box((cx, raw - 0.045, 0.15), (2.2, 0.03, 0.30), MATS["timber"])
+        for lx in (-0.55, 0.55):
+            mb.box((cx + lx, raw - 0.08, 0.37), (1.06, 0.06, 0.10), MATS["wood_pale"])
+        mb.box((cx, raw - 0.075, 1.32), (0.07, 0.04, 1.96), MATS["iron"])
+        for lx in (-0.30, 0.30):
+            mb.box((cx + lx, raw - 0.075, 0.21), (0.13, 0.025, 0.10), MATS["iron"])
+        nvb = 17
+        for i in range(nvb):
+            phi = (i + 0.5) * pi / nvb
+            bx = cx + 1.25 * cos(phi); bz = 2.3 + 1.25 * sin(phi)
+            mb.box((bx, hl - 0.02, bz), (0.30, 0.08, 0.20), MATS["brick_arch"], rot=(0, -phi, 0))
+        notices = {1: [(0.72, 1.70, 0.20, 0.28), (0.40, 1.30, 0.12, 0.18),
+                       (-0.78, 1.42, 0.16, 0.22), (-0.30, 1.55, 0.22, 0.30), (-0.55, 1.02, 0.12, 0.16)],
+                   -1: [(0.55, 1.62, 0.20, 0.28),
+                        (-0.20, 1.28, 0.12, 0.18), (-0.65, 1.50, 0.16, 0.22), (0.35, 1.10, 0.12, 0.16)]}
+        for (dx, nz, nw, nh) in notices[sx]:
+            mb.box((cx + dx, raw - 0.085, nz), (nw, 0.018, nh), MATS["paper"])
     mb.finish()
 
 def build_human(pos, yaw=0):
@@ -916,8 +989,8 @@ def build_item(it):
             if kind == "tie_end":
                 ta = (-sx * 0.46, fy, 4.92); tb = (-sx * 0.24, fy, 5.38)
                 mb.beam(ta, tb, 0.03, 0.09, mat)
-                for i in range(6):
-                    t = (i + 0.5) / 6.0
+                for i in range(5):
+                    t = (i + 0.5) / 5.0
                     mb.box((ta[0] + (tb[0] - ta[0]) * t, fy + 0.02, ta[2] + (tb[2] - ta[2]) * t),
                            (0.04, 0.025, 0.04), mat)
             elif kind == "post_bracket":

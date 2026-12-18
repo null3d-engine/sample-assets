@@ -35,6 +35,7 @@
   "post_x": 4.8,
   "wall_top": 2.91,
   "post_top": 5.2,
+  "post_ext_top": 6.8,
   "x_scale": 0.78
  },
  "items": [
