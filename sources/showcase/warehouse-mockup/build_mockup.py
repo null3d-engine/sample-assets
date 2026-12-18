@@ -2391,8 +2391,9 @@ def build_item(it):
         for ex in (-sx / 2 + 0.06, sx / 2 - 0.06):
             for ey in (-sy / 2 + 0.08, sy / 2 - 0.08):
                 mb.box((ex, ey, (sz - 0.08) / 2), (0.07, 0.07, sz - 0.08), M["wood_furn"])
-        # apron rails on all four faces between the legs, no lower shelf; room face plain, no drawers or knobs
+        # apron rails on all four faces between the legs, no lower shelf; room face carries one small round wooden knob near the right end
         mb.box((-sx * 0.44, 0, sz - 0.16), (0.03, sy - 0.16, 0.16), M["wood_furn"])
+        mb.sphere((-sx * 0.44 - 0.030, -sy * 0.5 + 0.14, sz - 0.16), 0.018, M["wood_furn"], segs=8, rings=5)
         mb.box((sx * 0.44, 0, sz - 0.16), (0.03, sy - 0.16, 0.16), M["wood_furn"])
         for ey in (-sy * 0.46, sy * 0.46):
             mb.box((0, ey, sz - 0.16), (sx - 0.16, 0.03, 0.16), M["wood_furn"])
@@ -2522,7 +2523,7 @@ def build_item(it):
         mb.torus((-0.075, 0.0, lift + 1.30), 0.078, 0.010, M["trunk_dark"], axis='z', segs=12, sides=4)
         lift2 = 0.025 * t
         hh2 = 1.90 - lift2
-        mb.cyl((0.075, 0.0, lift2 + hh2 / 2), 0.025, hh2, M["wood_pale"], segs=8)
+        mb.cyl((0.10, 0.0, lift2 + hh2 / 2), 0.025, hh2, M["wood_pale"], segs=8)
         mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 9))
     elif name == "tub_left":
         mb.cyl((0, 0, 0.225), 0.23, 0.45, M["wood_furn"], segs=12, r2=0.25)
