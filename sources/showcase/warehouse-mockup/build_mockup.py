@@ -989,7 +989,7 @@ def build_item(it):
                 mb.torus((room * (0.30 - 0.05 * (j % 2)), yy + 0.03 * (j - 1.5), top + 0.03 + 0.02 * (j % 2)),
                          0.05, 0.012, M["iron"], axis=('x' if j % 2 else 'y'), segs=8, sides=4)
             for k in range(links):
-                z = top - 0.06 - k * 0.075
+                z = top - 0.06 - k * 0.060
                 lx = 0.47 if k == 0 else (0.50 if k == 1 else 0.52)
                 mb.torus((room * lx, yy, z), 0.042, 0.011, M["iron"],
                          axis=('x' if k % 2 else 'y'), segs=8, sides=4)
@@ -1010,7 +1010,7 @@ def build_item(it):
         # two panelled lower doors with raised panels and brass keyhole escutcheons
         for sx in (-1, 1):
             for hz in (0.27, 0.55):
-                mb.box((sx * 0.415, 0.272, hz), (0.05, 0.02, 0.06), M["brass"])
+                mb.box((sx * 0.415, 0.288, hz), (0.05, 0.04, 0.06), M["brass"])
             mb.box((sx * 0.23, 0.283, 0.41), (0.36, 0.028, 0.38), M["wood_furn"])
             mb.box((sx * 0.23, 0.300, 0.41), (0.26, 0.016, 0.27), M["wood_furn"])
             mb.sphere((sx * 0.055, 0.308, 0.42), 0.022, M["brass"], segs=8, rings=5)
@@ -1078,11 +1078,11 @@ def build_item(it):
         # vertical cloth fold relief around the skirt and tassel fringe at the hem
         for i in range(14):
             a = 2 * pi * i / 14 + 0.11
-            mb.cyl((0.63 * cos(a), 0.63 * sin(a), 0.54), 0.03, 0.48, M["cloth_tan"], segs=6)
-        mb.torus((0, 0, 0.335), 0.635, 0.02, M["rope"], axis='z', segs=26, sides=5)
+            mb.cyl((0.645 * cos(a), 0.645 * sin(a), 0.54), 0.025, 0.48, M["cloth_tan"], segs=6)
+        mb.torus((0, 0, 0.335), 0.655, 0.012, M["rope"], axis='z', segs=26, sides=5)
         for i in range(26):
             a = 2 * pi * i / 26
-            mb.cyl((0.635 * cos(a), 0.635 * sin(a), 0.285), 0.014, 0.08, M["rope"], segs=6, r2=0.006)
+            mb.cyl((0.652 * cos(a), 0.652 * sin(a), 0.285), 0.016, 0.08, M["rope"], segs=6, r2=0.006)
         mb.cyl((0, 0, 0.25), 0.075, 0.5, M["wood_furn"])
         mb.cyl((0, 0, 0.025), 0.3, 0.05, M["wood_furn"], segs=16)
         mb.finish(pos, yaw)
