@@ -691,7 +691,12 @@ ALLOWED_IDS = {
     'chains_floor_right',
     'chains_left',
     'chains_left_b',
+    'chains_left_b_figure8',
+    'chains_left_b_manacles',
+    'chains_left_manacles_p01',
+    'chains_left_manacles_p02',
     'chains_right_b',
+    'chains_right_b_manacles',
     'chair_left',
     'chair_left_2',
     'crate_left_1',
@@ -752,6 +757,9 @@ ALLOWED_IDS = {
     'hook_rail_chains_right_b_pieces_p06',
     'hooks_wall_left',
     'hooks_wall_left_b',
+    'hooks_wall_left_b_figure8',
+    'hooks_wall_left_b_horseshoe',
+    'hooks_wall_left_manacles',
     'hooks_wall_right',
     'hoop_right',
     'human_scale_figure',
@@ -1047,6 +1055,29 @@ def build_item(it):
             mb.box((-0.01, 0, -sz / 2 + 0.085), (0.10, 0.14, 0.02), M["trunk_red"])
         mb.finish(pos, yaw)
         return
+    if name in ("chains_left_manacles_p01", "chains_left_manacles_p02", "chains_left_b_manacles",
+                "chains_right_b_manacles", "hooks_wall_left_manacles"):
+        py = -0.06 if name.startswith("chains_right_b") else 0.06
+        if name == "hooks_wall_left_manacles":
+            for dmx in (-0.035, 0.035):
+                mb.torus((dmx, py, 0), 0.036, 0.011, M["iron"], axis='y', segs=12, sides=4)
+        else:
+            for dmx in (-0.045, 0.045):
+                mb.torus((dmx, py, 0), 0.042, 0.012, M["iron"], axis='y', segs=12, sides=4)
+            mb.box((0, py, -0.05), (0.09, 0.02, 0.02), M["iron"])
+        mb.finish(pos, yaw)
+        return
+    if name in ("chains_left_b_figure8", "hooks_wall_left_b_figure8"):
+        py = 0.06
+        for dz in (-0.036, 0.036):
+            mb.torus((0, py, dz), 0.036, 0.011, M["iron"], axis='y', segs=12, sides=4)
+        mb.finish(pos, yaw)
+        return
+    if name == "hooks_wall_left_b_horseshoe":
+        mb.arc_torus((0, 0.06, 0), 0.060, 0.016, M["iron"], radians(125), radians(415), axis='y', segs=12, sides=5)
+        mb.box((0, 0.06, -0.062), (0.05, 0.02, 0.025), M["iron"])
+        mb.finish(pos, yaw)
+        return
     if it.get("piece"):
         shape = it.get("shape", "box")
         sx, sy, sz = it["size"]; mat = M[it["material"]]
@@ -1314,7 +1345,7 @@ def build_item(it):
             nlink = max(2, int(sz / 0.075))
             for j in range(nlink):
                 z = sz / 2 - 0.04 - j * 0.075
-                mb.torus((0, 0, z), 0.038, 0.01, mat, axis=('x' if j % 2 else 'z'), segs=8, sides=4)
+                mb.torus((0, 0, z), 0.038, 0.01, mat, axis=('x' if j % 2 else 'y'), segs=8, sides=4)
             if it.get("ring"):
                 mb.torus((0.02, 0, -sz / 2 - 0.04), 0.060, 0.014, mat, axis='x', segs=12, sides=4)
             if it.get("padlock"):
@@ -2170,10 +2201,11 @@ def build_item(it):
             mb.box((dx, yoff, h / 2), (w, 0.05, h), fm)
             mb.box((dx, yoff - 0.032, h / 2), (w * 0.78, 0.02, h * 0.84), pm)
         mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
-    elif name.startswith(("chains_left", "chains_right")):
+    elif name in ("chains_left", "chains_left_b", "chains_right_b"):
         sx, sy, sz = it["size"]
         ry = -1.0 if (pos[0] < 0 and sin(radians(yaw)) > 0) else 1.0
-        # dark wooden batten with upturned iron hooks carrying chains and lock pieces
+        # dark wooden batten with six upturned iron hooks carrying chains and lock pieces;
+        # separate child pieces carry the manacles, figure-8 and horseshoe hardware
         mb.box((0, 0, 0.02), (sx + 0.06, 0.045, 0.09), M["wood_furn"])
         hooks = [-sx * 0.40 + k * sx * 0.16 for k in range(6)]
         for hx in hooks:
@@ -2192,26 +2224,55 @@ def build_item(it):
             if tail:
                 mb.box((x, ry * 0.055, z - h * 0.5 - tail * 0.5), (0.022, 0.012, tail), M["alum"])
 
-        z0 = strand(hooks[0], 6, 0.036)
-        plate(hooks[0], z0 - 0.055, 0.085, 0.075)
-        plate(hooks[0] + 0.018, z0 - 0.125, 0.055, 0.11)
-        z1 = strand(hooks[1], 8, 0.034)
-        plate(hooks[1], z1 - 0.115, 0.10, 0.15, tail=0.09)
-        z2 = strand(hooks[2], 7, 0.036)
-        plate(hooks[2], z2 - 0.115, 0.11, 0.16, tail=0.10)
-        z3 = strand(hooks[3], 9, 0.042)
-        mb.torus((hooks[3], ry * 0.05, z3 - 0.075), 0.078, 0.018, M["iron"], axis='y', segs=16, sides=5)
-        z4 = strand(hooks[4], 6, 0.032)
-        mb.torus((hooks[4], ry * 0.05, z4 - 0.04), 0.045, 0.012, M["iron"], axis='y', segs=12, sides=4)
-        for k in range(4):
-            mb.torus((hooks[5], ry * 0.05, -0.05 - k * 0.07), 0.04, 0.011, M["iron"], axis=('x' if k % 2 else 'y'), segs=8, sides=4)
-        for dxh in (-0.01, 0.05):
-            mb.torus((hooks[5] + dxh, ry * 0.06, 0.02), 0.088, 0.022, M["iron"], axis='x', segs=16, sides=5)
-        mb.torus((hooks[5], ry * 0.05, -0.36), 0.045, 0.012, M["iron"], axis='y', segs=12, sides=4)
-        for mx, mz in ((hooks[0] + sx * 0.08, -0.52), (hooks[2] + sx * 0.08, -0.38)):
-            for dmx in (-0.045, 0.045):
-                mb.torus((mx + dmx, ry * 0.06, mz), 0.042, 0.012, M["iron"], axis='y', segs=12, sides=4)
-            mb.box((mx, ry * 0.06, mz - 0.05), (0.09, 0.02, 0.02), M["iron"])
+        if name == "chains_left":
+            z0 = strand(hooks[0], 6, 0.036)
+            plate(hooks[0], z0 - 0.055, 0.085, 0.075)
+            plate(hooks[0] + 0.018, z0 - 0.125, 0.055, 0.11)
+            z1 = strand(hooks[1], 8, 0.034)
+            plate(hooks[1], z1 - 0.115, 0.10, 0.15, tail=0.09)
+            z2 = strand(hooks[2], 7, 0.036)
+            plate(hooks[2], z2 - 0.115, 0.11, 0.16, tail=0.10)
+            z3 = strand(hooks[3], 9, 0.042)
+            mb.torus((hooks[3], ry * 0.05, z3 - 0.075), 0.078, 0.018, M["iron"], axis='y', segs=16, sides=5)
+            z4 = strand(hooks[4], 6, 0.032)
+            mb.torus((hooks[4], ry * 0.05, z4 - 0.04), 0.045, 0.012, M["iron"], axis='y', segs=12, sides=4)
+            for k in range(4):
+                mb.torus((hooks[5], ry * 0.05, -0.05 - k * 0.07), 0.04, 0.011, M["iron"], axis=('x' if k % 2 else 'y'), segs=8, sides=4)
+            for dxh in (-0.01, 0.05):
+                mb.torus((hooks[5] + dxh, ry * 0.06, 0.02), 0.088, 0.022, M["iron"], axis='x', segs=16, sides=5)
+            mb.torus((hooks[5], ry * 0.05, -0.36), 0.045, 0.012, M["iron"], axis='y', segs=12, sides=4)
+        elif name == "chains_left_b":
+            z0 = strand(hooks[0], 6, 0.036)
+            plate(hooks[0], z0 - 0.055, 0.085, 0.075)
+            plate(hooks[0] + 0.018, z0 - 0.125, 0.055, 0.11)
+            z1 = strand(hooks[1], 8, 0.034)
+            plate(hooks[1], z1 - 0.115, 0.10, 0.15, tail=0.09)
+            z2 = strand(hooks[2], 9, 0.042)
+            mb.torus((hooks[2], ry * 0.05, z2 - 0.075), 0.078, 0.018, M["iron"], axis='y', segs=16, sides=5)
+            z3 = strand(hooks[3], 6, 0.032)
+            mb.torus((hooks[3], ry * 0.05, z3 - 0.04), 0.045, 0.012, M["iron"], axis='y', segs=12, sides=4)
+            for k in range(4):
+                mb.torus((hooks[4], ry * 0.05, -0.05 - k * 0.07), 0.04, 0.011, M["iron"], axis=('x' if k % 2 else 'y'), segs=8, sides=4)
+            for dxh in (-0.01, 0.05):
+                mb.torus((hooks[4] + dxh, ry * 0.06, 0.02), 0.088, 0.022, M["iron"], axis='x', segs=16, sides=5)
+            mb.torus((hooks[4], ry * 0.05, -0.36), 0.045, 0.012, M["iron"], axis='y', segs=12, sides=4)
+            strand(hooks[5], 6, 0.036)
+        else:
+            z0 = strand(hooks[0], 7, 0.036)
+            plate(hooks[0], z0 - 0.055, 0.085, 0.075)
+            z1 = strand(hooks[1], 8, 0.034)
+            plate(hooks[1], z1 - 0.115, 0.10, 0.15, tail=0.09)
+            z2 = strand(hooks[2], 9, 0.042)
+            plate(hooks[2], z2 - 0.115, 0.11, 0.16, tail=0.10)
+            z3 = strand(hooks[3], 7, 0.038)
+            mb.torus((hooks[3], ry * 0.05, z3 - 0.075), 0.078, 0.018, M["iron"], axis='y', segs=16, sides=5)
+            z4 = strand(hooks[4], 6, 0.032)
+            mb.torus((hooks[4], ry * 0.05, z4 - 0.04), 0.045, 0.012, M["iron"], axis='y', segs=12, sides=4)
+            for k in range(4):
+                mb.torus((hooks[5], ry * 0.05, -0.05 - k * 0.07), 0.04, 0.011, M["iron"], axis=('x' if k % 2 else 'y'), segs=8, sides=4)
+            for dxh in (-0.01, 0.05):
+                mb.torus((hooks[5] + dxh, ry * 0.06, 0.02), 0.088, 0.022, M["iron"], axis='x', segs=16, sides=5)
+            mb.torus((hooks[5], ry * 0.05, -0.36), 0.045, 0.012, M["iron"], axis='y', segs=12, sides=4)
         mb.finish(pos, yaw)
     elif name.startswith("hoop"):
         # painted outer hoop: gold-yellow with red and blue painted segments, thin round section
@@ -2414,25 +2475,14 @@ def build_item(it):
         mb.finish(pos, yaw)
     elif name.startswith("hooks_wall"):
         ry = -1.0 if (pos[0] < 0 and sin(radians(yaw)) > 0) else 1.0
-        # dark wooden batten with upturned iron hooks and hanging chains, rings and oval lock plates
+        # dark wooden batten with six upturned iron hooks at 0.072 m pitch;
+        # the strands and their lock hardware are separate child pieces
         mb.box((0, 0, 0), (0.5, 0.045, 0.09), M["wood_furn"])
-        for k in range(4):
-            x = -0.18 + k * 0.12
+        for k in range(6):
+            x = -0.18 + k * 0.072
             mb.beam((x, ry * 0.03, 0.015), (x, ry * 0.085, 0.03), 0.03, 0.03, M["iron"])
             mb.beam((x, ry * 0.085, 0.03), (x, ry * 0.115, 0.065), 0.026, 0.026, M["iron"])
             mb.beam((x, ry * 0.115, 0.065), (x, ry * 0.105, 0.10), 0.02, 0.02, M["iron"])
-            for k2 in range(4):
-                mb.torus((x, ry * 0.05, -0.04 - k2 * 0.075), 0.034, 0.010, M["iron"], axis=('x' if k2 % 2 else 'y'), segs=8, sides=4)
-            if k % 2:
-                mb.torus((x, ry * 0.05, -0.38), 0.058, 0.014, M["iron"], axis='y', segs=12, sides=4)
-            else:
-                mb.sphere((x, ry * 0.055, -0.38), 0.048, M["alum"], segs=10, rings=5, scale=(1.0, 0.2, 1.5))
-                mb.box((x, ry * 0.055, -0.46), (0.022, 0.012, 0.06), M["alum"])
-        if name in ("hooks_wall_left_b", "hooks_wall_left"):
-            mb.torus((-0.10, ry * 0.06, -0.60), 0.06, 0.016, M["iron"], axis='y', segs=14, sides=5)
-            mb.box((-0.10, ry * 0.06, -0.67), (0.05, 0.02, 0.025), M["iron"])
-            for dxm in (-0.035, 0.035):
-                mb.torus((0.06 + dxm, ry * 0.06, -0.44), 0.036, 0.011, M["iron"], axis='y', segs=12, sides=4)
         mb.finish(pos, yaw)
     elif name == "open_flat_case":
         # small open flat hinged case with a red bowl inside
@@ -2537,13 +2587,24 @@ def build_item(it):
         lean = 0.22
         R = Euler((lean, 0, 0)).to_matrix()
         def board(half_w, thick, yoff, m):
-            n = 16
-            outline = []
-            for i in range(n + 1):
-                t = i / n
-                hw = half_w * (sin(pi * t) ** 0.55) * (0.82 + 0.18 * t)
-                outline.append((hw, 1.00 * t))
-            outline += [(-w, z) for (w, z) in reversed(outline[1:-1])]
+            # rounded shouldered arched top over straight sides and an ogee-pointed foot
+            W = 0.90 * half_w
+            RA = 0.62 * half_w
+            z_s, z_a = 0.70, 0.845
+            right = []
+            for k in range(7):
+                z = 0.22 * k / 6
+                right.append((W * (sin(pi / 2 * z / 0.22) ** 0.65), z))
+            for k in range(1, 9):
+                right.append((W, 0.22 + 0.48 * k / 8))
+            for k in range(1, 7):
+                z = z_s + (z_a - z_s) * k / 6
+                u = (z_a - z) / (z_a - z_s)
+                right.append((W - (W - RA) * (max(0.0, 1 - u * u) ** 0.5), z))
+            for k in range(1, 9):
+                z = z_a + (1.00 - z_a) * k / 8
+                right.append(((max(0.0, RA * RA - (z - z_a) ** 2) ** 0.5), z))
+            outline = right + [(-w, z) for (w, z) in reversed(right[:-1])]
             n2 = len(outline)
             verts = []
             for side in (-1, 1):
