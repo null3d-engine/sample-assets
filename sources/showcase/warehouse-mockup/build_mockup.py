@@ -1059,6 +1059,34 @@ def build_item(it):
                     mb.box((fx, ey, 0), (sx * 1.06, 0.035, sz * 1.02), M["wood_furn"])
             mb.finish(pos, yaw)
             return
+        if name.startswith("workbench_left_top_clutter_p"):
+            idx = int(name[-2:])
+            if idx == 1:
+                # red-brown wooden chest with lid seam, brass latch and edge strips
+                mb.box((0, 0, -sz * 0.10), (sx * 0.96, sy * 0.96, sz * 0.80), mat)
+                mb.box((0, 0, sz * 0.40), (sx, sy, sz * 0.20), mat)
+                mb.box((0, 0, sz * 0.30), (sx * 1.005, sy * 1.005, 0.012), M["wood_furn"])
+                mb.box((-sx * 0.5 - 0.010, 0, sz * 0.28), (0.020, 0.055, 0.070), M["brass"])
+                mb.box((-sx * 0.5 - 0.018, 0, sz * 0.25), (0.012, 0.032, 0.040), M["brass"])
+                for ey in (-sy * 0.42, sy * 0.42):
+                    mb.box((0, ey, sz * 0.30), (sx * 1.01, 0.030, 0.020), M["brass"])
+                mb.finish(pos, yaw)
+                return
+            if idx == 4:
+                # shallow round dark metal pan with rolled rim and side handle
+                mb.cyl((0, 0, -sz * 0.12), sx * 0.46, sz * 0.76, mat, segs=18)
+                mb.torus((0, 0, sz * 0.30), sx * 0.48, 0.010, mat, axis='z', segs=18, sides=4)
+                mb.beam((sx * 0.44, 0, sz * 0.16), (sx * 0.66, 0, sz * 0.16), 0.035, 0.018, mat)
+                mb.finish(pos, yaw)
+                return
+            if idx == 7:
+                # grey lidded jar with rim, lid and knob
+                mb.cyl((0, 0, -sz * 0.10), sx * 0.47, sz * 0.78, mat, segs=14)
+                mb.cyl((0, 0, sz * 0.36), sx * 0.50, sz * 0.14, mat, segs=14)
+                mb.torus((0, 0, sz * 0.29), sx * 0.48, 0.008, mat, axis='z', segs=14, sides=4)
+                mb.sphere((0, 0, sz * 0.46), sx * 0.12, mat, segs=8, rings=5)
+                mb.finish(pos, yaw)
+                return
         if shape == "box":
             mb.box((0, 0, 0), (sx, sy, sz), mat)
         elif shape == "cyl":
@@ -2125,11 +2153,8 @@ def build_item(it):
             for ey in (-sy / 2 + 0.08, sy / 2 - 0.08):
                 mb.box((ex, ey, (sz - 0.08) / 2), (0.07, 0.07, sz - 0.08), M["wood_furn"])
         mb.box((0, 0, 0.34), (sx * 0.85, sy * 0.9, 0.05), M["wood_furn"])
-        # apron with two drawer fronts and brass knobs on the room face (-x)
+        # plain apron rail between the legs on the room face (-x), no drawer fronts or knobs
         mb.box((-sx * 0.44, 0, sz - 0.16), (0.03, sy - 0.16, 0.16), M["wood_furn"])
-        for dy in (-0.34, 0.34):
-            mb.box((-sx * 0.44 - 0.018, dy, sz - 0.16), (0.025, 0.50, 0.12), M["wood_furn"])
-            mb.sphere((-sx * 0.44 - 0.05, dy, sz - 0.16), 0.025, M["brass"], segs=8, rings=5)
         mb.finish(pos, yaw)
     elif name == "arch_lantern":
         # pale ivory base plate, flat-topped dark green-black case, wire ring handle on top

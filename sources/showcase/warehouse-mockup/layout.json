@@ -2554,8 +2554,8 @@
    ],
    "tier": "standard",
    "support": "workbench_left",
-   "material": "canvas",
-   "shape": "box",
+   "material": "iron",
+   "shape": "cyl",
    "piece": true
   },
   {
@@ -2611,7 +2611,7 @@
    ],
    "tier": "standard",
    "support": "workbench_left",
-   "material": "trunk_teal",
+   "material": "tin",
    "shape": "cyl",
    "piece": true
   },
