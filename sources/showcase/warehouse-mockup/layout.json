@@ -47,9 +47,9 @@
    ],
    "yaw": 0,
    "size": [
-    0.95,
-    0.85,
-    1.35
+    0.98,
+    0.76,
+    1.5
    ],
    "tier": "hero",
    "support": "stage"
@@ -1166,9 +1166,9 @@
    ],
    "yaw": 0,
    "size": [
+    0.2,
     0.3,
-    0.3,
-    0.3
+    0.6
    ],
    "tier": "blender",
    "support": "post"
@@ -1390,9 +1390,9 @@
    ],
    "yaw": 0,
    "size": [
+    0.2,
     0.3,
-    0.3,
-    0.3
+    0.6
    ],
    "tier": "blender",
    "support": "post"
@@ -1427,7 +1427,7 @@
     0.5
    ],
    "tier": "standard",
-   "support": "floor"
+   "support": "stage"
   },
   {
    "id": "rolled_poles_left",

@@ -69,13 +69,14 @@ def define_materials():
     mat("canvas_green", (0.16, 0.24, 0.15), 0.85)
     mat("canvas_tan", (0.42, 0.28, 0.15), 0.84)
     mat("wood_pale", (0.62, 0.52, 0.38), 0.8)
-    mat("alum", (0.60, 0.62, 0.64), 0.35, 0.0, 0.9)
+    mat("alum", (0.60, 0.62, 0.64), 0.35, 0.85)
     mat("steel", (0.55, 0.56, 0.58), 0.35, 0.9)
     mat("tin", (0.68, 0.69, 0.70), 0.4)
     mat("slate", (0.07, 0.08, 0.09), 0.55)
     mat("iron", (0.055, 0.055, 0.06), 0.5, 0.9)
     mat("glass", (0.9, 0.95, 0.95), 0.04, 0.0, 0.96)
     mat("bronze", (0.20, 0.13, 0.07), 0.55, 0.55)
+    mat("gilt", (0.62, 0.50, 0.24), 0.45, 0.55)
     mat("cloth_tan", (0.11, 0.055, 0.035), 0.92)
     mat("paper", (0.78, 0.73, 0.58), 0.8)
     mat("mannequin", (0.55, 0.55, 0.55), 0.8)
@@ -465,6 +466,7 @@ def build_shell():
         # fluted folds on the room-facing side of the drape
         for a in (-0.95, -0.48, 0.0, 0.48, 0.95):
             mb.cyl((sx * 3.25 + 0.26 * sin(a), -10.1 + 0.26 * cos(a), 1.78), 0.065, 2.42, MATS["velvet"], segs=6, r2=0.075)
+        mb.beam((sx * 3.50, -10.1 + 0.14, 2.02), (sx * 3.25, -10.1 + 0.31, 1.72), 0.03, 0.03, MATS["rope"])
         mb.cyl((sx * 3.25, -10.1, 1.72), 0.27, 0.1, MATS["rope"], segs=10)
         mb.torus((sx * 3.25, -10.1, 1.72), 0.31, 0.025, MATS["rope"], axis='z', segs=14, sides=5)
         # gold cord tail and tassel hanging clear on the room side of the tie-back
@@ -827,26 +829,26 @@ def build_item(it):
     if name == "armchair":
         # seat cushion and frame rails
         mb.box((0, 0.02, 0.44), (0.64, 0.60, 0.12), M["velvet"])
-        mb.box((0, 0.02, 0.34), (0.70, 0.64, 0.08), M["wood_furn"])
+        mb.box((0, 0.02, 0.34), (0.70, 0.64, 0.08), M["gilt"])
         # padded back with button tufting in a diamond grid
         mb.box((0, -0.32, 0.88), (0.70, 0.14, 0.92), M["velvet"])
-        mb.box((0, -0.36, 0.88), (0.78, 0.10, 0.98), M["wood_furn"])
+        mb.box((0, -0.36, 0.88), (0.78, 0.10, 0.98), M["gilt"])
         for r, bz in enumerate((0.68, 0.86, 1.04, 1.22)):
             for k in range(4):
                 bx = -0.24 + k * 0.16 + (0.08 if r % 2 else 0.0)
                 if abs(bx) <= 0.28:
                     mb.sphere((bx, -0.245, bz), 0.018, M["velvet_dark"], segs=6, rings=4)
         # shaped crest rail with centre cartouche
-        mb.cyl((0, -0.32, 1.36), 0.09, 0.80, M["wood_furn"], axis='y', segs=8)
-        mb.sphere((0, -0.32, 1.40), 0.10, M["wood_furn"], segs=10, rings=6)
+        mb.cyl((0, -0.32, 1.36), 0.09, 0.80, M["gilt"], axis='x', segs=8)
+        mb.sphere((0, -0.32, 1.40), 0.10, M["gilt"], segs=10, rings=6)
         # rolled arms with scroll fronts and short carved legs
         for sx in (-1, 1):
             mb.cyl((sx * 0.38, 0.0, 0.72), 0.11, 0.66, M["velvet"], axis='y', segs=10)
-            mb.cyl((sx * 0.38, -0.32, 0.70), 0.115, 0.04, M["wood_furn"], axis='y', segs=12)
-            mb.box((sx * 0.38, 0.02, 0.56), (0.10, 0.64, 0.24), M["wood_furn"])
+            mb.cyl((sx * 0.38, -0.32, 0.70), 0.115, 0.04, M["gilt"], axis='y', segs=12)
+            mb.box((sx * 0.38, 0.02, 0.56), (0.10, 0.64, 0.24), M["gilt"])
             for sy in (-0.27, 0.27):
-                mb.cyl((sx * 0.34, sy, 0.17), 0.038, 0.30, M["wood_furn"], segs=8, r2=0.05)
-                mb.sphere((sx * 0.34, sy, 0.03), 0.035, M["wood_furn"], segs=8, rings=5)
+                mb.cyl((sx * 0.34, sy, 0.17), 0.038, 0.30, M["gilt"], segs=8, r2=0.05)
+                mb.sphere((sx * 0.34, sy, 0.03), 0.035, M["gilt"], segs=8, rings=5)
         mb.finish(pos, yaw)
     elif name == "levitation_box":
         # sideboard with brass trim on a six-leg console table, about 1.2 m tall
@@ -874,7 +876,7 @@ def build_item(it):
     elif name.startswith("stage_spotlight"):
         for i in range(3):
             a = 2 * pi * i / 3 + 0.4
-            mb.beam((0, 0, 1.46), (0.42 * cos(a), 0.42 * sin(a), 0.02), 0.035, 0.035, M["iron"])
+            mb.beam((0, 0, 1.46), (0.42 * cos(a), 0.42 * sin(a), 0.005), 0.035, 0.035, M["iron"])
         mb.cyl((0, 0, 1.46), 0.06, 0.12, M["brass"])
         aim = Vector(it["aim"]) - Vector(pos)
         d = aim.normalized()
@@ -892,7 +894,7 @@ def build_item(it):
         mb = MB(name)
         for i in range(3):
             a = 2 * pi * i / 3 + 0.4
-            mb.beam((0, 0, 1.46), (0.42 * cos(a), 0.42 * sin(a), 0.02), 0.035, 0.035, M["iron"])
+            mb.beam((0, 0, 1.46), (0.42 * cos(a), 0.42 * sin(a), 0.005), 0.035, 0.035, M["iron"])
         mb.cyl((0, 0, 1.46), 0.06, 0.12, M["brass"])
         mb.beam((0, 0, 1.46), tuple(head), 0.05, 0.05, M["iron"])
         # oriented barrel: construct along direction d using local frame
@@ -922,7 +924,7 @@ def build_item(it):
             a = pi / 2 * i + pi / 4
             mb.beam((0, 0, 0.06), (0.46 * cos(a), 0.46 * sin(a), 0.06), 0.055, 0.055, M["wood_furn"])
             mb.cyl((0.46 * cos(a), 0.46 * sin(a), 0.03), 0.045, 0.06, M["wood_furn"], segs=8)
-        mb.cyl((0, 0, 0.95), 0.045, 1.7, M["wood_furn"], segs=10)
+        mb.cyl((0, 0, 0.9375), 0.045, 1.7, M["wood_furn"], segs=10)
         for zc in (0.3, 0.85, 1.45, 1.7):
             mb.torus((0, 0, zc), 0.06, 0.025, M["wood_furn"], axis='z', segs=10, sides=5)
         mb.sphere((0, 0, 1.84), 0.07, M["wood_furn"], segs=10, rings=6)
@@ -936,11 +938,13 @@ def build_item(it):
         for hx, hz in [(-0.20, 1.58), (0.22, 1.62)]:
             mb.cyl((hx, 0.26, hz), 0.15, 0.025, M["black"], segs=14)
             mb.cyl((hx, 0.26, hz + 0.11), 0.095, 0.22, M["black"], segs=14)
-        # three long coats with crimson lining showing at the front opening
-        for cx, cy, h, w in [(-0.12, 0.12, 1.28, 0.32), (0.14, -0.06, 1.18, 0.28), (0.02, 0.20, 1.04, 0.24)]:
+        # three long coats hung on three hooks, crimson lining showing at the front opening
+        for ang, h, w in [(0.785, 1.28, 0.32), (2.356, 1.18, 0.28), (3.927, 1.04, 0.24)]:
+            cx, cy = 0.17 * cos(ang), 0.17 * sin(ang)
+            ox, oy = cos(ang), sin(ang)
+            mb.sphere((cx + 0.04 * ox, cy + 0.04 * oy, 1.64), w * 0.20, M["black"], segs=8, rings=5)
             mb.cyl((cx, cy, 1.62 - h / 2), w * 0.42, h, M["black"], segs=10, r2=w * 0.26)
-            mb.box((cx, cy + w * 0.34, 1.62 - h * 0.48), (w * 0.24, 0.02, h * 0.78), M["trunk_red"])
-            mb.sphere((cx, cy, 1.64), w * 0.20, M["black"], segs=8, rings=5)
+            mb.box((cx + ox * w * 0.34, cy + oy * w * 0.34, 1.62 - h * 0.48), (w * 0.24, 0.02, h * 0.78), M["trunk_red"], rot=(0, 0, ang - pi / 2))
         mb.finish(pos, yaw)
     elif name in ("workbench_left", "workbench_right"):
         top = 0.92
@@ -998,23 +1002,25 @@ def build_item(it):
             (0.42, -0.24, 1.80, 0.094, 0.05, "canvas"),
             (0.52,  0.00, 2.04, 0.105, -0.02, "canvas_green"),
             (0.34,  0.24, 1.86, 0.098, 0.06, "canvas_red"),
-            (-0.50, -0.24, 1.91, 0.110, -0.154, "canvas_blue"),
+            (-0.50, -0.24, 1.91, 0.110, -0.133, "canvas_blue"),
             (-0.52,  0.00, 1.85, 0.102, -0.177, "canvas_red"),
-            (-0.56,  0.24, 1.97, 0.115, -0.222, "canvas"),
+            (-0.56,  0.24, 1.97, 0.115, -0.129, "canvas"),
         ]
         for xb, y, h, r, xt, col in rolls:
-            base = (xb, y, 0.0); top = (xt, y, h)
             dx, dz = xt - xb, h
             ln = math.hypot(dx, dz)
             ux, uz = dx / ln, dz / ln
+            # raise the base so the tilted end rim rests on the floor, top stays at height h
+            lift = r * abs(dx) / ln
+            base = (xb, y, lift); top = (xt, y, h)
             mb.cyl_between(base, top, r, M[col])
             # recessed wood end caps and a small top spindle peg along the roll axis
-            mb.cyl_between((xb, y, 0.0), (xb + ux * 0.04, y, uz * 0.04), r * 0.82, M["wood_furn"], segs=12)
+            mb.cyl_between(base, (xb + ux * 0.04, y, lift + uz * 0.04), r * 0.82, M["wood_furn"], segs=12)
             mb.cyl_between((xt - ux * 0.04, y, h - uz * 0.04), top, r * 0.82, M["wood_furn"], segs=12)
-            mb.cyl_between(top, (xt + ux * 0.05, y, h + uz * 0.05), 0.03, M["wood_furn"], segs=8)
+            mb.cyl_between(top, (xt + ux * 0.04, y, h + uz * 0.04), 0.03, M["wood_furn"], segs=8)
             for bz in (1.0, 1.35):
                 if bz < h - 0.05:
-                    tx = xb + dx * bz / h
+                    tx = xb + dx * (bz - lift) / h
                     mb.torus((tx, y, bz), r + 0.006, 0.012, M["rope"], axis='z', segs=12, sides=4)
         mb.finish(pos, yaw)
     elif name == "fortune_table":
@@ -1548,9 +1554,16 @@ def build_item(it):
         mb.torus((-0.08, 0, 0.13), 0.055, 0.012, M["iron"], axis='y', segs=10, sides=4)
         mb.finish(pos, yaw)
     elif name.startswith("post_rope"):
-        mb.torus((0, 0, -0.35), 0.16, 0.03, M["rope"], axis='x', segs=14, sides=5)
-        mb.torus((0.03, 0, -0.02), 0.14, 0.03, M["rope"], axis='x', segs=14, sides=5)
-        mb.beam((0.02, 0.08, 0.15), (0.02, 0.2, -0.15), 0.045, 0.04, M["rope"])
+        # coiled rope hank of five thick oval loops hanging on the post face
+        for i in range(5):
+            ox = 0.04 + 0.012 * (i % 3)
+            hw = 0.095 + 0.008 * (i % 2)
+            zt, zb = 0.10 - 0.015 * (i % 2), -0.44 + 0.015 * (i % 2)
+            mb.beam((ox, -hw, zb), (ox, -hw, zt), 0.05, 0.05, M["rope"])
+            mb.beam((ox, hw, zb), (ox, hw, zt), 0.05, 0.05, M["rope"])
+            mb.torus((ox, 0, zt), hw, 0.03, M["rope"], axis='x', segs=14, sides=5)
+            mb.torus((ox, 0, zb), hw, 0.03, M["rope"], axis='x', segs=14, sides=5)
+        mb.beam((0.08, 0.04, 0.04), (0.10, 0.12, -0.30), 0.045, 0.04, M["rope"])
         mb.finish(pos, yaw)
     elif name.startswith("post_chain"):
         mb.box((0, 0, 0.0), (0.05, 0.07, 0.09), M["iron"])
@@ -1657,7 +1670,7 @@ def setup_world(state):
 
 def build_lights(state):
     if state == "afternoon":
-        add_sun("sun", (-0.82, 0.15, -0.51), 7.2, (1.0, 0.97, 0.93), 1.2)
+        add_sun("sun", (-0.82, 0.15, -0.51), 7.8, (1.0, 0.97, 0.93), 1.2)
         # soft bounce from the sunlit right-hand floor and wall toward the left wall, bench and roof underside
         for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 280, 64), (0.5, (3.4, 0.5, 0.6), 280, 64), (5.5, (3.4, 5.5, 0.6), 110, 64), (6.2, (5.5, 6.7, 0.0), 1045, 29)]):
             add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, (0.75, 0.88, 1.0), cone, 0.65, 0.06 if i == 3 else 0.5)
@@ -1787,7 +1800,8 @@ def apply_x_scale(sx):
 def add_sun_shaft_volume():
     # thin scattering haze in the sunlit bay carries the afternoon shaft rays
     cx, cy, cz = (0.0, 0.0, 4.75); sx, sy, sz = (10.4, 27.2, 9.5)
-    hx, hy, hz, hr = 2.2, -6.5, 3.9, 5.0
+    hx, hy, hz = 2.0, -6.8, 3.9
+    rx, ry, rz = 4.6, 7.6, 5.2
     x0, x1 = cx - sx / 2, cx + sx / 2
     y0, y1 = cy - sy / 2, cy + sy / 2
     z0, z1 = cz - sz / 2, cz + sz / 2
@@ -1805,17 +1819,17 @@ def add_sun_shaft_volume():
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     scat = nt.nodes.new("ShaderNodeVolumeScatter")
     scat.inputs["Color"].default_value = (1.0, 0.97, 0.92, 1.0)
-    scat.inputs["Anisotropy"].default_value = 0.75
+    scat.inputs["Anisotropy"].default_value = 0.80
     # density falls from a peak in the stage-side sunlit bay to zero at the falloff radius
     tc = nt.nodes.new("ShaderNodeTexCoord")
     mp = nt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Scale"].default_value = (1.0 / hr, 1.0 / hr, 1.0 / hr)
-    mp.inputs["Location"].default_value = (-hx / hr, -hy / hr, -hz / hr)
+    mp.inputs["Scale"].default_value = (1.0 / rx, 1.0 / ry, 1.0 / rz)
+    mp.inputs["Location"].default_value = (-hx / rx, -hy / ry, -hz / rz)
     gr = nt.nodes.new("ShaderNodeTexGradient")
     gr.gradient_type = 'SPHERICAL'
     sq = nt.nodes.new("ShaderNodeMath"); sq.operation = 'MULTIPLY'
     pk = nt.nodes.new("ShaderNodeMath"); pk.operation = 'MULTIPLY'
-    pk.inputs[1].default_value = 0.045
+    pk.inputs[1].default_value = 0.020
     nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
     nt.links.new(mp.outputs["Vector"], gr.inputs["Vector"])
     nt.links.new(gr.outputs["Fac"], sq.inputs[0])
