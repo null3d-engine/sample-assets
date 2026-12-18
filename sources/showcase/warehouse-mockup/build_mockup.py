@@ -2090,7 +2090,7 @@ def build_item(it):
                     mb.box((cx, cy, cz), (0.075, 0.075, 0.09), M["brass"])
         mb.beam((0, sy * 0.5 - 0.05, sz * 0.55), (0, sy * 0.5 + 0.03, sz * 0.55), 0.02, 0.04, M["leather"])
         mb.finish(pos, yaw)
-    elif name.startswith("crate") and name != "crate_left_4":
+    elif name.startswith("crate") and name not in ("crate_left_4", "crate_under_side_table"):
         sx, sy, sz = it["size"]
         body = M["crate_green"] if name == "crate_stage_left" else (M["wood_weathered"] if name == "crate_right_1" else (M["wood_pale"] if name in ("crate_rope_left", "crate_under_prop") else M["wood_furn"]))
         mb.box((0, 0, sz / 2), (sx * 0.9, sy * 0.9, sz * 0.9), body)
@@ -2324,11 +2324,12 @@ def build_item(it):
         mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
     elif name in ("chains_left", "chains_left_b", "chains_right_b"):
         sx, sy, sz = it["size"]
+        span = sy - 0.06  # batten length less the 0.06 end overhang; size is world x, y, z
         ry = -1.0 if (pos[0] < 0 and sin(radians(yaw)) > 0) else 1.0
         # dark wooden batten with six upturned iron hooks carrying chains and lock pieces;
         # separate child pieces carry the manacles, figure-8 and horseshoe hardware
-        mb.box((0, 0, 0.02), (sx + 0.06, 0.045, 0.09), M["wood_furn"])
-        hooks = [-sx * 0.40 + k * sx * 0.16 for k in range(6)]
+        mb.box((0, 0, 0.02), (sy, 0.045, 0.09), M["wood_furn"])
+        hooks = [-span * 0.40 + k * span * 0.16 for k in range(6)]
         for hx in hooks:
             mb.beam((hx, ry * 0.03, 0.035), (hx, ry * 0.085, 0.045), 0.03, 0.03, M["iron"])
             mb.beam((hx, ry * 0.085, 0.045), (hx, ry * 0.115, 0.08), 0.026, 0.026, M["iron"])
@@ -2978,16 +2979,16 @@ def build_item(it):
         # pale slatted wooden crate with a tin label plate and dark label on the room (+x) face under the right side table
         sx, sy, sz = it["size"]
         for ex in (-sx * 0.44, sx * 0.44):
-            for ey in (-sy * 0.44, sy * 0.44):
-                mb.box((ex, ey, 0), (0.035, 0.035, sz), M["wood_pale"])
+            for ey in (-sy * 0.42, sy * 0.42):
+                mb.box((ex, ey, sz * 0.5), (0.035, 0.035, sz), M["wood_pale"])
         for ez in (-sz * 0.32, 0.0, sz * 0.32):
             for ey in (-sy * 0.46, sy * 0.46):
-                mb.box((0, ey, ez), (sx * 0.92, 0.018, sz * 0.24), M["wood_pale"])
+                mb.box((0, ey, sz * 0.5 + ez), (sx * 0.92, 0.018, sz * 0.24), M["wood_pale"])
             for ex in (-sx * 0.46, sx * 0.46):
-                mb.box((ex, 0, ez), (0.018, sy * 0.92, sz * 0.24), M["wood_pale"])
-        mb.box((0, 0, -sz * 0.5 + 0.015), (sx * 0.9, sy * 0.9, 0.03), M["wood_furn"])
-        mb.box((sx * 0.5 - 0.005, 0, 0), (0.006, sy * 0.42, sz * 0.26), M["tin"])
-        mb.box((sx * 0.5 - 0.001, 0, 0), (0.002, sy * 0.26, sz * 0.12), M["trunk_dark"])
+                mb.box((ex, 0, sz * 0.5 + ez), (0.018, sy * 0.92, sz * 0.24), M["wood_pale"])
+        mb.box((0, 0, 0.015), (sx * 0.9, sy * 0.9, 0.03), M["wood_furn"])
+        mb.box((sx * 0.5 - 0.005, 0, sz * 0.5), (0.006, sy * 0.42, sz * 0.26), M["tin"])
+        mb.box((sx * 0.5 - 0.001, 0, sz * 0.5), (0.002, sy * 0.26, sz * 0.12), M["trunk_dark"])
         mb.finish(pos, yaw)
     elif name == "horn_right":
         # brass bugle lying flat on the right bench top: flared bell toward -y, looped tube and mouthpiece toward +y

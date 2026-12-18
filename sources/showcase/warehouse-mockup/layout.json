@@ -617,9 +617,9 @@
    ],
    "yaw": 90,
    "size": [
-    1.4,
-    0.06,
-    0.9
+    0.22,
+    1.46,
+    1.03
    ],
    "tier": "blender",
    "support": "wall"
@@ -926,9 +926,9 @@
    ],
    "yaw": 90,
    "size": [
-    1.3,
-    0.06,
-    0.85
+    0.22,
+    1.36,
+    1.12
    ],
    "tier": "blender",
    "support": "wall"
@@ -1056,9 +1056,9 @@
    ],
    "yaw": 0,
    "size": [
-    0.5,
-    0.257,
-    1.06
+    0.45,
+    0.27,
+    1.07
    ],
    "tier": "standard",
    "support": "floor"
@@ -1344,9 +1344,9 @@
    ],
    "yaw": 90,
    "size": [
+    0.147,
     0.5,
-    0.05,
-    0.8
+    0.148
    ],
    "tier": "blender",
    "support": "wall"
@@ -1360,9 +1360,9 @@
    ],
    "yaw": -90,
    "size": [
+    0.147,
     0.5,
-    0.05,
-    0.8
+    0.148
    ],
    "tier": "blender",
    "support": "wall"
@@ -1376,9 +1376,9 @@
    ],
    "yaw": 90,
    "size": [
-    1.4,
-    0.06,
-    0.9
+    0.22,
+    1.46,
+    1.03
    ],
    "tier": "blender",
    "support": "wall"
@@ -1392,9 +1392,9 @@
    ],
    "yaw": 90,
    "size": [
+    0.147,
     0.5,
-    0.05,
-    0.8
+    0.148
    ],
    "tier": "blender",
    "support": "wall"
@@ -3465,9 +3465,9 @@
   {
    "id": "hook_rail_chains_left_a_pieces_p01",
    "pos": [
-    6.76,
+    6.775,
     5.17,
-    1.66
+    1.8
    ],
    "yaw": 90,
    "size": [
@@ -3486,9 +3486,9 @@
   {
    "id": "hook_rail_chains_left_a_pieces_p02",
    "pos": [
-    6.76,
+    6.775,
     5.242,
-    1.61
+    1.75
    ],
    "yaw": 90,
    "size": [
@@ -3507,9 +3507,9 @@
   {
    "id": "hook_rail_chains_left_a_pieces_p03",
    "pos": [
-    6.76,
+    6.775,
     5.314,
-    1.64
+    1.78
    ],
    "yaw": 90,
    "size": [
@@ -3528,9 +3528,9 @@
   {
    "id": "hook_rail_chains_left_a_pieces_p04",
    "pos": [
-    6.76,
+    6.775,
     5.386,
-    1.58
+    1.72
    ],
    "yaw": 90,
    "size": [
@@ -3549,9 +3549,9 @@
   {
    "id": "hook_rail_chains_left_a_pieces_p05",
    "pos": [
-    6.76,
+    6.775,
     5.458,
-    1.625
+    1.765
    ],
    "yaw": 90,
    "size": [
@@ -3570,9 +3570,9 @@
   {
    "id": "hook_rail_chains_left_a_pieces_p06",
    "pos": [
-    6.76,
+    6.775,
     5.53,
-    1.69
+    1.83
    ],
    "yaw": 90,
    "size": [
@@ -3591,9 +3591,9 @@
   {
    "id": "hook_rail_chains_left_b_pieces_p01",
    "pos": [
-    6.76,
+    6.775,
     9.27,
-    1.69
+    1.83
    ],
    "yaw": 90,
    "size": [
@@ -3612,9 +3612,9 @@
   {
    "id": "hook_rail_chains_left_b_pieces_p02",
    "pos": [
-    6.76,
+    6.775,
     9.342,
-    1.625
+    1.765
    ],
    "yaw": 90,
    "size": [
@@ -3633,9 +3633,9 @@
   {
    "id": "hook_rail_chains_left_b_pieces_p03",
    "pos": [
-    6.76,
+    6.775,
     9.414,
-    1.6
+    1.74
    ],
    "yaw": 90,
    "size": [
@@ -3654,9 +3654,9 @@
   {
    "id": "hook_rail_chains_left_b_pieces_p04",
    "pos": [
-    6.76,
+    6.775,
     9.486,
-    1.675
+    1.815
    ],
    "yaw": 90,
    "size": [
@@ -3675,9 +3675,9 @@
   {
    "id": "hook_rail_chains_left_b_pieces_p05",
    "pos": [
-    6.76,
+    6.775,
     9.558,
-    1.61
+    1.75
    ],
    "yaw": 90,
    "size": [
@@ -3696,9 +3696,9 @@
   {
    "id": "hook_rail_chains_left_b_pieces_p06",
    "pos": [
-    6.76,
+    6.775,
     9.63,
-    1.65
+    1.79
    ],
    "yaw": 90,
    "size": [
@@ -3717,9 +3717,9 @@
   {
    "id": "hook_rail_chains_right_b_pieces_p01",
    "pos": [
-    -6.76,
+    -6.775,
     9.08,
-    1.7
+    1.84
    ],
    "yaw": -90,
    "size": [
@@ -3738,9 +3738,9 @@
   {
    "id": "hook_rail_chains_right_b_pieces_p02",
    "pos": [
-    -6.76,
+    -6.775,
     9.008,
-    1.64
+    1.78
    ],
    "yaw": -90,
    "size": [
@@ -3759,9 +3759,9 @@
   {
    "id": "hook_rail_chains_right_b_pieces_p03",
    "pos": [
-    -6.76,
+    -6.775,
     8.936,
-    1.725
+    1.865
    ],
    "yaw": -90,
    "size": [
@@ -3780,9 +3780,9 @@
   {
    "id": "hook_rail_chains_right_b_pieces_p04",
    "pos": [
-    -6.76,
+    -6.775,
     8.864,
-    1.66
+    1.8
    ],
    "yaw": -90,
    "size": [
@@ -3801,9 +3801,9 @@
   {
    "id": "hook_rail_chains_right_b_pieces_p05",
    "pos": [
-    -6.76,
+    -6.775,
     8.792,
-    1.69
+    1.83
    ],
    "yaw": -90,
    "size": [
@@ -3822,9 +3822,9 @@
   {
    "id": "hook_rail_chains_right_b_pieces_p06",
    "pos": [
-    -6.76,
+    -6.775,
     8.72,
-    1.75
+    1.89
    ],
    "yaw": -90,
    "size": [
@@ -5523,9 +5523,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.2,
-    0.08,
-    0.14
+    0.198,
+    0.024,
+    0.114
    ],
    "tier": "blender",
    "support": "chains_left"
@@ -5539,9 +5539,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.2,
-    0.08,
-    0.14
+    0.198,
+    0.024,
+    0.114
    ],
    "tier": "blender",
    "support": "chains_left"
@@ -5555,9 +5555,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.2,
-    0.08,
-    0.14
+    0.198,
+    0.024,
+    0.114
    ],
    "tier": "blender",
    "support": "chains_left_b"
@@ -5571,9 +5571,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.1,
-    0.05,
-    0.17
+    0.094,
+    0.022,
+    0.166
    ],
    "tier": "blender",
    "support": "chains_left_b"
@@ -5587,9 +5587,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.2,
-    0.08,
-    0.14
+    0.198,
+    0.024,
+    0.114
    ],
    "tier": "blender",
    "support": "chains_right_b"
@@ -5603,9 +5603,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.17,
-    0.08,
-    0.1
+    0.164,
+    0.022,
+    0.094
    ],
    "tier": "blender",
    "support": "hooks_wall_left"
@@ -5619,9 +5619,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.16,
-    0.05,
-    0.16
+    0.151,
+    0.03,
+    0.138
    ],
    "tier": "blender",
    "support": "hooks_wall_left_b"
@@ -5635,9 +5635,9 @@
    ],
    "yaw": 90,
    "size": [
-    0.1,
-    0.05,
-    0.17
+    0.094,
+    0.022,
+    0.166
    ],
    "tier": "blender",
    "support": "hooks_wall_left_b"
