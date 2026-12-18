@@ -2343,13 +2343,11 @@ def build_item(it):
             fmat, pmat = M["wood_furn"], M["trunk_dark"]
         else:
             fmat, pmat = M["wood_furn"], M["canvas"]
-        if name == "frames_left":
-            layout = [(-0.22, 0.42, sz, 0.0), (0.12, 0.36, sz * 0.86, 0.07), (0.30, 0.26, sz * 0.70, 0.14),
-                      (-0.10, 0.30, 0.75, 0.14), (0.34, 0.10, 0.72, 0.21)]
-        elif name == "frames_left_b":
+        if name == "frames_left_b":
             layout = [(-0.25, 0.24, sz, 0.0), (-0.08, 0.26, sz * 0.9, 0.07), (0.10, 0.26, sz * 0.82, 0.14), (0.27, 0.20, sz * 0.7, 0.21)]
         else:
-            layout = [(-0.22, 0.42, sz, 0.0), (0.12, 0.36, sz * 0.86, 0.05), (0.30, 0.26, sz * 0.70, 0.09), (-0.10, 0.30, 0.75, 0.12), (0.34, 0.10, 0.72, 0.11)]
+            layout = [(-0.22, 0.42, sz, 0.0), (0.12, 0.36, sz * 0.86, 0.07), (0.30, 0.26, sz * 0.70, 0.14),
+                      (-0.10, 0.30, 0.75, 0.14), (0.34, 0.10, 0.72, 0.21)]
         tshift = tan(radians(it.get("tilt_x", 0)))
         for i, (dx, w, h, yoff) in enumerate(layout):
             fm, pm = fmat, pmat
@@ -2359,7 +2357,7 @@ def build_item(it):
                 fm, pm = M["wood_pale"], M["canvas"]
             if name == "frames_left" and i == 4:
                 fm, pm = M["wood_pale"], M["wood_pale"]
-            zc = h / 2 - ((yoff - 0.025) * tshift if name in ("frames_left", "frames_left_b") else 0.0)
+            zc = h / 2 - (yoff - 0.025) * tshift
             face_y = yoff + 0.032
             mb.box((dx, yoff, zc), (w, 0.05, h), fm)
             mb.box((dx, face_y, zc), (w * 0.78, 0.02, h * 0.84), pm)
