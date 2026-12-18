@@ -102,6 +102,8 @@ def define_materials():
     mat("trunk_brown", (0.14, 0.065, 0.035), 0.60)
     mat("gilt", (0.62, 0.50, 0.24), 0.45, 0.55)
     mat("cloth_tan", (0.11, 0.055, 0.035), 0.92)
+    mat("cloth_tan_light", (0.20, 0.115, 0.068), 0.92)
+    mat("cloth_tan_shadow", (0.065, 0.032, 0.020), 0.94)
     mat("paper", (0.78, 0.73, 0.58), 0.8)
     mat("mannequin", (0.55, 0.55, 0.55), 0.8)
     mat("doorwood", (0.12, 0.075, 0.045), 0.75)
@@ -1673,15 +1675,21 @@ def build_item(it):
         mb.finish(pos, yaw)
     elif name == "fortune_table":
         mb.cyl((0, 0, 0.76), 0.66, 0.045, M["cloth_tan"], segs=40)
-        mb.cyl((0, 0, 0.52), 0.665, 0.52, M["cloth_tan"], segs=40, r2=0.65)
-        # vertical cloth fold relief around the skirt and tassel fringe at the hem
-        for i in range(14):
-            a = 2 * pi * i / 14 + 0.11
-            mb.cyl((0.645 * cos(a), 0.645 * sin(a), 0.54), 0.025, 0.48, M["cloth_tan"], segs=6)
-        mb.torus((0, 0, 0.335), 0.655, 0.012, M["rope"], axis='z', segs=26, sides=5)
-        for i in range(26):
-            a = 2 * pi * i / 26
-            mb.cyl((0.652 * cos(a), 0.652 * sin(a), 0.285), 0.016, 0.08, M["rope"], segs=6, r2=0.006)
+        # draped skirt cone under 16 deep fluted pleats with alternating light ridges and dark valleys
+        mb.cyl((0, 0, 0.52), 0.625, 0.52, M["cloth_tan"], segs=40, r2=0.635)
+        for i in range(16):
+            a = 2 * pi * i / 16 + 0.11
+            mb.cyl((0.622 * cos(a), 0.622 * sin(a), 0.5575), 0.048, 0.445, M["cloth_tan_light"], segs=8)
+            av = a + pi / 16
+            mb.cyl((0.606 * cos(av), 0.606 * sin(av), 0.5575), 0.034, 0.445, M["cloth_tan_shadow"], segs=8)
+        # braided rope hem band with a full ring of knotted tassel fringe
+        mb.torus((0, 0, 0.320), 0.655, 0.012, M["rope"], axis='z', segs=32, sides=5)
+        for i in range(32):
+            a = 2 * pi * i / 32
+            tx, ty = 0.650 * cos(a), 0.650 * sin(a)
+            mb.sphere((tx, ty, 0.316), 0.013, M["rope"], segs=6, rings=4)
+            mb.cyl((tx, ty, 0.308), 0.006, 0.020, M["rope"], segs=5)
+            mb.cyl((0.648 * cos(a), 0.648 * sin(a), 0.2575), 0.020, 0.085, M["rope"], segs=6, r2=0.010)
         mb.cyl((0, 0, 0.25), 0.075, 0.5, M["wood_furn"])
         mb.cyl((0, 0, 0.025), 0.3, 0.05, M["wood_furn"], segs=16)
         mb.finish(pos, yaw)
@@ -1859,7 +1867,7 @@ def build_item(it):
                     mb.box((cx, cy, cz), (0.075, 0.075, 0.09), M["brass"])
         mb.beam((0, sy * 0.5 - 0.05, sz * 0.55), (0, sy * 0.5 + 0.03, sz * 0.55), 0.02, 0.04, M["leather"])
         mb.finish(pos, yaw)
-    elif name.startswith("crate"):
+    elif name.startswith("crate") and name != "crate_left_4":
         sx, sy, sz = it["size"]
         body = M["crate_green"] if name == "crate_stage_left" else (M["wood_weathered"] if name == "crate_right_1" else (M["wood_pale"] if name in ("crate_rope_left", "crate_under_prop") else M["wood_furn"]))
         mb.box((0, 0, sz / 2), (sx * 0.9, sy * 0.9, sz * 0.9), body)
@@ -2013,8 +2021,8 @@ def build_item(it):
         for k in (-1, 1):
             mb.box((-sx * 0.455, k * sy * 0.21, 0.11), (0.018, sy * 0.34, 0.16), M["wood_pale"])
             mb.sphere((-sx * 0.47, k * sy * 0.21, 0.11), 0.014, M["brass"], segs=8, rings=4)
-        mb.box((-0.02, 0.01, sz - 0.06), (sx * 0.66, sy * 0.70, 0.12), M["wood_pale"])
-        mb.box((0.03, -0.02, sz + 0.005), (sx * 0.45, sy * 0.5, 0.10), M["wood_furn"])
+        mb.box((-0.02, 0.01, 0.28), (sx * 0.66, sy * 0.70, 0.12), M["wood_pale"])
+        mb.box((0.03, -0.02, 0.39), (sx * 0.45, sy * 0.5, 0.10), M["wood_furn"])
         mb.finish(pos, yaw)
     elif name == "curved_board_left":
         # pale curved wooden board with brass studs along both side edges, leaning on the stack
