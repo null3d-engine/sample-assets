@@ -968,14 +968,15 @@ def build_item(it):
     elif name == "backdrops_bundle":
         # six rolled canvases in two groups that lean against each other, tops meeting mid-span
         # (xb, y, h, r, xt, colour)
-        # each pair meets at the top of its shorter roll: group B top x = group A axis there - radii sum
+        # two irregular groups leaning toward each other and touching at each pair's shorter top:
+        # left group steep tall roll with shorter front red roll; right group a tied pair plus one
         rolls = [
-            (0.52, -0.24, 1.80, 0.094, 0.10, "canvas"),
-            (0.48,  0.00, 2.04, 0.105, 0.10, "canvas_green"),
-            (0.36,  0.24, 1.86, 0.098, 0.10, "canvas_red"),
-            (-0.48, -0.24, 1.91, 0.110, -0.104, "canvas_blue"),
-            (-0.44,  0.00, 1.97, 0.115, -0.107, "canvas"),
-            (-0.40,  0.24, 1.85, 0.102, -0.099, "canvas_red"),
+            (0.42, -0.24, 1.80, 0.094, 0.05, "canvas"),
+            (0.52,  0.00, 2.04, 0.105, -0.02, "canvas_green"),
+            (0.34,  0.24, 1.86, 0.098, 0.06, "canvas_red"),
+            (-0.50, -0.24, 1.91, 0.110, -0.154, "canvas_blue"),
+            (-0.52,  0.00, 1.85, 0.102, -0.177, "canvas_red"),
+            (-0.56,  0.24, 1.97, 0.115, -0.222, "canvas"),
         ]
         for xb, y, h, r, xt, col in rolls:
             base = (xb, y, 0.0); top = (xt, y, h)
