@@ -90,7 +90,7 @@ def state_mats(state):
         emit_strength=1.6 if afternoon else 0.25)
     mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.5, 0.16), emit_strength=0.0 if afternoon else 28.0)
     mat("bulb_off", (0.12, 0.11, 0.10), 0.45)
-    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 4.2)
+    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 5.2)
     MATS["bulb_on"]["_on"] = not afternoon
     mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.48, 0.14), emit_strength=0.0 if afternoon else 3.2)
     mat("bulb_lamp", (0.03, 0.03, 0.03), 0.8, 0.0, 0.0, emit=(1.0, 0.74, 0.44), emit_strength=0.0 if afternoon else 0.5)
@@ -977,6 +977,11 @@ def build_item(it):
             for sy in (-1.0, 1.0):
                 mb.box((sx, sy, (top - 0.08) / 2), (0.08, 0.08, top - 0.08), M["wood_furn"])
         mb.box((0, 0, 0.28), (0.72, 1.9, 0.05), M["wood_furn"])
+        # room-side apron with two drawer fronts and brass knobs under the top
+        mb.box((room * 0.39, 0, top - 0.15), (0.05, 2.0, 0.16), M["wood_furn"])
+        for dy in (-0.5, 0.5):
+            mb.box((room * 0.42, dy, top - 0.15), (0.03, 0.72, 0.11), M["wood_furn"])
+            mb.sphere((room * 0.445, dy, top - 0.15), 0.025, M["brass"], segs=8, rings=5)
         # chain heap on the bench top, drapes over the room-side front edge, floor coils and padlocks
         fx = room * 0.435
         for yy, links, pad in [(-0.62, 11, True), (0.05, 10, True), (0.7, 9, False)]:
@@ -1042,7 +1047,8 @@ def build_item(it):
             (-0.52,  0.00, 1.85, 0.102, -0.177, "canvas_red"),
             (-0.56,  0.24, 1.97, 0.115, -0.129, "canvas"),
         ]
-        for xb, y, h, r, xt, col in rolls:
+        pcols = ["canvas_blue", "trunk_red", "canvas_green", "trunk_dark", "canvas_tan", "canvas"]
+        for i, (xb, y, h, r, xt, col) in enumerate(rolls):
             dx, dz = xt - xb, h
             ln = math.hypot(dx, dz)
             ux, uz = dx / ln, dz / ln
@@ -1051,8 +1057,12 @@ def build_item(it):
             base = (xb, y, lift); top = (xt, y, h)
             mb.cyl_between(base, top, r, M[col])
             # recessed wood end caps and a small top spindle peg along the roll axis
-            mb.cyl_between(base, (xb + ux * 0.04, y, lift + uz * 0.04), r * 0.82, M["wood_furn"], segs=12)
-            mb.cyl_between((xt - ux * 0.04, y, h - uz * 0.04), top, r * 0.82, M["wood_furn"], segs=12)
+            mb.cyl_between((xb + ux * 0.015, y, lift + uz * 0.015), (xb + ux * 0.055, y, lift + uz * 0.055), r * 0.82, M["wood_furn"], segs=12)
+            mb.cyl_between((xt - ux * 0.055, y, h - uz * 0.055), (xt - ux * 0.015, y, h - uz * 0.015), r * 0.82, M["wood_furn"], segs=12)
+            # painted scene colour bands in two zones along the roll
+            for (f0, f1, pc) in ((0.28, 0.50, pcols[(i * 2) % len(pcols)]), (0.58, 0.76, pcols[(i * 2 + 1) % len(pcols)])):
+                mb.cyl_between((xb + dx * f0, y, lift + (h - lift) * f0), (xb + dx * f1, y, lift + (h - lift) * f1), r + 0.004, M[pc])
+
             mb.cyl_between(top, (xt + ux * 0.04, y, h + uz * 0.04), 0.03, M["wood_furn"], segs=8)
             for bz in (1.0, 1.35):
                 if bz < h - 0.05:
@@ -1080,7 +1090,7 @@ def build_item(it):
     elif name in ("table_lantern", "floor_lantern"):
         mb.cyl((0, 0, 0.015), 0.11, 0.03, M["brass"], segs=12)
         mb.cyl((0, 0, 0.16), 0.085, 0.26, M["glass"], segs=10)
-        mb.cyl((0, 0, 0.12), 0.032, 0.13, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
+        mb.cyl((0, 0, 0.12), 0.02, 0.09, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
         mb.cyl((0, 0, 0.31), 0.1, 0.05, M["brass"], segs=12, r2=0.06)
         mb.torus((0, 0, 0.39), 0.07, 0.012, M["brass"], axis='y', segs=12)
         for i in range(4):
@@ -1344,7 +1354,7 @@ def build_item(it):
         mb.finish(pos, yaw)
     elif name.startswith("pier_lantern"):
         mb.cyl((0, 0, 0.0), 0.075, 0.26, M["glass"], segs=10)
-        mb.cyl((0, 0, -0.03), 0.03, 0.13, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
+        mb.cyl((0, 0, -0.03), 0.02, 0.09, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
         mb.cyl((0, 0, -0.145), 0.095, 0.04, M["iron"], segs=10)
         mb.cyl((0, 0, 0.145), 0.09, 0.05, M["iron"], segs=10, r2=0.04)
         mb.torus((0, 0, 0.2), 0.05, 0.01, M["iron"], axis='y', segs=10)
@@ -1383,7 +1393,7 @@ def build_item(it):
         mb.box((0, 0, top - 0.16), (0.30, 0.30, 0.03), M["brass"])
         mb.box((0, 0, top - 0.49), (0.30, 0.30, 0.035), M["brass"])
         mb.box((0, 0, top - 0.325), (0.24, 0.24, 0.30), M["glass"])
-        mb.cyl((0, 0, top - 0.34), 0.03, 0.14, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
+        mb.cyl((0, 0, top - 0.34), 0.018, 0.09, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
         mb.box((0, 0, top - 0.535), (0.12, 0.12, 0.05), M["brass"])
         mb.sphere((0, 0, top - 0.575), 0.035, M["brass"], segs=8, rings=5)
         mb.finish(pos, yaw)
