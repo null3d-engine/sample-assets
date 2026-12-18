@@ -1189,28 +1189,12 @@ def build_item(it):
         # local mesh is turned by the fixture yaw, so express the aim in the local frame
         d = (Matrix.Rotation(-radians(yaw), 3, 'Z') @ d).normalized()
         head = Vector((0, 0, 1.65))
-        mb.beam((0, 0, 1.46), head, 0.05, 0.05, M["iron"])
-        end = head + d * 0.2
-        mb.cyl(tuple(end), 0.165, 0.42, M["brass"], axis='x', segs=14)  # placeholder; replaced below
-        # remove placeholder by building oriented barrel properly: use beam-like cylinder via sphere? simpler:
-        mb.v = mb.v[:-30] if len(mb.v) > 29 else mb.v
-        # actually pop last face group: rebuild cleanly
-        mb.v = [v for v in mb.v]
-        mb.finish(pos, yaw)
-        # replace with oriented parts: easier delete object and rebuild
-        bpy.data.objects.remove(bpy.data.objects[name], do_unlink=True)
-        mb = MB(name)
-        for i in range(3):
-            a = 2 * pi * i / 3 + 0.4
-            mb.beam((0, 0, 1.46), (0.42 * cos(a), 0.42 * sin(a), 0.005), 0.035, 0.035, M["iron"])
-        mb.cyl((0, 0, 1.46), 0.06, 0.12, M["brass"])
         mb.beam((0, 0, 1.46), tuple(head), 0.05, 0.05, M["iron"])
-        # oriented barrel: construct along direction d using local frame
         q = d.to_track_quat('X', 'Z').to_matrix()
         def op(local):
             v = head + q @ Vector(local)
             return (float(v.x), float(v.y), float(v.z))
-        # cylinder along local x: approximate with 8-sided
+        # brass barrel r 0.17, length 0.42 along the aim, front open for the recessed lens
         ring = []
         for sign in (-0.21, 0.21):
             for i in range(12):
@@ -1220,11 +1204,38 @@ def build_item(it):
         for i in range(12):
             j = (i + 1) % 12
             faces.append((i, j, 12 + j, 12 + i))
-        faces.append(tuple(range(11, -1, -1))); faces.append(tuple(range(12, 24)))
+        faces.append(tuple(range(11, -1, -1)))
         mb.raw(ring, faces, M["brass"])
-        # lens at front
-        lens = [op((0.225, 0.14 * cos(2 * pi * i / 12), 0.14 * sin(2 * pi * i / 12))) for i in range(12)]
+        # iron hood/rim r 0.175..0.195 from x 0.21 to 0.30, front annulus and lens surround
+        hverts = []
+        for (rr, xx) in ((0.175, 0.21), (0.195, 0.30)):
+            for i in range(12):
+                ang = 2 * pi * i / 12
+                hverts.append(op((xx, rr * cos(ang), rr * sin(ang))))
+        hfaces = []
+        for i in range(12):
+            j = (i + 1) % 12
+            hfaces.append((i, j, 12 + j, 12 + i))
+        mb.raw(hverts, hfaces, M["iron"])
+        for (xx, r_in, r_out) in ((0.30, 0.14, 0.195), (0.20, 0.14, 0.17)):
+            ann = []
+            for rr in (r_in, r_out):
+                for i in range(12):
+                    ang = 2 * pi * i / 12
+                    ann.append(op((xx, rr * cos(ang), rr * sin(ang))))
+            mb.raw(ann, hfaces, M["iron"])
+        # recessed warm lens at local x 0.20, 0.10 m behind the hood rim face
+        lens = [op((0.20, 0.14 * cos(2 * pi * i / 12), 0.14 * sin(2 * pi * i / 12))) for i in range(12)]
         mb.raw(lens, [tuple(range(12))], M["lens_on"] if M["lens_on"]["_on"] else M["bulb_off"])
+        # iron U-yoke: two side arms from the hub up to the barrel trunnions, crossbar and pivot rod
+        side = q @ Vector((0, 1, 0))
+        down = q @ Vector((0, 0, -1))
+        arm_top = [head + side * 0.205, head - side * 0.205]
+        arm_bot = [head + side * 0.205 + down * 0.22, head - side * 0.205 + down * 0.22]
+        for k in range(2):
+            mb.beam(tuple(arm_bot[k]), tuple(arm_top[k]), 0.03, 0.045, M["iron"])
+        mb.beam(tuple(arm_bot[0]), tuple(arm_bot[1]), 0.04, 0.03, M["iron"])
+        mb.beam(tuple(head - side * 0.225), tuple(head + side * 0.225), 0.03, 0.03, M["brass"])
         mb.finish(pos, yaw)
     elif name == "cape_rack":
         # bentwood hall stand: four curved splayed legs, ring stretchers, turned pole, S-curved arms,
@@ -1313,7 +1324,7 @@ def build_item(it):
         mb.sphere((room * 0.445, dy_d, top - 0.15), 0.028, M["wood_pale"], segs=8, rings=5)
         # chain heap on the bench top, drapes over the room-side front edge, floor coils and padlocks
         fx = room * 0.435
-        for yy, links, pad in [(-0.62, 11, True), (0.05, 10, True), (0.7, 9, False)]:
+        for yy, links, pad in [(-0.62, 15, True), (0.05, 15, True), (0.7, 15, False)]:
             for j in range(4):
                 mb.torus((room * (0.30 - 0.05 * (j % 2)), yy + 0.03 * (j - 1.5), top + 0.03 + 0.02 * (j % 2)),
                          0.05, 0.012, M["iron"], axis=('x' if j % 2 else 'y'), segs=8, sides=4)
