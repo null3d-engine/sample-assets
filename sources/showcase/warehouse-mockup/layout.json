@@ -86,15 +86,15 @@
    ],
    "tier": "standard",
    "aim": [
-    1.3,
-    -8.2,
-    1.6
+    0.2,
+    -9.0,
+    1.0
    ],
    "support": "stage",
    "beam_target": [
-    1.1,
-    -13.0,
-    1.45
+    0.0,
+    -10.05,
+    0.55
    ]
   },
   {
@@ -112,15 +112,15 @@
    ],
    "tier": "standard",
    "aim": [
-    -1.3,
-    -8.2,
-    1.6
+    -0.2,
+    -9.0,
+    1.0
    ],
    "support": "stage",
    "beam_target": [
-    -1.1,
-    -13.0,
-    1.45
+    0.0,
+    -10.05,
+    0.55
    ]
   },
   {
@@ -1367,42 +1367,10 @@
    "support": "floor"
   },
   {
-   "id": "floor_red_case",
-   "pos": [
-    -2.7,
-    3.25,
-    0.0
-   ],
-   "yaw": 0,
-   "size": [
-    0.27,
-    0.27,
-    0.16
-   ],
-   "tier": "standard",
-   "support": "floor"
-  },
-  {
-   "id": "floor_case_foot",
-   "pos": [
-    -2.06,
-    1.8,
-    0.0
-   ],
-   "yaw": 0,
-   "size": [
-    0.22,
-    0.22,
-    0.09
-   ],
-   "tier": "background",
-   "support": "floor"
-  },
-  {
    "id": "open_flat_case",
    "pos": [
-    -2.2,
-    1.5,
+    -3.55,
+    -8.6,
     0.0
    ],
    "yaw": 10,

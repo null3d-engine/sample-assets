@@ -629,8 +629,6 @@ ALLOWED_IDS = {
     'box_on_stand',
     'trestle_right',
     'floor_strap_pile',
-    'floor_red_case',
-    'floor_case_foot',
     'open_flat_case',
     'beam_rope_left',
     'beam_rope_right',
@@ -1215,7 +1213,7 @@ def build_item(it):
             a = 2 * pi * i / 3 + 0.4
             mb.beam((0, 0, 1.46), (0.42 * cos(a), 0.42 * sin(a), 0.005), 0.035, 0.035, M["iron"])
         mb.cyl((0, 0, 1.46), 0.06, 0.12, M["brass"])
-        aim = Vector(it["aim"]) - Vector(pos)
+        aim = Vector(it["aim"]) - (Vector(pos) + Vector((0, 0, 1.65)))
         d = aim.normalized()
         # local mesh is turned by the fixture yaw, so express the aim in the local frame
         d = (Matrix.Rotation(-radians(yaw), 3, 'Z') @ d).normalized()
@@ -2046,12 +2044,6 @@ def build_item(it):
         for k in (-1, 0, 1):
             mb.box((k * 0.075, 0, 0.094), (0.035, 0.34, 0.012), M["leather"], rot=(0, 0, radians(33)))
         mb.finish(pos, yaw)
-    elif name in ("floor_red_case", "floor_case_foot"):
-        r = 0.13 if name == "floor_red_case" else 0.10
-        h = 0.14 if name == "floor_red_case" else 0.07
-        mb.cyl((0, 0, h / 2), r, h, M["trunk_red"], segs=14)
-        mb.cyl((0, 0, h + 0.01), r + 0.005, 0.02, M["brass"], segs=14)
-        mb.finish(pos, yaw)
     elif name == "trestle_right":
         # leaning wooden ladder trestle with two rails, top batten and hanging rope
         for ey in (-0.22, 0.22):
@@ -2424,7 +2416,7 @@ def build_lights(state):
         add_sun("sun", (0.74, 0.12, -0.48), 0.35, (1.0, 0.40, 0.12), 1.5)
         warm = (1.0, 0.72, 0.40)
         items = {it["id"]: it for it in LAYOUT["items"]}
-        # stage spots: light at the fixture head, beam target from the registry
+        # stage spots: light 0.35 m from the tripod base along the beam target, cone on the stage deck
         for side in ("left", "right"):
             it = items[f"stage_spotlight_{side}"]
             p0 = Vector(it["pos"]); tgt = Vector(it["beam_target"])
@@ -2591,6 +2583,19 @@ def build_scene(state):
     state_mats(state)
     build_shell()
     build_items()
+    if state == "afternoon":
+        # afternoon-clear shows no evening-only practical fixtures: hide their geometry
+        # (table_lantern, floor_lantern and arch_lantern stay as day props, unlit)
+        for nm in ("stage_spotlight_left", "stage_spotlight_right",
+                   "hanging_lantern_stage", "hanging_lantern_aisle_a",
+                   "hanging_lantern_aisle_b", "hanging_lantern_work",
+                   "hanging_lantern_entrance",
+                   "pier_lantern", "pier_lantern_right",
+                   "pier_lantern_left_stage", "pier_lantern_right_stage",
+                   "workbench_lamp", "door_lantern_left", "door_lantern_right"):
+            ob = bpy.data.objects.get(nm)
+            if ob is not None:
+                ob.hide_render = True
     fig = bpy.data.objects.get("human_scale_figure")
     if fig: fig.hide_render = True  # scale aid shown in the grey pass only
     setup_world(state)
