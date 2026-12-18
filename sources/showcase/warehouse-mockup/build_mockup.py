@@ -52,7 +52,7 @@ def define_materials():
     mat("door_navy_panel", (0.045, 0.055, 0.085), 0.7)
     mat("door_frame", (0.018, 0.02, 0.028), 0.78)
     mat("rope", (0.36, 0.29, 0.17), 0.92)
-    mat("rope_dark", (0.19, 0.13, 0.07), 0.95)
+    mat("rope_dark", (0.24, 0.18, 0.10), 0.95)
     mat("roofdeck", (0.115, 0.075, 0.045), 0.82)
     mat("roofslat", (0.21, 0.14, 0.085), 0.86)
     mat("timber", (0.145, 0.09, 0.052), 0.72)
@@ -2748,22 +2748,23 @@ def build_item(it):
         mb.beam((px, 0, 0.318), (px, 0, 0.262), 0.022, 0.022, M["iron"])
         for sy in (-0.03, 0.03):
             mb.sphere((face + sgn * 0.033, sy, 0.36), 0.008, M["iron"], segs=6, rings=4)
-        # (half-width, top z, bottom z, y centre, material): five distinct oval outlines
+        # (half-width, top z, bottom z, y centre, material): five loops fanned in y and
+        # staggered in depth so each strand sits beside its neighbours
         loops = (
-            (0.092, 0.285, -0.393, 0.000, "rope"),
-            (0.108, 0.275, -0.365, 0.006, "rope_dark"),
-            (0.098, 0.290, -0.375, -0.005, "rope"),
-            (0.086, 0.268, -0.350, 0.004, "rope_dark"),
-            (0.104, 0.280, -0.383, -0.006, "rope"),
+            (0.083, 0.286, -0.393, -0.034, "rope"),
+            (0.090, 0.262, -0.360, -0.017, "rope_dark"),
+            (0.086, 0.290, -0.345, 0.000, "rope"),
+            (0.092, 0.250, -0.375, 0.016, "rope_dark"),
+            (0.083, 0.278, -0.368, 0.034, "rope"),
         )
-        r = 0.022
+        r = 0.018
         for i, (hw, ztop, zbot, yc, matname) in enumerate(loops):
             ox = face + sgn * (r + 0.012 * i)
             zt = ztop - hw - r
             zb = zbot + hw + r
             m = M[matname]
-            mb.beam((ox, yc - hw, zb), (ox, yc - hw, zt), 0.044, 0.044, m)
-            mb.beam((ox, yc + hw, zb), (ox, yc + hw, zt), 0.044, 0.044, m)
+            mb.beam((ox, yc - hw, zb), (ox, yc - hw, zt), 0.036, 0.036, m)
+            mb.beam((ox, yc + hw, zb), (ox, yc + hw, zt), 0.036, 0.036, m)
             mb.arc_torus((ox, yc, zt), hw, r, m, 0, pi, axis='x', segs=8, sides=5)
             mb.arc_torus((ox, yc, zb), hw, r, m, pi, 2 * pi, axis='x', segs=8, sides=5)
         mb.beam((sgn * 0.046, 0.05, -0.10), (sgn * 0.052, 0.115, -0.34), 0.042, 0.038, M["rope"])

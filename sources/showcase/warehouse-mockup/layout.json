@@ -1822,7 +1822,7 @@
   {
    "id": "workbench_kettle_left",
    "pos": [
-    3.98,
+    4.0,
     3.56,
     0.92
    ],
@@ -2602,8 +2602,8 @@
   {
    "id": "workbench_left_top_clutter_p02",
    "pos": [
-    3.64,
-    3.43,
+    3.69,
+    3.41,
     1.01
    ],
    "yaw": 0,
@@ -2622,7 +2622,7 @@
    "id": "workbench_left_top_clutter_p03",
    "pos": [
     3.7,
-    3.82,
+    3.86,
     0.99
    ],
    "yaw": 0,
@@ -2659,8 +2659,8 @@
   {
    "id": "workbench_left_top_clutter_p05",
    "pos": [
-    3.48,
-    3.72,
+    3.94,
+    3.97,
     1.02
    ],
    "yaw": 0,
@@ -2678,8 +2678,8 @@
   {
    "id": "workbench_left_top_clutter_p06",
    "pos": [
-    3.5,
-    3.82,
+    4.03,
+    4.04,
     0.995
    ],
    "yaw": 0,
@@ -2697,7 +2697,7 @@
   {
    "id": "workbench_left_top_clutter_p07",
    "pos": [
-    3.92,
+    3.99,
     2.88,
     1.0
    ],
@@ -2716,8 +2716,8 @@
   {
    "id": "workbench_left_top_clutter_p08",
    "pos": [
-    3.54,
-    2.9,
+    3.49,
+    2.8,
     1.01
    ],
    "yaw": 0,
@@ -2831,7 +2831,7 @@
    "id": "workbench_left_lower_contents_p04",
    "pos": [
     3.62,
-    2.15,
+    2.12,
     0.385
    ],
    "yaw": 0,
