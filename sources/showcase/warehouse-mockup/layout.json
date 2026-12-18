@@ -675,7 +675,7 @@
   {
    "id": "hanging_lantern_stage",
    "pos": [
-    0.3,
+    3.05,
     -8.4,
     4.95
    ],
@@ -692,7 +692,7 @@
   {
    "id": "hanging_lantern_aisle_a",
    "pos": [
-    1.1,
+    0.0,
     -2.8,
     4.95
    ],
@@ -726,9 +726,9 @@
   {
    "id": "hanging_lantern_work",
    "pos": [
-    -2.8,
+    -4.82,
     2.8,
-    4.95
+    4.99
    ],
    "yaw": 0,
    "size": [
@@ -737,7 +737,7 @@
     1.55
    ],
    "tier": "standard",
-   "support": "tie beam",
+   "support": "principal rafter",
    "drop": 1.2
   },
   {

@@ -103,8 +103,8 @@ def define_materials():
     mat("trunk_brown", (0.14, 0.065, 0.035), 0.60)
     mat("gilt", (0.62, 0.50, 0.24), 0.45, 0.55)
     mat("cloth_tan", (0.11, 0.055, 0.035), 0.92)
-    mat("cloth_tan_light", (0.20, 0.115, 0.068), 0.92)
-    mat("cloth_tan_shadow", (0.065, 0.032, 0.020), 0.94)
+    mat("cloth_tan_light", (0.24, 0.14, 0.085), 0.92)
+    mat("cloth_tan_shadow", (0.030, 0.014, 0.009), 0.94)
     mat("paper", (0.78, 0.73, 0.58), 0.8)
     mat("mannequin", (0.55, 0.55, 0.55), 0.8)
     mat("doorwood", (0.12, 0.075, 0.045), 0.75)
@@ -1740,20 +1740,20 @@ def build_item(it):
     elif name == "fortune_table":
         mb.cyl((0, 0, 0.76), 0.66, 0.045, M["cloth_tan"], segs=40)
         # draped skirt cone under 16 deep fluted pleats with alternating light ridges and dark valleys
-        mb.cyl((0, 0, 0.52), 0.625, 0.52, M["cloth_tan"], segs=40, r2=0.635)
+        mb.cyl((0, 0, 0.52), 0.58, 0.52, M["cloth_tan"], segs=40, r2=0.605)
         for i in range(16):
             a = 2 * pi * i / 16 + 0.11
-            mb.cyl((0.622 * cos(a), 0.622 * sin(a), 0.5575), 0.048, 0.445, M["cloth_tan_light"], segs=8)
+            mb.cyl((0.612 * cos(a), 0.612 * sin(a), 0.5575), 0.054, 0.445, M["cloth_tan_light"], segs=8)
             av = a + pi / 16
-            mb.cyl((0.606 * cos(av), 0.606 * sin(av), 0.5575), 0.034, 0.445, M["cloth_tan_shadow"], segs=8)
+            mb.cyl((0.586 * cos(av), 0.586 * sin(av), 0.5575), 0.022, 0.445, M["cloth_tan_shadow"], segs=8)
         # braided rope hem band with a full ring of knotted tassel fringe
         mb.torus((0, 0, 0.320), 0.655, 0.012, M["rope"], axis='z', segs=32, sides=5)
         for i in range(32):
             a = 2 * pi * i / 32
-            tx, ty = 0.650 * cos(a), 0.650 * sin(a)
-            mb.sphere((tx, ty, 0.316), 0.013, M["rope"], segs=6, rings=4)
-            mb.cyl((tx, ty, 0.308), 0.006, 0.020, M["rope"], segs=5)
-            mb.cyl((0.648 * cos(a), 0.648 * sin(a), 0.2575), 0.020, 0.085, M["rope"], segs=6, r2=0.010)
+            tx, ty = 0.644 * cos(a), 0.644 * sin(a)
+            mb.sphere((tx, ty, 0.316), 0.015, M["rope"], segs=6, rings=4)
+            mb.cyl((tx, ty, 0.304), 0.007, 0.024, M["rope"], segs=5)
+            mb.cyl((0.644 * cos(a), 0.644 * sin(a), 0.246), 0.026, 0.092, M["rope"], segs=6, r2=0.012)
         mb.cyl((0, 0, 0.25), 0.075, 0.5, M["wood_furn"])
         mb.cyl((0, 0, 0.025), 0.3, 0.05, M["wood_furn"], segs=16)
         mb.finish(pos, yaw)
@@ -1825,13 +1825,21 @@ def build_item(it):
             a = 0.05 * sin(i * 1.7)
             mb.box((0.20 + 0.0012 * i, -0.02 + 0.0008 * i, 0.0035 + 0.0022 * i),
                    (0.060, 0.090, 0.002), M["paper"], rot=(0, 0, a))
-        # four face-up cards fanned along a shallow arc to the left of the deck
+        # four face-up cards fanned along a shallow arc to the left of the deck,
+        # each built as four strips rising toward its outer long edge to form a slight curl
         for k, a in enumerate((-0.55, -0.18, 0.18, 0.55)):
             cx = -0.17 + 0.22 * sin(a)
             cy = 0.12 - 0.22 * cos(a)
-            mb.box((cx, cy, 0.0035), (0.060, 0.090, 0.002), M["paper"], rot=(0, 0, a))
-            mb.box((cx, cy, 0.0050), (0.044, 0.070, 0.001), M["trunk_red"] if k % 2 else M["leather"], rot=(0, 0, a))
-            mb.box((cx, cy, 0.0060), (0.026, 0.036, 0.001), M["gilt"], rot=(0, 0, a))
+            face = M["trunk_red"] if k % 2 else M["leather"]
+            for j in range(4):
+                d = -0.03375 + 0.0225 * j
+                zj = 0.0035 + 0.0006 * j * j
+                tilt = radians(2.0 * j)
+                sx_, sy_ = cx - sin(a) * d, cy + cos(a) * d
+                mb.box((sx_, sy_, zj), (0.060, 0.0225, 0.002), M["paper"], rot=(tilt, 0, a))
+                mb.box((sx_, sy_, zj + 0.0015), (0.044, 0.019, 0.001), face, rot=(tilt, 0, a))
+                if j in (1, 2):
+                    mb.box((sx_, sy_, zj + 0.0025), (0.026, 0.015, 0.001), M["gilt"], rot=(tilt, 0, a))
         mb.finish(pos, yaw)
     elif name == "trunk_g":
         # black flight case with aluminium edging, riveted corner caps and recessed chrome handle
@@ -1965,9 +1973,12 @@ def build_item(it):
                 mb.box((-sx * 0.465, ey, sz * 0.62), (0.026, 0.07, 0.05), M["brass"])
             mb.sphere((-sx * 0.47, -sy * 0.32, sz * 0.7), 0.022, M["iron"], segs=8, rings=5)
         if name == "crate_stage_left":
-            # dark wood corner triangles on the front face and a small dark stencil line at top centre
-            for ex in (-sx * 0.34, sx * 0.34):
-                mb.box((ex, sy * 0.49, sz * 0.5), (0.11, 0.02, 0.11), M["wood_furn"], rot=(0, 0, radians(45)))
+            # pale brass corner caps top and bottom, pale wood top rim and a dark stencil mark at front centre
+            for ex in (-1, 1):
+                for ey in (-1, 1):
+                    for cz in (0.035, sz - 0.035):
+                        mb.box((ex * sx * 0.45, ey * sy * 0.45, cz), (0.06, 0.06, 0.07), M["brass"])
+            mb.box((0, 0, sz - 0.015), (sx * 0.99, sy * 0.99, 0.03), M["wood_pale"])
             mb.box((0, sy * 0.49, sz * 0.78), (0.16, 0.015, 0.03), M["trunk_dark"])
             for k in range(4):
                 mb.box((-0.06 + k * 0.04, sy * 0.49, sz * 0.70), (0.022, 0.015, 0.025), M["trunk_dark"])
@@ -2906,10 +2917,10 @@ def build_lights(state):
             loc = (p0.x + d.x * 0.35, p0.y + d.y * 0.35, 1.97)
             add_spot(f"spot_stage_{side}", loc, tuple(tgt), 500, (0.95, 1.0, 0.45), 24, 0.45, 0.10)
         # hanging lanterns (point lights sit just below each lantern body)
-        add_point("lamp_hang_stage", (0.3, -8.4, 4.95 - 1.0 - 0.82), 17, warm, 0.06)
-        add_spot("lamp_hang_aisle_a", (1.1, -2.8, 4.95 - 0.8 - 0.68), (0.6, -3.6, 0.0), 200, warm, 46, 0.6, 0.25)
+        add_point("lamp_hang_stage", (3.05, -8.4, 4.95 - 1.0 - 0.82), 17, warm, 0.06)
+        add_spot("lamp_hang_aisle_a", (0.0, -2.8, 4.95 - 0.8 - 0.68), (0.6, -3.6, 0.0), 200, warm, 46, 0.6, 0.25)
         add_spot("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.68), (-0.28, 3.5, 0.0), 240, warm, 46, 0.6, 0.25)
-        add_point("lamp_hang_work", (-2.8, 2.8, 4.95 - 1.2 - 0.82), 12, warm, 0.14)
+        add_point("lamp_hang_work", (-4.82, 2.8, 4.99 - 1.2 - 0.82), 12, warm, 0.14)
         add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.90), 6, warm, 0.05)
         # fortune table
         add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.54), 2.8, (1.0, 0.55, 0.22), 0.08)
