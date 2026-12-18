@@ -1164,6 +1164,7 @@ def build_item(it):
                 return
             if idx == 3:
                 # leather-covered box with lid seam and brass clasp on the room face (-x)
+                sx, sy, sz = it.get("build_size", it["size"])
                 mb.box((0, 0, -sz * 0.08), (sx * 0.97, sy * 0.97, sz * 0.84), mat)
                 mb.box((0, 0, sz * 0.40), (sx * 1.005, sy * 1.005, sz * 0.20), mat)
                 mb.box((0, 0, sz * 0.30), (sx * 1.01, sy * 1.01, 0.010), M["wood_furn"])
@@ -1627,7 +1628,7 @@ def build_item(it):
             mb.beam((0.03 * dx, 0.03 * dy, 0.60), (0.16 * dx, 0.16 * dy, 0.38), 0.04, 0.04, wood)
             mb.beam((0.16 * dx, 0.16 * dy, 0.38), (0.28 * dx, 0.28 * dy, 0.12), 0.04, 0.04, wood)
             mb.beam((0.28 * dx, 0.28 * dy, 0.12), (0.37 * dx, 0.37 * dy, 0.025), 0.038, 0.038, wood)
-            mb.sphere((0.37 * dx, 0.37 * dy, 0.02), 0.028, wood, segs=8, rings=5)
+            mb.sphere((0.37 * dx, 0.37 * dy, 0.028), 0.028, wood, segs=8, rings=5)
         mb.torus((0, 0, 0.42), 0.24, 0.018, wood, axis='z', segs=20, sides=5)
         mb.torus((0, 0, 0.16), 0.11, 0.016, wood, axis='z', segs=16, sides=5)
         mb.cyl((0, 0, 0.92), 0.04, 1.78, wood, segs=10)
@@ -1706,7 +1707,7 @@ def build_item(it):
                 zs = [ztop - h * (0.07 + 0.86 * i / 6.0) for i in range(7)]
                 pts = [(cx + ox * (cone_r(z) + 0.018), cy + oy * (cone_r(z) + 0.018), z) for z in zs]
                 for p0, p1 in zip(pts, pts[1:]):
-                    mb.beam(p0, p1, 0.045, 0.020, M["canvas_blue"])
+                    mb.beam(p0, p1, 0.045, 0.020, trim_mat)
         cam_ang = radians(117)
         garment(0.17, 0.08, 1.18, 1.52, 0.15, cam_ang, cloth)
         garment(0.04, 0.14, 1.12, 1.50, 0.14, cam_ang, cloth)
@@ -2216,7 +2217,8 @@ def build_item(it):
         mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
     elif name == "plank_left":
         sx, sy, sz = it["size"]
-        mb.box((0, 0, sz / 2), (sx, 0.04, sz), M["wood_pale"])
+        zc = sz / 2 + 0.02 * tan(radians(it.get("tilt_x", 0)))
+        mb.box((0, 0, zc), (sx, 0.04, sz), M["wood_pale"])
         mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
     elif name == "drawer_cabinet_left":
         sx, sy, sz = it["size"]

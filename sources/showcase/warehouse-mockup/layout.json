@@ -134,7 +134,7 @@
    "size": [
     0.715,
     0.872,
-    1.954
+    1.946
    ],
    "tier": "hero",
    "support": "floor"
@@ -2698,12 +2698,17 @@
    ],
    "yaw": 0,
    "size": [
-    0.32,
+    0.34,
     0.28,
     0.14
    ],
    "tier": "standard",
    "support": "workbench_left",
+   "build_size": [
+    0.32,
+    0.28,
+    0.14
+   ],
    "material": "leather",
    "shape": "box",
    "piece": true
@@ -5217,7 +5222,7 @@
   {
    "id": "plank_left",
    "pos": [
-    6.82,
+    6.80978,
     4.2,
     0.0
    ],
