@@ -1329,7 +1329,7 @@ def build_item(it):
                 mb.box((0, 0, sz * 0.38), (sx * 0.999, sy * 0.999, 0.016), M["wood_furn"])
                 for ey in (-sy * 0.24, sy * 0.24):
                     mb.box((fx + 0.008, ey, sz * 0.32), (0.016, 0.06, 0.07), M["brass"])
-                mb.beam((fx + 0.012, -sy * 0.11, sz * 0.24), (fx + 0.012, sy * 0.11, sz * 0.24), 0.012, 0.028, M["leather"])
+                mb.beam((fx + 0.006, -sy * 0.11, sz * 0.24), (fx + 0.006, sy * 0.11, sz * 0.24), 0.012, 0.028, M["leather"])
                 for ey in (-1, 1):
                     for ez in (-1, 1):
                         mb.box((fx + 0.020, ey * sy * 0.40, ez * sz * 0.36), (0.03, 0.04, 0.04), M["brass"])
@@ -1340,7 +1340,7 @@ def build_item(it):
                 mb.box((0, 0, sz * 0.36), (sx * 0.999, sy * 0.999, 0.016), M["wood_furn"])
                 for ey in (-sy * 0.28, sy * 0.28):
                     mb.box((fx + 0.008, ey, sz * 0.30), (0.016, 0.055, 0.065), M["brass"])
-                mb.beam((fx + 0.012, -sy * 0.11, sz * 0.22), (fx + 0.012, sy * 0.11, sz * 0.22), 0.012, 0.028, M["leather"])
+                mb.beam((fx + 0.006, -sy * 0.11, sz * 0.22), (fx + 0.006, sy * 0.11, sz * 0.22), 0.012, 0.028, M["leather"])
                 for ey in (-1, 1):
                     for ez in (-1, 1):
                         mb.box((fx + 0.020, ey * sy * 0.40, ez * sz * 0.36), (0.03, 0.04, 0.04), M["brass"])
@@ -1400,7 +1400,7 @@ def build_item(it):
                 mb.box((0, 0, sz * 0.34), (sx * 0.999, sy * 0.999, 0.014), M["wood_furn"])
                 for ey in (-sy * 0.24, sy * 0.24):
                     mb.box((fx + 0.008, ey, sz * 0.28), (0.016, 0.06, 0.065), M["brass"])
-                mb.beam((fx + 0.012, -sy * 0.11, sz * 0.20), (fx + 0.012, sy * 0.11, sz * 0.20), 0.012, 0.028, M["leather"])
+                mb.beam((fx + 0.006, -sy * 0.11, sz * 0.20), (fx + 0.006, sy * 0.11, sz * 0.20), 0.012, 0.028, M["leather"])
                 for ey in (-1, 1):
                     for ez in (-1, 1):
                         mb.box((fx + 0.020, ey * sy * 0.40, ez * sz * 0.36), (0.03, 0.04, 0.04), M["brass"])
@@ -1679,17 +1679,19 @@ def build_item(it):
                 mb.cyl((cx, cy, ztop - h + 0.03), hem_r * 1.01, 0.05, M["trunk_red"], segs=14, r2=hem_r * 0.99)
             if stripe:
                 mb.box((cx + ox * (hem_r * 0.78), cy + oy * (hem_r * 0.78), ztop - h * 0.50), (0.045, 0.02, h * 0.86), M["canvas_blue"], rot=(0, 0, face_ang))
-        garment(0.03, 0.20, 1.18, 1.52, 0.20, radians(-115), cloth)
-        garment(-0.09, 0.13, 1.12, 1.50, 0.19, radians(-150), cloth)
-        garment(0.15, -0.02, 1.12, 1.50, 0.17, radians(-20), blue)
-        rx, ry = 0.02, -0.19
-        garment(rx, ry, 1.24, 1.50, 0.22, radians(-70), cloth, hood_trim=True, trim=True, stripe=True)
+        cam_ang = radians(117)
+        garment(0.17, 0.08, 1.18, 1.52, 0.15, cam_ang, cloth)
+        garment(0.04, 0.14, 1.12, 1.50, 0.14, cam_ang, cloth)
+        garment(-0.07, -0.18, 1.12, 1.50, 0.13, cam_ang, blue)
+        rx, ry = -0.18, 0.04
+        garment(rx, ry, 1.24, 1.50, 0.15, cam_ang, cloth, hood_trim=True, trim=True, stripe=True)
         hy = ry - 0.10
-        mb.beam((-0.18, hy, 1.49), (0.18, hy, 1.49), 0.035, 0.050, M["wood_furn"])
-        mb.beam((-0.18, hy, 1.49), (0.0, hy, 1.56), 0.030, 0.035, M["wood_furn"])
-        mb.beam((0.18, hy, 1.49), (0.0, hy, 1.56), 0.030, 0.035, M["wood_furn"])
-        mb.beam((0.0, hy, 1.56), (0.0, hy, 1.62), 0.018, 0.018, M["brass"])
-        mb.torus((0.0, hy, 1.64), 0.026, 0.007, M["brass"], axis='x', segs=10, sides=4)
+        hx = -0.18
+        mb.beam((hx - 0.18, hy, 1.49), (hx + 0.18, hy, 1.49), 0.035, 0.050, M["wood_furn"])
+        mb.beam((hx - 0.18, hy, 1.49), (hx, hy, 1.56), 0.030, 0.035, M["wood_furn"])
+        mb.beam((hx + 0.18, hy, 1.49), (hx, hy, 1.56), 0.030, 0.035, M["wood_furn"])
+        mb.beam((hx, hy, 1.56), (hx, -0.02, 1.59), 0.018, 0.018, M["brass"])
+        mb.torus((hx, 0.0, 1.60), 0.024, 0.010, M["brass"], axis='x', segs=12, sides=4)
         mb.finish(pos, yaw)
     elif name in ("workbench_left", "workbench_right"):
         top = 0.92
@@ -2246,8 +2248,10 @@ def build_item(it):
         mb.box((-sx / 2 + 0.002, 0, 0.14), (0.016, 0.06, 0.05), M["brass"])
         mb.finish(pos, yaw)
     elif name == "bay_stack_boxes":
-        # heap of wooden boxes over a small two-drawer unit with brass knobs
-        sx, sy, sz = it["size"]
+        # heap of wooden boxes over a small two-drawer unit with brass knobs; the knobs and side boxes
+        # are normalized so the heap footprint equals the layout size
+        sx0, sy0, sz = it["size"]
+        sx, sy = sx0 * (0.42 / 0.4004), sy0 * (0.34 / 0.306)
         mb.box((0, 0, 0.11), (sx * 0.9, sy * 0.9, 0.22), M["wood_furn"])
         for k in (-1, 1):
             mb.box((-sx * 0.455, k * sy * 0.21, 0.11), (0.018, sy * 0.34, 0.16), M["wood_pale"])
@@ -2311,8 +2315,14 @@ def build_item(it):
             fmat, pmat = M["wood_furn"], M["trunk_dark"]
         else:
             fmat, pmat = M["wood_furn"], M["canvas"]
-        layout = ([(-0.25, 0.24, sz, 0.0), (-0.08, 0.26, sz * 0.9, 0.04), (0.10, 0.26, sz * 0.82, 0.07), (0.27, 0.20, sz * 0.7, 0.1)]
-                  if name == "frames_left_b" else [(-0.22, 0.42, sz, 0.0), (0.12, 0.36, sz * 0.86, 0.05), (0.30, 0.26, sz * 0.70, 0.09), (-0.10, 0.30, 0.75, 0.12), (0.34, 0.10, 0.72, 0.11)])
+        if name == "frames_left":
+            layout = [(-0.22, 0.42, sz, 0.0), (0.12, 0.36, sz * 0.86, 0.07), (0.30, 0.26, sz * 0.70, 0.14),
+                      (-0.10, 0.30, 0.75, 0.14), (0.34, 0.10, 0.72, 0.21)]
+        elif name == "frames_left_b":
+            layout = [(-0.25, 0.24, sz, 0.0), (-0.08, 0.26, sz * 0.9, 0.04), (0.10, 0.26, sz * 0.82, 0.07), (0.27, 0.20, sz * 0.7, 0.1)]
+        else:
+            layout = [(-0.22, 0.42, sz, 0.0), (0.12, 0.36, sz * 0.86, 0.05), (0.30, 0.26, sz * 0.70, 0.09), (-0.10, 0.30, 0.75, 0.12), (0.34, 0.10, 0.72, 0.11)]
+        tshift = tan(radians(it.get("tilt_x", 0)))
         for i, (dx, w, h, yoff) in enumerate(layout):
             fm, pm = fmat, pmat
             if name == "frames_left" and i == 2:
@@ -2321,9 +2331,10 @@ def build_item(it):
                 fm, pm = M["wood_pale"], M["canvas"]
             if name == "frames_left" and i == 4:
                 fm, pm = M["wood_pale"], M["wood_pale"]
-            face_y = yoff + 0.032 if name in ("frames_right_b", "frames_right") else yoff - 0.032
-            mb.box((dx, yoff, h / 2), (w, 0.05, h), fm)
-            mb.box((dx, face_y, h / 2), (w * 0.78, 0.02, h * 0.84), pm)
+            zc = h / 2 - ((yoff - 0.025) * tshift if name in ("frames_left", "frames_left_b") else 0.0)
+            face_y = yoff + 0.032
+            mb.box((dx, yoff, zc), (w, 0.05, h), fm)
+            mb.box((dx, face_y, zc), (w * 0.78, 0.02, h * 0.84), pm)
         mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
     elif name in ("chains_left", "chains_left_b", "chains_right_b"):
         sx, sy, sz = it["size"]
@@ -3024,7 +3035,7 @@ def build_item(it):
         mb.cyl((0, 0, 0.1), 0.075, 0.2, M["tin"], segs=10, r2=0.055)
         mb.cyl((0, 0, 0.22), 0.055, 0.04, M["brass"], segs=10)
         mb.beam((0.06, 0, 0.12), (0.12, 0, 0.2), 0.035, 0.03, M["tin"])
-        mb.torus((-0.08, 0, 0.13), 0.055, 0.012, M["iron"], axis='y', segs=10, sides=4)
+        mb.torus((-0.06, 0, 0.13), 0.028, 0.010, M["iron"], axis='y', segs=10, sides=4)
         mb.finish(pos, yaw)
     elif name.startswith("post_rope"):
         # iron hook plate and five thick oval loops centred on the post face, with a loose tail
@@ -3092,7 +3103,7 @@ def build_item(it):
         mb.cyl((0, 0, 0.09), 0.10, 0.18, M["iron"], segs=12, r2=0.085)
         mb.cyl((0, 0, 0.19), 0.055, 0.025, M["brass"], segs=10)
         mb.sphere((0, 0, 0.215), 0.018, M["brass"], segs=8, rings=5)
-        mb.beam((0.08, 0, 0.13), (0.19, 0, 0.18), 0.035, 0.03, M["iron"])
+        mb.beam((0.07, 0, 0.13), (0.135, 0, 0.165), 0.035, 0.03, M["iron"])
         mb.torus((-0.02, 0, 0.19), 0.085, 0.012, M["iron"], axis='x', segs=12, sides=4)
         mb.finish(pos, yaw)
     elif name.startswith("bench_tools"):
