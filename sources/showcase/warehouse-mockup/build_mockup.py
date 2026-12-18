@@ -591,19 +591,19 @@ def build_shell():
         # 5 fluted folds per side: fan from the rail to the knot, then hook and sweep to the flank
         for a in (-0.95, -0.48, 0.0, 0.48, 0.95):
             top = (sx * (3.25 + 0.32 * sin(a)), -10.1 + 0.24 * cos(a), 3.20)
-            knot = (sx * (3.25 + 0.05 * sin(a)), -9.87 + 0.03 * cos(a), 1.66)
+            knot = (sx * (3.25 + 0.05 * sin(a)), -9.87 + 0.03 * cos(a), 1.48)
             mid = (sx * (3.36 + 0.30 * sin(a)), -10.1 + 0.26 * cos(a), 1.10)
             bot = (sx * (3.40 + 0.34 * sin(a)), -10.1 + 0.28 * cos(a), 0.56)
             mb.cyl_between(top, knot, 0.060, MATS["velvet"], segs=6)
             mb.cyl_between(knot, mid, 0.060, MATS["velvet"], segs=6)
             mb.cyl_between(mid, bot, 0.065, MATS["velvet"], segs=6)
         # taut gold cord from the flank anchorage down to the tie-back knot
-        mb.beam((sx * 3.46, -9.80, 2.02), (sx * 3.25, -9.80, 1.63), 0.030, 0.030, MATS["rope"])
-        mb.sphere((sx * 3.25, -9.80, 1.63), 0.055, MATS["rope"], segs=8, rings=5)
-        # gold tassel hanging immediately below the knot, bottom z 1.13
-        mb.cyl((sx * 3.25, -9.76, 1.56), 0.035, 0.12, MATS["rope"], segs=6)
-        mb.cyl((sx * 3.25, -9.76, 1.47), 0.050, 0.06, MATS["brass"], segs=8)
-        mb.cyl((sx * 3.25, -9.76, 1.285), 0.038, 0.31, MATS["rope"], segs=8, r2=0.060)
+        mb.beam((sx * 3.46, -9.80, 2.02), (sx * 3.25, -9.80, 1.45), 0.030, 0.030, MATS["rope"])
+        mb.sphere((sx * 3.25, -9.80, 1.45), 0.055, MATS["rope"], segs=8, rings=5)
+        # gold tassel hanging immediately below the knot, bottom z 0.95
+        mb.cyl((sx * 3.25, -9.76, 1.38), 0.035, 0.12, MATS["rope"], segs=6)
+        mb.cyl((sx * 3.25, -9.76, 1.29), 0.050, 0.06, MATS["brass"], segs=8)
+        mb.cyl((sx * 3.25, -9.76, 1.105), 0.038, 0.31, MATS["rope"], segs=8, r2=0.060)
     mb.finish()
 
     # loading doors: closed dark oak leaves with notices, kick rails, latch plates and
@@ -772,6 +772,8 @@ ALLOWED_IDS = {
     'rope_floor_right',
     'side_table',
     'side_table_ladder',
+    'side_table_panel',
+    'side_table_board',
     'side_table_book',
     'stage_spotlight_left',
     'stage_spotlight_right',
@@ -2347,13 +2349,21 @@ def build_item(it):
         mb.box((0.055, -0.172, 0.035), (0.05, 0.02, 0.035), M["brass"])
         mb.finish(pos, yaw)
     elif name == "side_table_ladder":
-        # light wood ladder leaning on the right wall behind the side table
+        # light wood ladder leaning on the right wall behind the side table, 1.22 tall
+        sx, sy, sz = it["size"]
+        off = 0.2126 * sz
         for ey in (-0.22, 0.22):
-            mb.beam((0.0, ey, 0.0), (-0.36, ey, 1.72), 0.05, 0.06, M["wood_pale"])
-        for rz in (0.55, 0.95, 1.35):
-            rx = -0.36 * rz / 1.72
+            mb.beam((0.0, ey, 0.0), (-off, ey, sz), 0.05, 0.06, M["wood_pale"])
+        for rz in (0.36, 0.68, 1.00):
+            rx = -off * rz / sz
             mb.box((rx, 0, rz), (0.04, 0.44, 0.05), M["wood_pale"])
         mb.finish(pos, yaw)
+    elif name in ("side_table_panel", "side_table_board"):
+        sx, sy, sz = it["size"]
+        mb.box((0, 0, sz / 2), (sx, sy, sz), M["wood_furn"])
+        face = M["slate"] if name == "side_table_panel" else M["wood_furn"]
+        mb.box((0, sy * 0.5 + 0.004, sz / 2), (sx * 0.80, 0.012, sz * 0.86), face)
+        mb.finish(pos, yaw, tilt_x=it.get("tilt_x", -12))
     elif name == "floor_strap_pile":
         # folded dark iron frame spanning about 0.70 m: two crossed bars per layer,
         # three pale leather straps across the top and a small wheel knob at the end

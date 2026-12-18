@@ -1942,10 +1942,44 @@
    "size": [
     0.38,
     0.5,
-    1.72
+    1.22
    ],
    "tier": "background",
    "support": "floor"
+  },
+  {
+   "id": "side_table_panel",
+   "pos": [
+    -6.6559,
+    -9.55,
+    0.0
+   ],
+   "yaw": 90,
+   "size": [
+    0.45,
+    0.1,
+    1.42
+   ],
+   "tier": "background",
+   "support": "wall",
+   "tilt_x": -12
+  },
+  {
+   "id": "side_table_board",
+   "pos": [
+    -6.8055,
+    -10.1,
+    0.0
+   ],
+   "yaw": 90,
+   "size": [
+    0.3,
+    0.06,
+    0.95
+   ],
+   "tier": "background",
+   "support": "wall",
+   "tilt_x": -10
   },
   {
    "id": "pier_lantern_left_stage",
