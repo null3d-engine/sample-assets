@@ -3200,7 +3200,7 @@ def build_lights(state):
         add_point("lamp_pier_right", (-4.08, 2.72, 2.45), 5, warm, 0.08)
         add_point("lamp_pier_left_stage", (3.70, -8.48, 2.37), 20, warm, 0.18)
         add_point("lamp_pier_right_stage", (-4.08, -8.48, 2.45), 10, warm, 0.08)
-        add_point("lamp_workbench", (-6.05, 0.24, 0.88), 16, (1.0, 0.88, 0.70), 0.06)
+        add_point("lamp_workbench", (-6.33, 1.40, 0.88), 16, (1.0, 0.88, 0.70), 0.06)
         add_spot("bounce_evening_left", (3.2, 2.8, 2.6), (3.6, 3.2, 0.3), 225, (1.0, 0.86, 0.68), 120, 0.7, 0.3)
         add_spot("bounce_evening_right", (-4.4, 0.4, 2.6), (-6.0, 0.2, 0.9), 55, (1.0, 0.86, 0.68), 110, 0.7, 0.3)
         add_spot("bounce_evening_entrance", (-4.4, 6.2, 2.9), (-5.9, 6.0, 1.3), 70, (1.0, 0.86, 0.68), 55, 0.7, 0.3)
