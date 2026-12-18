@@ -1488,12 +1488,17 @@
    ],
    "yaw": 12,
    "size": [
-    0.65,
-    0.45,
+    0.69,
+    0.49,
     0.5
    ],
    "tier": "standard",
-   "support": "stage"
+   "support": "stage",
+   "build_size": [
+    0.65,
+    0.45,
+    0.5
+   ]
   },
   {
    "id": "rolled_poles_left",

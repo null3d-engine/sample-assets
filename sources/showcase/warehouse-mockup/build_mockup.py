@@ -2093,7 +2093,7 @@ def build_item(it):
         mb.beam((0, sy * 0.5 - 0.05, sz * 0.55), (0, sy * 0.5 + 0.03, sz * 0.55), 0.02, 0.04, M["leather"])
         mb.finish(pos, yaw)
     elif name.startswith("crate") and name not in ("crate_left_4", "crate_under_side_table"):
-        sx, sy, sz = it["size"]
+        sx, sy, sz = it.get("build_size", it["size"])
         body = M["crate_green"] if name == "crate_stage_left" else (M["wood_weathered"] if name == "crate_right_1" else (M["wood_pale"] if name in ("crate_rope_left", "crate_under_prop") else M["wood_furn"]))
         mb.box((0, 0, sz / 2), (sx * 0.9, sy * 0.9, sz * 0.9), body)
         for e in (-1, 1):
