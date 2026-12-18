@@ -183,7 +183,7 @@
    "size": [
     1.0,
     0.55,
-    2.28
+    2.27
    ],
    "tier": "hero",
    "support": "floor"
@@ -912,7 +912,7 @@
    "size": [
     0.4,
     0.3,
-    0.6
+    0.59
    ],
    "tier": "background",
    "support": "prop_table"
