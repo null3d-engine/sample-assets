@@ -7686,13 +7686,13 @@
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_cutaway.png",
-					"bytes": 1406308,
-					"sha256": "da9889921883b1956b8401869645c3350908b8527fecae38e1b0115a7ae4c891"
+					"bytes": 1406286,
+					"sha256": "4479135a3004706c756576e9ae148f12b0715f3be274ee8b7c681694377dd7a5"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_grey_hero.png",
-					"bytes": 1177948,
-					"sha256": "ef63a659b041779062c7b195cda741fde1da9f40cd75d6f1a3deb1ab08e0940c"
+					"bytes": 1177028,
+					"sha256": "f2fe54ebdc3918c11b26c6673bb787e3af29662a6ffc967c114b1cf35ffabc55"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_hero.png",
