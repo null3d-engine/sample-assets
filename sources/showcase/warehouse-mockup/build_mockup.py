@@ -116,20 +116,20 @@ def state_mats(state):
     mat("sky_pane", (0.75, 0.85, 1.0) if afternoon else (0.05, 0.08, 0.16), 0.5, 0.0, 0.0,
         emit=(0.55, 0.72, 1.0) if afternoon else (0.12, 0.2, 0.42),
         emit_strength=1.6 if afternoon else 0.25)
-    mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.5, 0.16), emit_strength=0.0 if afternoon else 30.0)
+    mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.5, 0.16), emit_strength=0.0 if afternoon else 14.0)
     mat("bulb_off", (0.12, 0.11, 0.10), 0.45)
-    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 70.0)
+    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 122.0)
     MATS["bulb_on"]["_on"] = not afternoon
-    mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.48, 0.14), emit_strength=0.0 if afternoon else 2.2)
+    mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.48, 0.14), emit_strength=0.0 if afternoon else 1.3)
     mat("bulb_lamp", (0.03, 0.03, 0.03), 0.8, 0.0, 0.0, emit=(1.0, 0.74, 0.44), emit_strength=0.0 if afternoon else 0.5)
     MATS["bulb_lamp"]["_on"] = not afternoon
     MATS["lens_on"]["_on"] = not afternoon
     if not afternoon:
         # warm translucent lantern glass, soft highlights: keeps panes under the clip ceiling
         gb = MATS["glass"].node_tree.nodes["Principled BSDF"]
-        gb.inputs["Base Color"].default_value = (0.42, 0.27, 0.14, 1.0)
+        gb.inputs["Base Color"].default_value = (0.39, 0.25, 0.13, 1.0)
         gb.inputs["Roughness"].default_value = 0.38
-        gb.inputs["Transmission Weight"].default_value = 0.20
+        gb.inputs["Transmission Weight"].default_value = 0.16
         gb.inputs["Specular IOR Level"].default_value = 0.12
         # softer evening brass sheen: keeps point-light glints under the clip ceiling
         MATS["brass"].node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.62
@@ -3175,19 +3175,19 @@ def setup_world(state):
     if state == "afternoon":
         bg.inputs[0].default_value = (0.52, 0.68, 0.95, 1.0); bg.inputs[1].default_value = 2.02
     else:
-        bg.inputs[0].default_value = (0.06, 0.11, 0.34, 1.0); bg.inputs[1].default_value = 1.55
+        bg.inputs[0].default_value = (0.06, 0.11, 0.34, 1.0); bg.inputs[1].default_value = 1.72
 
 def build_lights(state):
     if state == "afternoon":
-        add_sun("sun", (-0.82, 0.15, -0.51), 8.2, (1.0, 0.97, 0.93), 1.2)
+        add_sun("sun", (-0.82, 0.15, -0.51), 8.2, (1.0, 0.97, 0.93), 0.35)
         # soft bounce from the sunlit right-hand floor and wall toward the left wall, bench and roof underside
-        for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 280, 64), (0.5, (3.4, 0.5, 0.6), 280, 64), (5.5, (3.4, 5.5, 0.6), 105, 64), (6.2, (5.5, 6.7, 0.0), 920, 29)]):
+        for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 280, 64), (0.5, (3.4, 0.5, 0.6), 280, 64), (5.5, (3.4, 5.5, 0.6), 105, 64), (6.2, (5.5, 6.9, 0.0), 950, 29)]):
             add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, (0.75, 0.88, 1.0), cone, 0.65, 0.06 if i == 3 else 0.5)
         add_spot("bounce_spot_leftfill", (-1.2, 3.6, 1.5), (4.6, 4.6, 0.65), 30, (0.72, 0.86, 1.0), 66, 0.7, 0.5)
         add_spot("bounce_spot_wallfill", (-3.2, 1.2, 0.6), (5.0, 2.6, 1.5), 45, (0.85, 0.88, 0.95), 85, 0.8, 0.6)
     else:
-        add_sun("sun", (0.74, 0.12, -0.48), 0.55, (1.0, 0.40, 0.12), 1.5)
-        warm = (1.0, 0.72, 0.40)
+        add_sun("sun", (0.74, 0.12, -0.48), 0.45, (1.0, 0.40, 0.12), 1.5)
+        warm = (1.0, 0.80, 0.56)
         items = {it["id"]: it for it in LAYOUT["items"]}
         # stage spots: light 0.35 m from the tripod base along the beam target, cone on the stage deck
         for side in ("left", "right"):
@@ -3195,33 +3195,35 @@ def build_lights(state):
             p0 = Vector(it["pos"]); tgt = Vector(it["beam_target"])
             d = (tgt - p0).normalized()
             loc = (p0.x + d.x * 0.35, p0.y + d.y * 0.35, 1.97)
-            add_spot(f"spot_stage_{side}", loc, tuple(tgt), 820, (0.95, 1.0, 0.45), 24, 0.45, 0.10)
+            add_spot(f"spot_stage_{side}", loc, tuple(tgt), 840 if side == "left" else 430, (0.95, 1.0, 0.45), 24, 0.45, 0.10)
         # hanging lanterns (point lights sit just below each lantern body)
-        add_point("lamp_hang_stage", (3.05, -8.4, 4.95 - 1.0 - 0.82), 50, warm, 0.06)
+        add_point("lamp_hang_stage", (3.05, -8.4, 4.95 - 1.0 - 0.82), 46, warm, 0.06)
         add_spot("lamp_hang_aisle_a", (0.0, -2.8, 4.95 - 0.8 - 0.68), (0.6, -3.6, 0.0), 200, warm, 46, 0.6, 0.25)
         add_spot("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.68), (-0.28, 3.5, 0.0), 240, warm, 46, 0.6, 0.25)
-        add_point("lamp_hang_work", (-5.25, 2.8, 4.544 - 1.5 - 0.82), 12, warm, 0.14)
+        add_point("lamp_hang_work", (-5.25, 2.8, 4.544 - 1.5 - 0.82), 16, warm, 0.14)
         add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.90), 7, warm, 0.05)
         # fortune table
-        add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.54), 2.2, (1.0, 0.55, 0.22), 0.08)
-        add_point("lamp_candle_b", (-2.58, 9.78, 0.78 + 0.54), 2.2, (1.0, 0.55, 0.22), 0.08)
-        add_point("lamp_candle_c", (-1.97, 9.85, 0.78 + 0.54), 2.2, (1.0, 0.55, 0.22), 0.08)
-        add_point("lamp_table_lantern", (-2.72, 9.34, 1.32), 0.6, warm, 0.05)
+        add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.54), 1.5, (1.0, 0.55, 0.22), 0.08)
+        add_point("lamp_candle_b", (-2.58, 9.78, 0.78 + 0.54), 1.5, (1.0, 0.55, 0.22), 0.08)
+        add_point("lamp_candle_c", (-1.97, 9.85, 0.78 + 0.54), 1.5, (1.0, 0.55, 0.22), 0.08)
+        add_point("lamp_table_lantern", (-2.72, 9.34, 1.32), 0.35, warm, 0.05)
         # cool sky fill inside the roof-window band (bay centres, base coordinates)
         for sy in (-11.2, -5.6, 0.0, 5.6, 11.2):
             for sx in (-1, 1):
                 # downward sky fill under each roof window; the hero-left (+x) bays carry less and the hero-right (-x) bays more so the right background lifts without over-brightening the left floor
-                sp = 36 if (sx == 1 and sy == 11.2) else (42 if sx == 1 else (70 if sy == 11.2 else (90 if sy == 5.6 else 72)))
+                sp = 22 if (sx == 1 and sy == 11.2) else (30 if sx == 1 else (45 if sy == 11.2 else (74 if sy == 5.6 else 62)))
                 add_spot(f"skyfill_{sx}_{sy}", (sx * 4.37, sy, 5.5), (sx * 4.37, sy, 0.0), sp, (0.34, 0.55, 1.0), 150, 0.7, 0.4)
         # pier lantern and work lamp
-        add_point("lamp_pier", (4.08, 2.72, 2.45), 18, warm, 0.18)
+        add_point("lamp_pier", (4.08, 2.72, 2.45), 15, warm, 0.18)
         add_point("lamp_pier_right", (-4.08, 2.72, 2.45), 5, warm, 0.08)
         add_point("lamp_pier_left_stage", (3.70, -8.48, 2.37), 20, warm, 0.18)
         add_point("lamp_pier_right_stage", (-4.08, -8.48, 2.45), 10, warm, 0.08)
-        add_point("lamp_workbench", (-6.33, 1.40, 0.88), 16, (1.0, 0.88, 0.70), 0.06)
-        add_spot("bounce_evening_left", (3.2, 2.8, 2.6), (3.6, 3.2, 0.3), 225, (1.0, 0.86, 0.68), 120, 0.7, 0.3)
-        add_spot("bounce_evening_right", (-4.4, 0.4, 2.6), (-6.0, 0.2, 0.9), 55, (1.0, 0.86, 0.68), 110, 0.7, 0.3)
-        add_spot("bounce_evening_entrance", (-4.4, 6.2, 2.9), (-5.9, 6.0, 1.3), 70, (1.0, 0.86, 0.68), 55, 0.7, 0.3)
+        add_point("lamp_workbench", (-6.33, 1.40, 0.88), 3, (1.0, 0.88, 0.70), 0.06)
+        add_spot("bounce_evening_left", (3.2, 2.8, 2.6), (3.6, 3.2, 0.3), 200, (1.0, 0.86, 0.68), 120, 0.7, 0.3)
+        add_spot("bounce_evening_right", (-4.0, 0.4, 2.3), (-6.0, 0.2, 0.6), 40, (1.0, 0.86, 0.68), 70, 0.7, 0.3)
+        add_spot("bounce_evening_entrance", (-4.4, 6.2, 2.9), (-5.9, 6.1, 1.4), 125, (1.0, 0.86, 0.68), 45, 0.7, 0.3)
+        add_spot("bounce_evening_right_rear", (-4.2, -7.2, 2.9), (-6.0, -7.8, 0.8), 190, (1.0, 0.86, 0.68), 85, 0.7, 0.3)
+        add_spot("wallfill_evening_left", (1.5, 3.2, 1.0), (6.9, 3.2, 2.2), 150, (0.72, 0.82, 1.0), 60, 0.8, 0.6)
         # door lanterns
         add_point("lamp_door_left", (3.3, 13.35, 2.45), 3.0, warm, 0.14)
         add_point("lamp_door_right", (-3.3, 13.35, 2.45), 7.0, warm, 0.14)
