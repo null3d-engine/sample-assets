@@ -64,6 +64,9 @@ def define_materials():
     mat("black", (0.018, 0.018, 0.022), 0.84)
     mat("cloth_black", (0.007, 0.007, 0.009), 0.96, 0.0)
     mat("steel_grey", (0.34, 0.37, 0.42), 0.5, 0.45)
+    cb = MATS["cloth_black"].node_tree.nodes["Principled BSDF"]
+    if "Specular IOR Level" in cb.inputs:
+        cb.inputs["Specular IOR Level"].default_value = 0.05
     mat("brass", (0.58, 0.38, 0.12), 0.32, 0.95)
     mat("leather", (0.23, 0.105, 0.05), 0.6)
     mat("leather_pale", (0.52, 0.40, 0.25), 0.7)
