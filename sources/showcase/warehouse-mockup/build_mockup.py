@@ -73,6 +73,16 @@ def define_materials():
     mat("canvas_blue", (0.14, 0.24, 0.34), 0.85)
     mat("canvas_green", (0.16, 0.24, 0.15), 0.85)
     mat("canvas_tan", (0.42, 0.28, 0.15), 0.84)
+    mat("canvas_teal", (0.07, 0.23, 0.26), 0.86)
+    mat("canvas_teal_pale", (0.24, 0.41, 0.41), 0.86)
+    mat("canvas_teal_deep", (0.05, 0.16, 0.22), 0.86)
+    mat("canvas_rose", (0.40, 0.15, 0.18), 0.86)
+    mat("canvas_cream", (0.70, 0.64, 0.52), 0.88)
+    mat("canvas_cream_stain", (0.38, 0.30, 0.20), 0.9)
+    mat("canvas_ochre", (0.42, 0.24, 0.10), 0.86)
+    mat("canvas_ochre_rose", (0.38, 0.16, 0.11), 0.86)
+    mat("paper_roll", (0.80, 0.74, 0.58), 0.84)
+    mat("paper_roll_dark", (0.42, 0.35, 0.24), 0.88)
     mat("wood_pale", (0.62, 0.52, 0.38), 0.8)
     mat("wood_weathered", (0.40, 0.34, 0.25), 0.86)
     mat("alum", (0.60, 0.62, 0.64), 0.35, 0.85)
@@ -1457,39 +1467,89 @@ def build_item(it):
             mb.sphere((sx * 0.20, 0, 2.19), 0.024, M["wood_furn"], segs=8, rings=5)
         mb.finish(pos, yaw)
     elif name == "backdrops_bundle":
-        # six rolled canvases in two groups that lean against each other, tops meeting mid-span
-        # (xb, y, h, r, xt, colour)
-        # two irregular groups leaning toward each other and touching at each pair's shorter top:
-        # left group steep tall roll with shorter front red roll; right group a tied pair plus one
-        rolls = [
-            (0.42, -0.24, 1.80, 0.094, 0.05, "canvas"),
-            (0.52,  0.00, 2.04, 0.105, -0.02, "canvas_green"),
-            (0.34,  0.24, 1.86, 0.098, 0.06, "canvas_red"),
-            (-0.50, -0.24, 1.91, 0.110, -0.133, "canvas_blue"),
-            (-0.52,  0.00, 1.85, 0.102, -0.177, "canvas_red"),
-            (-0.56,  0.24, 1.97, 0.115, -0.129, "canvas"),
+        # four rolled canvases leaning on the faces of the near right post (base x -4.8, y 2.8):
+        # picture-left pair (+x side) leans onto the post's +x face, picture-right pair (-x side)
+        # leans onto the post's -x face; the right pair carries one twine at the lower third
+        ox, oy = pos[0], pos[1]
+        post_x, post_half = -4.8, 0.18
+        face_l = post_x + post_half
+        face_r = post_x - post_half
+        # (h, r, lean_deg, y, side, body, bands [(f0, f1, mat)]) ; side +1 = +x side, -1 = -x side
+        roll_specs = [
+            (2.04, 0.115, 7.5, 2.778, 1, "canvas_teal", [
+                (0.02, 0.15, "canvas_teal_deep"), (0.15, 0.32, "canvas_teal_pale"),
+                (0.32, 0.45, "canvas_ochre"), (0.45, 0.60, "canvas_rose"),
+                (0.60, 0.70, "canvas_ochre"), (0.70, 0.92, "canvas_teal"),
+                (0.92, 1.00, "canvas_cream")]),
+            (1.44, 0.092, 7.0, 2.96, 1, "canvas_cream", [
+                (0.02, 0.10, "canvas_tan"), (0.10, 0.14, "canvas_teal"),
+                (0.14, 0.42, "canvas_rose"), (0.42, 0.55, "canvas_cream"),
+                (0.55, 0.66, "canvas_tan"), (0.66, 0.80, "canvas_rose"),
+                (0.80, 0.90, "canvas_cream"), (0.90, 1.00, "canvas_rose")]),
+            (1.62, 0.100, 6.0, 2.96, -1, "canvas_cream", [
+                (0.04, 0.18, "canvas_cream_stain"), (0.34, 0.48, "canvas_cream_stain"),
+                (0.62, 0.74, "canvas_cream_stain")]),
+            (1.80, 0.096, 5.5, 2.76, -1, "canvas_ochre", [
+                (0.03, 0.16, "canvas_teal_deep"), (0.30, 0.46, "canvas_ochre"),
+                (0.46, 0.62, "canvas_ochre_rose"), (0.62, 0.86, "canvas_ochre"),
+                (0.86, 1.00, "canvas_teal")]),
         ]
-        pcols = ["canvas_blue", "trunk_red", "canvas_green", "trunk_dark", "canvas_tan", "canvas"]
-        for i, (xb, y, h, r, xt, col) in enumerate(rolls):
-            dx, dz = xt - xb, h
-            ln = math.hypot(dx, dz)
-            ux, uz = dx / ln, dz / ln
-            # raise the base so the tilted end rim rests on the floor, top stays at height h
-            lift = r * abs(dx) / ln
-            base = (xb, y, lift); top = (xt, y, h)
-            mb.cyl_between(base, top, r, M[col])
-            # recessed wood end caps and a small top spindle peg along the roll axis
-            mb.cyl_between((xb - ux * 0.002, y, lift - uz * 0.002), (xb + ux * 0.038, y, lift + uz * 0.038), r * 0.55, M["wood_furn"], segs=12)
-            mb.cyl_between((xt - ux * 0.038, y, h - uz * 0.038), (xt + ux * 0.002, y, h + uz * 0.002), r * 0.55, M["wood_furn"], segs=12)
-            # painted scene colour bands in two zones along the roll
-            for (f0, f1, pc) in ((0.28, 0.50, pcols[(i * 2) % len(pcols)]), (0.58, 0.76, pcols[(i * 2 + 1) % len(pcols)])):
-                mb.cyl_between((xb + dx * f0, y, lift + (h - lift) * f0), (xb + dx * f1, y, lift + (h - lift) * f1), r + 0.004, M[pc])
+        built = []
+        for (h, r, th_deg, y, side, body, bands) in roll_specs:
+            th = radians(th_deg)
+            lift = r * sin(th)
+            if side > 0:
+                xT = face_l + r * cos(th)
+                xB = xT + (h - lift) * tan(th)
+            else:
+                xT = face_r - r * cos(th)
+                xB = xT - (h - lift) * tan(th)
+            B = (xB - ox, y - oy, lift)
+            T = (xT - ox, y - oy, h)
+            ux = (xT - xB) / math.hypot(xT - xB, h - lift)
+            uz = (h - lift) / math.hypot(xT - xB, h - lift)
+            mb.cyl_between(B, T, r, M[body], segs=20)
+            # painted scene blocks as slightly proud bands along the roll
+            for (f0, f1, mname) in bands:
+                p0 = (B[0] + (T[0] - B[0]) * f0, B[1], B[2] + (T[2] - B[2]) * f0)
+                p1 = (B[0] + (T[0] - B[0]) * f1, B[1], B[2] + (T[2] - B[2]) * f1)
+                mb.cyl_between(p0, p1, r + 0.003, M[mname], segs=20)
+            # rolled paper/canvas spiral core at the top end and plain paper at the base
+            mb.cyl_between(B, (B[0] + ux * 0.0015, B[1], B[2] + uz * 0.0015), r * 0.96, M["paper_roll"], segs=20)
+            for (fac, mname, proud) in ((0.97, "paper_roll", 0.002), (0.80, "paper_roll_dark", 0.0028),
+                                        (0.62, "paper_roll", 0.0036), (0.44, "paper_roll_dark", 0.0044),
+                                        (0.26, "paper_roll", 0.0052), (0.10, "trunk_dark", 0.006)):
+                mb.cyl_between((T[0] - ux * 0.02, T[1], T[2] - uz * 0.02),
+                               (T[0] + ux * proud, T[1], T[2] + uz * proud), r * fac, M[mname], segs=20)
+            built.append(dict(h=h, r=r, th=th, y=y, side=side, lift=lift, xB=xB, xT=xT, B=B, T=T))
 
-            mb.cyl_between(top, (xt + ux * 0.04, y, h + uz * 0.04), 0.03, M["wood_furn"], segs=8)
-            for bz in (1.0, 1.35):
-                if bz < h - 0.05:
-                    tx = xb + dx * (bz - lift) / h
-                    mb.torus((tx, y, bz), r + 0.006, 0.012, M["rope"], axis='z', segs=12, sides=4)
+        # one twine binding the right pair (R3 stained cream front, R4 ochre behind) at the lower third
+        tw_z = 0.58
+        pair = [built[2], built[3]]
+        def axis_at(rr, z):
+            return rr["xB"] + (rr["xT"] - rr["xB"]) * (z - rr["lift"]) / (rr["h"] - rr["lift"])
+        for turn, (tz, off) in enumerate(((tw_z, 0.010), (tw_z + 0.016, 0.014))):
+            cxs = [(axis_at(rr, tz), rr["y"], rr["r"] / cos(rr["th"])) for rr in pair]
+            loop = []
+            for k in range(32):
+                a = 2 * pi * k / 32
+                ca, sa = cos(a), sin(a)
+                cx, cy, cr = max(cxs, key=lambda c: c[0] * ca + c[1] * sa)
+                loop.append((cx + (cr + off) * ca - ox, cy + (cr + off) * sa - oy, tz))
+            for k in range(32):
+                mb.cyl_between(loop[k], loop[(k + 1) % 32], 0.0095, M["rope"], segs=6)
+        # knot at the front-left of the cream roll with two dangling ends
+        kx = axis_at(pair[0], tw_z + 0.016) + (0.1004 + 0.024) * 0.7071
+        ky = pair[0]["y"] + (0.1004 + 0.024) * 0.7071
+        kz = tw_z + 0.016
+        mb.sphere((kx - ox, ky - oy, kz), 0.022, M["rope"], segs=8, rings=5)
+        mb.sphere((kx - ox + 0.010, ky - oy + 0.010, kz - 0.015), 0.018, M["rope"], segs=8, rings=5)
+        for (mx, my, mz, ex, ey, ez) in (
+                (kx + 0.018, ky + 0.024, kz - 0.10, kx + 0.030, ky + 0.036, 0.235),
+                (kx - 0.010, ky + 0.022, kz - 0.10, kx - 0.030, ky + 0.042, 0.285)):
+            mb.cyl_between((kx - ox, ky - oy, kz - 0.015), (mx - ox, my - oy, mz), 0.0095, M["rope"], segs=6)
+            mb.cyl_between((mx - ox, my - oy, mz), (ex - ox, ey - oy, ez), 0.009, M["rope"], segs=6)
+            mb.sphere((ex - ox, ey - oy, ez), 0.010, M["rope"], segs=6, rings=4)
         mb.finish(pos, yaw)
     elif name == "fortune_table":
         mb.cyl((0, 0, 0.76), 0.66, 0.045, M["cloth_tan"], segs=40)
@@ -1834,14 +1894,15 @@ def build_item(it):
         mb.beam((0.06, 0, 0.20), (0.14, 0, 0.24), 0.03, 0.025, M["black"])
         mb.finish(pos, yaw)
     elif name == "easel_left":
-        # pale wood A-frame easel leaning on the left post: two long rails, top pivot beam, low crossbar and rear kick leg
-        top_x = 0.265
-        for ey in (-0.24, 0.24):
-            mb.beam((0.0, ey, 0.0), (top_x, ey * 0.25, 1.72), 0.045, 0.05, M["wood_pale"])
-        mb.beam((-0.24, 0, 0.0), (top_x - 0.01, 0, 1.70), 0.045, 0.05, M["wood_pale"])
-        mb.beam((top_x, -0.085, 1.70), (top_x, 0.085, 1.70), 0.05, 0.06, M["wood_pale"])
-        mb.beam((0.085, -0.19, 0.55), (0.085, 0.19, 0.55), 0.04, 0.05, M["wood_pale"])
-        mb.beam((0.085, -0.19, 0.62), (0.085, 0.19, 0.62), 0.04, 0.04, M["wood_pale"])
+        # pale wood A-frame easel leaning toward -y on the left post side face: two long rails, top pivot beam,
+        # low crossbar and rear kick leg
+        top_y = -0.265
+        for ex in (-0.24, 0.24):
+            mb.beam((ex, 0.0, 0.0), (ex * 0.25, top_y, 1.72), 0.045, 0.05, M["wood_pale"])
+        mb.beam((0, 0.24, 0.0), (0, top_y + 0.01, 1.70), 0.045, 0.05, M["wood_pale"])
+        mb.beam((-0.085, top_y, 1.70), (0.085, top_y, 1.70), 0.05, 0.06, M["wood_pale"])
+        mb.beam((-0.19, -0.085, 0.55), (0.19, -0.085, 0.55), 0.04, 0.05, M["wood_pale"])
+        mb.beam((-0.19, -0.085, 0.62), (0.19, -0.085, 0.62), 0.04, 0.04, M["wood_pale"])
         mb.finish(pos, yaw)
     elif name.startswith("frames"):
         sx, sy, sz = it["size"]
