@@ -51,7 +51,7 @@ def define_materials():
     mat("door_navy", (0.028, 0.035, 0.058), 0.72)
     mat("door_navy_panel", (0.045, 0.055, 0.085), 0.7)
     mat("door_frame", (0.018, 0.02, 0.028), 0.78)
-    mat("rope", (0.54, 0.45, 0.28), 0.92)
+    mat("rope", (0.36, 0.29, 0.17), 0.92)
     mat("roofdeck", (0.115, 0.075, 0.045), 0.82)
     mat("roofslat", (0.21, 0.14, 0.085), 0.86)
     mat("timber", (0.145, 0.09, 0.052), 0.72)
@@ -62,6 +62,8 @@ def define_materials():
     mat("velvet_red", (0.42, 0.07, 0.055), 0.9)
     mat("wood_furn", (0.165, 0.085, 0.045), 0.48)
     mat("black", (0.018, 0.018, 0.022), 0.84)
+    mat("cloth_black", (0.007, 0.007, 0.009), 0.96, 0.0)
+    mat("steel_grey", (0.34, 0.37, 0.42), 0.5, 0.45)
     mat("brass", (0.58, 0.38, 0.12), 0.32, 0.95)
     mat("leather", (0.23, 0.105, 0.05), 0.6)
     mat("leather_pale", (0.52, 0.40, 0.25), 0.7)
@@ -1413,39 +1415,57 @@ def build_item(it):
             brim = (0.0, sgn * 0.255, 1.72)
             p0 = (brim[0] - ax[0] * 0.012, brim[1] - ax[1] * 0.012, brim[2] - ax[2] * 0.012)
             p1 = (brim[0] + ax[0] * 0.012, brim[1] + ax[1] * 0.012, brim[2] + ax[2] * 0.012)
-            mb.cyl_between(p0, p1, 0.155, M["black"], segs=16)
+            mb.cyl_between(p0, p1, 0.155, M["cloth_black"], segs=16)
             c0 = (brim[0] + ax[0] * 0.012, brim[1] + ax[1] * 0.012, brim[2] + ax[2] * 0.012)
             c1 = (brim[0] + ax[0] * 0.21, brim[1] + ax[1] * 0.21, brim[2] + ax[2] * 0.21)
-            mb.cyl_between(c0, c1, 0.088, M["black"], segs=16)
+            mb.cyl_between(c0, c1, 0.088, M["cloth_black"], segs=16)
             b0 = (brim[0] + ax[0] * 0.03, brim[1] + ax[1] * 0.03, brim[2] + ax[2] * 0.03)
             b1 = (brim[0] + ax[0] * 0.06, brim[1] + ax[1] * 0.06, brim[2] + ax[2] * 0.06)
-            mb.cyl_between(b0, b1, 0.092, M["rope"], segs=16)
-        # two black hooded capes on the left hooks and one robe on a wooden hanger with brass hook
-        def garment(cx, cy, h, top, hem_r, face_ang, hood, trim, stripe):
+            mb.cyl_between(b0, b1, 0.092, M["iron"], segs=16)
+        # black and blue-black cloth garments: sleeves, cuffs, folds, hoods, trim; robe on a wooden hanger
+        cloth = M["cloth_black"]
+        blue = M["trunk_blue"]
+        def garment(cx, cy, h, top, hem_r, face_ang, mat, hood_trim=False, trim=False, stripe=False):
             ox, oy = cos(face_ang), sin(face_ang)
+            lx, ly = -oy, ox
             ztop = top
-            mb.cyl((cx, cy, ztop - h / 2), hem_r, h, M["black"], segs=14, r2=hem_r * 0.36)
-            mb.sphere((cx + ox * 0.03, cy + oy * 0.03, ztop + 0.02), hem_r * 0.42, M["black"], segs=10, rings=6)
-            if hood:
-                mb.sphere((cx + ox * 0.06, cy + oy * 0.06, ztop + 0.10), hem_r * 0.34, M["trunk_red"], segs=10, rings=6, scale=(1.0, 1.0, 1.2))
+            mb.cyl((cx, cy, ztop - h / 2), hem_r, h, mat, segs=14, r2=hem_r * 0.36)
+            mb.sphere((cx, cy, ztop + 0.01), hem_r * 0.34, mat, segs=10, rings=6, scale=(1.0, 1.0, 0.8))
+            for k in range(7):
+                a = 2 * pi * k / 7 + 0.3
+                xt = cx + cos(a) * hem_r * 0.36; yt = cy + sin(a) * hem_r * 0.36
+                xb = cx + cos(a) * hem_r * 0.92; yb = cy + sin(a) * hem_r * 0.92
+                mb.beam((xt, yt, ztop - h * 0.18), (xb, yb, ztop - h * 0.98), 0.022, 0.016, mat)
+            for sgn in (-1, 1):
+                sh = (cx + lx * sgn * hem_r * 0.34 + ox * 0.01, cy + ly * sgn * hem_r * 0.34 + oy * 0.01, ztop - h * 0.14)
+                cu = (cx + lx * sgn * hem_r * 0.48 + ox * 0.015, cy + ly * sgn * hem_r * 0.48 + oy * 0.015, ztop - h * 0.62)
+                mb.cyl_between(sh, cu, 0.042, mat, segs=8)
+                if trim:
+                    d = (cu[0] - sh[0], cu[1] - sh[1], cu[2] - sh[2])
+                    e = (cu[0] + d[0] * 0.06, cu[1] + d[1] * 0.06, cu[2] + d[2] * 0.06)
+                    mb.cyl_between((cu[0] - d[0] * 0.03, cu[1] - d[1] * 0.03, cu[2] - d[2] * 0.03), e, 0.047, M["trunk_red"], segs=8)
+            if hood_trim:
+                mb.sphere((cx + ox * 0.04, cy + oy * 0.04, ztop + 0.075), hem_r * 0.33, M["trunk_red"], segs=10, rings=6, scale=(1.0, 1.0, 1.05))
+                mb.cyl((cx + ox * 0.04, cy + oy * 0.04, ztop - 0.02), hem_r * 0.40, 0.06, M["trunk_red"], segs=12, r2=hem_r * 0.34)
             if trim:
                 for sgn in (-1, 1):
-                    px = cx + oy * sgn * hem_r * 0.34 + ox * hem_r * 0.74
-                    py = cy - ox * sgn * hem_r * 0.34 + oy * hem_r * 0.74
-                    mb.box((px, py, ztop - h * 0.52), (0.05, 0.02, h * 0.36), M["trunk_red"], rot=(0, 0, face_ang))
-                mb.cyl((cx, cy, ztop - h + 0.03), hem_r * 1.005, 0.05, M["trunk_red"], segs=14, r2=hem_r * 0.98)
+                    px = cx + lx * sgn * hem_r * 0.26 + ox * hem_r * 0.70
+                    py = cy + ly * sgn * hem_r * 0.26 + oy * hem_r * 0.70
+                    mb.box((px, py, ztop - h * 0.52), (0.045, 0.02, h * 0.34), M["trunk_red"], rot=(0, 0, face_ang))
+                mb.cyl((cx, cy, ztop - h + 0.03), hem_r * 1.01, 0.05, M["trunk_red"], segs=14, r2=hem_r * 0.99)
             if stripe:
-                mb.box((cx + ox * (hem_r * 0.78), cy + oy * (hem_r * 0.78), ztop - h * 0.52), (0.045, 0.02, h * 0.86), M["canvas_blue"], rot=(0, 0, face_ang))
-        # capes hang from the left (+y) and front-left hooks; face toward room (-x) and outward
-        garment(0.03, 0.20, 1.18, 1.52, 0.20, radians(-115), True, True, False)
-        garment(-0.09, 0.13, 1.12, 1.50, 0.19, radians(-150), True, True, False)
-        # robe on a wooden hanger at the right (-y) hook: dark body, magenta hood lining and trim, purple stripe
+                mb.box((cx + ox * (hem_r * 0.78), cy + oy * (hem_r * 0.78), ztop - h * 0.50), (0.045, 0.02, h * 0.86), M["canvas_blue"], rot=(0, 0, face_ang))
+        garment(0.03, 0.20, 1.18, 1.52, 0.20, radians(-115), cloth)
+        garment(-0.09, 0.13, 1.12, 1.50, 0.19, radians(-150), cloth)
+        garment(0.15, -0.02, 1.12, 1.50, 0.17, radians(-20), blue)
         rx, ry = 0.02, -0.19
-        garment(rx, ry, 1.24, 1.50, 0.22, radians(-70), True, True, True)
-        mb.beam((-0.17, ry - 0.09, 1.47), (0.17, ry - 0.09, 1.47), 0.035, 0.045, wood)
-        mb.beam((-0.17, ry - 0.09, 1.47), (0.0, ry - 0.09, 1.56), 0.03, 0.03, wood)
-        mb.beam((0.17, ry - 0.09, 1.47), (0.0, ry - 0.09, 1.56), 0.03, 0.03, wood)
-        mb.torus((0.0, ry - 0.09, 1.60), 0.026, 0.007, M["brass"], axis='x', segs=10, sides=4)
+        garment(rx, ry, 1.24, 1.50, 0.22, radians(-70), cloth, hood_trim=True, trim=True, stripe=True)
+        hy = ry - 0.10
+        mb.beam((-0.18, hy, 1.49), (0.18, hy, 1.49), 0.035, 0.050, M["wood_furn"])
+        mb.beam((-0.18, hy, 1.49), (0.0, hy, 1.56), 0.030, 0.035, M["wood_furn"])
+        mb.beam((0.18, hy, 1.49), (0.0, hy, 1.56), 0.030, 0.035, M["wood_furn"])
+        mb.beam((0.0, hy, 1.56), (0.0, hy, 1.62), 0.018, 0.018, M["brass"])
+        mb.torus((0.0, hy, 1.64), 0.026, 0.007, M["brass"], axis='x', segs=10, sides=4)
         mb.finish(pos, yaw)
     elif name in ("workbench_left", "workbench_right"):
         top = 0.92
@@ -1868,9 +1888,12 @@ def build_item(it):
                 mb.box((-sx * 0.465, ey, sz * 0.62), (0.026, 0.07, 0.05), M["brass"])
             mb.sphere((-sx * 0.47, -sy * 0.32, sz * 0.7), 0.022, M["iron"], segs=8, rings=5)
         if name == "crate_stage_left":
-            for ex in (-sx * 0.44, sx * 0.44):
-                mb.box((ex, 0, sz * 0.5), (0.035, sy * 0.98, sz * 0.98), M["brass"])
-            mb.box((0, sy * 0.49, sz * 0.72), (0.14, 0.03, 0.08), M["brass"])
+            # dark wood corner triangles on the front face and a small dark stencil line at top centre
+            for ex in (-sx * 0.34, sx * 0.34):
+                mb.box((ex, sy * 0.49, sz * 0.5), (0.11, 0.02, 0.11), M["wood_furn"], rot=(0, 0, radians(45)))
+            mb.box((0, sy * 0.49, sz * 0.78), (0.16, 0.015, 0.03), M["trunk_dark"])
+            for k in range(4):
+                mb.box((-0.06 + k * 0.04, sy * 0.49, sz * 0.70), (0.022, 0.015, 0.025), M["trunk_dark"])
         if name == "crate_under_prop":
             mb.box((0, 0, sz * 0.5), (0.04, sy + 0.02, sz), M["rope"])
         elif name == "crate_rope_left":
@@ -2039,11 +2062,15 @@ def build_item(it):
         sx, sy, sz = it["size"]
         fmat, pmat = (M["alum"], M["slate"]) if name == "frames_left" else (M["wood_furn"], M["canvas"])
         layout = ([(-0.25, 0.24, sz, 0.0), (-0.08, 0.26, sz * 0.9, 0.04), (0.10, 0.26, sz * 0.82, 0.07), (0.27, 0.20, sz * 0.7, 0.1)]
-                  if name == "frames_left_b" else [(-0.22, 0.42, sz, 0.0), (0.12, 0.36, sz * 0.86, 0.05), (0.3, 0.26, sz * 0.7, 0.09)])
+                  if name == "frames_left_b" else [(-0.22, 0.42, sz, 0.0), (0.12, 0.36, sz * 0.86, 0.05), (0.30, 0.26, sz * 0.70, 0.09), (-0.10, 0.30, 0.75, 0.12), (0.34, 0.10, 0.72, 0.11)])
         for i, (dx, w, h, yoff) in enumerate(layout):
             fm, pm = fmat, pmat
             if name == "frames_left" and i == 2:
                 fm, pm = M["wood_furn"], M["canvas"]
+            if name == "frames_left" and i == 3:
+                fm, pm = M["wood_pale"], M["canvas"]
+            if name == "frames_left" and i == 4:
+                fm, pm = M["wood_pale"], M["wood_pale"]
             mb.box((dx, yoff, h / 2), (w, 0.05, h), fm)
             mb.box((dx, yoff - 0.032, h / 2), (w * 0.78, 0.02, h * 0.84), pm)
         mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
@@ -2251,12 +2278,12 @@ def build_item(it):
         fe = be - sx
         for px in (be - 0.0225, fe + 0.0225):
             for py in (-sy / 2 + 0.0225, sy / 2 - 0.0225):
-                mb.box((px, py, sz / 2), (0.045, 0.045, sz), M["iron"])
+                mb.box((px, py, sz / 2), (0.045, 0.045, sz), M["steel_grey"])
         levels = [0.12, 0.55, 0.98, 1.41]
         for lz in levels:
-            mb.box((be - sx / 2, 0, lz), (sx - 0.02, sy - 0.045, 0.04), M["iron"])
+            mb.box((be - sx / 2, 0, lz), (sx - 0.02, sy - 0.045, 0.04), M["steel_grey"])
             for py in (-sy / 2 + 0.015, sy / 2 - 0.015):
-                mb.box((be - sx / 2, py, lz + 0.025), (sx - 0.02, 0.03, 0.05), M["iron"])
+                mb.box((be - sx / 2, py, lz + 0.025), (sx - 0.02, 0.03, 0.05), M["steel_grey"])
                 for px in (be - 0.0225, fe + 0.0225):
                     mb.box((px, py - (0.026 if py > 0 else -0.026), lz + 0.03), (0.03, 0.018, 0.03), M["tin"])
         mb.finish(pos, yaw)
@@ -2615,9 +2642,9 @@ def build_item(it):
         mb.cyl((0, 0, 0.44), 0.235, 0.02, M["leather"], segs=12)
         mb.finish(pos, yaw)
     elif name == "bench_jug_left":
-        mb.cyl((0, 0, 0.1), 0.075, 0.2, M["iron"], segs=10, r2=0.055)
-        mb.cyl((0, 0, 0.22), 0.055, 0.04, M["iron"], segs=10)
-        mb.beam((0.06, 0, 0.12), (0.12, 0, 0.2), 0.035, 0.03, M["iron"])
+        mb.cyl((0, 0, 0.1), 0.075, 0.2, M["tin"], segs=10, r2=0.055)
+        mb.cyl((0, 0, 0.22), 0.055, 0.04, M["brass"], segs=10)
+        mb.beam((0.06, 0, 0.12), (0.12, 0, 0.2), 0.035, 0.03, M["tin"])
         mb.torus((-0.08, 0, 0.13), 0.055, 0.012, M["iron"], axis='y', segs=10, sides=4)
         mb.finish(pos, yaw)
     elif name.startswith("post_rope"):
