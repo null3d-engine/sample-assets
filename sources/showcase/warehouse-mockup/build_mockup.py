@@ -75,6 +75,7 @@ def define_materials():
     mat("trunk_dark", (0.026, 0.05, 0.045), 0.58)
     mat("crate_green", (0.16, 0.20, 0.17), 0.62)
     mat("trunk_red", (0.22, 0.05, 0.04), 0.62)
+    mat("magenta_trim", (0.55, 0.06, 0.32), 0.78)
     mat("canvas", (0.52, 0.43, 0.30), 0.86)
     mat("canvas_red", (0.36, 0.13, 0.11), 0.85)
     mat("canvas_blue", (0.14, 0.24, 0.34), 0.85)
@@ -1154,6 +1155,21 @@ def build_item(it):
                     mb.box((0, ey, sz * 0.30), (sx * 1.01, 0.030, 0.020), M["brass"])
                 mb.finish(pos, yaw)
                 return
+            if idx == 2:
+                # wooden box with pale lid seam
+                mb.box((0, 0, -sz * 0.06), (sx * 0.96, sy * 0.96, sz * 0.88), mat)
+                mb.box((0, 0, sz * 0.42), (sx, sy, sz * 0.16), mat)
+                mb.box((0, 0, sz * 0.34), (sx * 1.006, sy * 1.006, 0.012), M["wood_pale"])
+                mb.finish(pos, yaw)
+                return
+            if idx == 3:
+                # leather-covered box with lid seam and brass clasp on the room face (-x)
+                mb.box((0, 0, -sz * 0.08), (sx * 0.97, sy * 0.97, sz * 0.84), mat)
+                mb.box((0, 0, sz * 0.40), (sx * 1.005, sy * 1.005, sz * 0.20), mat)
+                mb.box((0, 0, sz * 0.30), (sx * 1.01, sy * 1.01, 0.010), M["wood_furn"])
+                mb.box((-sx * 0.5 - 0.008, 0, sz * 0.10), (0.020, 0.055, 0.060), M["brass"])
+                mb.finish(pos, yaw)
+                return
             if idx == 4:
                 # shallow round dark metal pan with rolled rim and side handle
                 mb.cyl((0, 0, -sz * 0.12), sx * 0.46, sz * 0.76, mat, segs=18)
@@ -1653,32 +1669,44 @@ def build_item(it):
             ox, oy = cos(face_ang), sin(face_ang)
             lx, ly = -oy, ox
             ztop = top
+            trim_mat = M["magenta_trim"]
+            def cone_r(z):
+                return hem_r * (0.36 + 0.64 * max(0.0, min(1.0, (ztop - z) / h)))
             mb.cyl((cx, cy, ztop - h / 2), hem_r, h, mat, segs=14, r2=hem_r * 0.36)
             mb.sphere((cx, cy, ztop + 0.01), hem_r * 0.34, mat, segs=10, rings=6, scale=(1.0, 1.0, 0.8))
             for k in range(7):
                 a = 2 * pi * k / 7 + 0.3
-                xt = cx + cos(a) * hem_r * 0.36; yt = cy + sin(a) * hem_r * 0.36
-                xb = cx + cos(a) * hem_r * 0.92; yb = cy + sin(a) * hem_r * 0.92
-                mb.beam((xt, yt, ztop - h * 0.18), (xb, yb, ztop - h * 0.98), 0.022, 0.016, mat)
+                zt = ztop - h * 0.18; zb = ztop - h * 0.98
+                rt = cone_r(zt) + 0.008; rb = cone_r(zb) + 0.008
+                xt = cx + cos(a) * rt; yt = cy + sin(a) * rt
+                xb = cx + cos(a) * rb; yb = cy + sin(a) * rb
+                mb.beam((xt, yt, zt), (xb, yb, zb), 0.022, 0.016, mat)
             for sgn in (-1, 1):
-                sh = (cx + lx * sgn * hem_r * 0.34 + ox * 0.01, cy + ly * sgn * hem_r * 0.34 + oy * 0.01, ztop - h * 0.14)
-                cu = (cx + lx * sgn * hem_r * 0.48 + ox * 0.015, cy + ly * sgn * hem_r * 0.48 + oy * 0.015, ztop - h * 0.62)
+                zsh = ztop - h * 0.14; zcu = ztop - h * 0.62
+                rsh = cone_r(zsh) + 0.040; rcu = cone_r(zcu) + 0.040
+                sh = (cx + lx * sgn * rsh + ox * 0.01, cy + ly * sgn * rsh + oy * 0.01, zsh)
+                cu = (cx + lx * sgn * rcu + ox * 0.015, cy + ly * sgn * rcu + oy * 0.015, zcu)
                 mb.cyl_between(sh, cu, 0.042, mat, segs=8)
                 if trim:
                     d = (cu[0] - sh[0], cu[1] - sh[1], cu[2] - sh[2])
                     e = (cu[0] + d[0] * 0.06, cu[1] + d[1] * 0.06, cu[2] + d[2] * 0.06)
-                    mb.cyl_between((cu[0] - d[0] * 0.03, cu[1] - d[1] * 0.03, cu[2] - d[2] * 0.03), e, 0.047, M["trunk_red"], segs=8)
+                    mb.cyl_between((cu[0] - d[0] * 0.03, cu[1] - d[1] * 0.03, cu[2] - d[2] * 0.03), e, 0.047, trim_mat, segs=8)
             if hood_trim:
-                mb.sphere((cx + ox * 0.04, cy + oy * 0.04, ztop + 0.075), hem_r * 0.33, M["trunk_red"], segs=10, rings=6, scale=(1.0, 1.0, 1.05))
-                mb.cyl((cx + ox * 0.04, cy + oy * 0.04, ztop - 0.02), hem_r * 0.40, 0.06, M["trunk_red"], segs=12, r2=hem_r * 0.34)
+                mb.sphere((cx + ox * 0.04, cy + oy * 0.04, ztop + 0.075), hem_r * 0.33, trim_mat, segs=10, rings=6, scale=(1.0, 1.0, 1.05))
+                mb.cyl((cx + ox * 0.04, cy + oy * 0.04, ztop - 0.02), hem_r * 0.40, 0.06, trim_mat, segs=12, r2=hem_r * 0.34)
             if trim:
                 for sgn in (-1, 1):
-                    px = cx + lx * sgn * hem_r * 0.26 + ox * hem_r * 0.70
-                    py = cy + ly * sgn * hem_r * 0.26 + oy * hem_r * 0.70
-                    mb.box((px, py, ztop - h * 0.52), (0.045, 0.02, h * 0.34), M["trunk_red"], rot=(0, 0, face_ang))
-                mb.cyl((cx, cy, ztop - h + 0.03), hem_r * 1.01, 0.05, M["trunk_red"], segs=14, r2=hem_r * 0.99)
+                    ang = face_ang + sgn * 0.32
+                    zs = [ztop - h * (0.28 + 0.42 * i / 5.0) for i in range(6)]
+                    pts = [(cx + cos(ang) * (cone_r(z) + 0.016), cy + sin(ang) * (cone_r(z) + 0.016), z) for z in zs]
+                    for p0, p1 in zip(pts, pts[1:]):
+                        mb.beam(p0, p1, 0.040, 0.018, trim_mat)
+                mb.cyl((cx, cy, ztop - h + 0.03), hem_r * 1.01, 0.05, trim_mat, segs=14, r2=hem_r * 0.99)
             if stripe:
-                mb.box((cx + ox * (hem_r * 0.78), cy + oy * (hem_r * 0.78), ztop - h * 0.50), (0.045, 0.02, h * 0.86), M["canvas_blue"], rot=(0, 0, face_ang))
+                zs = [ztop - h * (0.07 + 0.86 * i / 6.0) for i in range(7)]
+                pts = [(cx + ox * (cone_r(z) + 0.018), cy + oy * (cone_r(z) + 0.018), z) for z in zs]
+                for p0, p1 in zip(pts, pts[1:]):
+                    mb.beam(p0, p1, 0.045, 0.020, M["canvas_blue"])
         cam_ang = radians(117)
         garment(0.17, 0.08, 1.18, 1.52, 0.15, cam_ang, cloth)
         garment(0.04, 0.14, 1.12, 1.50, 0.14, cam_ang, cloth)
@@ -2375,7 +2403,7 @@ def build_item(it):
             for k in range(4):
                 mb.torus((hooks[5], ry * 0.05, -0.05 - k * 0.07), 0.04, 0.011, M["iron"], axis=('x' if k % 2 else 'y'), segs=8, sides=4)
             for dxh in (-0.01, 0.05):
-                mb.torus((hooks[5] + dxh, ry * 0.06, 0.02), 0.088, 0.022, M["iron"], axis='x', segs=16, sides=5)
+                mb.torus((hooks[5] + dxh, ry * 0.105, 0.02), 0.088, 0.022, M["iron"], axis='y', segs=16, sides=5)
             mb.torus((hooks[5], ry * 0.05, -0.36), 0.045, 0.012, M["iron"], axis='y', segs=12, sides=4)
         elif name == "chains_left_b":
             z0 = strand(hooks[0], 6, 0.036)
@@ -2390,7 +2418,7 @@ def build_item(it):
             for k in range(4):
                 mb.torus((hooks[4], ry * 0.05, -0.05 - k * 0.07), 0.04, 0.011, M["iron"], axis=('x' if k % 2 else 'y'), segs=8, sides=4)
             for dxh in (-0.01, 0.05):
-                mb.torus((hooks[4] + dxh, ry * 0.06, 0.02), 0.088, 0.022, M["iron"], axis='x', segs=16, sides=5)
+                mb.torus((hooks[4] + dxh, ry * 0.105, 0.02), 0.088, 0.022, M["iron"], axis='y', segs=16, sides=5)
             mb.torus((hooks[4], ry * 0.05, -0.36), 0.045, 0.012, M["iron"], axis='y', segs=12, sides=4)
             strand(hooks[5], 6, 0.036)
         else:
@@ -2407,7 +2435,7 @@ def build_item(it):
             for k in range(4):
                 mb.torus((hooks[5], ry * 0.05, -0.05 - k * 0.07), 0.04, 0.011, M["iron"], axis=('x' if k % 2 else 'y'), segs=8, sides=4)
             for dxh in (-0.01, 0.05):
-                mb.torus((hooks[5] + dxh, ry * 0.06, 0.02), 0.088, 0.022, M["iron"], axis='x', segs=16, sides=5)
+                mb.torus((hooks[5] + dxh, ry * 0.105, 0.02), 0.088, 0.022, M["iron"], axis='y', segs=16, sides=5)
             mb.torus((hooks[5], ry * 0.05, -0.36), 0.045, 0.012, M["iron"], axis='y', segs=12, sides=4)
         mb.finish(pos, yaw)
     elif name.startswith("hoop"):
