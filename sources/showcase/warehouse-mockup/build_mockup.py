@@ -90,7 +90,7 @@ def state_mats(state):
         emit_strength=1.6 if afternoon else 0.25)
     mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.5, 0.16), emit_strength=0.0 if afternoon else 28.0)
     mat("bulb_off", (0.12, 0.11, 0.10), 0.45)
-    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 3.8)
+    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 4.8)
     MATS["bulb_on"]["_on"] = not afternoon
     mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.48, 0.14), emit_strength=0.0 if afternoon else 3.2)
     mat("bulb_lamp", (0.03, 0.03, 0.03), 0.8, 0.0, 0.0, emit=(1.0, 0.74, 0.44), emit_strength=0.0 if afternoon else 0.5)
@@ -250,6 +250,12 @@ def build_shell():
     for i in range(1, 35):
         x = -hw + i * (W / 35.0)
         mb.box((x, 0, 0.001), (0.012, L, 0.002), MATS["timber"])
+    # staggered butt joints across individual plank lanes
+    for i in range(35):
+        xc = -hw + (i + 0.5) * (W / 35.0)
+        for j in range(2):
+            yj = -hl + ((i * 7.3 + j * 11.9 + 3.1) % 26.0) + 1.0
+            mb.box((xc, yj, 0.001), (W / 35.0, 0.012, 0.002), MATS["timber"])
     mb.finish()
     mb = MB("shell_walls")
     mb.box((-(hw + 0.25), 0, E / 2), (0.5, L + 0.5, E), MATS["brick"])
@@ -957,6 +963,7 @@ def build_item(it):
             cx, cy = 0.17 * cos(ang), 0.17 * sin(ang)
             ox, oy = cos(ang), sin(ang)
             mb.sphere((cx + 0.04 * ox, cy + 0.04 * oy, 1.48), w * 0.20, M["black"], segs=8, rings=5)
+            mb.beam((cx + 0.04 * ox, cy + 0.04 * oy, 1.54), (0.30 * ox, 0.30 * oy, 1.79), 0.012, 0.012, M["iron"])
             mb.cyl((cx, cy, 1.48 - h / 2), w * hem[ci], h, M["black"], segs=10, r2=w * 0.26)
             for side in (-1, 1):
                 mb.box((cx + ox * w * 0.31 - oy * side * w * 0.16, cy + oy * w * 0.31 + ox * side * w * 0.16, 1.48 - h * 0.48),
@@ -1753,7 +1760,7 @@ def build_lights(state):
         fl = items["floor_lantern"]["pos"]
         add_point("lamp_floor_lantern", (fl[0] + 0.28, fl[1] - 0.15, 0.3), 3, warm, 0.05)
         add_point("lamp_workbench", (-6.05, 0.24, 0.88), 3, (1.0, 0.88, 0.70), 0.04)
-        add_point("bounce_evening_left", (4.8, 2.4, 1.1), 18, (0.74, 0.92, 1.0), 0.35)
+        add_point("bounce_evening_left", (4.8, 2.4, 1.1), 22, (0.74, 0.92, 1.0), 0.35)
         # door lanterns
         add_point("lamp_door_left", (3.3, 13.35, 2.45), 5, warm, 0.05)
         add_point("lamp_door_right", (-3.3, 13.35, 2.45), 5, warm, 0.05)
