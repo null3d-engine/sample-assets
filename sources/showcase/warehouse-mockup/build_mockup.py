@@ -664,6 +664,7 @@ ALLOWED_IDS = {
     'backdrops_bundle',
     'boards_right',
     'planks_right',
+    'canvas_panel_right',
     'box_on_stand',
     'trestle_right',
     'floor_strap_pile',
@@ -994,7 +995,7 @@ def build_cage(mb, M, base_z):
     mb.cyl((0, 0, base_z + 0.592), 0.04, 0.025, brass, segs=12, r2=0.02)
     mb.sphere((0, 0, base_z + 0.608), 0.016, brass, segs=8, rings=5)
     mb.torus((0, 0, base_z + 0.612), 0.024, 0.005, brass, axis='y', segs=12, sides=4)
-    # curved iron swing/perch wire suspended across the interior: two hanger wires and a U-shaped seat wire
+    # curved brass swing/perch wire suspended across the interior: two hanger wires and a U-shaped seat wire
     for sx_sw in (-1, 1):
         mb.beam((sx_sw * 0.10, 0.0, base_z + 0.44), (sx_sw * 0.10, 0.0, base_z + 0.27), 0.005, 0.005, brass)
     mb.arc_torus((0.0, 0.0, base_z + 0.27), 0.10, 0.004, brass, pi, 2 * pi, axis='y', segs=12, sides=4)
@@ -2991,6 +2992,21 @@ def build_item(it):
         mb.box((sx * 0.5 - 0.005, 0, sz * 0.5), (0.006, sy * 0.42, sz * 0.26), M["tin"])
         mb.box((sx * 0.5 - 0.001, 0, sz * 0.5), (0.002, sy * 0.26, sz * 0.12), M["trunk_dark"])
         mb.finish(pos, yaw)
+    elif name == "canvas_panel_right":
+        # framed beige canvas panel leaning against the tall planks behind the entrance trunks; canvas on the room-side face
+        sx, sy, sz = it["size"]
+        tilt = it.get("tilt_x", -8)
+        a = radians(-tilt)
+        dz = (sy / 2) * tan(a)
+        mb.box((0, 0.006, sz / 2 + dz), (sx, sy - 0.012, sz), M["wood_furn"])
+        fw = 0.055
+        mb.box((0, -(sy * 0.5 - 0.006), sz / 2 + dz), (sx - 2 * fw, 0.012, sz - 2 * fw), M["canvas"])
+        for ex in (-sx * 0.5 + fw / 2, sx * 0.5 - fw / 2):
+            mb.box((ex, -(sy * 0.5 - 0.006), sz / 2 + dz), (fw, 0.012, sz), M["wood_furn"])
+        for ez in (fw / 2, sz - fw / 2):
+            mb.box((0, -(sy * 0.5 - 0.006), ez + dz), (sx - 2 * fw, 0.012, fw), M["wood_furn"])
+        ox = dz * sin(a)
+        mb.finish((pos[0] + ox, pos[1], pos[2]), yaw, tilt_x=tilt)
     elif name == "horn_right":
         # brass bugle lying flat on the right bench top: flared bell toward -y, looped tube and mouthpiece toward +y
         mb.cyl((0, -0.08, 0.0), 0.014, 0.11, M["brass"], axis='y', segs=12, r2=0.050)

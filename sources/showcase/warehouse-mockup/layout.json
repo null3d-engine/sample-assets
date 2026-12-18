@@ -600,7 +600,7 @@
    ],
    "yaw": -90,
    "size": [
-    0.8,
+    0.86,
     0.18,
     1.25
    ],
@@ -942,7 +942,7 @@
    ],
    "yaw": -90,
    "size": [
-    0.75,
+    0.86,
     0.18,
     1.6
    ],
@@ -1655,6 +1655,23 @@
    ],
    "tier": "background",
    "support": "floor"
+  },
+  {
+   "id": "canvas_panel_right",
+   "pos": [
+    -6.669,
+    6.8,
+    0.0
+   ],
+   "yaw": 90,
+   "size": [
+    0.6,
+    0.07,
+    0.72
+   ],
+   "tier": "background",
+   "support": "floor",
+   "tilt_x": -8
   },
   {
    "id": "post_rope_right_b",
@@ -3113,8 +3130,8 @@
    ],
    "yaw": 0,
    "size": [
-    0.14,
-    0.28,
+    0.1,
+    0.274,
     0.1
    ],
    "tier": "standard",
