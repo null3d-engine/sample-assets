@@ -122,6 +122,8 @@ def state_mats(state):
         gb.inputs["Roughness"].default_value = 0.38
         gb.inputs["Transmission Weight"].default_value = 0.20
         gb.inputs["Specular IOR Level"].default_value = 0.12
+        # softer evening brass sheen: keeps point-light glints under the clip ceiling
+        MATS["brass"].node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.62
 
 # ---------- mesh builder ----------
 class MB:
@@ -2708,9 +2710,9 @@ def build_lights(state):
             for sx in (-1, 1):
                 add_point(f"skyfill_{sx}_{sy}", (sx * 4.37, sy, 5.5), 54, (0.34, 0.55, 1.0), 0.4)
         # pier lantern, floor lantern and work lamp
-        add_point("lamp_pier", (4.08, 2.72, 2.45), 19, warm, 0.05)
+        add_point("lamp_pier", (4.08, 2.72, 2.45), 9, warm, 0.18)
         add_point("lamp_pier_right", (-4.08, 2.72, 2.45), 3, warm, 0.05)
-        add_point("lamp_pier_left_stage", (3.70, -8.48, 2.37), 14, warm, 0.05)
+        add_point("lamp_pier_left_stage", (3.70, -8.48, 2.37), 7, warm, 0.18)
         add_point("lamp_pier_right_stage", (-4.08, -8.48, 2.45), 5, warm, 0.05)
         fl = items["floor_lantern"]["pos"]
         add_point("lamp_floor_lantern", (fl[0] + 0.18, fl[1] - 0.12, 0.3), 3, warm, 0.12)
