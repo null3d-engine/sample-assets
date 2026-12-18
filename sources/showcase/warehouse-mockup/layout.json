@@ -726,9 +726,9 @@
   {
    "id": "hanging_lantern_work",
    "pos": [
-    -4.82,
+    -5.25,
     2.8,
-    4.99
+    4.544
    ],
    "yaw": 0,
    "size": [
@@ -738,7 +738,7 @@
    ],
    "tier": "standard",
    "support": "principal rafter",
-   "drop": 1.2
+   "drop": 1.5
   },
   {
    "id": "door_lantern_left",

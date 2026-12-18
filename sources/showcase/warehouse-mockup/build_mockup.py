@@ -3140,7 +3140,7 @@ def build_lights(state):
         add_point("lamp_hang_stage", (3.05, -8.4, 4.95 - 1.0 - 0.82), 46, warm, 0.06)
         add_spot("lamp_hang_aisle_a", (0.0, -2.8, 4.95 - 0.8 - 0.68), (0.6, -3.6, 0.0), 200, warm, 46, 0.6, 0.25)
         add_spot("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.68), (-0.28, 3.5, 0.0), 240, warm, 46, 0.6, 0.25)
-        add_point("lamp_hang_work", (-4.82, 2.8, 4.99 - 1.2 - 0.82), 12, warm, 0.14)
+        add_point("lamp_hang_work", (-5.25, 2.8, 4.544 - 1.5 - 0.82), 12, warm, 0.14)
         add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.90), 7, warm, 0.05)
         # fortune table
         add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.54), 2.8, (1.0, 0.55, 0.22), 0.08)
