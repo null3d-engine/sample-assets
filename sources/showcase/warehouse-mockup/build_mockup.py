@@ -961,7 +961,7 @@ def build_item(it):
     mb = MB(name)
     M = MATS
     if name.startswith("vanishing_cabinet_curios_"):
-        idx = name[-2:]
+        idx = name[-3:]
         sx, sy, sz = it["size"]
         if idx == "p01":
             # tall brass urn/candelabra: base, stem, cup and prong crown
