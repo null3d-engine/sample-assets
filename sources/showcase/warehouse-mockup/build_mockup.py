@@ -779,7 +779,6 @@ ALLOWED_IDS = {
     'suitcase_b',
     'suitcase_c',
     'table_beads',
-    'table_key',
     'table_lantern',
     'tall_chest_left',
     'tarot_cards',
@@ -2604,10 +2603,6 @@ def build_item(it):
                 r = random.uniform(0.004, 0.036)
                 mb.sphere((cx + r * cos(ang), cy + r * sin(ang), 0.008 + random.uniform(0, 0.004)),
                           0.0075, M["trunk_red"] if k % 3 else M["leather"], segs=6, rings=4)
-        mb.finish(pos, yaw)
-    elif name.startswith("table_key"):
-        mb.beam((0, 0, 0.008), (0.11, 0.02, 0.008), 0.012, 0.008, M["brass"])
-        mb.torus((0.115, 0.022, 0.008), 0.02, 0.005, M["brass"], axis='z', segs=10, sides=4)
         mb.finish(pos, yaw)
     elif name == "fortune_dishes":
         # four shallow round pewter/brass dishes lying on the cloth
