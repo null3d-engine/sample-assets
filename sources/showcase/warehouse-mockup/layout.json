@@ -583,7 +583,7 @@
    ],
    "yaw": 90,
    "size": [
-    0.55,
+    0.86,
     0.14,
     0.95
    ],
@@ -1013,6 +1013,23 @@
    ],
    "tier": "background",
    "support": "floor"
+  },
+  {
+   "id": "prop_table_frame",
+   "pos": [
+    5.12,
+    -4.8648,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.36,
+    0.05,
+    1.15
+   ],
+   "tier": "background",
+   "support": "floor",
+   "tilt_x": 14
   },
   {
    "id": "diamond_box",

@@ -784,6 +784,7 @@ ALLOWED_IDS = {
     'prop_table',
     'prop_table_boxes_p01',
     'prop_table_boxes_p02',
+    'prop_table_frame',
     'pulley_right',
     'rolled_poles_left',
     'rope_coil_left',
@@ -2792,6 +2793,22 @@ def build_item(it):
         mb.box((0.20, 0.28, sz + 0.015), (0.13, 0.05, 0.03), M["tin"])
         mb.box((0.19, 0.20, sz + 0.015), (0.10, 0.045, 0.03), M["tin"])
         mb.finish(pos, yaw)
+    elif name == "prop_table_frame":
+        # brown wooden frame leaning at the prop table's left front: two side stiles, a curved arched
+        # top rail, mid and low cross rails and turned bulges on the stiles; local x is width,
+        # local y thickness and local z height before the tilt toward the table
+        z0 = 0.0056
+        w = 0.18
+        for ex in (-w + 0.0225, w - 0.0225):
+            mb.beam((ex, 0, z0), (ex, 0, z0 + 0.98), 0.045, 0.045, M["wood_furn"])
+            mb.sphere((ex, 0, z0 + 0.46), 0.022, M["wood_furn"], segs=8, rings=5, scale=(1.0, 1.0, 2.2))
+        arc = [(-w + 0.0225, 0.98), (-0.125, 1.065), (-0.065, 1.125), (0.0, 1.15),
+               (0.065, 1.125), (0.125, 1.065), (w - 0.0225, 0.98)]
+        for (x0, zz0), (x1, zz1) in zip(arc, arc[1:]):
+            mb.beam((x0, 0, z0 + zz0), (x1, 0, z0 + zz1), 0.040, 0.040, M["wood_furn"])
+        for cz in (0.22, 0.62):
+            mb.beam((-w + 0.03, 0, z0 + cz), (w - 0.03, 0, z0 + cz), 0.035, 0.035, M["wood_furn"])
+        mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 14))
     elif name == "prop_table":
         sx, sy, sz = it["size"]
         mb.box((0, 0, sz - 0.04), (sx, sy, 0.08), M["wood_furn"])
