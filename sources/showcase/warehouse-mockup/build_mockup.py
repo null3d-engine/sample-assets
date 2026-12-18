@@ -1499,7 +1499,7 @@ def build_item(it):
             (1.62, 0.100, 6.0, 2.96, -1, "canvas_cream", [
                 (0.04, 0.18, "canvas_cream_stain"), (0.34, 0.48, "canvas_cream_stain"),
                 (0.62, 0.74, "canvas_cream_stain")]),
-            (1.80, 0.096, 5.5, 2.76, -1, "canvas_ochre", [
+            (1.80, 0.096, 5.5, 2.7636, -1, "canvas_ochre", [
                 (0.03, 0.16, "canvas_teal_deep"), (0.30, 0.46, "canvas_ochre"),
                 (0.46, 0.62, "canvas_ochre_rose"), (0.62, 0.86, "canvas_ochre"),
                 (0.86, 1.00, "canvas_teal")]),
