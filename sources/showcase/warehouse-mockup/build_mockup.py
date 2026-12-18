@@ -641,7 +641,9 @@ ALLOWED_IDS = {
     'owl_hanging_right',
     'birdcage_resting',
     'birdcage_resting_right',
-    'box_tower_left',
+    'bay_stack_boxes',
+    'bay_stack_chest',
+    'bay_stack_trunk',
     'cabinet_clock',
     'can_oil_prop',
     'candlestick_a',
@@ -659,11 +661,13 @@ ALLOWED_IDS = {
     'crate_left_1',
     'crate_left_2',
     'crate_left_3',
+    'crate_left_4',
     'crate_right_1',
     'crate_right_2',
     'crate_rope_left',
     'crate_stage_left',
     'crate_under_prop',
+    'curved_board_left',
     'crystal_ball',
     'diamond_box',
     'diamond_side_panel',
@@ -1763,15 +1767,59 @@ def build_item(it):
             mb.box((0, sy * 0.49, sz * 0.72), (0.12, 0.03, 0.07), M["brass"])
         mb.torus((sx * 0.5 + 0.02, 0, sz * 0.70), 0.05, 0.012, M["alum"], axis='x', segs=11)
         mb.finish(pos, yaw)
-    elif name == "box_tower_left":
+    elif name == "bay_stack_chest":
+        # wooden chest on the floor with a drop handle and brass latch
         sx, sy, sz = it["size"]
-        tiers = [(0.0, 0, 1.0, M["wood_furn"]), (0.0, 1, 0.86, M["wood_pale"]), (0.02, 2, 0.66, M["trunk_teal"])]
-        tier_h = sz / 3.0
-        for dx, idx, sc, mat_box in tiers:
-            zb = idx * tier_h
-            mb.box((dx, 0, zb + (tier_h - 0.03) / 2), (sx * sc, sy * sc, tier_h - 0.03), mat_box)
-            mb.box((dx, 0, zb + tier_h - 0.015), (sx * sc + 0.02, sy * sc + 0.02, 0.03), M["wood_furn"])
-        mb.box((0, sy * 0.5 + 0.01, tier_h * 0.5), (0.08, 0.02, tier_h * 0.8), M["rope"])
+        mb.box((0, 0, 0.17), (sx * 0.96, sy * 0.96, 0.34), M["wood_furn"])
+        mb.box((0, 0, sz - 0.04), (sx, sy, 0.08), M["wood_furn"])
+        mb.box((-sx / 2 + 0.004, 0, 0.24), (0.02, 0.07, 0.05), M["brass"])
+        mb.torus((-sx / 2 - 0.010, 0, 0.20), 0.032, 0.009, M["brass"], axis='x', segs=10, sides=4)
+        for ey in (-sy * 0.32, sy * 0.32):
+            mb.box((-sx / 2 + 0.004, ey, 0.365), (0.02, 0.05, 0.05), M["brass"])
+        mb.finish(pos, yaw)
+    elif name == "bay_stack_trunk":
+        # dark brown leather trunk with brass latch and corner caps, stacked on the chest
+        sx, sy, sz = it["size"]
+        mb.box((0, 0, 0.115), (sx * 0.95, sy * 0.95, 0.23), M["leather"])
+        mb.box((0, 0, sz - 0.03), (sx, sy, 0.06), M["leather"])
+        for ex in (-sx * 0.475, sx * 0.475):
+            for ey in (-sy * 0.475, sy * 0.475):
+                mb.box((ex, ey, sz * 0.5), (0.035, 0.035, sz), M["brass"])
+        mb.box((-sx / 2 + 0.002, 0, 0.14), (0.016, 0.06, 0.05), M["brass"])
+        mb.finish(pos, yaw)
+    elif name == "bay_stack_boxes":
+        # heap of wooden boxes over a small two-drawer unit with brass knobs
+        sx, sy, sz = it["size"]
+        mb.box((0, 0, 0.11), (sx * 0.9, sy * 0.9, 0.22), M["wood_furn"])
+        for k in (-1, 1):
+            mb.box((-sx * 0.455, k * sy * 0.21, 0.11), (0.018, sy * 0.34, 0.16), M["wood_pale"])
+            mb.sphere((-sx * 0.47, k * sy * 0.21, 0.11), 0.014, M["brass"], segs=8, rings=4)
+        mb.box((-0.02, 0.01, sz - 0.06), (sx * 0.66, sy * 0.70, 0.12), M["wood_pale"])
+        mb.box((0.03, -0.02, sz + 0.005), (sx * 0.45, sy * 0.5, 0.10), M["wood_furn"])
+        mb.finish(pos, yaw)
+    elif name == "curved_board_left":
+        # pale curved wooden board with brass studs along both side edges, leaning on the stack
+        pts = [(-0.12, 0.0), (-0.15, 0.14), (-0.155, 0.28), (-0.14, 0.40), (-0.10, 0.50), (-0.03, 0.58),
+               (0.04, 0.64), (0.10, 0.70), (0.15, 0.78), (0.17, 0.88)]
+        for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+            mb.beam((x0, 0, z0), (x1, 0, z1), 0.42, 0.03, M["wood_pale"])
+        for (x0, z0) in pts[1:-1]:
+            for ey in (-0.185, 0.185):
+                mb.sphere((x0 - 0.018, ey, z0), 0.012, M["brass"], segs=8, rings=4)
+        mb.finish(pos, yaw)
+    elif name == "crate_left_4":
+        # small slatted pale wood crate at the post foot: open top, corner posts, slatted sides and one divider
+        sx, sy, sz = it["size"]
+        for ex in (-sx * 0.44, sx * 0.44):
+            for ey in (-sy * 0.44, sy * 0.44):
+                mb.box((ex, ey, sz / 2), (0.035, 0.035, sz), M["wood_pale"])
+        for k in (0.16, 0.50, 0.84):
+            for ey in (-sy * 0.455, sy * 0.455):
+                mb.box((0, ey, sz * k), (sx * 0.92, 0.02, 0.035), M["wood_pale"])
+            for ex in (-sx * 0.455, sx * 0.455):
+                mb.box((ex, 0, sz * k), (0.02, sy * 0.92, 0.035), M["wood_pale"])
+        mb.box((0, 0, 0.025), (sx * 0.9, sy * 0.9, 0.03), M["wood_furn"])
+        mb.box((0, 0, sz * 0.55), (0.02, sy * 0.88, sz * 0.55), M["wood_pale"])
         mb.finish(pos, yaw)
     elif name == "stave_bin_prop":
         mb.cyl((0, 0, 0.14), 0.10, 0.28, M["wood_furn"], segs=12)
@@ -1786,11 +1834,15 @@ def build_item(it):
         mb.beam((0.06, 0, 0.20), (0.14, 0, 0.24), 0.03, 0.025, M["black"])
         mb.finish(pos, yaw)
     elif name == "easel_left":
-        sx, sy, sz = it["size"]
-        for e in (-1, 1):
-            mb.box((e * sx * 0.38, 0, sz / 2), (0.06, 0.06, sz), M["wood_furn"])
-        mb.cyl((0, 0, 1.2), 0.03, sx * 0.8, M["wood_furn"], axis='x', segs=8)
-        mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 0))
+        # pale wood A-frame easel leaning on the left post: two long rails, top pivot beam, low crossbar and rear kick leg
+        top_x = 0.265
+        for ey in (-0.24, 0.24):
+            mb.beam((0.0, ey, 0.0), (top_x, ey * 0.25, 1.72), 0.045, 0.05, M["wood_pale"])
+        mb.beam((-0.24, 0, 0.0), (top_x - 0.01, 0, 1.70), 0.045, 0.05, M["wood_pale"])
+        mb.beam((top_x, -0.085, 1.70), (top_x, 0.085, 1.70), 0.05, 0.06, M["wood_pale"])
+        mb.beam((0.085, -0.19, 0.55), (0.085, 0.19, 0.55), 0.04, 0.05, M["wood_pale"])
+        mb.beam((0.085, -0.19, 0.62), (0.085, 0.19, 0.62), 0.04, 0.04, M["wood_pale"])
+        mb.finish(pos, yaw)
     elif name.startswith("frames"):
         sx, sy, sz = it["size"]
         fmat, pmat = (M["alum"], M["slate"]) if name == "frames_left" else (M["wood_furn"], M["canvas"])
@@ -1911,15 +1963,37 @@ def build_item(it):
         build_cage(mb, M, -drop - 0.63)
         mb.finish(pos, yaw)
     elif name.startswith("pier_lantern"):
-        mb.cyl((0, 0, 0.0), 0.075, 0.26, M["glass"], segs=10)
+        # hurricane oil lantern: brass fuel base and filler cap, glass globe, X wire guard, vented brass cap, arched wire bail
+        mb.cyl((0, 0, -0.175), 0.085, 0.07, M["brass"], segs=14)
+        mb.torus((0, 0, -0.205), 0.085, 0.008, M["brass"], axis='z', segs=14, sides=4)
+        mb.cyl((0.055, 0, -0.135), 0.018, 0.028, M["brass"], segs=8)
+        mb.cyl((0, 0, -0.128), 0.05, 0.034, M["brass"], segs=12)
+        mb.sphere((0, 0, -0.01), 0.072, M["glass"], segs=14, rings=8, scale=(1, 1, 1.35))
         mb.cyl((0, 0, -0.03), 0.02, 0.09, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
-        mb.cyl((0, 0, -0.145), 0.095, 0.04, M["iron"], segs=10)
-        mb.cyl((0, 0, 0.145), 0.09, 0.05, M["iron"], segs=10, r2=0.04)
-        mb.torus((0, 0, 0.2), 0.05, 0.01, M["iron"], axis='y', segs=10)
-        for i in range(4):
-            a = pi / 2 * i + pi / 4
-            mb.beam((0.07 * cos(a), 0.07 * sin(a), -0.13), (0.07 * cos(a), 0.07 * sin(a), 0.13), 0.015, 0.015, M["iron"])
-        mb.beam((0, 0, 0.2), (0.15, 0, 0.30), 0.035, 0.035, M["iron"])
+        mb.torus((0, 0, -0.105), 0.078, 0.006, M["iron"], axis='z', segs=14, sides=4)
+        for sx in (-0.058, 0.058):
+            mb.beam((sx, -0.072, -0.105), (sx, 0.072, 0.075), 0.008, 0.008, M["iron"])
+            mb.beam((sx, 0.072, -0.105), (sx, -0.072, 0.075), 0.008, 0.008, M["iron"])
+        mb.cyl((0, 0, 0.092), 0.072, 0.022, M["brass"], segs=12, r2=0.052)
+        mb.cyl((0, 0, 0.122), 0.05, 0.04, M["brass"], segs=12)
+        for a in range(4):
+            ang = pi / 2 * a + pi / 4
+            mb.box((0.049 * cos(ang), 0.049 * sin(ang), 0.122), (0.012, 0.022, 0.018), M["black"], rot=(0, 0, ang))
+        mb.cyl((0, 0, 0.155), 0.06, 0.026, M["brass"], segs=12, r2=0.022)
+        mb.sphere((0, 0, 0.172), 0.015, M["brass"], segs=8, rings=5)
+        mb.arc_torus((0, 0, 0.075), 0.10, 0.007, M["iron"], 0, pi, axis='x', segs=14, sides=4)
+        for ey in (-0.088, 0.088):
+            mb.sphere((0, ey, 0.07), 0.012, M["brass"], segs=6, rings=4)
+        # curved scroll iron bracket plate on the post face at local x +0.20
+        mb.box((0.19, 0, 0.11), (0.02, 0.14, 0.24), M["iron"])
+        for ey in (-0.045, 0.045):
+            for ez in (0.03, 0.19):
+                mb.sphere((0.171, ey, ez), 0.012, M["iron"], segs=6, rings=4)
+        arm = [(0.18, 0.16), (0.18, 0.22), (0.14, 0.252), (0.09, 0.262), (0.04, 0.252), (0.0, 0.225), (0.0, 0.19), (0.018, 0.175)]
+        for (x0, z0), (x1, z1) in zip(arm, arm[1:]):
+            mb.beam((x0, 0, z0), (x1, 0, z1), 0.03, 0.022, M["iron"])
+        mb.arc_torus((0.135, 0, 0.145), 0.055, 0.010, M["iron"], -1.2, 3.6, axis='y', segs=10, sides=4)
+        mb.torus((0.0, 0, 0.205), 0.026, 0.007, M["iron"], axis='y', segs=10, sides=4)
         mb.finish(pos, yaw)
     elif name == "workbench_lamp":
         mb.cyl((0, 0, 0.015), 0.09, 0.03, M["brass"], segs=12)
@@ -2178,9 +2252,11 @@ def build_item(it):
         for ex in (-sx / 2 + 0.06, sx / 2 - 0.06):
             for ey in (-sy / 2 + 0.08, sy / 2 - 0.08):
                 mb.box((ex, ey, (sz - 0.08) / 2), (0.07, 0.07, sz - 0.08), M["wood_furn"])
-        mb.box((0, 0, 0.34), (sx * 0.85, sy * 0.9, 0.05), M["wood_furn"])
-        # plain apron rail between the legs on the room face (-x), no drawer fronts or knobs
+        # apron rails on all four faces between the legs, no lower shelf; room face plain, no drawers or knobs
         mb.box((-sx * 0.44, 0, sz - 0.16), (0.03, sy - 0.16, 0.16), M["wood_furn"])
+        mb.box((sx * 0.44, 0, sz - 0.16), (0.03, sy - 0.16, 0.16), M["wood_furn"])
+        for ey in (-sy * 0.46, sy * 0.46):
+            mb.box((0, ey, sz - 0.16), (sx - 0.16, 0.03, 0.16), M["wood_furn"])
         mb.finish(pos, yaw)
     elif name == "arch_lantern":
         # pale ivory base plate, flat-topped dark green-black case, wire ring handle on top
