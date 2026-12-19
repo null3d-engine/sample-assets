@@ -1635,12 +1635,12 @@ def build_item(it):
         for zc in (0.30, 0.62, 1.10, 1.50, 1.66):
             mb.torus((0, 0, zc), 0.055, 0.022, wood, axis='z', segs=10, sides=5)
         mb.sphere((0, 0, 1.84), 0.065, wood, segs=10, rings=6)
-        # two long upper arms on the x axis carrying the top hats, two shorter arms on y, lower tier of 4 hooks
+        # two long upper arms on the x axis carrying the top hats, ending in balls under the hat brims,
+        # and two shorter arms on y, lower tier of 4 hooks
         for sgn in (-1, 1):
             mb.beam((sgn * 0.03, 0, 1.58), (sgn * 0.18, 0, 1.60), 0.035, 0.035, wood)
             mb.beam((sgn * 0.18, 0, 1.60), (sgn * 0.24, 0, 1.68), 0.032, 0.032, wood)
-            mb.beam((sgn * 0.24, 0, 1.68), (sgn * 0.26, 0, 1.76), 0.028, 0.028, wood)
-            mb.sphere((sgn * 0.26, 0, 1.78), 0.03, wood, segs=8, rings=5)
+            mb.sphere((sgn * 0.24, 0, 1.68), 0.0303, wood, segs=8, rings=5)
             mb.beam((0, sgn * 0.03, 1.56), (0, sgn * 0.17, 1.59), 0.032, 0.032, wood)
             mb.beam((0, sgn * 0.17, 1.59), (0, sgn * 0.24, 1.66), 0.028, 0.028, wood)
             mb.sphere((0, sgn * 0.24, 1.68), 0.028, wood, segs=8, rings=5)
