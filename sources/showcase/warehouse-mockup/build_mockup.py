@@ -1178,12 +1178,56 @@ def build_item(it):
                 mb.beam((sx * 0.44, 0, sz * 0.16), (sx * 0.66, 0, sz * 0.16), 0.035, 0.018, mat)
                 mb.finish(pos, yaw)
                 return
+            if idx == 5:
+                # tall brass cup/measure with rolled lip and side handle
+                mb.cyl((0, 0, -sz * 0.06), sx * 0.36, sz * 0.88, mat, segs=14, r2=sx * 0.40)
+                mb.cyl((0, 0, sz * 0.415), sx * 0.44, sz * 0.09, mat, segs=14)
+                mb.torus((0, 0, sz * 0.46), sx * 0.40, 0.004, mat, axis='z', segs=14, sides=4)
+                mb.beam((sx * 0.22, 0, sz * 0.14), (sx * 0.45, 0, sz * 0.14), 0.005, 0.005, mat)
+                mb.beam((sx * 0.45, 0, sz * 0.14), (sx * 0.45, 0, -sz * 0.34), 0.005, 0.005, mat)
+                mb.beam((sx * 0.45, 0, -sz * 0.34), (sx * 0.22, 0, -sz * 0.34), 0.005, 0.005, mat)
+                mb.finish(pos, yaw)
+                return
+            if idx == 6:
+                # small dark metal cup with rolled lip and side handle
+                mb.cyl((0, 0, -sz * 0.09), sx * 0.30, sz * 0.82, mat, segs=12, r2=sx * 0.40)
+                mb.cyl((0, 0, sz * 0.35), sx * 0.46, sz * 0.12, mat, segs=12)
+                mb.torus((0, 0, sz * 0.41), sx * 0.42, 0.003, mat, axis='z', segs=12, sides=4)
+                mb.beam((sx * 0.28, 0, sz * 0.12), (sx * 0.46, 0, sz * 0.12), 0.004, 0.004, mat)
+                mb.beam((sx * 0.46, 0, sz * 0.12), (sx * 0.46, 0, -sz * 0.24), 0.004, 0.004, mat)
+                mb.beam((sx * 0.46, 0, -sz * 0.24), (sx * 0.28, 0, -sz * 0.24), 0.004, 0.004, mat)
+                mb.finish(pos, yaw)
+                return
             if idx == 7:
                 # grey lidded jar with rim, lid and knob
                 mb.cyl((0, 0, -sz * 0.10), sx * 0.47, sz * 0.78, mat, segs=14)
                 mb.cyl((0, 0, sz * 0.36), sx * 0.50, sz * 0.14, mat, segs=14)
                 mb.torus((0, 0, sz * 0.29), sx * 0.48, 0.008, mat, axis='z', segs=14, sides=4)
                 mb.sphere((0, 0, sz * 0.46), sx * 0.12, mat, segs=8, rings=5)
+                mb.finish(pos, yaw)
+                return
+            if idx == 8:
+                # tall brass canister with flanged lip, cap ring and top knob
+                mb.cyl((0, 0, -sz * 0.12), sx * 0.42, sz * 0.76, mat, segs=14)
+                mb.cyl((0, 0, sz * 0.28), sx * 0.48, sz * 0.06, mat, segs=14)
+                mb.torus((0, 0, sz * 0.31), sx * 0.40, 0.006, mat, axis='z', segs=14, sides=4)
+                mb.cyl((0, 0, sz * 0.34), sx * 0.34, sz * 0.06, mat, segs=14)
+                mb.sphere((0, 0, sz * 0.37 + 0.14 * sx), 0.14 * sx, mat, segs=8, rings=5)
+                mb.finish(pos, yaw)
+                return
+            if idx == 9:
+                # brass cup with flared lip, rolled rim and side loop handle
+                mb.cyl((0, 0, -sz * 0.06), sx * 0.28, sz * 0.88, mat, segs=14, r2=sx * 0.36)
+                mb.cyl((0, 0, sz * 0.42), sx * 0.40, sz * 0.16, mat, segs=14)
+                mb.torus((0, 0, sz * 0.46), sx * 0.40, 0.004, mat, axis='z', segs=14, sides=4)
+                mb.torus((sx * 0.372, 0, -sz * 0.03), 0.009, 0.0025, mat, axis='y', segs=12, sides=4)
+                mb.finish(pos, yaw)
+                return
+            if idx == 10:
+                # leather-wrapped cup/case with two pale bands
+                mb.cyl((0, 0, -sz * 0.07), sx * 0.42, sz * 0.86, mat, segs=12)
+                mb.torus((0, 0, -sz * 0.22), sx * 0.43, 0.0045, M["wood_pale"], axis='z', segs=12, sides=4)
+                mb.torus((0, 0, sz * 0.14), sx * 0.43, 0.0045, M["wood_pale"], axis='z', segs=12, sides=4)
                 mb.finish(pos, yaw)
                 return
         if name.startswith("workbench_right_top_clutter_p"):
