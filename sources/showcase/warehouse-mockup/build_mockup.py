@@ -51,8 +51,8 @@ def define_materials():
     mat("door_navy", (0.028, 0.035, 0.058), 0.72)
     mat("door_navy_panel", (0.045, 0.055, 0.085), 0.7)
     mat("door_frame", (0.018, 0.02, 0.028), 0.78)
-    mat("rope", (0.36, 0.29, 0.17), 0.92)
-    mat("rope_dark", (0.24, 0.18, 0.10), 0.95)
+    mat("rope", (0.29, 0.22, 0.115), 0.93)
+    mat("rope_dark", (0.19, 0.135, 0.068), 0.95)
     mat("roofdeck", (0.115, 0.075, 0.045), 0.82)
     mat("roofslat", (0.21, 0.14, 0.085), 0.86)
     mat("timber", (0.145, 0.09, 0.052), 0.72)
@@ -2723,6 +2723,8 @@ def build_item(it):
         for i, (r, z) in enumerate([(0.17, 0.025), (0.155, 0.06), (0.135, 0.095)]):
             mb.torus((0.01 * (i - 1), -0.01 * i, z), r, 0.026, M["rope"], axis='z', segs=14, sides=5)
         if name == "rope_coil_right":
+            for r, z, dx, dy in ((0.120, 0.043, -0.005, 0.004), (0.110, 0.078, 0.006, -0.008)):
+                mb.torus((dx, dy, z), r, 0.026, M["rope"], axis='z', segs=14, sides=5)
             # tail leaves the top coil, crosses the crate front-left (+x,+y local) corner and drops to a floor loop
             p_leave = (0.10, 0.08, 0.025)
             p_edge = (0.30, 0.23, 0.025)
@@ -2734,7 +2736,7 @@ def build_item(it):
             mb.beam(p_edge, p_drop, 0.05, 0.05, M["rope"])
             mb.beam(p_drop, p_floor, 0.05, 0.05, M["rope"])
             mb.beam(p_floor, (lx0 - 0.19, ly0 - 0.02, -0.474), 0.05, 0.05, M["rope"])
-            for r, z, dx, dy in ((0.20, -0.474, 0.0, 0.0), (0.165, -0.44, -0.02, 0.03), (0.13, -0.406, 0.01, -0.01)):
+            for r, z, dx, dy in ((0.20, -0.474, 0.0, 0.0), (0.165, -0.44, -0.02, 0.03), (0.13, -0.406, 0.01, -0.01), (0.148, -0.457, 0.02, 0.01)):
                 mb.torus((lx0 + dx, ly0 + dy, z), r, 0.026, M["rope"], axis='z', segs=14, sides=5)
         else:
             mb.beam((0.16, 0.02, 0.03), (0.3, 0.1, 0.02), 0.045, 0.04, M["rope"])
