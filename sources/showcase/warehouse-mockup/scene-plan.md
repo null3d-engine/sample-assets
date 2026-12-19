@@ -107,7 +107,7 @@ Fitted reference camera: eye (0, 13.45, 2.10), target (0, -9.0, 2.10),
 keeping the whole foreground table set in frame. Horizontal landmarks sit
 6-85 px from the concept boxes (tie span 46.9 per cent against 59.4 per
 cent; left post +85 px, right post -75 px): the compressed hall's proportions do not close exactly on the
-picture; this compromise keeps every foreground item visible.
+picture; this compromise keeps every foreground item visible. Owner ruling: the current cameras are kept as built (hero level 24 mm at 2.10 m eye height; side_right 16 mm; side_left 22 mm; back 24 mm); framing differences against the concept views are accepted and no camera change is made.
 
 ### Concept camera recovery (estimates from the pictures)
 
@@ -175,18 +175,21 @@ camera or scale change must regenerate it with the tool.
 | Entrance cluster order and foreground placement | vb vs gh | gh for hero composition; swr/swl for wall clusters | vb used for doors, gable, entrance wall rails and trunk stacks only |
 | Hoops on right wall | swr shows one above workbench; gh entrance shows the painted hoop above the entrance chest table | master governs | one painted hoop with offset dark ring (hoop_right) above the entrance chest table at (-6.9, 5.37, 1.60); the swr workbench reading is recorded as a conflict in the hoop_right row; the plain second hoop at y 10.3 is not visible in the master and is removed |
 | Backdrops and crate relation | gh/swr show crate on room side of rolls | gh, swr, swl; owner ruling | master governs: four backdrop rolls lean on the near right post (truss y 2.8), two on its picture-left (+x) face (tall teal/blue-green landscape roll, shorter cream/rose roll in front) and two on its picture-right (-x) face (stained cream roll in front, ochre/rose roll with teal-blue top band behind); one twine binds the right pair at the lower third; crate_right_1 sits on the room side at (-2.95, 6.20), nearer the camera than the roll bases (base-frame bundle centre (-4.735, 2.881), final x -3.693), clear of all rolls; residual (N16): under the hero camera the ruled post depth sets the bundle projection at px ~897-979 x 363-531 (82 x 168 px) against concept 958-1096 x 346-611 (138 x 265 px), the concept rolls standing nearer the camera |
-| Diamond box facing | hero shows diamond toward audience (+y); swr shows it toward room (+x) | hero camera | faces +y; note in section 8 |
+| Diamond box facing | hero shows diamond toward audience (+y); swr shows it toward room (+x) | hero camera | faces +y; note in section 8; owner ruling (P16): keep the diamond panel facing as built, accepted |
 | Entrance chest table in hero frame | gh far right shows it in frame; swr and ac show different entrance furniture | master governs | single dark wood table entrance_chest_table at (-6.35, 6.0) in the hero right-edge bay, carrying the separate pieces entrance_chest_table_trunk and entrance_chest_table_chest; swr (two-drawer cabinet with open red-lined chest, separate table with open dark chest) and ac (one-drawer table, open chest and flat trunk) are recorded as view conflicts in the entrance_chest_table row |
 | Roof window shape | pictures show single round-arched lights, 3 per bay | pictures | 15 per slope single round-arched lights, 3x3 panes, built in shell_roof |
 | Gable windows | spec listed 3+2, pictures show plain brick gables | pictures | none; plain brick (`by design`) |
 | Truss-hung lantern count | ev shows three lit truss-hung lanterns; lighting plan specifies four | owner lighting plan vs ev | three seen positions plus one lighting-plan lantern marked inferred |
 | Fortune table dishes | vb shows 3-4 shallow round metal dishes on the fortune table; gh, ac and ev show none | views (vb) | row fortune_dishes records and builds 4 dishes at (-2.03, 9.28); conflict noted, owner may drop them |
-| Afternoon fixtures | ev shows 2 stage spotlights, 5 hanging lanterns (stage, aisle_a, aisle_b, work, entrance) and lit post/door/workbench lamps; ac omits them and notes fixtures dark while showing the table and arch lanterns unlit | ac for the afternoon state, ev for the evening state | the afternoon light plan uses only sun A1, sky fill A2 and bounce fill A3; all evening-only practical fixtures (stage_spotlight_left/right, hanging_lantern_stage/aisle_a/aisle_b/work/entrance, pier_lantern/right/left_stage/right_stage, workbench_lamp, door_lantern_left/right) are hidden in the afternoon render and built and lit in the evening state; table_lantern and arch_lantern remain unlit in the afternoon |
-| Ladder right type and count | swr shows an A-frame step-ladder with box near the right workbench/cabinet; gh far right shows an A-frame near the right entrance | master and swr | two A-frame step-ladders: ladder_right at right entrance (-6.35, 10.3) per gh, and ladder_right_b per master beside box_on_stand at (-6.40, 4.76); swr's near-workbench reading noted in the ladder_right_b row |
+| Afternoon fixtures | ev shows 2 stage spotlights, 5 hanging lanterns (stage, aisle_a, aisle_b, work, entrance) and lit post/door/workbench lamps; ac omits them and notes fixtures dark while showing the table and arch lanterns unlit | ac for the afternoon state, ev for the evening state | the afternoon light plan uses only sun A1, sky fill A2 and bounce fill A3; all evening-only practical fixtures (stage_spotlight_left/right, hanging_lantern_stage/aisle_a/aisle_b/work/entrance, pier_lantern/right/left_stage/right_stage, workbench_lamp, door_lantern_left/right) are hidden in the afternoon render and built and lit in the evening state; table_lantern and arch_lantern remain unlit in the afternoon; owner ruling (P08): the signed lighting plan (afternoon sun from the left windows; current light states) is kept as a lighting-stage design accepted difference |
+| Ladder right type and count | swr shows an A-frame step-ladder with box near the right workbench/cabinet; gh far right shows an A-frame near the right entrance | master and swr | two A-frame step-ladders: ladder_right at right entrance (-6.35, 10.3) per gh, and ladder_right_b per master beside box_on_stand at (-6.40, 4.76); swr's near-workbench reading noted in the ladder_right_b row; owner ruling (P11): keep ladder_right_b and trestle_right positions as planned |
 | Floor lantern at the right post | swr shows an oil lantern on the floor at the foot of the right post y 8.4; gh, ac and ev show no lantern there | master governs | no floor lantern is built at the right post foot; the swr reading is recorded only as this view conflict |
 | Box on stand position | swr shows the black lacquered box on its stand behind the left end of workbench_right; gh entrance shows it against the right wall beside ladder_right_b | master governs | box_on_stand at (-6.70, 4.00, 0) on the right wall between boards_right and entrance_chest_table, yaw 180; the swr reading is recorded in the box_on_stand row and dropped |
 | Lantern on left post y2.8 vs wall above shelf left_a | ev shows lit bracket lantern on left mid post; swl shows an unlit lantern on brick wall above shelf_left_a | ev for the lit post lantern (owner evening target) | keep pier_lantern on left post y2.8; swl wall lantern recorded as the same fixture in a different position, no second lantern built; owner ruling: keep as built |
-| Stage-top chest and left drape | master gh shows the left drape gathered at the stage-left corner and the chest at the stage left end; views (swl, ac) show the chest flush with the stage left end | master governs | the master drape stays at the stage-left corner (lower leg centre (3.36, -10.1), r 0.31; folds x 3.059..3.741, y -10.002..-9.755); crate_stage_left stays at (2.55, -10.85, 0.55) yaw 12, built footprint x 2.1651..2.9349, y -11.1553..-10.5447, 0.765 m inboard of the stage end x 3.70 and 0.945 m behind the front edge y -9.60, clear of the drape AABB by 0.060 m in x and 0.100 m in y (3D 0.117 m) and 0.422 m from the true cone surface; the views' flush-with-stage-end chest position is recorded and not built; two seating options with measurements for the owner ruling are in section 8 question 8 |
+| Stage-top chest and left drape | master gh shows the left drape gathered at the stage-left corner and the chest at the stage left end; views (swl, ac) show the chest flush with the stage left end | master governs | the master drape stays at the stage-left corner (lower leg centre (3.36, -10.1), r 0.31; folds x 3.059..3.741, y -10.002..-9.755); crate_stage_left stays at (2.55, -10.85, 0.55) yaw 12, built footprint x 2.1651..2.9349, y -11.1553..-10.5447, 0.765 m inboard of the stage end x 3.70 and 0.945 m behind the front edge y -9.60, clear of the drape AABB by 0.060 m in x and 0.100 m in y (3D 0.117 m) and 0.422 m from the true cone surface; the views' flush-with-stage-end chest position is recorded and not built; owner ruling: Option A adopted (the built chest position and untouched drape), Option B not adopted, resolving this conflict; options recorded in section 8 question 8 |
+| Stage-top chest trim | swl and ac side views show pale metal straps over the lid and down the front, brass edge trim and a brass front latch; master gh shows the lid carry handle and the riveted right-front corner strap | master governs; owner ruling | the master lid carry handle and riveted right-front corner strap are built; the side-view full straps, brass edge trim and front latch are recorded as a side-view conflict accepted under master-governance; no full straps, trim or latch built |
+| Camera framing vs concept views | mock-up render cameras vs concept view cameras | owner ruling | current cameras kept as built: hero level 24 mm at 2.10 m eye height, side_right 16 mm, side_left 22 mm, back 24 mm; framing differences against the concept views are accepted; no camera change |
+| Master-pictured small items | master gh shows a low slatted wooden container beside the black stand and a small raised-lid open box on the left workbench | owner ruling | recorded as accepted gaps to add at the next materials stage; not built in this low-fidelity mock-up |
 
 ### Whole-picture structural reading (image tools and crops)
 
@@ -857,7 +860,31 @@ Numbered questions for the author:
    or upstage to centre y <= -10.63 (0.53 m upstage of -10.1), or a combined centre
    near (2.82, -10.63); any of these separates the lower leg from the tie-back knot
    at (3.25, -9.80, 1.45) and the upper leg unless the tie-back, cord and upper leg
-   move with it, and changes S19. Awaiting owner ruling; the build follows Option A.
+   move with it, and changes S19. **Owner ruling: Option A adopted** (keep the built chest at (2.55, -10.85, 0.55) yaw 12, 0.765 m inboard of the stage end x 3.70 and 0.945 m behind the front edge y -9.60, drape untouched); Option B is not adopted.
+
+9. Camera framing: owner accepted the lead's recommendation to keep the current
+   cameras as built: hero level 24 mm at 2.10 m eye height; side_right 16 mm;
+   side_left 22 mm; back 24 mm. Framing differences against the concept views are
+   accepted; no camera change.
+10. Stage crate trim: owner confirms the master concept governs. The lid carry
+    handle and the riveted right-front corner strap are built as the master shows;
+    the full straps, brass edge trim and front latch shown only in the side views
+    (swl, ac) remain recorded as a side-view conflict accepted under
+    master-governance.
+11. Astra plan-vs-concept resolution list: owner ruling is to prioritize the main
+    concept image and accept the lead's recommendations. Master concept governs
+    conflicts (already the plan rule). P08: keep the signed lighting plan (afternoon
+    sun from the left windows; current light states) as a lighting-stage design
+    accepted difference. P09: keep post dressing mounted on the room faces
+    (accepted). P10: keep stools (plan governs). P11: keep ladder_right_b and
+    trestle_right positions (plan governs). P12: keep entrance shelf positions and
+    contents (accepted). P14: keep candlestick positions (accepted). P15: keep arch
+    lantern facing (accepted). P16: keep diamond panel facing (accepted). P22: S23
+    side-aisle transverse beams not built (accepted). P23: the two master-pictured
+    small items, the low slatted wooden container beside the black stand and the
+    small raised-lid open box on the left workbench, are recorded as accepted gaps
+    to add at the next materials stage and are not built in this low-fidelity
+    mock-up.
 
 Other decisions: diamond box faces +y (hero view), stage gable pale
 whitewashed brick and entrance gable red-brown brick (no gable windows),
