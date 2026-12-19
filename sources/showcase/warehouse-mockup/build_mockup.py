@@ -125,13 +125,15 @@ def state_mats(state):
     mat("sky_pane", (0.75, 0.85, 1.0) if afternoon else (0.05, 0.08, 0.16), 0.5, 0.0, 0.0,
         emit=(0.55, 0.72, 1.0) if afternoon else (0.12, 0.2, 0.42),
         emit_strength=1.6 if afternoon else 0.25)
-    mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.52, 0.08), emit_strength=0.0 if afternoon else 14.0)
+    mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.52, 0.08), emit_strength=0.0 if afternoon else 9.0)
     mat("bulb_off", (0.12, 0.11, 0.10), 0.45)
     mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.42, 0.04), emit_strength=0.0 if afternoon else 130.0)
     MATS["bulb_on"]["_on"] = not afternoon
     mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.50, 0.08), emit_strength=0.0 if afternoon else 1.3)
     mat("bulb_lamp", (0.03, 0.03, 0.03), 0.8, 0.0, 0.0, emit=(1.0, 0.74, 0.44), emit_strength=0.0 if afternoon else 0.5)
-    mat("bulb_table", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 18.0)
+    mat("bulb_table", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 4.0)
+    mat("bulb_work", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.44, 0.20), emit_strength=0.0 if afternoon else 85.0)
+    mat("glass_work", (0.9, 0.95, 0.95), 0.04, 0.0, 0.96)
     MATS["bulb_lamp"]["_on"] = not afternoon
     MATS["lens_on"]["_on"] = not afternoon
     if not afternoon:
@@ -141,6 +143,11 @@ def state_mats(state):
         gb.inputs["Roughness"].default_value = 0.38
         gb.inputs["Transmission Weight"].default_value = 0.16
         gb.inputs["Specular IOR Level"].default_value = 0.12
+        gwb = MATS["glass_work"].node_tree.nodes["Principled BSDF"]
+        gwb.inputs["Base Color"].default_value = (0.22, 0.16, 0.12, 1.0)
+        gwb.inputs["Roughness"].default_value = 0.42
+        gwb.inputs["Transmission Weight"].default_value = 0.10
+        gwb.inputs["Specular IOR Level"].default_value = 0.10
         # softer evening brass sheen: keeps point-light glints under the clip ceiling
         MATS["brass"].node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.62
 
@@ -2938,13 +2945,15 @@ def build_item(it):
         gpts = []
         for gz, hw in ((gz_top, gt), (gz_bot, gb)):
             gpts += [(-hw, -hw, gz), (hw, -hw, gz), (hw, hw, gz), (-hw, hw, gz)]
-        mb.raw(gpts, [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], M["glass"])
+        gm = M["glass_work"] if name == "hanging_lantern_work" else M["glass"]
+        bm = M["bulb_work"] if name == "hanging_lantern_work" else (M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"])
+        mb.raw(gpts, [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], gm)
         for zz, hw in ((top - 0.175, 0.151), (top - 0.330, 0.125), (top - 0.485, 0.110)):
             for sgn in (-1, 1):
                 mb.beam((sgn * hw, -hw, zz), (sgn * hw, hw, zz), 0.018, 0.018, M["brass"])
                 mb.beam((-hw, sgn * hw, zz), (hw, sgn * hw, zz), 0.018, 0.018, M["brass"])
         mb.box((0, 0, top - 0.485), (0.27, 0.27, 0.035), M["brass"])
-        mb.cyl((0, 0, top - 0.34), 0.018, 0.09, M["bulb_on"] if M["bulb_on"]["_on"] else M["bulb_off"], segs=8)
+        mb.cyl((0, 0, top - 0.34), 0.018, 0.09, bm, segs=8)
         mb.box((0, 0, top - 0.535), (0.10, 0.10, 0.05), M["brass"])
         mb.sphere((0, 0, top - 0.575), 0.035, M["brass"], segs=8, rings=5)
         mb.finish(pos, yaw)
@@ -3675,7 +3684,7 @@ def build_lights(state):
             add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, col, cone, 0.65, 0.13 if i == 3 else 0.5)
         add_spot("bounce_spot_leftfill", (-1.2, 3.6, 1.5), (4.6, 4.6, 0.65), 18, (0.72, 0.86, 1.0), 66, 0.7, 0.5)
         add_spot("bounce_spot_wallfill", (-3.2, 1.2, 0.6), (5.0, 2.6, 1.5), 45, (0.85, 0.88, 0.95), 85, 0.8, 0.6)
-        add_spot("bounce_spot_stage_curtain", (-1.0, -5.0, 1.6), (0.0, -13.68, 2.2), 300, (0.78, 0.86, 1.0), 38, 0.6, 0.4)
+        add_spot("bounce_spot_stage_curtain", (-1.0, -5.0, 1.6), (0.0, -13.68, 2.2), 450, (0.68, 1.12, 0.94), 38, 0.6, 0.4)
         add_spot("bounce_spot_trunks_fg", (2.8, 10.8, 1.6), (3.1, 9.65, 1.05), 16, (0.65, 0.85, 1.0), 34, 0.6, 0.4)
     else:
         add_sun("sun", (0.74, 0.12, -0.48), 0.06, (1.0, 0.40, 0.12), 1.5)
@@ -3692,12 +3701,12 @@ def build_lights(state):
         add_point("lamp_hang_stage", (3.05, -8.4, 4.95 - 1.0 - 0.82), 56, warm, 0.06)
         add_spot("lamp_hang_aisle_a", (0.0, -2.8, 4.95 - 0.8 - 0.68), (0.6, -3.6, 0.0), 260, warm, 46, 0.6, 0.25)
         add_spot("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.68), (-0.28, 3.5, 0.0), 120, warm, 46, 0.6, 0.25)
-        add_point("lamp_hang_work", (-5.25, 2.8, 4.544 - 1.5 - 0.82), 22, warm, 0.14)
+        add_point("lamp_hang_work", (-5.25, 2.8, 4.544 - 1.5 - 0.82), 16, (0.82, 0.86, 1.0), 0.14)
         add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.90), 7, warm, 0.05)
         # fortune table
-        add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.54), 1.1, (1.0, 0.55, 0.22), 0.08)
-        add_point("lamp_candle_b", (-2.58, 9.78, 0.78 + 0.54), 1.1, (1.0, 0.55, 0.22), 0.08)
-        add_point("lamp_candle_c", (-1.97, 9.85, 0.78 + 0.54), 1.1, (1.0, 0.55, 0.22), 0.08)
+        add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.54), 0.7, (1.0, 0.55, 0.22), 0.08)
+        add_point("lamp_candle_b", (-2.58, 9.78, 0.78 + 0.54), 0.7, (1.0, 0.55, 0.22), 0.08)
+        add_point("lamp_candle_c", (-1.97, 9.85, 0.78 + 0.54), 0.7, (1.0, 0.55, 0.22), 0.08)
         add_point("lamp_table_lantern", (-2.72, 9.34, 1.32), 0.25, warm, 0.05)
         # cool sky fill inside the roof-window band (bay centres, base coordinates)
         for sy in (-11.2, -5.6, 0.0, 5.6, 11.2):
@@ -3719,6 +3728,7 @@ def build_lights(state):
         add_point("fill_evening_mids_left", (2.2, 4.5, 1.4), 8, (0.78, 0.86, 1.0), 0.5)
         add_spot("fill_evening_entrance_left", (4.7, 10.6, 1.4), (3.1, 9.6, 1.05), 45, (0.78, 0.88, 1.0), 22, 0.5, 0.2)
         add_spot("fill_evening_trunk_left", (4.7, 8.0, 1.2), (5.95, 6.55, 0.6), 560, (0.62, 0.88, 1.0), 22, 0.5, 0.2)
+        add_spot("fill_evening_curtain", (0.0, -9.6, 2.7), (0.0, -13.68, 2.0), 115, (0.80, 0.95, 0.68), 56, 0.6, 0.4)
         # door lanterns
         add_point("lamp_door_left", (3.3, 13.35, 2.45), 3.0, warm, 0.14)
         add_point("lamp_door_right", (-3.3, 13.35, 2.45), 7.0, warm, 0.14)
