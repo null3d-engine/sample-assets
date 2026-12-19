@@ -3553,6 +3553,15 @@ def build_scene(state):
     apply_x_scale(H.get("x_scale", 1.0))
     if state == "afternoon":
         add_sun_shaft_volume()
+        # the bounce fill spots light the surface meshes only and do not light the haze volume
+        recv = bpy.data.collections.new("bounce_surfaces")
+        bpy.context.scene.collection.children.link(recv)
+        for ob in bpy.data.objects:
+            if ob.type == 'MESH' and ob.name != "sun_shaft_volume":
+                recv.objects.link(ob)
+        for ob in bpy.data.objects:
+            if ob.type == 'LIGHT' and ob.name.startswith("bounce_spot_"):
+                ob.light_linking.receiver_collection = recv
     setup_render()
 
 def main():
