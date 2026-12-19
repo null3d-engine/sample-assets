@@ -2094,57 +2094,72 @@
    "pos": [
     6.76,
     1.3,
-    0.27
+    0.2769
    ],
    "yaw": 0,
    "size": [
-    0.324,
-    0.3,
-    0.26
+    0.3486,
+    0.316,
+    0.2738
    ],
    "tier": "background",
    "support": "wall_shelf_left_a",
    "material": "trunk_red",
    "shape": "box",
-   "piece": true
+   "piece": true,
+   "build_size": [
+    0.324,
+    0.3,
+    0.26
+   ]
   },
   {
    "id": "wall_shelf_left_a_contents_p02",
    "pos": [
     6.76,
     1.74,
-    0.25
+    0.2593
    ],
    "yaw": 0,
    "size": [
-    0.324,
-    0.34,
-    0.22
+    0.3486,
+    0.3528,
+    0.2386
    ],
    "tier": "background",
    "support": "wall_shelf_left_a",
    "material": "leather",
    "shape": "box",
-   "piece": true
+   "piece": true,
+   "build_size": [
+    0.324,
+    0.34,
+    0.22
+   ]
   },
   {
    "id": "wall_shelf_left_a_contents_p03",
    "pos": [
     6.76,
     1.36,
-    0.69
+    0.6924
    ],
    "yaw": 0,
    "size": [
-    0.324,
-    0.32,
-    0.24
+    0.3416,
+    0.3264,
+    0.2448
    ],
    "tier": "background",
    "support": "wall_shelf_left_a",
    "material": "canvas",
    "shape": "box",
-   "piece": true
+   "piece": true,
+   "build_size": [
+    0.324,
+    0.32,
+    0.24
+   ]
   },
   {
    "id": "wall_shelf_left_a_contents_p04",
@@ -2155,9 +2170,158 @@
    ],
    "yaw": 0,
    "size": [
+    0.3446,
+    0.2828,
+    0.3
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_a",
+   "material": "trunk_teal",
+   "shape": "box",
+   "piece": true,
+   "build_size": [
     0.324,
     0.28,
     0.3
+   ]
+  },
+  {
+   "id": "wall_shelf_left_a_contents_p05",
+   "pos": [
+    6.76,
+    1.55,
+    1.1457
+   ],
+   "yaw": 0,
+   "size": [
+    0.3456,
+    0.3712,
+    0.2914
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_a",
+   "material": "wood_furn",
+   "shape": "box",
+   "piece": true,
+   "build_size": [
+    0.324,
+    0.36,
+    0.28
+   ]
+  },
+  {
+   "id": "wall_shelf_left_a_contents_p06",
+   "pos": [
+    6.76,
+    1.66,
+    1.5669
+   ],
+   "yaw": 0,
+   "size": [
+    0.3486,
+    0.316,
+    0.2738
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_a",
+   "material": "trunk_red",
+   "shape": "box",
+   "piece": true,
+   "build_size": [
+    0.324,
+    0.3,
+    0.26
+   ]
+  },
+  {
+   "id": "wall_shelf_left_a_contents_p07",
+   "pos": [
+    6.76,
+    1.24,
+    1.56
+   ],
+   "yaw": 0,
+   "size": [
+    0.278,
+    0.24,
+    0.26
+   ],
+   "build_size": [
+    0.26,
+    0.24,
+    0.26
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_a",
+   "material": "wood_pale",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_a_contents_p08",
+   "pos": [
+    6.76,
+    1.99,
+    1.57
+   ],
+   "yaw": 0,
+   "size": [
+    0.274,
+    0.24,
+    0.28
+   ],
+   "build_size": [
+    0.26,
+    0.24,
+    0.28
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_a",
+   "material": "canvas_tan",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_a_contents_p09",
+   "pos": [
+    6.76,
+    2.045,
+    0.23
+   ],
+   "yaw": 0,
+   "size": [
+    0.3034,
+    0.202,
+    0.18
+   ],
+   "build_size": [
+    0.28,
+    0.2,
+    0.18
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_a",
+   "material": "leather",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_a_contents_p10",
+   "pos": [
+    6.76,
+    2.055,
+    0.67
+   ],
+   "yaw": 0,
+   "size": [
+    0.2974,
+    0.202,
+    0.2
+   ],
+   "build_size": [
+    0.28,
+    0.2,
+    0.2
    ],
    "tier": "background",
    "support": "wall_shelf_left_a",
@@ -2166,40 +2330,50 @@
    "piece": true
   },
   {
-   "id": "wall_shelf_left_a_contents_p05",
+   "id": "wall_shelf_left_a_contents_p11",
    "pos": [
     6.76,
-    1.55,
-    1.14
+    1.97,
+    1.13
    ],
    "yaw": 0,
    "size": [
-    0.324,
-    0.36,
-    0.28
+    0.3044,
+    0.3232,
+    0.26
    ],
-   "tier": "background",
-   "support": "wall_shelf_left_a",
-   "material": "wood_furn",
-   "shape": "box",
-   "piece": true
-  },
-  {
-   "id": "wall_shelf_left_a_contents_p06",
-   "pos": [
-    6.76,
-    1.66,
-    1.56
-   ],
-   "yaw": 0,
-   "size": [
-    0.324,
-    0.3,
+   "build_size": [
+    0.28,
+    0.32,
     0.26
    ],
    "tier": "background",
    "support": "wall_shelf_left_a",
-   "material": "trunk_red",
+   "material": "leather",
+   "shape": "box",
+   "piece": true
+  },
+  {
+   "id": "wall_shelf_left_a_contents_p12",
+   "pos": [
+    6.76,
+    1.19,
+    1.1
+   ],
+   "yaw": 0,
+   "size": [
+    0.2974,
+    0.2626,
+    0.2
+   ],
+   "build_size": [
+    0.28,
+    0.26,
+    0.2
+   ],
+   "tier": "background",
+   "support": "wall_shelf_left_a",
+   "material": "wood_furn",
    "shape": "box",
    "piece": true
   },
@@ -2897,57 +3071,72 @@
    "pos": [
     3.67,
     2.35,
-    0.405
+    0.418
    ],
    "yaw": 0,
    "size": [
-    0.42,
-    0.35,
-    0.2
+    0.444,
+    0.367,
+    0.226
    ],
    "tier": "background",
    "support": "workbench_left",
    "material": "leather",
    "shape": "box",
-   "piece": true
+   "piece": true,
+   "build_size": [
+    0.42,
+    0.35,
+    0.2
+   ]
   },
   {
    "id": "workbench_left_lower_contents_p02",
    "pos": [
     3.77,
     3.55,
-    0.415
+    0.4062
    ],
    "yaw": 0,
    "size": [
-    0.4,
     0.42,
-    0.22
+    0.4428,
+    0.2024
    ],
    "tier": "background",
    "support": "workbench_left",
    "material": "wood_pale",
    "shape": "box",
-   "piece": true
+   "piece": true,
+   "build_size": [
+    0.4,
+    0.42,
+    0.22
+   ]
   },
   {
    "id": "workbench_left_lower_contents_p03",
    "pos": [
     3.68,
     2.88,
-    0.395
+    0.4004
    ],
    "yaw": 0,
    "size": [
-    0.36,
-    0.38,
-    0.18
+    0.3812,
+    0.3996,
+    0.1908
    ],
    "tier": "background",
    "support": "workbench_left",
    "material": "wood_furn",
    "shape": "box",
-   "piece": true
+   "piece": true,
+   "build_size": [
+    0.36,
+    0.38,
+    0.18
+   ]
   },
   {
    "id": "workbench_left_lower_contents_p04",
@@ -2958,34 +3147,44 @@
    ],
    "yaw": 0,
    "size": [
-    0.07,
-    0.07,
-    0.16
+    0.0932,
+    0.0672,
+    0.1552
    ],
    "tier": "background",
    "support": "workbench_left",
    "material": "brass",
    "shape": "cyl",
-   "piece": true
+   "piece": true,
+   "build_size": [
+    0.07,
+    0.07,
+    0.16
+   ]
   },
   {
    "id": "workbench_left_lower_contents_p05",
    "pos": [
     3.8,
     3.15,
-    0.375
+    0.3736
    ],
    "yaw": 0,
    "size": [
-    0.06,
-    0.06,
-    0.14
+    0.0588,
+    0.0588,
+    0.1372
    ],
    "tier": "background",
    "support": "workbench_left",
    "material": "iron",
    "shape": "cyl",
-   "piece": true
+   "piece": true,
+   "build_size": [
+    0.06,
+    0.06,
+    0.14
+   ]
   },
   {
    "id": "workbench_right_top_clutter_p01",

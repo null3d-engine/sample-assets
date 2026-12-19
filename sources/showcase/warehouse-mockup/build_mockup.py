@@ -925,6 +925,12 @@ ALLOWED_IDS = {
     'wall_shelf_left_a_contents_p04',
     'wall_shelf_left_a_contents_p05',
     'wall_shelf_left_a_contents_p06',
+    'wall_shelf_left_a_contents_p07',
+    'wall_shelf_left_a_contents_p08',
+    'wall_shelf_left_a_contents_p09',
+    'wall_shelf_left_a_contents_p10',
+    'wall_shelf_left_a_contents_p11',
+    'wall_shelf_left_a_contents_p12',
     'wall_shelf_left_b',
     'wall_shelf_left_b_contents_p01',
     'wall_shelf_left_b_contents_p02',
@@ -1121,7 +1127,7 @@ def build_item(it):
         return
     if it.get("piece"):
         shape = it.get("shape", "box")
-        sx, sy, sz = it["size"]; mat = M[it["material"]]
+        sx, sy, sz = it.get("build_size", it["size"]); mat = M[it["material"]]
         if name.startswith("wall_shelf_left_b_contents_p"):
             idx = int(name[-2:]) - 1
             kinds = ["chest", "labelbox", "docbox", "trunk_r", "twine", "satchel",
@@ -1410,6 +1416,30 @@ def build_item(it):
                 for ey in (-1, 1):
                     for ez in (-1, 1):
                         mb.box((fx + 0.02, ey * sy * 0.46, ez * sz * 0.44), (0.03, 0.04, 0.045), M["brass"])
+            elif idx == 6:
+                mb.box((fx - 0.008, 0, 0), (0.016, sy * 0.50, sz * 0.55), M["wood_furn"])
+                mb.box((fx - 0.012, 0, sz * 0.02), (0.012, sy * 0.26, sz * 0.12), M["brass"])
+                for k in range(3):
+                    mb.box((fx - 0.010, 0, sz * 0.34 - k * 0.04), (0.012, sy * 0.56, 0.012), M["wood_pale"])
+            elif idx == 7:
+                mb.box((fx - 0.007, 0, 0), (0.014, sy * 0.45, sz * 0.72), M["trunk_dark"])
+                mb.box((fx - 0.009, 0, -sz * 0.20), (0.010, sy * 0.20, sz * 0.12), M["brass"])
+            elif idx == 8:
+                mb.box((0, 0, sz * 0.16), (sx * 1.01, sy * 1.01, 0.014), M["wood_furn"])
+                for ey in (-sy * 0.24, sy * 0.24):
+                    mb.box((fx - 0.008, ey, sz * 0.12), (0.016, 0.045, 0.055), M["brass"])
+                mb.beam((fx - 0.012, -sy * 0.10, sz * 0.05), (fx - 0.012, sy * 0.10, sz * 0.05), 0.020, 0.026, M["leather"])
+            elif idx == 9:
+                mb.box((0, 0, sz * 0.16), (sx * 1.01, sy * 1.01, 0.014), M["wood_furn"])
+                mb.box((fx - 0.008, 0, sz * 0.12), (0.016, 0.06, 0.075), M["brass"])
+            elif idx == 10:
+                mb.box((0, 0, sz * 0.16), (sx * 1.01, sy * 1.01, 0.014), M["wood_furn"])
+                for ey in (-sy * 0.24, sy * 0.24):
+                    mb.box((fx - 0.008, ey, sz * 0.12), (0.016, 0.05, 0.06), M["brass"])
+                mb.beam((fx - 0.012, -sy * 0.10, sz * 0.05), (fx - 0.012, sy * 0.10, sz * 0.05), 0.022, 0.028, M["leather"])
+            elif idx == 11:
+                mb.box((0, 0, sz * 0.16), (sx * 1.01, sy * 1.01, 0.014), M["wood_pale"])
+                mb.box((fx - 0.008, 0, sz * 0.12), (0.016, 0.06, 0.07), M["brass"])
             mb.finish(pos, yaw)
             return
         if name.startswith("workbench_right_lower_contents_p"):
@@ -1821,9 +1851,9 @@ def build_item(it):
         ring_z2 = 0.107243 if name in ("workbench_left", "workbench_right") else 0.10
         for yy, links, pad in [(-0.62, 15, True), (0.05, 15, True), (0.7, 15, False)]:
             for j in range(4):
-                mb.torus((room * (0.30 - 0.05 * (j % 2)), yy + 0.03 * (j - 1.5), top + 0.03 + 0.02 * (j % 2)),
+                mb.torus((room * (0.41 - 0.05 * (j % 2)), yy + 0.03 * (j - 1.5), top + 0.03 + 0.02 * (j % 2)),
                          0.05, 0.012, M["iron"], axis=('x' if j % 2 else 'y'), segs=8, sides=4)
-            mb.torus((room * 0.30, yy - 0.05, top + 0.075), 0.062, 0.018, M["iron"], axis='x', segs=12, sides=5)
+            mb.torus((room * 0.41, yy - 0.05, top + 0.075), 0.062, 0.018, M["iron"], axis='x', segs=12, sides=5)
             for k in range(links):
                 z = top - 0.06 - k * 0.054
                 lx = 0.476 if k == 0 else 0.490
