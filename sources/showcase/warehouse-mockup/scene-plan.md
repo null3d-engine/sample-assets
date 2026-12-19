@@ -150,11 +150,14 @@ in the final frame (0.78 width compression; lens 24 mm, eye
 | stage curtain right | (725.4, 366.3) | (751, None) | (-25.6, None) | (0.5667, 0.5087) | NO |
 | stage curtain top left | (554.6, 322.3) | (528, 320) | (26.6, 2.3) | (0.4333, 0.4476) | NO |
 | stage curtain top right | (725.4, 322.3) | (751, 320) | (-25.6, 2.3) | (0.5667, 0.4476) | NO |
-| trunk stack inner edge | (232.4, 561.3) | (215, None) | (17.4, None) | (0.1816, 0.7797) | yes |
+| trunk stack inner edge (built rightmost trunk_a top corner) | (186.9, 656.5) | (215, None) | (-28.1, None) | (0.146, 0.9118) | NO |
+| trunk_c inner edge at z 1.05 | (164.4, 562.0) | (215, None) | (-50.6, None) | (0.1284, 0.7805) | NO |
+| suitcase_a inner edge (built rightmost top corner) | (230.7, 669.7) | (238, None) | (-7.3, None) | (0.1802, 0.9301) | yes |
+| crate_left_1 inner edge (built rightmost top corner; hidden in concept) | (358.3, 622.3) | (None, None) | (None, None) | (0.2799, 0.8642) | n/a (concept hidden) |
 | fortune table inner edge | (959.0, 652.6) | (965, None) | (-6.0, None) | (0.7492, 0.9063) | yes |
 
 The projection table lists each landmark residual for this camera. Any
-camera or scale change must regenerate it with the tool.
+camera, scale or item-move change that shifts a landmark must regenerate it with the tool. The trunk stack, suitcase_a and crate_left_1 rows were recomputed from the built meshes after the foreground move: the moved stack spans px -30.4..186.9 x 513.5..839.7, giving the best residual -28.1 px at the rightmost trunk_a top corner and -50.6 px at the trunk_c inner vertex, both outside tolerance; suitcase_a passes at -7.3 px; crate_left_1 is hidden behind the stack in the concept inventory, so it has no concept landmark and its projected edge is recorded for frame fit only (n/a).
 
 
 ### Picture sections and what they show
