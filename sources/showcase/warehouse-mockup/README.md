@@ -11,8 +11,9 @@ Files:
 - `build_mockup.py` — builds the shell, stand-ins and fixtures from the
   registry and renders the judged cameras for afternoon and evening.
 - `renders/` — afternoon and evening views: `hero`, `back`, `side_right`,
-  `side_left`, `top_plan`, `cutaway` (roof hidden) and `grey_hero` (all
-  albedos neutral for the light check).
+  `side_left`, `top_plan`, `cutaway` (roof hidden) and `grey_hero` (neutral
+  clay pass: all albedos mid grey, designed lights off under an even neutral
+  world, with the scale figure visible, for form and placement).
 
 Width: `hall.x_scale = 0.78` in `layout.json` compresses the whole hall and its contents in x at build time, making the hall 10.92 m wide as the owner asked; y, z and contacts are unchanged.
 
@@ -33,7 +34,8 @@ lets the visitor move freely):
 
 Lights (planned fixtures; placed in the builder at their plan positions, with the plan lighting table as the record):
 - Afternoon: sun from the left roof-slope windows, high and neutral white;
-  cool sky through the roof and gable openings; all fixtures unlit.
+  cool sky through the roof and gable openings; the evening-only practical
+  fixtures are hidden and the table and arch lanterns stay unlit.
 - Evening: low orange sun from the right roof-slope windows; two stage
   spotlights; five truss-hung lanterns (stage, two aisle, work, entrance
   drop 1.5 m); fortune-table candles and lantern; workbench lamp (warm
@@ -42,7 +44,7 @@ Lights (planned fixtures; placed in the builder at their plan positions, with th
   inside the roof-window band. Spots and small-radius points only.
 
 The grey human figure (1.8 m) is a mock-up scale aid only and is not part of
-the final scene; it appears in the grey light pass only and is hidden in
+the final scene; it appears in the grey clay pass only and is hidden in
 the colour renders.
 
 Regenerate:
