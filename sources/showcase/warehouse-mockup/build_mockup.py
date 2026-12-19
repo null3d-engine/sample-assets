@@ -734,7 +734,6 @@ ALLOWED_IDS = {
     'entrance_chest_table_chest',
     'entrance_chest_table_trunk',
     'flight_case_right',
-    'fortune_dishes',
     'fortune_table',
     'frames_left',
     'canvas_stretcher_left',
@@ -3276,14 +3275,6 @@ def build_item(it):
                 r = random.uniform(0.004, 0.036)
                 mb.sphere((cx + r * cos(ang), cy + r * sin(ang), 0.008 + random.uniform(0, 0.004)),
                           0.0075, M["trunk_red"] if k % 3 else M["leather"], segs=6, rings=4)
-        mb.finish(pos, yaw)
-    elif name == "fortune_dishes":
-        # four shallow round pewter/brass dishes lying on the cloth
-        for dx, dy, r, mat in ((-0.11, 0.05, 0.062, "tin"), (0.02, 0.08, 0.055, "brass"),
-                               (0.10, -0.03, 0.068, "tin"), (-0.04, -0.07, 0.050, "brass")):
-            mb.cyl((dx, dy, 0.0065), r * 0.72, 0.008, M[mat], segs=14)
-            mb.cyl((dx, dy, 0.0165), r * 0.55, 0.016, M[mat], segs=14, r2=r)
-            mb.torus((dx, dy, 0.0245), r, 0.004, M[mat], axis='z', segs=14, sides=4)
         mb.finish(pos, yaw)
     elif name == "cabinet_clock":
         mb.box((0, 0, 0.11), (0.16, 0.10, 0.22), M["wood_furn"])

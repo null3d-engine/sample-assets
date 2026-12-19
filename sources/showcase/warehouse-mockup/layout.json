@@ -302,22 +302,6 @@
    "support": "fortune_table"
   },
   {
-   "id": "fortune_dishes",
-   "pos": [
-    -2.03,
-    9.28,
-    0.78
-   ],
-   "yaw": 0,
-   "size": [
-    0.34,
-    0.26,
-    0.03
-   ],
-   "tier": "blender",
-   "support": "fortune_table"
-  },
-  {
    "id": "trunk_d",
    "pos": [
     6.05,
