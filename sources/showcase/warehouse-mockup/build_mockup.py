@@ -1931,7 +1931,8 @@ def build_item(it):
             for (f0, f1, mname) in bands:
                 p0 = (B[0] + (T[0] - B[0]) * f0, B[1], B[2] + (T[2] - B[2]) * f0)
                 p1 = (B[0] + (T[0] - B[0]) * f1, B[1], B[2] + (T[2] - B[2]) * f1)
-                mb.cyl_between(p0, p1, r + 0.003, M[mname], segs=20)
+                bp = 0.003 if side > 0 else 0.0002
+                mb.cyl_between(p0, p1, r + bp, M[mname], segs=20)
             # rolled paper/canvas spiral core at the top end and plain paper at the base
             mb.cyl_between(B, (B[0] + ux * 0.0015, B[1], B[2] + uz * 0.0015), r * 0.96, M["paper_roll"], segs=20)
             for (fac, mname, proud) in ((0.97, "paper_roll", 0.002), (0.80, "paper_roll_dark", 0.0028),
