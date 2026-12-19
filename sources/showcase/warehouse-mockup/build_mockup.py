@@ -79,8 +79,8 @@ def define_materials():
         _trunk_mat.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.22
     mat("crate_green", (0.16, 0.20, 0.17), 0.62)
     mat("trunk_red", (0.22, 0.05, 0.04), 0.62)
-    mat("magenta_trim", (0.16, 0.030, 0.085), 0.82)
-    mat("lining_purple", (0.085, 0.018, 0.050), 0.9)
+    mat("magenta_trim", (0.38, 0.070, 0.20), 0.82)
+    mat("lining_purple", (0.19, 0.040, 0.10), 0.9)
     mat("canvas", (0.52, 0.43, 0.30), 0.86)
     mat("canvas_red", (0.36, 0.13, 0.11), 0.85)
     mat("canvas_blue", (0.14, 0.24, 0.34), 0.85)
@@ -2011,13 +2011,13 @@ def build_item(it):
                         mb.beam(p0, p1, w, 0.014, trim_mat)
         cam_ang = radians(117)
         # two distinct black hooded capes on the left (+x) hooks with stepped hems and separate fold silhouettes
-        garment(0.135, 0.075, 1.26, 1.54, 0.14, radians(112), cloth)
-        garment(0.035, 0.105, 1.19, 1.51, 0.125, radians(126), cloth)
+        garment(0.135, 0.075, 1.20, 1.54, 0.14, radians(112), cloth)
+        garment(0.035, 0.105, 1.13, 1.51, 0.125, radians(126), cloth)
         # separate dark blue-black cloth cape behind on the back hook
-        garment(-0.045, -0.176, 1.16, 1.52, 0.13, radians(100), blue)
+        garment(-0.045, -0.176, 1.14, 1.52, 0.13, radians(100), blue)
         # black academic robe on the hanger at right (-x): long, with muted trim and a visible inner lining edge
         rx, ry = -0.16, 0.025
-        garment(rx, ry, 1.32, 1.54, 0.15, cam_ang, cloth, hood_trim=True, trim=True, lining=True)
+        garment(rx, ry, 1.28, 1.54, 0.15, cam_ang, cloth, hood_trim=True, trim=True, lining=True)
         hy = ry - 0.10
         hx = rx
         mb.beam((hx - 0.18, hy, 1.52), (hx + 0.18, hy, 1.52), 0.035, 0.050, M["wood_furn"])
