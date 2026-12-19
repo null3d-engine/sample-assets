@@ -2043,13 +2043,15 @@ def build_item(it):
         fx = room * 0.435
         ring_z1 = 0.102368 if name in ("workbench_left", "workbench_right") else 0.10
         ring_z2 = 0.107243 if name in ("workbench_left", "workbench_right") else 0.10
+        # heap loops rest on the bench top: two parallel outer loops and two perpendicular edge loops,
+        # with positive surface gaps and the big loop turned to clear the small loops and scales plate
+        small_z = top + 0.05 + 0.012
+        big_z = top + 0.062 + 0.018
+        heap_small = (('y', 0.41, -0.11), ('y', 0.41, -0.08), ('x', 0.42, -0.01), ('x', 0.42, 0.12))
         for yy, links, pad in [(-0.62, 15, True), (0.05, 15, True), (0.7, 15, False)]:
-            for j in range(4):
-                mb.torus((room * (0.41 - 0.05 * (j % 2)), yy + 0.03 * (j - 1.5), top + 0.03 + 0.02 * (j % 2)),
-                         0.05, 0.012, M["iron"], axis=('x' if j % 2 else 'y'), segs=8, sides=4)
-            # the right bench big ring sits back on the chain centre line and on the bench top, clear of the outer rings
-            big_y, big_z = (-0.15, top + 0.08) if name == "workbench_right" else (-0.05, top + 0.075)
-            mb.torus((room * 0.41, yy + big_y, big_z), 0.062, 0.018, M["iron"], axis='x', segs=12, sides=5)
+            for axis, rq, ru in heap_small:
+                mb.torus((room * rq, yy + ru, small_z), 0.05, 0.012, M["iron"], axis=axis, segs=8, sides=4)
+            mb.torus((room * 0.41, yy - 0.15, big_z), 0.062, 0.018, M["iron"], axis='y', segs=12, sides=5)
             for k in range(links):
                 z = top - 0.06 - k * 0.054
                 lx = 0.476 if k == 0 else 0.490
