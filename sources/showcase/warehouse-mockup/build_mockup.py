@@ -2103,7 +2103,10 @@ def build_item(it):
             if sz > sx * 1.2:
                 for bx in (-0.06, 0.06):
                     mb.box((bx, 0, h + 0.012), (0.028, 0.04, 0.028), M["brass"])
-                mb.beam((-0.06, 0, h + 0.045), (0.06, 0, h + 0.045), 0.026, 0.03, M["leather"])
+                if name == "suitcase_upright":
+                    mb.beam((-0.06, 0, h + 0.043), (0.06, 0, h + 0.043), 0.026, 0.034, M["leather"])
+                else:
+                    mb.beam((-0.06, 0, h + 0.045), (0.06, 0, h + 0.045), 0.026, 0.03, M["leather"])
                 for bx in (-sx * 0.22, sx * 0.22):
                     mb.box((bx, sy * 0.49, h * 0.78), (0.05, 0.025, 0.06), M["brass"])
             mb.finish(pos, yaw)
