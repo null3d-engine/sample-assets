@@ -1039,7 +1039,7 @@ def build_cage(mb, M, base_z):
     brass = M["brass"]
     mb.cyl((0, 0, base_z + 0.01), 0.205, 0.02, brass, segs=18)
     mb.cyl((0, 0, base_z + 0.04), 0.20, 0.06, brass, segs=18)
-    mb.torus((0, 0, base_z + 0.022), 0.193, 0.006, brass, axis='z', segs=24, sides=4)
+    mb.torus((0, 0, base_z + 0.022), 0.207, 0.006, brass, axis='z', segs=24, sides=4)
     mb.torus((0, 0, base_z + 0.076), 0.194, 0.006, brass, axis='z', segs=24, sides=4)
     for k in range(4):
         a = pi / 4 + pi / 2 * k
@@ -2054,7 +2054,7 @@ def build_item(it):
             mb.torus((room * 0.41, yy - 0.15, big_z), 0.062, 0.018, M["iron"], axis='y', segs=12, sides=5)
             for k in range(links):
                 z = top - 0.06 - k * 0.054
-                lx = 0.476 if k == 0 else 0.490
+                lx = 0.480 if k == 0 else 0.490
                 mb.torus((room * lx, yy, z), 0.042, 0.011, M["iron"],
                          axis=('x' if k % 2 else 'y'), segs=8, sides=4)
             for j in range(3):
