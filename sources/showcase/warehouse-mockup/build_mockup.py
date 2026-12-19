@@ -97,6 +97,7 @@ def define_materials():
     mat("paper_roll_dark", (0.42, 0.35, 0.24), 0.88)
     mat("wood_pale", (0.62, 0.52, 0.38), 0.8)
     mat("wood_weathered", (0.40, 0.34, 0.25), 0.86)
+    mat("wood_open_box", (0.05, 0.032, 0.018), 0.88)
     mat("alum", (0.60, 0.62, 0.64), 0.35, 0.85)
     mat("steel", (0.55, 0.56, 0.58), 0.35, 0.9)
     mat("tin", (0.68, 0.69, 0.70), 0.4)
@@ -2677,8 +2678,14 @@ def build_item(it):
         ry = -1.0 if (pos[0] < 0 and sin(radians(yaw)) > 0) else 1.0
         # dark wooden batten with six upturned iron hooks carrying chains and lock pieces;
         # separate child pieces carry the manacles, figure-8 and horseshoe hardware
-        mb.box((0, 0, 0.02), (sy, 0.045, 0.09), M["wood_furn"])
-        hooks = [-span * 0.40 + k * span * 0.16 for k in range(6)]
+        if name == "chains_left_b":
+            # two batten segments either side of the brick pilaster at y 8.225..8.575
+            for cx, ln in ((-0.455, 0.63), (0.448, 0.344)):
+                mb.box((cx, 0, 0.02), (ln, 0.045, 0.09), M["wood_furn"])
+            hooks = [-0.71, -0.54, -0.36, -0.20, 0.336, 0.56]
+        else:
+            mb.box((0, 0, 0.02), (sy, 0.045, 0.09), M["wood_furn"])
+            hooks = [-span * 0.40 + k * span * 0.16 for k in range(6)]
         for hx in hooks:
             mb.beam((hx, ry * 0.03, 0.035), (hx, ry * 0.085, 0.045), 0.03, 0.03, M["iron"])
             mb.beam((hx, ry * 0.085, 0.045), (hx, ry * 0.115, 0.08), 0.026, 0.026, M["iron"])
@@ -3517,22 +3524,22 @@ def build_item(it):
             mb.box((ex, 0, 0.155), (0.008, 0.168, 0.22), dark)
         mb.finish(pos, yaw)
     elif name == "bench_open_box_left":
-        # small pale open divided box with four compartments and a raised upright three-board lid at the -y edge
+        # small weathered mid-brown open divided box with four compartments and a raised upright three-board lid at the -y edge
         sx, sy = 0.32, 0.20
         h = 0.16
         t = 0.018
-        pale = M["wood_pale"]
+        boxwood = M["wood_open_box"]
         furn = M["wood_furn"]
         mb.box((0, 0, 0.02), (sx, sy, 0.04), furn)
         for ey in (-(sy / 2 - t / 2), sy / 2 - t / 2):
-            mb.box((0, ey, h / 2), (sx, t, h), pale)
+            mb.box((0, ey, h / 2), (sx, t, h), boxwood)
         for ex in (-(sx / 2 - t / 2), sx / 2 - t / 2):
-            mb.box((ex, 0, h / 2), (t, sy - 2 * t, h), pale)
+            mb.box((ex, 0, h / 2), (t, sy - 2 * t, h), boxwood)
         mb.box((0, 0, 0.0975), (0.014, sy - 2 * t, 0.115), furn)
         mb.box((0, 0, 0.0975), (sx - 2 * t, 0.014, 0.115), furn)
         mb.box((0, -0.112, 0.27), (0.308, 0.008, 0.220), furn)
         for zc in (0.190, 0.270, 0.350):
-            mb.box((0, -0.109, zc), (sx, t, 0.060), pale)
+            mb.box((0, -0.109, zc), (sx, t, 0.060), boxwood)
         mb.finish(pos, yaw)
 
     else:
