@@ -120,7 +120,7 @@ def state_mats(state):
     mat("sky_pane", (0.75, 0.85, 1.0) if afternoon else (0.05, 0.08, 0.16), 0.5, 0.0, 0.0,
         emit=(0.55, 0.72, 1.0) if afternoon else (0.12, 0.2, 0.42),
         emit_strength=1.6 if afternoon else 0.25)
-    mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.52, 0.08), emit_strength=0.0 if afternoon else 16.0)
+    mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.52, 0.08), emit_strength=0.0 if afternoon else 14.0)
     mat("bulb_off", (0.12, 0.11, 0.10), 0.45)
     mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.42, 0.04), emit_strength=0.0 if afternoon else 130.0)
     MATS["bulb_on"]["_on"] = not afternoon
@@ -3343,7 +3343,7 @@ def setup_world(state):
         nt.links.new(lpath.outputs["Is Camera Ray"], mixw.inputs[0])
         nt.links.new(mixw.outputs[0], nt.nodes["World Output"].inputs["Surface"])
     else:
-        bg.inputs[0].default_value = (0.06, 0.11, 0.34, 1.0); bg.inputs[1].default_value = 1.92
+        bg.inputs[0].default_value = (0.06, 0.11, 0.34, 1.0); bg.inputs[1].default_value = 1.36
 
 def build_lights(state):
     if state == "afternoon":
@@ -3368,8 +3368,8 @@ def build_lights(state):
             add_spot(f"spot_stage_{side}", loc, tuple(tgt), 690 if side == "left" else 340, (0.95, 1.0, 0.45), 24, 0.45, 0.10)
         # hanging lanterns (point lights sit just below each lantern body)
         add_point("lamp_hang_stage", (3.05, -8.4, 4.95 - 1.0 - 0.82), 56, warm, 0.06)
-        add_spot("lamp_hang_aisle_a", (0.0, -2.8, 4.95 - 0.8 - 0.68), (0.6, -3.6, 0.0), 200, warm, 46, 0.6, 0.25)
-        add_spot("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.68), (-0.28, 3.5, 0.0), 240, warm, 46, 0.6, 0.25)
+        add_spot("lamp_hang_aisle_a", (0.0, -2.8, 4.95 - 0.8 - 0.68), (0.6, -3.6, 0.0), 260, warm, 46, 0.6, 0.25)
+        add_spot("lamp_hang_aisle_b", (-0.9, 2.8, 4.95 - 0.8 - 0.68), (-0.28, 3.5, 0.0), 120, warm, 46, 0.6, 0.25)
         add_point("lamp_hang_work", (-5.25, 2.8, 4.544 - 1.5 - 0.82), 22, warm, 0.14)
         add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.90), 7, warm, 0.05)
         # fortune table
@@ -3395,7 +3395,8 @@ def build_lights(state):
         add_spot("bounce_evening_right_rear", (-4.2, -7.2, 2.9), (-6.0, -7.8, 0.8), 180, (0.90, 0.85, 0.72), 85, 0.7, 0.3)
         add_spot("wallfill_evening_left", (1.5, 3.2, 1.0), (6.9, 3.2, 2.1), 122, (0.72, 0.82, 1.0), 64, 0.8, 0.6)
         add_point("fill_evening_mids_left", (2.2, 4.5, 1.4), 6, (0.78, 0.86, 1.0), 0.5)
-        add_spot("fill_evening_entrance_left", (4.7, 8.0, 1.2), (5.95, 6.55, 0.6), 560, (0.90, 0.85, 0.72), 22, 0.5, 0.2)
+        add_spot("fill_evening_entrance_left", (4.7, 8.0, 1.2), (5.95, 6.55, 0.6), 560, (0.62, 0.88, 1.0), 22, 0.5, 0.2)
+        add_spot("fill_evening_stack_left", (4.7, 10.6, 1.4), (3.1, 9.6, 1.05), 45, (0.78, 0.88, 1.0), 22, 0.5, 0.2)
         # door lanterns
         add_point("lamp_door_left", (3.3, 13.35, 2.45), 3.0, warm, 0.14)
         add_point("lamp_door_right", (-3.3, 13.35, 2.45), 7.0, warm, 0.14)
