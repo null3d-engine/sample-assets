@@ -45,6 +45,7 @@ def mat(name, color, rough=0.8, metal=0.0, trans=0.0, emit=None, emit_strength=0
 def define_materials():
     MATS.clear()
     mat("brick", (0.30, 0.155, 0.105), 0.88)
+    mat("plaster_panel", (0.34, 0.19, 0.13), 0.9)
     mat("brick_arch", (0.36, 0.20, 0.135), 0.86)
     mat("brick_pale", (0.46, 0.38, 0.30), 0.9)
     mat("brick_blind", (0.26, 0.132, 0.09), 0.9)
@@ -126,7 +127,7 @@ def state_mats(state):
     MATS["bulb_on"]["_on"] = not afternoon
     mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.50, 0.08), emit_strength=0.0 if afternoon else 1.3)
     mat("bulb_lamp", (0.03, 0.03, 0.03), 0.8, 0.0, 0.0, emit=(1.0, 0.74, 0.44), emit_strength=0.0 if afternoon else 0.5)
-    mat("bulb_table", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 24.0)
+    mat("bulb_table", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 18.0)
     MATS["bulb_lamp"]["_on"] = not afternoon
     MATS["lens_on"]["_on"] = not afternoon
     if not afternoon:
@@ -322,7 +323,15 @@ def build_shell():
     mb = MB("shell_walls")
     for sx in (-1, 1):
         # side wall in three courses; the middle band is set back 0.13 for the S04 wall-plate rebate z 2.46..2.72
-        mb.box((sx * (hw + 0.25), 0, 1.23), (0.5, L + 0.5, 2.46), MATS["brick"])
+        mb.box((sx * (hw + 0.2625), 0, 1.23), (0.475, L + 0.5, 2.46), MATS["brick"])
+        ys = [-hl + H["bay_length"] * k for k in range(H["trusses"])]
+        for k in range(len(ys) - 1):
+            ya, yb = ys[k] + 0.26, ys[k + 1] - 0.26
+            ym = 0.5 * (ya + yb)
+            for ci, (c0, c1) in enumerate(((ya, ym - 0.025), (ym + 0.025, yb))):
+                for zi, (z0, z1) in enumerate(((0.06, 0.84), (0.89, 1.63), (1.68, 2.40))):
+                    matn = "plaster_panel" if (k + ci + zi) % 2 == 0 else "brick"
+                    mb.box((sx * (hw + 0.0125), 0.5 * (c0 + c1), 0.5 * (z0 + z1)), (0.025, c1 - c0, z1 - z0), MATS[matn])
         mb.box((sx * (hw + 0.315), 0, 2.59), (0.37, L + 0.5, 0.26), MATS["brick"])
         mb.box((sx * (hw + 0.25), 0, 2.815), (0.5, L + 0.5, 0.19), MATS["brick"])
     mb.box((0, -(hl + 0.25), E / 2), (W + 0.5, 0.5, E), MATS["brick"])
@@ -510,7 +519,11 @@ def build_shell():
             mb.box((px, y, 0.08), (0.5, 0.5, 0.16), MATS["timber"])
             # two longitudinal knee braces per post, +y and -y, springing to the S22 girder underside
             for sy in (-1, 1):
-                mb.beam((px, y + sy * 0.10, 3.59), (px, y + sy * 0.95, 4.69), 0.16, 0.20, MATS["timber"])
+                if sy < 0:
+                    side = 1.0 if px > 0 else -1.0
+                    mb.beam((px - side * 0.18, y - 0.10, 3.59), (px - side * 0.02, y - 0.95, 4.69), 0.16, 0.20, MATS["timber"])
+                else:
+                    mb.beam((px, y + 0.10, 3.59), (px, y + 0.95, 4.69), 0.16, 0.20, MATS["timber"])
     # dense common rafters at 0.4 m centres; those crossing a window run only below and above it
     def slope_pt(sign, s, yy):
         return (sign * (hw - hw * s / SL), yy, E + (R - E) * s / SL)
@@ -640,9 +653,9 @@ def build_shell():
         mb.box((cx, raw - 0.045, 0.15), (2.2, 0.03, 0.30), MATS["timber"])
         for lx in (-0.55, 0.55):
             mb.box((cx + lx, raw - 0.08, 0.37), (1.06, 0.06, 0.10), MATS["wood_pale"])
-        mb.box((cx, raw - 0.075, 1.32), (0.07, 0.04, 1.96), MATS["iron"])
+        mb.box((cx, raw - 0.070, 1.32), (0.07, 0.04, 1.96), MATS["iron"])
         for lx in (-0.30, 0.30):
-            mb.box((cx + lx, raw - 0.075, 0.21), (0.13, 0.025, 0.10), MATS["iron"])
+            mb.box((cx + lx, raw - 0.0625, 0.21), (0.13, 0.025, 0.10), MATS["iron"])
         nvb = 17
         for i in range(nvb):
             phi = (i + 0.5) * pi / nvb
@@ -653,7 +666,7 @@ def build_shell():
                    -1: [(0.55, 1.62, 0.20, 0.28),
                         (-0.20, 1.28, 0.12, 0.18), (-0.65, 1.50, 0.16, 0.22), (0.35, 1.10, 0.12, 0.16)]}
         for (dx, nz, nw, nh) in notices[sx]:
-            mb.box((cx + dx, raw - 0.085, nz), (nw, 0.018, nh), MATS["paper"])
+            mb.box((cx + dx, raw - 0.059, nz), (nw, 0.018, nh), MATS["paper"])
     mb.finish()
 
 def build_human(pos, yaw=0):
@@ -3351,7 +3364,7 @@ def build_lights(state):
     if state == "afternoon":
         add_sun("sun", (-0.82, 0.15, -0.51), 7.6, (1.0, 0.97, 0.93), 0.35)
         # soft bounce from the sunlit right-hand floor and wall toward the left wall, bench and roof underside
-        for i, (by, tgt, pw, cone, col) in enumerate([(-4.5, (3.4, -4.5, 0.6), 260, 64, (0.75, 0.88, 1.0)), (0.5, (3.4, 0.5, 0.6), 260, 64, (0.75, 0.88, 1.0)), (5.5, (3.4, 5.5, 0.6), 95, 64, (0.75, 0.88, 1.0)), (6.2, (4.8, 8.0, 0.0), 765, 30, (1.0, 0.90, 0.72))]):
+        for i, (by, tgt, pw, cone, col) in enumerate([(-4.5, (3.4, -4.5, 0.6), 260, 64, (0.75, 0.88, 1.0)), (0.5, (3.4, 0.5, 0.6), 260, 64, (0.75, 0.88, 1.0)), (5.5, (3.4, 5.5, 0.6), 95, 64, (0.75, 0.88, 1.0)), (6.2, (4.8, 8.0, 0.0), 1200, 30, (1.0, 0.90, 0.72))]):
             add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, col, cone, 0.65, 0.06 if i == 3 else 0.5)
         add_spot("bounce_spot_leftfill", (-1.2, 3.6, 1.5), (4.6, 4.6, 0.65), 18, (0.72, 0.86, 1.0), 66, 0.7, 0.5)
         add_spot("bounce_spot_wallfill", (-3.2, 1.2, 0.6), (5.0, 2.6, 1.5), 45, (0.85, 0.88, 0.95), 85, 0.8, 0.6)
@@ -3375,9 +3388,9 @@ def build_lights(state):
         add_point("lamp_hang_work", (-5.25, 2.8, 4.544 - 1.5 - 0.82), 22, warm, 0.14)
         add_point("lamp_hang_entrance", (0.5, 8.4, 4.95 - 1.5 - 0.90), 7, warm, 0.05)
         # fortune table
-        add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.54), 1.3, (1.0, 0.55, 0.22), 0.08)
-        add_point("lamp_candle_b", (-2.58, 9.78, 0.78 + 0.54), 1.3, (1.0, 0.55, 0.22), 0.08)
-        add_point("lamp_candle_c", (-1.97, 9.85, 0.78 + 0.54), 1.3, (1.0, 0.55, 0.22), 0.08)
+        add_point("lamp_candle_a", (-2.05, 9.62, 0.78 + 0.54), 1.1, (1.0, 0.55, 0.22), 0.08)
+        add_point("lamp_candle_b", (-2.58, 9.78, 0.78 + 0.54), 1.1, (1.0, 0.55, 0.22), 0.08)
+        add_point("lamp_candle_c", (-1.97, 9.85, 0.78 + 0.54), 1.1, (1.0, 0.55, 0.22), 0.08)
         add_point("lamp_table_lantern", (-2.72, 9.34, 1.32), 0.25, warm, 0.05)
         # cool sky fill inside the roof-window band (bay centres, base coordinates)
         for sy in (-11.2, -5.6, 0.0, 5.6, 11.2):
@@ -3394,9 +3407,9 @@ def build_lights(state):
         add_spot("bounce_evening_left", (3.2, 2.8, 2.6), (3.6, 3.2, 0.3), 150, (0.90, 0.85, 0.72), 120, 0.7, 0.3)
         add_spot("bounce_evening_right", (-4.0, 0.4, 2.3), (-6.0, 0.2, 0.5), 60, (0.90, 0.85, 0.72), 55, 0.7, 0.3)
         add_spot("bounce_evening_entrance", (-4.4, 6.2, 2.9), (-5.9, 6.1, 1.4), 105, (0.90, 0.85, 0.72), 45, 0.7, 0.3)
-        add_spot("bounce_evening_right_rear", (-4.2, -7.2, 2.9), (-6.0, -7.8, 0.8), 180, (0.90, 0.85, 0.72), 85, 0.7, 0.3)
-        add_spot("wallfill_evening_left", (1.5, 3.2, 1.0), (6.9, 3.2, 2.1), 122, (0.72, 0.82, 1.0), 64, 0.8, 0.6)
-        add_point("fill_evening_mids_left", (2.2, 4.5, 1.4), 6, (0.78, 0.86, 1.0), 0.5)
+        add_spot("bounce_evening_right_rear", (-4.2, -7.2, 2.9), (-6.2, -6.7, 0.9), 250, (0.90, 0.85, 0.72), 85, 0.7, 0.3)
+        add_spot("wallfill_evening_left", (1.5, 3.2, 1.0), (6.9, 3.2, 2.1), 132, (0.80, 0.94, 0.93), 64, 0.8, 0.6)
+        add_point("fill_evening_mids_left", (2.2, 4.5, 1.4), 8, (0.78, 0.86, 1.0), 0.5)
         add_spot("fill_evening_entrance_left", (4.7, 10.6, 1.4), (3.1, 9.6, 1.05), 45, (0.78, 0.88, 1.0), 22, 0.5, 0.2)
         add_spot("fill_evening_trunk_left", (4.7, 8.0, 1.2), (5.95, 6.55, 0.6), 560, (0.62, 0.88, 1.0), 22, 0.5, 0.2)
         # door lanterns
@@ -3529,6 +3542,36 @@ def add_sun_shaft_volume():
     me.materials.append(mat)
 
 
+def add_sun_pool_bars():
+    # shadow-only glazing-bar casters in the left floor sun pool beam; invisible to camera rays
+    L = Vector((-3.2 * 0.78, 6.2, 1.2)); T = Vector((4.8 * 0.78, 8.0, 0.0))
+    dn = (T - L).normalized()
+    u = Vector((-dn.y, dn.x, 0.0)).normalized()
+    v = dn.cross(u).normalized()
+    C = L + dn * 2.6
+    specs = []
+    for uo in (-0.36, -0.12, 0.12, 0.36):
+        specs.append((uo, 0.0, 0.075, 1.35))
+    specs.append((0.0, 0.06, 1.35, 0.07))
+    verts = []; faces = []
+    for (uo, vo, wu, wv) in specs:
+        base = C + u * uo + v * vo
+        i0 = len(verts)
+        for sz in (-0.03, 0.03):
+            for du in (-0.5 * wu, 0.5 * wu):
+                for dv in (-0.5 * wv, 0.5 * wv):
+                    verts.append(tuple(base + u * du + v * dv + dn * sz))
+        faces += [(i0, i0 + 1, i0 + 3, i0 + 2), (i0 + 4, i0 + 6, i0 + 7, i0 + 5),
+                  (i0, i0 + 4, i0 + 5, i0 + 1), (i0 + 2, i0 + 3, i0 + 7, i0 + 6),
+                  (i0, i0 + 2, i0 + 6, i0 + 4), (i0 + 1, i0 + 5, i0 + 7, i0 + 3)]
+    me = bpy.data.meshes.new("sun_pool_bars")
+    me.from_pydata(verts, [], faces); me.update()
+    ob = bpy.data.objects.new("sun_pool_bars", me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.visible_camera = False; ob.visible_glossy = False; ob.visible_diffuse = False; ob.visible_transmission = False
+    ob.visible_shadow = True
+
+
 def build_scene(state):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     define_materials()
@@ -3564,6 +3607,7 @@ def build_scene(state):
         for ob in bpy.data.objects:
             if ob.type == 'LIGHT' and ob.name.startswith("bounce_spot_"):
                 ob.light_linking.receiver_collection = recv
+        add_sun_pool_bars()
     setup_render()
 
 def main():
