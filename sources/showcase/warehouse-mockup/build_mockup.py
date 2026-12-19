@@ -2162,7 +2162,7 @@ def build_item(it):
                 mb.box((-sx * 0.465, ey, sz * 0.62), (0.026, 0.07, 0.05), M["brass"])
             mb.sphere((-sx * 0.47, -sy * 0.32, sz * 0.7), 0.022, M["iron"], segs=8, rings=5)
         if name == "crate_stage_left":
-            # pale brass corner caps top and bottom, pale wood top rim and a dark stencil mark at front centre
+            # pale brass corner caps top and bottom, pale wood top rim, dark stencil, lid carry handle and riveted corner strap
             for ex in (-1, 1):
                 for ey in (-1, 1):
                     for cz in (0.035, sz - 0.035):
@@ -2171,6 +2171,18 @@ def build_item(it):
             mb.box((0, sy * 0.49, sz * 0.78), (0.16, 0.015, 0.03), M["trunk_dark"])
             for k in range(4):
                 mb.box((-0.06 + k * 0.04, sy * 0.49, sz * 0.70), (0.022, 0.015, 0.025), M["trunk_dark"])
+            # pale curved carry handle 0.13 wide across the lid top, on two brass feet
+            mb.arc_torus((0, 0, sz + 0.005), 0.065, 0.009, M["brass"], 0.0, pi, axis='y', segs=16, sides=5)
+            for ex in (-1, 1):
+                mb.box((ex * 0.065, 0, sz + 0.006), (0.030, 0.032, 0.012), M["brass"])
+            # riveted vertical corner strap on the right (-x) front (+y) edge between the corner caps
+            cx_st = -sx * 0.45
+            y_st = sy * 0.5 + 0.023
+            mb.box((cx_st, y_st, sz * 0.5), (0.036, 0.006, 0.36), M["brass"])
+            mb.box((cx_st, y_st, 0.090), (0.060, 0.006, 0.040), M["brass"])
+            mb.box((cx_st, y_st, sz - 0.090), (0.060, 0.006, 0.040), M["brass"])
+            for rz in (0.140, 0.210, 0.280, 0.350):
+                mb.cyl((cx_st, y_st + 0.0045, rz), 0.005, 0.003, M["brass"], axis='y', segs=8)
         if name == "crate_under_prop":
             mb.box((0, 0, sz * 0.5), (0.04, sy + 0.02, sz), M["rope"])
         elif name == "crate_rope_left":
