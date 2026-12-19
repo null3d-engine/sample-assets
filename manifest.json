@@ -7551,8 +7551,8 @@
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/layout.json",
-					"bytes": 87456,
-					"sha256": "872c4e775d585b45311049047b766a903a19b4678e3e6e907d7ce22386f5f700"
+					"bytes": 87477,
+					"sha256": "b9ff9daade0ed8a4e9b9c6283106a3e4d247e9a3b0be1f111eb9e5222ed67426"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/lighting-plan.md",
@@ -7646,73 +7646,73 @@
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_back.png",
-					"bytes": 1511935,
-					"sha256": "21211533081d67ab53643323e8c4e2a645ccd6fe2c7d6274780f447b9241be3c"
+					"bytes": 1511988,
+					"sha256": "2d976d8928c603447a9be1f5ad63d045972d94bced9851bab72e2313db362bc7"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_cutaway.png",
-					"bytes": 1515399,
-					"sha256": "fda1adbc5085d4b3725cee1afc71e75ba57e69f6a9de8e1801ba5d3b3fbfddf1"
+					"bytes": 1516561,
+					"sha256": "0648c9d1a34d2f6edc5d6286bf829651778a2d42bb13c77296b481e37b36c316"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_grey_hero.png",
-					"bytes": 1271320,
-					"sha256": "1946d6cbc0454fa05ee824e8a4137fc13726b5224365c962fa9f41da53af430e"
+					"bytes": 1272064,
+					"sha256": "9066d5c55533f2e83497c27da04ff9b62ed90edaa7c826d355a07cfa2e3b0120"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_hero.png",
-					"bytes": 1573658,
-					"sha256": "d52608bb9810c04df6ccdee1386515b2e3debf3bca2820da4869f070b5287ab6"
+					"bytes": 1573616,
+					"sha256": "91216bfb323ba3bff7d76163c402afea546c9e2400b714341528aaa6e175d9d5"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_side_left.png",
-					"bytes": 1526555,
-					"sha256": "d9ad02f5e64bbe7d1c619973c9188d2789a82b186d2c1f44b060879f790a5c05"
+					"bytes": 1527442,
+					"sha256": "95d24b5138f3ce1c5a5778835b2cea9f94beb758ca44249a53ec47c76339baf2"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_side_right.png",
-					"bytes": 1480513,
-					"sha256": "f7faf286ca57737d6e9a83a556d85deab08b6fb64e72649d971d9c1529883235"
+					"bytes": 1480716,
+					"sha256": "05f04801a3afe9b822d125b21ea790cd844414d4cd716cb4af5bba692f03a37a"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/afternoon_top_plan.png",
-					"bytes": 1071047,
-					"sha256": "499eae9468b144811286eeaeed0b06a996684175cda6eb8bcc4dc76996d9c129"
+					"bytes": 1071669,
+					"sha256": "a3952c06609c454606bd31c482c6df94deecf1a7d74c835825f63a621d949df2"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_back.png",
-					"bytes": 1357513,
-					"sha256": "ee20c226129daf836561861ecf9e6722c738d9e3e66d02b33d27a80bbdb53c70"
+					"bytes": 1357229,
+					"sha256": "aa9666dc44631e685e8197295f75cfb719f177728c227ca1ef08e3fafb144b98"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_cutaway.png",
-					"bytes": 1375102,
-					"sha256": "164b97a1f9f8b71c33df1b8125849ca2b2bb8f9cb809746a304cff1201761865"
+					"bytes": 1374979,
+					"sha256": "bd4411719a8c4eadcd011efe40fa93f66db42fbccfc126c697787991a7a22841"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_grey_hero.png",
-					"bytes": 1182064,
-					"sha256": "9522e8b10959055f01854ce77f707f0b52250203d131c74d845e5de101031c2f"
+					"bytes": 1182065,
+					"sha256": "a1eb4a67962f10c25af523f6bc90e134d3ff6a6bd16612dca5b4694e86558493"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_hero.png",
-					"bytes": 1459619,
-					"sha256": "74a27994bfd1b1d5a29f5ac9842ebee8eed8bf948a302de7fcf1093fb3a449f7"
+					"bytes": 1459615,
+					"sha256": "eea9aa0bf7c9487be52882f099c46a6eb2a25fbebd7a0ef5abab58df3a6df043"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_side_left.png",
-					"bytes": 1409444,
-					"sha256": "53d2168fd59e6067bb223eef46ffc4719b07ae7b8f2f5d2d7de414f99f6d7297"
+					"bytes": 1409530,
+					"sha256": "47d44314bd9c8ac932602f5ee72521ce7991cffe0980ec078952f06810ecd51a"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_side_right.png",
-					"bytes": 1315451,
-					"sha256": "812376566314408f1b3d821a1d8e879cb335638697861a99914bdb301936c489"
+					"bytes": 1315867,
+					"sha256": "8d221389d0f9af49596f6a6c35a6bfa7a41acff6610a851ef78f19f399c31f45"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/renders/evening_top_plan.png",
-					"bytes": 1016360,
-					"sha256": "6563744f7d81eca02b3361bedec60fa777101b0e658e4f18e1396004864a350b"
+					"bytes": 1016832,
+					"sha256": "39ce82bc2bdb09954bc64be780f27329d302886bfd80f541b3f97d90f585a048"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/reuse.md",
@@ -7776,8 +7776,8 @@
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/scene-plan.md",
-					"bytes": 287063,
-					"sha256": "ada3603987e1dd1793bf9451cbd8362b61d9c0b42c1d0fcd5d3dff5934f9cfed"
+					"bytes": 289051,
+					"sha256": "d91ee2fe0a0332ea51dc071d0b2d31542944b68eba1e734704e3f1698dd881b3"
 				},
 				{
 					"path": "sources/showcase/warehouse-mockup/spec.md",

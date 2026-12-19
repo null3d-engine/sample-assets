@@ -1736,7 +1736,7 @@
    "pos": [
     4.59,
     -2.8,
-    1.98
+    2.21
    ],
    "yaw": 0,
    "size": [
@@ -2381,7 +2381,7 @@
    "id": "wall_shelf_left_b_contents_p01",
    "pos": [
     6.743,
-    6.36,
+    6.4224,
     1.58
    ],
    "yaw": 0,
@@ -2400,7 +2400,7 @@
    "id": "wall_shelf_left_b_contents_p02",
    "pos": [
     6.743,
-    6.7,
+    6.8348,
     1.56
    ],
    "yaw": 0,
@@ -2419,7 +2419,7 @@
    "id": "wall_shelf_left_b_contents_p03",
    "pos": [
     6.743,
-    7.0,
+    7.1864,
     1.57
    ],
    "yaw": 0,
@@ -2438,7 +2438,7 @@
    "id": "wall_shelf_left_b_contents_p04",
    "pos": [
     6.743,
-    6.35,
+    6.4224,
     0.71
    ],
    "yaw": 0,
@@ -2457,7 +2457,7 @@
    "id": "wall_shelf_left_b_contents_p05",
    "pos": [
     6.743,
-    6.76,
+    6.8784,
     0.7
    ],
    "yaw": 0,
@@ -2476,7 +2476,7 @@
    "id": "wall_shelf_left_b_contents_p06",
    "pos": [
     6.743,
-    7.06,
+    7.232,
     0.69
    ],
    "yaw": 0,
@@ -2495,7 +2495,7 @@
    "id": "wall_shelf_left_b_contents_p07",
    "pos": [
     6.743,
-    6.35,
+    6.404,
     1.13
    ],
    "yaw": 0,
@@ -6080,7 +6080,7 @@
    "id": "wall_shelf_left_b_contents_p08",
    "pos": [
     6.743,
-    6.73,
+    6.8536,
     1.14
    ],
    "yaw": 0,
@@ -6099,7 +6099,7 @@
    "id": "wall_shelf_left_b_contents_p09",
    "pos": [
     6.743,
-    7.05,
+    7.248,
     1.13
    ],
    "yaw": 0,
@@ -6137,7 +6137,7 @@
    "id": "wall_shelf_left_b_contents_p11",
    "pos": [
     6.743,
-    6.76,
+    6.7996,
     0.3
    ],
    "yaw": 0,
@@ -6156,7 +6156,7 @@
    "id": "wall_shelf_left_b_contents_p12",
    "pos": [
     6.743,
-    7.05,
+    7.1592,
     0.33
    ],
    "yaw": 0,
