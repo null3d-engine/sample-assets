@@ -3349,11 +3349,11 @@ def build_lights(state):
     if state == "afternoon":
         add_sun("sun", (-0.82, 0.15, -0.51), 7.6, (1.0, 0.97, 0.93), 0.35)
         # soft bounce from the sunlit right-hand floor and wall toward the left wall, bench and roof underside
-        for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 208, 64), (0.5, (3.4, 0.5, 0.6), 208, 64), (5.5, (3.4, 5.5, 0.6), 140, 64), (6.2, (4.6, 8.1, 0.0), 1100, 30)]):
-            add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, (0.75, 0.88, 1.0), cone, 0.65, 0.06 if i == 3 else 0.5)
-        add_spot("bounce_spot_leftfill", (-1.2, 3.6, 1.5), (4.6, 4.6, 0.65), 28, (0.72, 0.86, 1.0), 66, 0.7, 0.5)
-        add_spot("bounce_spot_wallfill", (-3.2, 1.2, 0.6), (5.0, 2.6, 1.5), 32, (0.85, 0.88, 0.95), 85, 0.8, 0.6)
-        add_spot("bounce_spot_stage_curtain", (-1.0, -5.0, 1.6), (0.0, -13.68, 2.2), 200, (0.78, 0.86, 1.0), 38, 0.6, 0.4)
+        for i, (by, tgt, pw, cone, col) in enumerate([(-4.5, (3.4, -4.5, 0.6), 260, 64, (0.75, 0.88, 1.0)), (0.5, (3.4, 0.5, 0.6), 260, 64, (0.75, 0.88, 1.0)), (5.5, (3.4, 5.5, 0.6), 95, 64, (0.75, 0.88, 1.0)), (6.2, (4.8, 8.0, 0.0), 765, 30, (1.0, 0.90, 0.72))]):
+            add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, col, cone, 0.65, 0.06 if i == 3 else 0.5)
+        add_spot("bounce_spot_leftfill", (-1.2, 3.6, 1.5), (4.6, 4.6, 0.65), 18, (0.72, 0.86, 1.0), 66, 0.7, 0.5)
+        add_spot("bounce_spot_wallfill", (-3.2, 1.2, 0.6), (5.0, 2.6, 1.5), 45, (0.85, 0.88, 0.95), 85, 0.8, 0.6)
+        add_spot("bounce_spot_stage_curtain", (-1.0, -5.0, 1.6), (0.0, -13.68, 2.2), 300, (0.78, 0.86, 1.0), 38, 0.6, 0.4)
         add_spot("bounce_spot_trunks_fg", (2.8, 10.8, 1.6), (3.1, 9.65, 1.05), 16, (0.65, 0.85, 1.0), 34, 0.6, 0.4)
     else:
         add_sun("sun", (0.74, 0.12, -0.48), 0.06, (1.0, 0.40, 0.12), 1.5)
