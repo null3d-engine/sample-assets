@@ -45,7 +45,7 @@ def mat(name, color, rough=0.8, metal=0.0, trans=0.0, emit=None, emit_strength=0
 def define_materials():
     MATS.clear()
     mat("brick", (0.30, 0.155, 0.105), 0.88)
-    mat("plaster_panel", (0.34, 0.19, 0.13), 0.9)
+    mat("plaster_panel", (0.44, 0.235, 0.085), 0.9)
     mat("brick_arch", (0.36, 0.20, 0.135), 0.86)
     mat("brick_pale", (0.46, 0.38, 0.30), 0.9)
     mat("brick_blind", (0.26, 0.132, 0.09), 0.9)
@@ -3605,8 +3605,8 @@ def build_lights(state):
     if state == "afternoon":
         add_sun("sun", (-0.82, 0.15, -0.51), 7.6, (1.0, 0.97, 0.93), 0.35)
         # soft bounce from the sunlit right-hand floor and wall toward the left wall, bench and roof underside
-        for i, (by, tgt, pw, cone, col) in enumerate([(-4.5, (3.4, -4.5, 0.6), 260, 64, (0.75, 0.88, 1.0)), (0.5, (3.4, 0.5, 0.6), 260, 64, (0.75, 0.88, 1.0)), (5.5, (3.4, 5.5, 0.6), 95, 64, (0.75, 0.88, 1.0)), (6.2, (4.8, 8.0, 0.0), 1200, 30, (1.0, 0.90, 0.72))]):
-            add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, col, cone, 0.65, 0.06 if i == 3 else 0.5)
+        for i, (by, tgt, pw, cone, col) in enumerate([(-4.5, (3.4, -4.5, 0.6), 260, 64, (0.75, 0.88, 1.0)), (0.5, (3.4, 0.5, 0.6), 260, 64, (0.75, 0.88, 1.0)), (5.5, (3.4, 5.5, 0.6), 95, 64, (0.75, 0.88, 1.0)), (6.2, (4.8, 8.0, 0.0), 1500, 30, (1.0, 0.86, 0.58))]):
+            add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, col, cone, 0.65, 0.13 if i == 3 else 0.5)
         add_spot("bounce_spot_leftfill", (-1.2, 3.6, 1.5), (4.6, 4.6, 0.65), 18, (0.72, 0.86, 1.0), 66, 0.7, 0.5)
         add_spot("bounce_spot_wallfill", (-3.2, 1.2, 0.6), (5.0, 2.6, 1.5), 45, (0.85, 0.88, 0.95), 85, 0.8, 0.6)
         add_spot("bounce_spot_stage_curtain", (-1.0, -5.0, 1.6), (0.0, -13.68, 2.2), 300, (0.78, 0.86, 1.0), 38, 0.6, 0.4)
@@ -3792,8 +3792,8 @@ def add_sun_pool_bars():
     C = L + dn * 2.6
     specs = []
     for uo in (-0.36, -0.12, 0.12, 0.36):
-        specs.append((uo, 0.0, 0.075, 1.35))
-    specs.append((0.0, 0.06, 1.35, 0.07))
+        specs.append((uo, 0.0, 0.095, 1.35))
+    specs.append((0.0, 0.06, 1.35, 0.09))
     verts = []; faces = []
     for (uo, vo, wu, wv) in specs:
         base = C + u * uo + v * vo
