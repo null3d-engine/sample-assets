@@ -73,7 +73,9 @@ def define_materials():
     mat("leather_pale", (0.52, 0.40, 0.25), 0.7)
     mat("trunk_teal", (0.055, 0.15, 0.16), 0.6)
     mat("trunk_dark", (0.026, 0.05, 0.045), 0.58)
-    mat("trunk_leather_dark", (0.030, 0.016, 0.010), 0.58)
+    _trunk_mat = mat("trunk_leather_dark", (0.029, 0.011, 0.0045), 0.90)
+    if "Specular IOR Level" in _trunk_mat.node_tree.nodes["Principled BSDF"].inputs:
+        _trunk_mat.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.22
     mat("crate_green", (0.16, 0.20, 0.17), 0.62)
     mat("trunk_red", (0.22, 0.05, 0.04), 0.62)
     mat("magenta_trim", (0.55, 0.06, 0.32), 0.78)
