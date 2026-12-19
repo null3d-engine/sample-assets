@@ -693,6 +693,7 @@ ALLOWED_IDS = {
     'beam_rope_left',
     'beam_rope_right',
     'bench_jug_left',
+    'bench_open_box_left',
     'bench_tools_left',
     'bench_tools_right',
     'birdcage_hanging_left_entrance',
@@ -817,6 +818,7 @@ ALLOWED_IDS = {
     'side_table_panel',
     'side_table_board',
     'side_table_book',
+    'slatted_container_right',
     'stage_spotlight_left',
     'stage_spotlight_right',
     'stave_bin_prop',
@@ -3299,6 +3301,43 @@ def build_item(it):
     elif name == "side_table_book":
         mb.box((0, 0, 0.025), (0.24, 0.18, 0.05), M["leather"])
         mb.box((0.01, 0, 0.052), (0.21, 0.15, 0.006), M["paper"])
+        mb.finish(pos, yaw)
+    elif name == "slatted_container_right":
+        # low dark slatted wooden container: open top, four corner posts and three horizontal slats per face over a dark liner
+        posts = M["trunk_brown"]
+        slats = M["wood_furn"]
+        dark = M["trunk_dark"]
+        for ex in (-0.138, 0.138):
+            for ey in (-0.098, 0.098):
+                mb.box((ex, ey, 0.14), (0.024, 0.024, 0.28), posts)
+        for zc in (0.053, 0.147, 0.241):
+            for ey in (-0.102, 0.102):
+                mb.box((0, ey, zc), (0.252, 0.016, 0.078), slats)
+            for ex in (-0.142, 0.142):
+                mb.box((ex, 0, zc), (0.016, 0.172, 0.078), slats)
+        mb.box((0, 0, 0.035), (0.248, 0.168, 0.02), dark)
+        for ey in (-0.080, 0.080):
+            mb.box((0, ey, 0.155), (0.248, 0.008, 0.22), dark)
+        for ex in (-0.120, 0.120):
+            mb.box((ex, 0, 0.155), (0.008, 0.168, 0.22), dark)
+        mb.finish(pos, yaw)
+    elif name == "bench_open_box_left":
+        # small pale open divided box with four compartments and a raised upright three-board lid at the -y edge
+        sx, sy = 0.32, 0.20
+        h = 0.16
+        t = 0.018
+        pale = M["wood_pale"]
+        furn = M["wood_furn"]
+        mb.box((0, 0, 0.02), (sx, sy, 0.04), furn)
+        for ey in (-(sy / 2 - t / 2), sy / 2 - t / 2):
+            mb.box((0, ey, h / 2), (sx, t, h), pale)
+        for ex in (-(sx / 2 - t / 2), sx / 2 - t / 2):
+            mb.box((ex, 0, h / 2), (t, sy - 2 * t, h), pale)
+        mb.box((0, 0, 0.0975), (0.014, sy - 2 * t, 0.115), furn)
+        mb.box((0, 0, 0.0975), (sx - 2 * t, 0.014, 0.115), furn)
+        mb.box((0, -0.112, 0.27), (0.308, 0.008, 0.220), furn)
+        for zc in (0.190, 0.270, 0.350):
+            mb.box((0, -0.109, zc), (sx, t, 0.060), pale)
         mb.finish(pos, yaw)
 
     else:

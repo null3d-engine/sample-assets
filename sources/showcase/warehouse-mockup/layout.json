@@ -1197,6 +1197,22 @@
    "support": "floor"
   },
   {
+   "id": "slatted_container_right",
+   "pos": [
+    -6.35,
+    5.35,
+    0.0
+   ],
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.22,
+    0.28
+   ],
+   "tier": "standard",
+   "support": "floor"
+  },
+  {
    "id": "entrance_chest_table_trunk",
    "pos": [
     -6.23,
@@ -2859,6 +2875,22 @@
    "material": "leather",
    "shape": "cyl",
    "piece": true
+  },
+  {
+   "id": "bench_open_box_left",
+   "pos": [
+    3.96,
+    2.03,
+    0.92
+   ],
+   "yaw": 0,
+   "size": [
+    0.32,
+    0.22,
+    0.38
+   ],
+   "tier": "standard",
+   "support": "workbench_left"
   },
   {
    "id": "workbench_left_lower_contents_p01",
