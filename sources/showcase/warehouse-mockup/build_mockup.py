@@ -2722,7 +2722,7 @@ def build_item(it):
     elif name == "trestle_right":
         # leaning wooden ladder trestle with two rails, top batten and hanging rope
         for ey in (-0.22, 0.22):
-            mb.beam((0.0, ey, 0.003403), (-0.195, ey, 2.0), 0.05, 0.07, M["wood_furn"])
+            mb.beam((0.0, ey, 0.003232), (-0.1851486, ey, 2.0), 0.05, 0.07, M["wood_furn"])
         mb.box((-0.195, 0, 1.90), (0.05, 0.48, 0.08), M["wood_furn"])
         for rz, rx in ((1.45, -0.141), (1.78, -0.174)):
             mb.box((rx, 0, rz), (0.04, 0.44, 0.05), M["wood_furn"])
