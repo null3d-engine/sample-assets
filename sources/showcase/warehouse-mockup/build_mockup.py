@@ -1527,7 +1527,11 @@ def build_item(it):
                 for bz in (4.76, 5.58, 5.86):
                     mb.box((0, 0.155, bz), (0.045, 0.025, 0.045), mat)
             elif kind == "girder":
-                mb.box((0, 0, 0), (0.03, 0.10, 0.18), mat)
+                # stepped plain strap: flush on the chord faces (x +/-4.670) over the chord bands and on the block face (x +/-4.680) across the exposed 0.07 m band
+                off = -sx * 0.010
+                mb.box((off, 0, -0.075), (0.03, 0.10, 0.03), mat)
+                mb.box((0, 0, -0.025), (0.03, 0.10, 0.07), mat)
+                mb.box((off, 0, 0.050), (0.03, 0.10, 0.08), mat)
         elif shape == "chain":
             clen = it.get("chain_len", sz)
             nlink = max(2, int(clen / 0.075))
