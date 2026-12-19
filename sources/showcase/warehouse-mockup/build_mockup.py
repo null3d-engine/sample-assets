@@ -120,11 +120,11 @@ def state_mats(state):
     mat("sky_pane", (0.75, 0.85, 1.0) if afternoon else (0.05, 0.08, 0.16), 0.5, 0.0, 0.0,
         emit=(0.55, 0.72, 1.0) if afternoon else (0.12, 0.2, 0.42),
         emit_strength=1.6 if afternoon else 0.25)
-    mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.5, 0.16), emit_strength=0.0 if afternoon else 16.0)
+    mat("flame", (1.0, 0.55, 0.2), 0.5, 0.0, 0.0, emit=(1.0, 0.52, 0.08), emit_strength=0.0 if afternoon else 16.0)
     mat("bulb_off", (0.12, 0.11, 0.10), 0.45)
-    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 130.0)
+    mat("bulb_on", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.42, 0.04), emit_strength=0.0 if afternoon else 130.0)
     MATS["bulb_on"]["_on"] = not afternoon
-    mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.48, 0.14), emit_strength=0.0 if afternoon else 1.3)
+    mat("lens_on", (1.0, 0.8, 0.55), 0.3, 0.0, 0.0, emit=(1.0, 0.50, 0.08), emit_strength=0.0 if afternoon else 1.3)
     mat("bulb_lamp", (0.03, 0.03, 0.03), 0.8, 0.0, 0.0, emit=(1.0, 0.74, 0.44), emit_strength=0.0 if afternoon else 0.5)
     mat("bulb_table", (1.0, 0.75, 0.4), 0.4, 0.0, 0.0, emit=(1.0, 0.40, 0.08), emit_strength=0.0 if afternoon else 24.0)
     MATS["bulb_lamp"]["_on"] = not afternoon
@@ -3340,7 +3340,7 @@ def setup_world(state):
     world.use_nodes = True
     bg = world.node_tree.nodes["Background"]
     if state == "afternoon":
-        bg.inputs[0].default_value = (0.52, 0.68, 0.95, 1.0); bg.inputs[1].default_value = 2.14
+        bg.inputs[0].default_value = (0.52, 0.68, 0.95, 1.0); bg.inputs[1].default_value = 1.94
         # camera rays see a slightly dimmer sky through the open roof lights so the sky stays below the 250 clip ceiling
         nt = world.node_tree
         lpath = nt.nodes.new("ShaderNodeLightPath")
@@ -3352,18 +3352,20 @@ def setup_world(state):
         nt.links.new(lpath.outputs["Is Camera Ray"], mixw.inputs[0])
         nt.links.new(mixw.outputs[0], nt.nodes["World Output"].inputs["Surface"])
     else:
-        bg.inputs[0].default_value = (0.06, 0.11, 0.34, 1.0); bg.inputs[1].default_value = 1.86
+        bg.inputs[0].default_value = (0.06, 0.11, 0.34, 1.0); bg.inputs[1].default_value = 1.92
 
 def build_lights(state):
     if state == "afternoon":
         add_sun("sun", (-0.82, 0.15, -0.51), 7.6, (1.0, 0.97, 0.93), 0.35)
         # soft bounce from the sunlit right-hand floor and wall toward the left wall, bench and roof underside
-        for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 220, 64), (0.5, (3.4, 0.5, 0.6), 220, 64), (5.5, (3.4, 5.5, 0.6), 75, 64), (6.2, (5.4, 7.1, 0.0), 880, 30)]):
+        for i, (by, tgt, pw, cone) in enumerate([(-4.5, (3.4, -4.5, 0.6), 208, 64), (0.5, (3.4, 0.5, 0.6), 208, 64), (5.5, (3.4, 5.5, 0.6), 75, 64), (6.2, (5.4, 7.1, 0.0), 800, 30)]):
             add_spot(f"bounce_spot_{i}", (-3.2, by, 1.2), tgt, pw, (0.75, 0.88, 1.0), cone, 0.65, 0.06 if i == 3 else 0.5)
         add_spot("bounce_spot_leftfill", (-1.2, 3.6, 1.5), (4.6, 4.6, 0.65), 28, (0.72, 0.86, 1.0), 66, 0.7, 0.5)
         add_spot("bounce_spot_wallfill", (-3.2, 1.2, 0.6), (5.0, 2.6, 1.5), 32, (0.85, 0.88, 0.95), 85, 0.8, 0.6)
+        add_spot("bounce_spot_stage_curtain", (-1.0, -5.0, 1.6), (0.0, -13.68, 2.2), 200, (0.78, 0.86, 1.0), 38, 0.6, 0.4)
+        add_spot("bounce_spot_trunks_fg", (2.8, 10.8, 1.6), (2.95, 9.0, 0.55), 38, (0.85, 0.88, 0.95), 55, 0.6, 0.4)
     else:
-        add_sun("sun", (0.74, 0.12, -0.48), 0.18, (1.0, 0.40, 0.12), 1.5)
+        add_sun("sun", (0.74, 0.12, -0.48), 0.06, (1.0, 0.40, 0.12), 1.5)
         warm = (0.89, 0.80, 0.60)
         items = {it["id"]: it for it in LAYOUT["items"]}
         # stage spots: light 0.35 m from the tripod base along the beam target, cone on the stage deck
@@ -3396,11 +3398,12 @@ def build_lights(state):
         add_point("lamp_pier_left_stage", (3.70, -8.48, 2.37), 20, warm, 0.18)
         add_point("lamp_pier_right_stage", (-4.08, -8.48, 2.45), 10, warm, 0.08)
         add_point("lamp_workbench", (-6.33, 1.40, 0.88), 3, (1.0, 0.88, 0.70), 0.06)
-        add_spot("bounce_evening_left", (3.2, 2.8, 2.6), (3.6, 3.2, 0.3), 195, (0.90, 0.85, 0.72), 120, 0.7, 0.3)
-        add_spot("bounce_evening_right", (-4.0, 0.4, 2.3), (-6.0, 0.2, 0.5), 65, (0.90, 0.85, 0.72), 55, 0.7, 0.3)
-        add_spot("bounce_evening_entrance", (-4.4, 6.2, 2.9), (-5.9, 6.1, 1.4), 122, (0.90, 0.85, 0.72), 45, 0.7, 0.3)
-        add_spot("bounce_evening_right_rear", (-4.2, -7.2, 2.9), (-6.0, -7.8, 0.8), 210, (0.90, 0.85, 0.72), 85, 0.7, 0.3)
-        add_spot("wallfill_evening_left", (1.5, 3.2, 1.0), (6.9, 3.2, 2.2), 130, (0.72, 0.82, 1.0), 60, 0.8, 0.6)
+        add_spot("bounce_evening_left", (3.2, 2.8, 2.6), (3.6, 3.2, 0.3), 150, (0.90, 0.85, 0.72), 120, 0.7, 0.3)
+        add_spot("bounce_evening_right", (-4.0, 0.4, 2.3), (-6.0, 0.2, 0.5), 60, (0.90, 0.85, 0.72), 55, 0.7, 0.3)
+        add_spot("bounce_evening_entrance", (-4.4, 6.2, 2.9), (-5.9, 6.1, 1.4), 105, (0.90, 0.85, 0.72), 45, 0.7, 0.3)
+        add_spot("bounce_evening_right_rear", (-4.2, -7.2, 2.9), (-6.0, -7.8, 0.8), 180, (0.90, 0.85, 0.72), 85, 0.7, 0.3)
+        add_spot("wallfill_evening_left", (1.5, 3.2, 1.0), (6.9, 3.2, 2.1), 122, (0.72, 0.82, 1.0), 64, 0.8, 0.6)
+        add_point("fill_evening_mids_left", (2.2, 4.5, 1.4), 6, (0.78, 0.86, 1.0), 0.5)
         add_spot("fill_evening_entrance_left", (4.7, 8.0, 1.2), (5.95, 6.55, 0.6), 560, (0.90, 0.85, 0.72), 22, 0.5, 0.2)
         # door lanterns
         add_point("lamp_door_left", (3.3, 13.35, 2.45), 3.0, warm, 0.14)
