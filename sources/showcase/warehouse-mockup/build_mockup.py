@@ -1144,6 +1144,8 @@ def build_item(it):
             return
         if name.startswith("workbench_left_top_clutter_p"):
             idx = int(name[-2:])
+            if idx in (5, 6, 8, 9, 10):
+                sx, sy, sz = it.get("build_size", it["size"])
             if idx == 1:
                 # red-brown wooden chest with lid seam, brass latch and edge strips
                 mb.box((0, 0, -sz * 0.10), (sx * 0.96, sy * 0.96, sz * 0.80), mat)
