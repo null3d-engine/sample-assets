@@ -2274,7 +2274,7 @@ def build_item(it):
         # neat face-down deck stack with slight spreads
         for i in range(9):
             a = 0.05 * sin(i * 1.7)
-            mb.box((0.20 + 0.0012 * i, -0.02 + 0.0008 * i, 0.0035 + 0.0022 * i),
+            mb.box((0.185 + 0.0012 * i, -0.02 + 0.0008 * i, 0.0035 + 0.0022 * i),
                    (0.060, 0.090, 0.002), M["paper"], rot=(0, 0, a))
         # five face-up cards fanned along a shallow arc to the left of the deck,
         # each built as four strips rising toward its outer long edge to form a slight curl
