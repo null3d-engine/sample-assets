@@ -369,12 +369,11 @@ def build_shell():
     x = -(hw - 0.015)
     mb.box((x, 0.2, 1.15), (0.03, 1.5, 2.0), MATS["brick_blind"])
     mb.cyl((x, 0.2, 2.15), 0.75, 0.03, MATS["brick_blind"], axis='x', segs=18)
-    # brick pilasters with caps at every truss line on both side walls
+    # plain brick pilasters to the plate underside at every truss line on both side walls
     for k in range(H["trusses"]):
         yt = -hl + H["bay_length"] * k
         for sx in (-1, 1):
             mb.box((sx * (hw - 0.075), yt, 1.36), (0.15, 0.35, 2.72), MATS["brick"])
-            mb.box((sx * (hw - 0.10), yt, 2.68), (0.20, 0.45, 0.08), MATS["brick"])
     mb.finish()
 
     # roof slopes with window openings
@@ -544,7 +543,7 @@ def build_shell():
     # wall plates close the eaves junction; post-line plates link frame heads along the hall
     for sx in (-1, 1):
         # eaves closure strip seals the roof deck edge onto the brick wall top
-        mb.box((sx * 7.00, 0, 2.93), (0.30, L, 0.14), MATS["timber"])
+        mb.box((sx * 7.15, 0, 2.93), (0.30, L, 0.14), MATS["timber"])
         # S04 wall plate lower chord, half let into the brick face rebate
         mb.box((sx * 7.00, 0, 2.59), (0.26, L, 0.26), MATS["timber"])
         # S22 blocked post-line girder: top sill chord, lower chord and 8 spacer blocks per bay
@@ -918,6 +917,18 @@ ALLOWED_IDS = {
     'vanishing_cabinet_curios_p06',
     'vanishing_cabinet_curios_p07',
     'vanishing_cabinet_curios_p08',
+    'vanishing_cabinet_curios_p09',
+    'vanishing_cabinet_curios_p10',
+    'vanishing_cabinet_curios_p11',
+    'vanishing_cabinet_curios_p12',
+    'vanishing_cabinet_curios_p13',
+    'vanishing_cabinet_curios_p14',
+    'vanishing_cabinet_curios_p15',
+    'vanishing_cabinet_curios_p16',
+    'vanishing_cabinet_curios_p17',
+    'vanishing_cabinet_curios_p18',
+    'vanishing_cabinet_curios_p19',
+    'vanishing_cabinet_curios_p20',
     'wall_shelf_left_a',
     'wall_shelf_left_a_contents_p01',
     'wall_shelf_left_a_contents_p02',
@@ -987,6 +998,9 @@ ALLOWED_IDS = {
     'workbench_right_lower_contents_p03',
     'workbench_right_lower_contents_p04',
     'workbench_right_lower_contents_p05',
+    'workbench_right_lower_contents_p06',
+    'workbench_right_lower_contents_p07',
+    'workbench_right_lower_contents_p08',
     'workbench_right_top_clutter_p01',
     'workbench_right_top_clutter_p02',
     'workbench_right_top_clutter_p03',
@@ -997,6 +1011,12 @@ ALLOWED_IDS = {
     'workbench_right_top_clutter_p08',
     'workbench_right_top_clutter_p09',
     'workbench_right_top_clutter_p10',
+    'workbench_right_top_clutter_p11',
+    'workbench_right_top_clutter_p12',
+    'workbench_right_top_clutter_p13',
+    'workbench_right_top_clutter_p14',
+    'workbench_right_top_clutter_p15',
+    'workbench_right_top_clutter_p16',
     'horn_right',
 }
 
@@ -1095,11 +1115,78 @@ def build_item(it):
             mb.box((0, 0, -sz / 2 + 0.04), (0.20, 0.26, 0.08), M["trunk_dark"])
             mb.box((0.01, 0.01, -sz / 2 + 0.11), (0.17, 0.22, 0.06), M["leather"])
             mb.box((-0.01, 0, -sz / 2 + 0.15), (0.14, 0.18, 0.03), M["trunk_dark"])
-        else:
+        elif idx == "p08":
             # printed cards/papers stack
             mb.box((0, 0, -sz / 2 + 0.02), (0.16, 0.22, 0.04), M["paper"])
             mb.box((0.01, 0.0, -sz / 2 + 0.055), (0.13, 0.18, 0.03), M["paper"], rot=(0, 0, 0.12))
             mb.box((-0.01, 0, -sz / 2 + 0.085), (0.10, 0.14, 0.02), M["trunk_red"])
+        elif idx == "p09":
+            # small brass hand bell with loop handle
+            mb.cyl((0, 0, -0.035), 0.03, 0.05, M["brass"], segs=12, r2=0.02)
+            mb.cyl((0, 0, -0.003), 0.021, 0.014, M["brass"], segs=12)
+            mb.cyl((0, 0, 0.019), 0.006, 0.03, M["brass"], segs=8)
+            mb.torus((0, 0, 0.04), 0.014, 0.006, M["brass"], axis='x', segs=12, sides=4)
+        elif idx == "p10":
+            # small dark lacquer box with two brass bands
+            mb.box((0, 0, 0), (0.094, 0.074, 0.08), M["trunk_dark"])
+            mb.box((0, 0, 0.028), (0.10, 0.08, 0.01), M["brass"])
+            mb.box((0, 0, -0.028), (0.10, 0.08, 0.01), M["brass"])
+        elif idx == "p11":
+            # small pewter ink bottle with brass collar and stopper
+            mb.cyl((0, 0, -0.05), 0.035, 0.02, M["tin"], segs=12)
+            mb.cyl((0, 0, -0.01), 0.028, 0.06, M["tin"], segs=12, r2=0.024)
+            mb.torus((0, 0, 0.018), 0.022, 0.004, M["brass"], axis='z', segs=12, sides=4)
+            mb.cyl((0, 0, 0.035), 0.012, 0.03, M["tin"], segs=10)
+            mb.sphere((0, 0, 0.05), 0.01, M["brass"], segs=8, rings=4)
+        elif idx == "p12":
+            # small wooden trinket box with lid seam and brass clasp on the room face
+            mb.box((0, 0, -0.01), (0.106, 0.096, 0.08), M["wood_furn"])
+            mb.box((0, 0, 0.035), (0.11, 0.10, 0.03), M["wood_furn"])
+            mb.box((-0.053, 0, -0.005), (0.004, 0.03, 0.025), M["brass"])
+        elif idx == "p13":
+            # miniature brass oil lamp with glass chimney
+            mb.cyl((0, 0, -0.075), 0.04, 0.02, M["brass"], segs=14)
+            mb.cyl((0, 0, -0.04), 0.03, 0.05, M["brass"], segs=14)
+            mb.cyl((0, 0, -0.005), 0.02, 0.02, M["brass"], segs=12)
+            mb.cyl((0, 0, 0.035), 0.02, 0.06, M["glass"], segs=12)
+            mb.cyl((0, 0, 0.075), 0.024, 0.02, M["brass"], segs=12)
+        elif idx == "p14":
+            # stack of three small books
+            mb.box((0, 0, -0.02), (0.12, 0.10, 0.03), M["trunk_red"])
+            mb.box((0, 0, 0.005), (0.11, 0.09, 0.03), M["leather"])
+            mb.box((0, 0, 0.0275), (0.095, 0.075, 0.015), M["paper"])
+        elif idx == "p15":
+            # small cut-glass scent bottle with brass collar and stopper
+            mb.cyl((0, 0, -0.015), 0.03, 0.07, M["crystal"], segs=12)
+            mb.torus((0, 0, 0.018), 0.016, 0.004, M["brass"], axis='z', segs=12, sides=4)
+            mb.cyl((0, 0, 0.032), 0.014, 0.03, M["crystal"], segs=10)
+            mb.sphere((0, 0, 0.04), 0.01, M["brass"], segs=8, rings=4)
+        elif idx == "p16":
+            # small bronze statuette on a square plinth
+            mb.box((0, 0, -0.055), (0.06, 0.06, 0.02), M["bronze"])
+            mb.cyl((0, 0, -0.005), 0.018, 0.08, M["bronze"], segs=10, r2=0.014)
+            mb.sphere((0, 0, 0.045), 0.02, M["bronze"], segs=8, rings=4)
+        elif idx == "p17":
+            # small dark glass bottle with brass cap
+            mb.cyl((0, 0, -0.005), 0.03, 0.13, M["trunk_dark"], segs=12, r2=0.022)
+            mb.cyl((0, 0, 0.055), 0.018, 0.03, M["brass"], segs=10)
+        elif idx == "p18":
+            # small painted wooden box with brass clasp on the room face
+            mb.box((0, 0, -0.005), (0.094, 0.094, 0.07), M["trunk_red"])
+            mb.box((0, 0, 0.03), (0.10, 0.10, 0.02), M["trunk_red"])
+            mb.box((-0.048, 0, 0.005), (0.004, 0.04, 0.03), M["brass"])
+        elif idx == "p19":
+            # small brass cup/measure with rolled rim
+            mb.cyl((0, 0, -0.03), 0.028, 0.06, M["brass"], segs=14, r2=0.032)
+            mb.cyl((0, 0, 0.03), 0.032, 0.06, M["brass"], segs=14, r2=0.035)
+            mb.torus((0, 0, 0.048), 0.032, 0.003, M["brass"], axis='z', segs=14, sides=4)
+        elif idx == "p20":
+            # two stacked small books
+            mb.box((0, 0, -0.02), (0.12, 0.08, 0.03), M["leather"])
+            mb.box((0.004, 0, 0.005), (0.11, 0.075, 0.03), M["paper"])
+            mb.box((0.004, 0, 0.0275), (0.095, 0.065, 0.015), M["trunk_red"])
+        else:
+            raise RuntimeError(f"no cabinet curio branch for {name}")
         mb.finish(pos, yaw)
         return
     if name in ("chains_left_manacles_p01", "chains_left_manacles_p02", "chains_left_b_manacles",
@@ -1270,6 +1357,8 @@ def build_item(it):
                 return
         if name.startswith("workbench_right_top_clutter_p"):
             idx = int(name[-2:])
+            if idx in (5, 7, 9, 10, 11, 12, 13, 14, 15, 16):
+                sx, sy, sz = it.get("build_size", it["size"])
             if idx == 1:
                 # open-topped wooden box: floor, four walls and rim, open cavity, small brass latch
                 t = 0.025
@@ -1353,6 +1442,50 @@ def build_item(it):
                 mb.cyl((0, 0, -sz * 0.07), sx * 0.42, sz * 0.86, mat, segs=12)
                 for ez in (-sz * 0.22, sz * 0.14):
                     mb.torus((0, 0, ez), sx * 0.44, 0.006, M["wood_pale"], axis='z', segs=12, sides=4)
+                mb.finish(pos, yaw)
+                return
+            if idx == 11:
+                # small dark glass bottle with narrow neck and stopper
+                mb.cyl((0, 0, -sz * 0.5 + 0.045), sx * 0.5, 0.09, mat, segs=12)
+                mb.cyl((0, 0, 0.0425), sx * 0.24, 0.035, mat, segs=10)
+                mb.torus((0, 0, 0.035), sx * 0.27, 0.003, M["brass"], axis='z', segs=12, sides=4)
+                mb.sphere((0, 0, sz * 0.5 - sx * 0.125), sx * 0.125, mat, segs=8, rings=4)
+                mb.finish(pos, yaw)
+                return
+            if idx == 12:
+                # small brass cup with flared rim and rolled lip
+                mb.cyl((0, 0, 0), sx * 0.34, sz, mat, segs=14, r2=sx * 0.46)
+                mb.torus((0, 0, sz * 0.4), sx * 0.46, 0.003, mat, axis='z', segs=14, sides=4)
+                mb.finish(pos, yaw)
+                return
+            if idx == 13:
+                # small tin canister with lid rim and knob
+                mb.cyl((0, 0, -0.015), sx * 0.43, 0.09, mat, segs=14)
+                mb.cyl((0, 0, 0.035), sx * 0.46, 0.025, mat, segs=14)
+                mb.torus((0, 0, 0.035), sx * 0.46, 0.003, M["brass"], axis='z', segs=14, sides=4)
+                mb.sphere((0, 0, 0.06 - sx * 0.075), sx * 0.075, mat, segs=8, rings=4)
+                mb.finish(pos, yaw)
+                return
+            if idx == 14:
+                # small dark inkwell box with brass lid and knob
+                mb.box((0, 0, -0.02), (sx, sy, 0.05), mat)
+                mb.box((0, 0, 0.02), (sx * 0.83, sy * 0.83, 0.02), M["brass"])
+                mb.sphere((0, 0, 0.0375), 0.0075, M["brass"], segs=8, rings=4)
+                mb.finish(pos, yaw)
+                return
+            if idx == 15:
+                # small bell with collar and loop handle
+                mb.cyl((0, 0, -0.03), sx * 0.5, 0.05, mat, segs=12, r2=sx * 0.33)
+                mb.cyl((0, 0, -0.005), sx * 0.35, 0.012, mat, segs=12)
+                mb.cyl((0, 0, 0.018), sx * 0.10, 0.034, M["brass"], segs=8)
+                mb.torus((0, 0, 0.04), sx * 0.167, 0.005, M["brass"], axis='x', segs=12, sides=4)
+                mb.finish(pos, yaw)
+                return
+            if idx == 16:
+                # small wooden box with lid seam and brass clasp on the room face
+                mb.box((0, 0, -0.01), (sx, sy, 0.06), mat)
+                mb.box((0, 0, 0.03), (sx, sy, 0.02), mat)
+                mb.box((sx * 0.48, 0, 0), (0.004, sy * 0.25, sy * 0.22), M["brass"])
                 mb.finish(pos, yaw)
                 return
         if name.startswith("workbench_left_lower_contents_p"):
@@ -1444,6 +1577,7 @@ def build_item(it):
             return
         if name.startswith("workbench_right_lower_contents_p"):
             idx = int(name[-2:]) - 1
+            sx, sy, sz = it.get("build_size", it["size"])
             fx = sx * 0.5  # right bench room side is +x (yaw 0)
             if idx == 0:
                 # brown leather suitcase with lid seam, brass latches, corner caps and centre handle on the room (+x) face
@@ -1485,6 +1619,23 @@ def build_item(it):
                 mb.cyl((0, 0, -sz * 0.10), sy * 0.46, sz * 0.80, mat, segs=12)
                 mb.cyl((0, 0, sz * 0.30), sy * 0.22, sz * 0.20, mat, segs=10)
                 mb.cyl((0, 0, sz * 0.45), sy * 0.26, sz * 0.10, M["brass"], segs=10)
+            elif idx == 5:
+                # small wooden box with lid seam and brass clasp on the room face
+                mb.box((0, 0, -sz * 0.05), (sx, sy, sz * 0.90), mat)
+                mb.box((0, 0, sz * 0.39), (sx, sy, sz * 0.22), mat)
+                mb.box((fx - 0.002, 0, 0), (0.004, sy * 0.25, sz * 0.18), M["brass"])
+            elif idx == 6:
+                # small tin canister with lid rim and knob
+                mb.cyl((0, 0, -sz * 0.125), sx * 0.44, sz * 0.75, mat, segs=14)
+                mb.cyl((0, 0, sz * 0.292), sx * 0.475, sz * 0.208, mat, segs=14)
+                mb.torus((0, 0, sz * 0.25), sx * 0.475, 0.004, M["brass"], axis='z', segs=14, sides=4)
+                mb.sphere((0, 0, sz * 0.433), sx * 0.10, mat, segs=8, rings=4)
+            elif idx == 7:
+                # small leather case with pale top and brass latches on the room face
+                mb.box((0, 0, -sz * 0.10), (sx, sy, sz * 0.80), mat)
+                mb.box((0, 0, sz * 0.40), (sx * 0.83, sy * 0.83, sz * 0.20), M["paper"])
+                for ey in (-sy * 0.25, sy * 0.25):
+                    mb.box((fx - 0.002, ey, 0), (0.004, sy * 0.17, sz * 0.30), M["brass"])
             mb.finish(pos, yaw)
             return
         if name.startswith("wall_shelf_right_a_contents_p"):
@@ -1851,7 +2002,9 @@ def build_item(it):
         ring_z2 = 0.107243 if name in ("workbench_left", "workbench_right") else 0.10
         for yy, links, pad in [(-0.62, 15, True), (0.05, 15, True), (0.7, 15, False)]:
             for j in range(4):
-                mb.torus((room * (0.41 - 0.05 * (j % 2)), yy + 0.03 * (j - 1.5), top + 0.03 + 0.02 * (j % 2)),
+                # the right bench outer heap rings sit at the room-side edge and interlock the top chain link
+                hx = 0.455 if (name == "workbench_right" and j % 2 == 0) else 0.41
+                mb.torus((room * (hx - 0.05 * (j % 2)), yy + 0.03 * (j - 1.5), top + 0.03 + 0.02 * (j % 2)),
                          0.05, 0.012, M["iron"], axis=('x' if j % 2 else 'y'), segs=8, sides=4)
             mb.torus((room * 0.41, yy - 0.05, top + 0.075), 0.062, 0.018, M["iron"], axis='x', segs=12, sides=5)
             for k in range(links):
@@ -2122,9 +2275,9 @@ def build_item(it):
             a = 0.05 * sin(i * 1.7)
             mb.box((0.20 + 0.0012 * i, -0.02 + 0.0008 * i, 0.0035 + 0.0022 * i),
                    (0.060, 0.090, 0.002), M["paper"], rot=(0, 0, a))
-        # four face-up cards fanned along a shallow arc to the left of the deck,
+        # five face-up cards fanned along a shallow arc to the left of the deck,
         # each built as four strips rising toward its outer long edge to form a slight curl
-        for k, a in enumerate((-0.55, -0.18, 0.18, 0.55)):
+        for k, a in enumerate((-0.72, -0.36, 0.0, 0.36, 0.72)):
             cx = -0.17 + 0.22 * sin(a)
             cy = 0.12 - 0.22 * cos(a)
             face = M["trunk_red"] if k % 2 else M["leather"]
@@ -3318,11 +3471,21 @@ def build_item(it):
     elif name.startswith("table_beads"):
         import random
         random.seed(11)
-        for cx, cy, n in ((-0.06, 0.00, 12), (0.03, 0.045, 8), (0.06, -0.035, 6)):
-            for k in range(n):
+        for cx, cy, n, spread in ((-0.09, -0.04, 22, 0.055), (0.055, -0.075, 10, 0.032), (-0.02, 0.04, 12, 0.034)):
+            placed = []
+            for _ in range(20000):
+                if len(placed) == n:
+                    break
                 ang = random.uniform(0, 2 * pi)
-                r = random.uniform(0.004, 0.036)
-                mb.sphere((cx + r * cos(ang), cy + r * sin(ang), 0.008 + random.uniform(0, 0.004)),
+                r = random.uniform(0.004, spread)
+                px, py = cx + r * cos(ang), cy + r * sin(ang)
+                if all((px - qx) ** 2 + (py - qy) ** 2 >= 0.0165 ** 2 for qx, qy in placed):
+                    placed.append((px, py))
+            assert len(placed) == n, f"bead cluster packing failed at {cx},{cy}"
+            zs = [random.uniform(0, 0.004) for _ in placed]
+            z0 = min(zs)
+            for k, ((px, py), dz) in enumerate(zip(placed, zs)):
+                mb.sphere((px, py, 0.008002 + dz - z0),
                           0.0075, M["trunk_red"] if k % 3 else M["leather"], segs=6, rings=4)
         mb.finish(pos, yaw)
     elif name == "cabinet_clock":
