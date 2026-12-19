@@ -2795,6 +2795,7 @@ def build_item(it):
             mb.box((k * 0.10625, 0, 0.082), (0.0275, 0.0375, 0.008), M["brass"], rot=(0, 0, radians(-22)))
         mb.cyl((0.3375, 0.0, 0.074), 0.042, 0.0325, M["iron"], axis='x', segs=12)
         mb.cyl((0.3575, 0.0, 0.074), 0.016, 0.0425, M["brass"], axis='x', segs=8)
+        mb.beam((0.195, 0.230, 0.074), (0.350, 0.0, 0.074), 0.030, 0.025, M["iron"])
         mb.finish(pos, yaw)
     elif name == "trestle_right":
         # leaning wooden ladder trestle with two rails, top batten and hanging rope
