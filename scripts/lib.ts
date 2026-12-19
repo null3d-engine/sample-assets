@@ -40,7 +40,9 @@ export type Origin =
 	/** A file whose site lets only a signed-in account download it: `url` is the page to download it from. */
 	| { kind: 'manual'; url: string }
 	/** Files that a script in another repository converts from another asset here: `script` links to it. */
-	| { kind: 'converted'; script: string; from: string };
+	| { kind: 'converted'; script: string; from: string }
+	/** Files written in this repository, by hand or with a local tool: nothing to download. */
+	| { kind: 'authored' };
 
 export interface FileEntry {
 	path: string;
