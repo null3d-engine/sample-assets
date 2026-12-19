@@ -63,7 +63,7 @@ The engine's asset tool turns these sources into the files that pages load: mesh
 
 <!-- manifest:start -->
 
-140 assets, 862 files, 433.76 MB. Generated from `manifest.json` by `bun scripts/manifest.ts --write`.
+140 assets, 862 files, 433.77 MB. Generated from `manifest.json` by `bun scripts/manifest.ts --write`.
 
 ### Khronos glTF sample models
 

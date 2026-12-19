@@ -345,7 +345,7 @@ def build_shell():
         if sy > 0:
             faces = [(0, 2, 1), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)]
         mb.raw(verts, faces, MATS["brick_pale" if sy < 0 else "brick"])
-    # stage flank openings: closed dark blue-black panelled door on the right wall,
+    # stage flank openings: blue-grey vertical plank panel on the right wall,
     # vertical dark boards on the left wall, both in dark timber frames
     for sx in (1, -1):
         yc = -11.2
@@ -355,9 +355,11 @@ def build_shell():
         mb.box((xf, yc, 2.85), (0.06, 1.50, 0.10), MATS["door_frame"])
         mb.box((sx * (hw - 0.0225), yc, 1.45), (0.025, 1.30, 2.70), MATS["door_navy"])
         if sx < 0:
-            for py in (-0.30, 0.30):
-                for pz in (0.49, 1.13, 1.77, 2.41):
-                    mb.box((sx * (hw - 0.05), yc + py, pz), (0.03, 0.50, 0.54), MATS["door_navy_panel"])
+            mb.box((sx * (hw - 0.028), yc, 1.45), (0.02, 1.28, 2.64), MATS["black"])
+            for i in range(5):
+                by = yc - 0.51 + i * 0.26
+                mb.box((sx * (hw - 0.045), by, 1.45), (0.035, 0.24, 2.64), MATS["door_navy_panel"])
+            mb.box((sx * (hw - 0.02), yc, 2.86), (0.08, 1.56, 0.14), MATS["timber"])
         else:
             mb.box((sx * (hw - 0.028), yc, 1.45), (0.02, 1.28, 2.64), MATS["black"])
             for i in range(5):
