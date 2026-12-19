@@ -3395,8 +3395,8 @@ def build_lights(state):
         add_spot("bounce_evening_right_rear", (-4.2, -7.2, 2.9), (-6.0, -7.8, 0.8), 180, (0.90, 0.85, 0.72), 85, 0.7, 0.3)
         add_spot("wallfill_evening_left", (1.5, 3.2, 1.0), (6.9, 3.2, 2.1), 122, (0.72, 0.82, 1.0), 64, 0.8, 0.6)
         add_point("fill_evening_mids_left", (2.2, 4.5, 1.4), 6, (0.78, 0.86, 1.0), 0.5)
-        add_spot("fill_evening_entrance_left", (4.7, 8.0, 1.2), (5.95, 6.55, 0.6), 560, (0.62, 0.88, 1.0), 22, 0.5, 0.2)
-        add_spot("fill_evening_stack_left", (4.7, 10.6, 1.4), (3.1, 9.6, 1.05), 45, (0.78, 0.88, 1.0), 22, 0.5, 0.2)
+        add_spot("fill_evening_entrance_left", (4.7, 10.6, 1.4), (3.1, 9.6, 1.05), 45, (0.78, 0.88, 1.0), 22, 0.5, 0.2)
+        add_spot("fill_evening_trunk_left", (4.7, 8.0, 1.2), (5.95, 6.55, 0.6), 560, (0.62, 0.88, 1.0), 22, 0.5, 0.2)
         # door lanterns
         add_point("lamp_door_left", (3.3, 13.35, 2.45), 3.0, warm, 0.14)
         add_point("lamp_door_right", (-3.3, 13.35, 2.45), 7.0, warm, 0.14)
