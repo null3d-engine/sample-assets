@@ -3517,9 +3517,11 @@ def build_item(it):
         mb.torus((0.0, 0, -0.14), 0.12, 0.02, M["iron"], axis='x', segs=14, sides=5)
         mb.finish(pos, yaw)
     elif name == "post_ladle_left":
-        mb.box((0, 0, 0.0), (0.04, 0.07, 0.07), M["iron"])
-        mb.beam((0, 0, 0.0), (-0.02, 0, -0.10), 0.025, 0.025, M["iron"])
-        mb.cyl((-0.02, 0, -0.19), 0.07, 0.11, M["iron"], segs=10, r2=0.05)
+        # hook plate back face seats on the post room face; the handle and bowl axis hang
+        # outward from the plate front so the widest bowl rim clears the post face
+        mb.box((0.01, 0, 0.0), (0.04, 0.07, 0.07), M["iron"])
+        mb.beam((-0.01, 0, 0.0), (-0.09, 0, -0.10), 0.025, 0.025, M["iron"])
+        mb.cyl((-0.09, 0, -0.19), 0.07, 0.11, M["iron"], segs=10, r2=0.05)
         mb.finish(pos, yaw)
     elif name.startswith("beam_rope"):
         mb.box((0, 0, 0.0), (0.06, 0.07, 0.07), M["iron"])
