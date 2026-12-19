@@ -1635,25 +1635,25 @@ def build_item(it):
         for zc in (0.30, 0.62, 1.10, 1.50, 1.66):
             mb.torus((0, 0, zc), 0.055, 0.022, wood, axis='z', segs=10, sides=5)
         mb.sphere((0, 0, 1.84), 0.065, wood, segs=10, rings=6)
-        # two long upper arms on the y axis carrying the top hats, two shorter arms on x, lower tier of 4 hooks
+        # two long upper arms on the x axis carrying the top hats, two shorter arms on y, lower tier of 4 hooks
         for sgn in (-1, 1):
-            mb.beam((0, sgn * 0.03, 1.58), (0, sgn * 0.16, 1.60), 0.035, 0.035, wood)
-            mb.beam((0, sgn * 0.16, 1.60), (0, sgn * 0.24, 1.68), 0.032, 0.032, wood)
-            mb.beam((0, sgn * 0.24, 1.68), (0, sgn * 0.26, 1.76), 0.028, 0.028, wood)
-            mb.sphere((0, sgn * 0.26, 1.78), 0.03, wood, segs=8, rings=5)
-            mb.beam((sgn * 0.03, 0, 1.56), (sgn * 0.17, 0, 1.59), 0.032, 0.032, wood)
-            mb.beam((sgn * 0.17, 0, 1.59), (sgn * 0.24, 0, 1.66), 0.028, 0.028, wood)
-            mb.sphere((sgn * 0.24, 0, 1.68), 0.028, wood, segs=8, rings=5)
+            mb.beam((sgn * 0.03, 0, 1.58), (sgn * 0.18, 0, 1.60), 0.035, 0.035, wood)
+            mb.beam((sgn * 0.18, 0, 1.60), (sgn * 0.24, 0, 1.68), 0.032, 0.032, wood)
+            mb.beam((sgn * 0.24, 0, 1.68), (sgn * 0.26, 0, 1.76), 0.028, 0.028, wood)
+            mb.sphere((sgn * 0.26, 0, 1.78), 0.03, wood, segs=8, rings=5)
+            mb.beam((0, sgn * 0.03, 1.56), (0, sgn * 0.17, 1.59), 0.032, 0.032, wood)
+            mb.beam((0, sgn * 0.17, 1.59), (0, sgn * 0.24, 1.66), 0.028, 0.028, wood)
+            mb.sphere((0, sgn * 0.24, 1.68), 0.028, wood, segs=8, rings=5)
         for i in range(4):
             a = pi / 4 + pi / 2 * i
             dx, dy = cos(a), sin(a)
             mb.beam((0.035 * dx, 0.035 * dy, 1.40), (0.13 * dx, 0.13 * dy, 1.40), 0.028, 0.028, wood)
             mb.beam((0.13 * dx, 0.13 * dy, 1.40), (0.19 * dx, 0.19 * dy, 1.47), 0.026, 0.026, wood)
             mb.sphere((0.19 * dx, 0.19 * dy, 1.49), 0.026, wood, segs=8, rings=5)
-        # two black top hats resting on the two opposite upper y arms, crowns tilted outward 30 deg
+        # two black top hats resting on the two opposite upper x arms, crowns tilted outward 30 deg left and right
         for sgn in (-1, 1):
-            ax = (0.0, sgn * 0.5, 0.866)
-            brim = (0.0, sgn * 0.255, 1.72)
+            ax = (sgn * 0.5, 0.0, 0.866)
+            brim = (sgn * 0.255, 0.0, 1.72)
             p0 = (brim[0] - ax[0] * 0.012, brim[1] - ax[1] * 0.012, brim[2] - ax[2] * 0.012)
             p1 = (brim[0] + ax[0] * 0.012, brim[1] + ax[1] * 0.012, brim[2] + ax[2] * 0.012)
             mb.cyl_between(p0, p1, 0.155, M["cloth_black"], segs=16)
