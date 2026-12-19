@@ -1071,15 +1071,17 @@ def build_item(it):
         idx = name[-3:]
         sx, sy, sz = it["size"]
         if idx == "p01":
-            # tall brass urn/candelabra: base, stem, cup and prong crown
-            mb.cyl((0, 0, -sz / 2 + 0.015), 0.075, 0.03, M["brass"], segs=12)
-            mb.sphere((0, 0, -sz / 2 + 0.07), 0.035, M["brass"], segs=10, rings=5)
-            mb.cyl((0, 0, -sz / 2 + 0.105), 0.028, 0.15, M["brass"], segs=10)
-            mb.cyl((0, 0, -sz / 2 + 0.20), 0.06, 0.07, M["brass"], segs=12, r2=0.075)
+            # compact brass urn/candelabra: base, stem, cup and prong crown, scaled to fit the shelf clear height
+            k = sz / 0.357
+            z0 = -sz / 2
+            mb.cyl((0, 0, z0 + 0.015 * k), 0.075 * k, 0.03 * k, M["brass"], segs=12)
+            mb.sphere((0, 0, z0 + 0.07 * k), 0.035 * k, M["brass"], segs=10, rings=5)
+            mb.cyl((0, 0, z0 + 0.105 * k), 0.028 * k, 0.15 * k, M["brass"], segs=10)
+            mb.cyl((0, 0, z0 + 0.20 * k), 0.06 * k, 0.07 * k, M["brass"], segs=12, r2=0.075 * k)
             for a in range(4):
                 ang = pi / 2 * a
-                mb.beam((0.04 * cos(ang), 0.04 * sin(ang), -sz / 2 + 0.245), (0.065 * cos(ang), 0.065 * sin(ang), -sz / 2 + 0.34), 0.012, 0.012, M["brass"])
-            mb.sphere((0, 0, -sz / 2 + 0.335), 0.022, M["brass"], segs=8, rings=5)
+                mb.beam((0.04 * k * cos(ang), 0.04 * k * sin(ang), z0 + 0.245 * k), (0.065 * k * cos(ang), 0.065 * k * sin(ang), z0 + 0.34 * k), 0.012 * k, 0.012 * k, M["brass"])
+            mb.sphere((0, 0, z0 + 0.335 * k), 0.022 * k, M["brass"], segs=8, rings=5)
         elif idx == "p02":
             # dark glass bottle/vase with narrow neck
             mb.cyl((0, 0, -sz / 2 + 0.07), 0.055, 0.14, M["trunk_dark"], segs=12, r2=0.04)
@@ -2003,11 +2005,11 @@ def build_item(it):
         ring_z2 = 0.107243 if name in ("workbench_left", "workbench_right") else 0.10
         for yy, links, pad in [(-0.62, 15, True), (0.05, 15, True), (0.7, 15, False)]:
             for j in range(4):
-                # the right bench outer heap rings sit at the room-side edge and interlock the top chain link
-                hx = 0.455 if (name == "workbench_right" and j % 2 == 0) else 0.41
-                mb.torus((room * (hx - 0.05 * (j % 2)), yy + 0.03 * (j - 1.5), top + 0.03 + 0.02 * (j % 2)),
+                mb.torus((room * (0.41 - 0.05 * (j % 2)), yy + 0.03 * (j - 1.5), top + 0.03 + 0.02 * (j % 2)),
                          0.05, 0.012, M["iron"], axis=('x' if j % 2 else 'y'), segs=8, sides=4)
-            mb.torus((room * 0.41, yy - 0.05, top + 0.075), 0.062, 0.018, M["iron"], axis='x', segs=12, sides=5)
+            # the right bench big ring sits back on the chain centre line and on the bench top, clear of the outer rings
+            big_y, big_z = (-0.15, top + 0.08) if name == "workbench_right" else (-0.05, top + 0.075)
+            mb.torus((room * 0.41, yy + big_y, big_z), 0.062, 0.018, M["iron"], axis='x', segs=12, sides=5)
             for k in range(links):
                 z = top - 0.06 - k * 0.054
                 lx = 0.476 if k == 0 else 0.490
@@ -2683,6 +2685,10 @@ def build_item(it):
             for cx, ln in ((-0.455, 0.63), (0.448, 0.344)):
                 mb.box((cx, 0, 0.02), (ln, 0.045, 0.09), M["wood_furn"])
             hooks = [-0.71, -0.54, -0.36, -0.20, 0.336, 0.56]
+        elif name == "chains_right_b":
+            # single batten below the brick pilaster at y 8.225..8.575; six hooks fit between y 7.25 and 8.04
+            mb.box((-0.16, 0, 0.02), (1.04, 0.045, 0.09), M["wood_furn"])
+            hooks = [-0.60, -0.49, -0.37, -0.20, -0.03, 0.19]
         else:
             mb.box((0, 0, 0.02), (sy, 0.045, 0.09), M["wood_furn"])
             hooks = [-span * 0.40 + k * span * 0.16 for k in range(6)]
