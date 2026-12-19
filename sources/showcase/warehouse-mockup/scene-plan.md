@@ -687,15 +687,16 @@ and lean angle.
   Order: chain pile/trunks/ladder > wall rails > hoop; rails behind trunks,
   birdcage hangs close to wall.
 - Left entrance (y 4.5 to 11): shelf left_b, dark trunk_g with resting cage,
-  crate_left_1, leaning frames_left, crate_left_3 at the cape rack foot, 3-high trunk stack a/b/c and suitcase_a,
-  wall chain/hook rails, floor chain coil. Order: trunk stack/frames/shelf >
-  wall rails; cage rests on trunk; rails above trunk stack.
-- Left mid (y -2.8 to 4.5): cape rack in front of y=2.8 post with pier
-  lantern above; left workbench behind post line with shelf left_a behind,
-  wall chains/hooks, upright brown suitcase at the wall behind the cape rack,
-  rope coil at foot; hanging cage hanging_left_mid and post_rope_left at -2.8 post; bench_jug_left on left
-  bench top. Order: rack > workbench > shelf/wall; post lap hides shelf edge;
-  cape rack hides wall rail behind.
+  crate_left_1, leaning frames_left, cape rack (y 5.405..6.018) and the upright
+  brown suitcase at the wall behind it (y 5.211..5.689), crate_left_3 at the
+  cape rack foot, 3-high trunk stack a/b/c and suitcase_a, wall chain/hook
+  rails, floor chain coil. Order: trunk stack/frames/shelf; cape rack > wall
+  rail; rails above trunk stack; cage rests on trunk.
+- Left mid (y -2.8 to 4.5): pier lantern on the y=2.8 post; left workbench
+  behind post line with shelf left_a behind, wall chains/hooks, rope coil at
+  foot; hanging cage hanging_left_mid and post_rope_left at -2.8 post;
+  bench_jug_left on left bench top. Order: workbench > shelf/wall; post lap
+  hides shelf edge.
 - Left stage-left bay (y -8.4 to -2.8): prop table with arch lantern at
   centre, brown prop_table_frame leaning at the table left front, chair aisle side, frames_left_b behind, ladder_left leaning wall,
   prop-table floor cluster (crate_left_2 with rope coil, trunk_brown_left, crate_rope_left with floor rope coil), rolled tan canvas roll and pale pole leaning on the pale ladder at stage end, tub
@@ -883,8 +884,8 @@ entrance door fixed/closed.
 | backdrops, crate_right_1, rope_coil_right | gh right mid, swr middle | backdrops_bundle, crate_right_1, rope_coil_right | hero/standard |
 | fortune table set | gh right foreground, vb, ev | fortune_table, crystal_ball, candlestick_a/b/c, table_lantern, tarot_cards, table_beads, fortune_dishes | standard/repeat |
 | left foreground stack | gh lower left, swl left | trunk_a/b/c, suitcase_a | standard |
-| left entrance cluster | gh far left, swl left | wall_shelf_left_b, trunk_g, birdcage_resting, frames_left, crate_left_1, crate_left_3, chains_left_b, hooks_wall_left_b | background/standard |
-| left mid cluster | gh left, swl middle, ev | workbench_left, bench_jug_left, wall_shelf_left_a, cape_rack, chains_left, hooks_wall_left, birdcage_hanging_left_entrance, rope_floor_left, pier_lantern | standard/blender |
+| left entrance cluster | gh far left, swl left | wall_shelf_left_b, trunk_g, birdcage_resting, frames_left, crate_left_1, crate_left_3, cape_rack, suitcase_upright, chains_left_b, hooks_wall_left_b | background/standard |
+| left mid cluster | gh left, swl middle, ev | workbench_left, bench_jug_left, wall_shelf_left_a, chains_left, hooks_wall_left, birdcage_hanging_left_entrance, rope_floor_left, pier_lantern | standard/blender |
 | left stage bay | gh left stage, swl middle/right, ev | prop_table, prop_table_frame, arch_lantern, chair_left, frames_left_b, ladder_left, crate_left_2, rope_coil_left, crate_stage_left, rolled_poles_left, tub_left, chair_left_2, easel_left, crate_left_4, bay_stack_chest, bay_stack_trunk, bay_stack_boxes, curved_board_left | standard/background |
 | right stage corner | gh right stage, swr left, swl right, vb, ev | diamond_box, side_table, tub_right, crate_under_side_table, vanishing_cabinet, trunk_e/f, stool_right_a, frames_right_b, stool_right_b, post_rope | background/standard |
 | right mid/backdrops | gh right, swr middle, vb | workbench_right, workbench_lamp, horn_right, pulley_right, backdrops_bundle, crate_right_1, rope_coil_right, wall_shelf_right_a, hoop_right, birdcage_hanging_right, ladder_right_b | standard/hero |
