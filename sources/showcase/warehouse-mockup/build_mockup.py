@@ -2421,15 +2421,15 @@ def build_item(it):
         mb.finish(pos, yaw)
     elif name == "easel_left":
         # pale wood A-frame easel leaning toward -y on the left post side face: two long rails, top pivot beam,
-        # low crossbar and rear kick leg; ends stop flush on the post face and the floor
-        top_y = -0.247
+        # low crossbars and rear kick leg; ends stop flush on the post face and the floor
+        top_y = -0.240
         beam_y = -0.255
-        for ex in (-0.24, 0.24):
-            mb.beam((ex, 0.0, 0.007), (ex * 0.25, top_y, 1.72), 0.045, 0.05, M["wood_pale"])
-        mb.beam((0, 0.24, 0.007), (0, top_y, 1.70), 0.045, 0.05, M["wood_pale"])
-        mb.beam((-0.085, beam_y, 1.70), (0.085, beam_y, 1.70), 0.05, 0.06, M["wood_pale"])
-        mb.beam((-0.19, -0.085, 0.55), (0.19, -0.085, 0.55), 0.04, 0.05, M["wood_pale"])
-        mb.beam((-0.19, -0.085, 0.62), (0.19, -0.085, 0.62), 0.04, 0.04, M["wood_pale"])
+        for ex in (-0.225, 0.225):
+            mb.beam((ex, 0.0, 0.007), (ex * 0.25, top_y, 1.72), 0.070, 0.05, M["wood_pale"])
+        mb.beam((0, 0.24, 0.007), (0, top_y, 1.70), 0.070, 0.05, M["wood_pale"])
+        mb.beam((-0.085, beam_y, 1.70), (0.085, beam_y, 1.70), 0.05, 0.060, M["wood_pale"])
+        mb.beam((-0.19, -0.085, 0.55), (0.19, -0.085, 0.55), 0.04, 0.070, M["wood_pale"])
+        mb.beam((-0.19, -0.085, 0.62), (0.19, -0.085, 0.62), 0.04, 0.056, M["wood_pale"])
         mb.finish(pos, yaw)
     elif name.startswith("frames"):
         sx, sy, sz = it["size"]
@@ -2972,20 +2972,20 @@ def build_item(it):
         mb.box((0.19, 0.20, sz + 0.015), (0.10, 0.045, 0.03), M["tin"])
         mb.finish(pos, yaw)
     elif name == "prop_table_frame":
-        # brown wooden frame leaning at the prop table's left front: two side stiles, a curved arched
+        # weathered brown wooden frame leaning at the prop table's left front: two side stiles, a curved arched
         # top rail, mid and low cross rails and turned bulges on the stiles; local x is width,
         # local y thickness and local z height before the tilt toward the table
         z0 = 0.0056
         w = 0.18
         for ex in (-w + 0.0225, w - 0.0225):
-            mb.beam((ex, 0, z0), (ex, 0, z0 + 0.98), 0.045, 0.045, M["wood_furn"])
-            mb.sphere((ex, 0, z0 + 0.46), 0.022, M["wood_furn"], segs=8, rings=5, scale=(1.0, 1.0, 2.2))
+            mb.beam((ex, 0, z0), (ex, 0, z0 + 0.98), 0.045, 0.045, M["wood_weathered"])
+            mb.sphere((ex, 0, z0 + 0.46), 0.022, M["wood_weathered"], segs=8, rings=5, scale=(1.0, 1.0, 2.2))
         arc = [(-w + 0.0225, 0.98), (-0.125, 1.065), (-0.065, 1.125), (0.0, 1.15),
                (0.065, 1.125), (0.125, 1.065), (w - 0.0225, 0.98)]
         for (x0, zz0), (x1, zz1) in zip(arc, arc[1:]):
-            mb.beam((x0, 0, z0 + zz0), (x1, 0, z0 + zz1), 0.040, 0.040, M["wood_furn"])
+            mb.beam((x0, 0, z0 + zz0), (x1, 0, z0 + zz1), 0.040, 0.040, M["wood_weathered"])
         for cz in (0.22, 0.62):
-            mb.beam((-w + 0.03, 0, z0 + cz), (w - 0.03, 0, z0 + cz), 0.035, 0.035, M["wood_furn"])
+            mb.beam((-w + 0.03, 0, z0 + cz), (w - 0.03, 0, z0 + cz), 0.035, 0.035, M["wood_weathered"])
         mb.finish(pos, yaw, tilt_x=it.get("tilt_x", 14))
     elif name == "prop_table":
         sx, sy, sz = it["size"]
