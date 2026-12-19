@@ -79,7 +79,8 @@ def define_materials():
         _trunk_mat.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.22
     mat("crate_green", (0.16, 0.20, 0.17), 0.62)
     mat("trunk_red", (0.22, 0.05, 0.04), 0.62)
-    mat("magenta_trim", (0.55, 0.06, 0.32), 0.78)
+    mat("magenta_trim", (0.16, 0.030, 0.085), 0.82)
+    mat("lining_purple", (0.085, 0.018, 0.050), 0.9)
     mat("canvas", (0.52, 0.43, 0.30), 0.86)
     mat("canvas_red", (0.36, 0.13, 0.11), 0.85)
     mat("canvas_blue", (0.14, 0.24, 0.34), 0.85)
@@ -98,11 +99,13 @@ def define_materials():
     mat("wood_pale", (0.62, 0.52, 0.38), 0.8)
     mat("wood_weathered", (0.40, 0.34, 0.25), 0.86)
     mat("wood_open_box", (0.05, 0.032, 0.018), 0.88)
+    mat("wood_rail", (0.065, 0.036, 0.020), 0.86)
     mat("alum", (0.60, 0.62, 0.64), 0.35, 0.85)
     mat("steel", (0.55, 0.56, 0.58), 0.35, 0.9)
     mat("tin", (0.68, 0.69, 0.70), 0.4)
     mat("slate", (0.07, 0.08, 0.09), 0.55)
     mat("iron", (0.055, 0.055, 0.06), 0.5, 0.9)
+    mat("iron_worn", (0.11, 0.10, 0.085), 0.6, 0.75)
     mat("glass", (0.9, 0.95, 0.95), 0.04, 0.0, 0.96)
     mat("crystal", (0.9, 0.95, 0.95), 0.04, 0.0, 0.96)
     mat("bronze", (0.20, 0.13, 0.07), 0.55, 0.55)
@@ -1025,24 +1028,32 @@ BUILT_IDS = set()
 
 
 def build_cage(mb, M, base_z):
-    """Brass wire birdcage: solid base band and tray, dense bars, ribbed dome, door latch, feeder."""
+    """Brass wire birdcage: solid base band and rings, dense fine bars, rounded ribbed dome, door latch, feeder."""
     brass = M["brass"]
     mb.cyl((0, 0, base_z + 0.01), 0.205, 0.02, brass, segs=18)
     mb.cyl((0, 0, base_z + 0.04), 0.20, 0.06, brass, segs=18)
+    mb.torus((0, 0, base_z + 0.022), 0.193, 0.006, brass, axis='z', segs=24, sides=4)
+    mb.torus((0, 0, base_z + 0.076), 0.194, 0.006, brass, axis='z', segs=24, sides=4)
     for k in range(4):
         a = pi / 4 + pi / 2 * k
         mb.box((0.175 * cos(a), 0.175 * sin(a), base_z + 0.003), (0.04, 0.04, 0.012), brass)
-    nb = 24
+    nb = 32
+    bar_w = 0.0045
     for i in range(nb):
         a = 2 * pi * i / nb
-        mb.beam((0.19 * cos(a), 0.19 * sin(a), base_z + 0.06), (0.19 * cos(a), 0.19 * sin(a), base_z + 0.44), 0.007, 0.007, brass)
-    for zz in (0.22, 0.44):
-        mb.torus((0, 0, base_z + zz), 0.192, 0.007, brass, axis='z', segs=20, sides=4)
+        mb.beam((0.19 * cos(a), 0.19 * sin(a), base_z + 0.07), (0.19 * cos(a), 0.19 * sin(a), base_z + 0.44), bar_w, bar_w, brass)
+    for zz, wr in ((0.25, 0.005), (0.36, 0.005), (0.44, 0.008)):
+        mb.torus((0, 0, base_z + zz), 0.191, wr, brass, axis='z', segs=24, sides=4)
+    dome = []
+    for j in range(6):
+        t_ang = (pi / 2 * 0.78) * j / 5.0
+        dome.append((0.19 * cos(t_ang), 0.44 + 0.158 * sin(t_ang)))
+    dome[-1] = (0.040, 0.592)
     for i in range(nb):
         a = 2 * pi * i / nb
-        pts = [(0.19, 0.44), (0.165, 0.505), (0.11, 0.555), (0.035, 0.585)]
-        for (r1, z1), (r2, z2) in zip(pts[:-1], pts[1:]):
-            mb.beam((r1 * cos(a), r1 * sin(a), base_z + z1), (r2 * cos(a), r2 * sin(a), base_z + z2), 0.007, 0.007, brass)
+        for (r1, z1), (r2, z2) in zip(dome[:-1], dome[1:]):
+            mb.beam((r1 * cos(a), r1 * sin(a), base_z + z1), (r2 * cos(a), r2 * sin(a), base_z + z2), bar_w, bar_w, brass)
+    mb.torus((0, 0, base_z + 0.585), 0.050, 0.006, brass, axis='z', segs=16, sides=4)
     mb.cyl((0, 0, base_z + 0.592), 0.04, 0.025, brass, segs=12, r2=0.02)
     mb.sphere((0, 0, base_z + 0.608), 0.016, brass, segs=8, rings=5)
     mb.torus((0, 0, base_z + 0.612), 0.024, 0.005, brass, axis='y', segs=12, sides=4)
@@ -1744,8 +1755,10 @@ def build_item(it):
             if it.get("ring"):
                 mb.torus((0.02, 0, -clen / 2 - 0.04), 0.060, 0.014, mat, axis='x', segs=12, sides=4)
             if it.get("padlock"):
-                mb.sphere((0, 0.01, -clen / 2 + 0.02), 0.055, M["alum"], segs=10, rings=5, scale=(0.35, 1.0, 1.5))
-                mb.box((0, 0.01, -clen / 2 - 0.055), (0.022, 0.012, 0.07), M["alum"])
+                mb.sphere((0, 0.01, -clen / 2 + 0.02), 0.055, M["iron"], segs=10, rings=5, scale=(0.35, 1.0, 1.5))
+                for bx in (-0.017, 0.017):
+                    mb.sphere((bx, 0.01, -clen / 2 + 0.02), 0.036, M["iron_worn"], segs=8, rings=4, scale=(0.12, 0.80, 1.15))
+                mb.box((0, 0.01, -clen / 2 - 0.055), (0.022, 0.012, 0.07), M["iron"])
         mb.finish(pos, yaw)
         return
     if name == "armchair":
@@ -1884,7 +1897,7 @@ def build_item(it):
         mb.finish(pos, yaw)
     elif name == "cape_rack":
         # bentwood hall stand: four curved splayed legs, ring stretchers, turned pole, S-curved arms,
-        # two top hats tilted outward, two hooded capes and a robe on a wooden hanger
+        # two staggered top hats, two black hooded capes and a purple-lined robe on a wooden hanger
         wood = M["wood_furn"]
         for i in range(4):
             a = pi / 2 * i + pi / 4
@@ -1899,12 +1912,18 @@ def build_item(it):
         for zc in (0.30, 0.62, 1.10, 1.50, 1.66):
             mb.torus((0, 0, zc), 0.055, 0.022, wood, axis='z', segs=10, sides=5)
         mb.sphere((0, 0, 1.84), 0.065, wood, segs=10, rings=6)
-        # two long upper arms on the x axis carrying the top hats, ending in balls under the hat brims,
-        # and two shorter arms on y, lower tier of 4 hooks
+        # two long upper arms on x carry the top hats: left (+x) arm rises higher so its hat brim sits at z 1.72,
+        # right (-x) arm stays lower with its hat brim at z 1.655 (0.065 m staggered heights); two shorter y arms below
         for sgn in (-1, 1):
-            mb.beam((sgn * 0.03, 0, 1.58), (sgn * 0.18, 0, 1.60), 0.035, 0.035, wood)
-            mb.beam((sgn * 0.18, 0, 1.60), (sgn * 0.24, 0, 1.68), 0.032, 0.032, wood)
-            mb.sphere((sgn * 0.24, 0, 1.68), 0.0303, wood, segs=8, rings=5)
+            if sgn > 0:
+                mid = (0.18, 0.0, 1.665)
+                end = (0.24, 0.0, 1.68)
+            else:
+                mid = (-0.18, 0.0, 1.60)
+                end = (-0.24, 0.0, 1.615)
+            mb.beam((sgn * 0.03, 0, 1.58), mid, 0.035, 0.035, wood)
+            mb.beam(mid, end, 0.032, 0.032, wood)
+            mb.sphere(end, 0.0303, wood, segs=8, rings=5)
             mb.beam((0, sgn * 0.03, 1.56), (0, sgn * 0.17, 1.59), 0.032, 0.032, wood)
             mb.beam((0, sgn * 0.17, 1.59), (0, sgn * 0.24, 1.66), 0.028, 0.028, wood)
             mb.sphere((0, sgn * 0.24, 1.68), 0.028, wood, segs=8, rings=5)
@@ -1914,10 +1933,11 @@ def build_item(it):
             mb.beam((0.035 * dx, 0.035 * dy, 1.40), (0.13 * dx, 0.13 * dy, 1.40), 0.028, 0.028, wood)
             mb.beam((0.13 * dx, 0.13 * dy, 1.40), (0.19 * dx, 0.19 * dy, 1.47), 0.026, 0.026, wood)
             mb.sphere((0.19 * dx, 0.19 * dy, 1.49), 0.026, wood, segs=8, rings=5)
-        # two black top hats resting on the two opposite upper x arms, crowns tilted outward 30 deg left and right
+        # two black top hats resting on the upper x arm end balls, crowns tilted outward 30 deg left and right
         for sgn in (-1, 1):
             ax = (sgn * 0.5, 0.0, 0.866)
-            brim = (sgn * 0.255, 0.0, 1.72)
+            bz = 1.72 if sgn > 0 else 1.655
+            brim = (sgn * 0.255, 0.0, bz)
             p0 = (brim[0] - ax[0] * 0.012, brim[1] - ax[1] * 0.012, brim[2] - ax[2] * 0.012)
             p1 = (brim[0] + ax[0] * 0.012, brim[1] + ax[1] * 0.012, brim[2] + ax[2] * 0.012)
             mb.cyl_between(p0, p1, 0.155, M["cloth_black"], segs=16)
@@ -1927,25 +1947,27 @@ def build_item(it):
             b0 = (brim[0] + ax[0] * 0.03, brim[1] + ax[1] * 0.03, brim[2] + ax[2] * 0.03)
             b1 = (brim[0] + ax[0] * 0.06, brim[1] + ax[1] * 0.06, brim[2] + ax[2] * 0.06)
             mb.cyl_between(b0, b1, 0.092, M["iron"], segs=16)
-        # black and blue-black cloth garments: sleeves, cuffs, folds, hoods, trim; robe on a wooden hanger
+        # black and blue-black cloth garments: separate bodies, raised folds, hoods, muted trim and inner lining
         cloth = M["cloth_black"]
         blue = M["trunk_blue"]
-        def garment(cx, cy, h, top, hem_r, face_ang, mat, hood_trim=False, trim=False, stripe=False):
+        trim_mat = M["magenta_trim"]
+        lining_mat = M["lining_purple"]
+        def garment(cx, cy, h, top, hem_r, face_ang, mat, hood_trim=False, trim=False, lining=False):
             ox, oy = cos(face_ang), sin(face_ang)
             lx, ly = -oy, ox
             ztop = top
-            trim_mat = M["magenta_trim"]
             def cone_r(z):
                 return hem_r * (0.36 + 0.64 * max(0.0, min(1.0, (ztop - z) / h)))
-            mb.cyl((cx, cy, ztop - h / 2), hem_r, h, mat, segs=14, r2=hem_r * 0.36)
-            mb.sphere((cx, cy, ztop + 0.01), hem_r * 0.34, mat, segs=10, rings=6, scale=(1.0, 1.0, 0.8))
-            for k in range(7):
-                a = 2 * pi * k / 7 + 0.3
-                zt = ztop - h * 0.18; zb = ztop - h * 0.98
-                rt = cone_r(zt) + 0.008; rb = cone_r(zb) + 0.008
+            mb.cyl((cx, cy, ztop - h / 2), hem_r, h, mat, segs=16, r2=hem_r * 0.36)
+            mb.sphere((cx, cy, ztop + 0.01), hem_r * 0.32, mat, segs=10, rings=6, scale=(1.0, 1.0, 0.8))
+            mb.sphere((cx - ox * 0.025, cy - oy * 0.025, ztop + 0.065), hem_r * 0.30, mat, segs=10, rings=6, scale=(0.95, 1.0, 1.05))
+            for k in range(8):
+                a = 2 * pi * k / 8 + 0.25 + 0.12 * sin(k * 1.7)
+                zt = ztop - h * 0.22; zb = ztop - h * 0.99
+                rt = cone_r(zt) + 0.010; rb = cone_r(zb) + 0.010
                 xt = cx + cos(a) * rt; yt = cy + sin(a) * rt
                 xb = cx + cos(a) * rb; yb = cy + sin(a) * rb
-                mb.beam((xt, yt, zt), (xb, yb, zb), 0.022, 0.016, mat)
+                mb.beam((xt, yt, zt), (xb, yb, zb), 0.026, 0.018, mat)
             for sgn in (-1, 1):
                 zsh = ztop - h * 0.14; zcu = ztop - h * 0.62
                 rsh = cone_r(zsh) + 0.040; rcu = cone_r(zcu) + 0.040
@@ -1957,32 +1979,43 @@ def build_item(it):
                     e = (cu[0] + d[0] * 0.06, cu[1] + d[1] * 0.06, cu[2] + d[2] * 0.06)
                     mb.cyl_between((cu[0] - d[0] * 0.03, cu[1] - d[1] * 0.03, cu[2] - d[2] * 0.03), e, 0.047, trim_mat, segs=8)
             if hood_trim:
-                mb.sphere((cx + ox * 0.04, cy + oy * 0.04, ztop + 0.075), hem_r * 0.33, trim_mat, segs=10, rings=6, scale=(1.0, 1.0, 1.05))
-                mb.cyl((cx + ox * 0.04, cy + oy * 0.04, ztop - 0.02), hem_r * 0.40, 0.06, trim_mat, segs=12, r2=hem_r * 0.34)
+                mb.sphere((cx + ox * 0.045, cy + oy * 0.045, ztop + 0.085), hem_r * 0.31, trim_mat, segs=10, rings=6, scale=(1.0, 1.0, 1.05))
+                mb.cyl((cx + ox * 0.045, cy + oy * 0.045, ztop - 0.02), hem_r * 0.38, 0.06, trim_mat, segs=12, r2=hem_r * 0.32)
             if trim:
                 for sgn in (-1, 1):
-                    ang = face_ang + sgn * 0.32
-                    zs = [ztop - h * (0.28 + 0.42 * i / 5.0) for i in range(6)]
-                    pts = [(cx + cos(ang) * (cone_r(z) + 0.016), cy + sin(ang) * (cone_r(z) + 0.016), z) for z in zs]
+                    ang = face_ang + sgn * 0.36
+                    zs = [ztop - h * (0.26 + 0.40 * i / 5.0) for i in range(6)]
+                    pts = [(cx + cos(ang) * (cone_r(z) + 0.018), cy + sin(ang) * (cone_r(z) + 0.018), z) for z in zs]
                     for p0, p1 in zip(pts, pts[1:]):
-                        mb.beam(p0, p1, 0.040, 0.018, trim_mat)
-                mb.cyl((cx, cy, ztop - h + 0.03), hem_r * 1.01, 0.05, trim_mat, segs=14, r2=hem_r * 0.99)
-            if stripe:
-                zs = [ztop - h * (0.07 + 0.86 * i / 6.0) for i in range(7)]
-                pts = [(cx + ox * (cone_r(z) + 0.018), cy + oy * (cone_r(z) + 0.018), z) for z in zs]
-                for p0, p1 in zip(pts, pts[1:]):
-                    mb.beam(p0, p1, 0.045, 0.020, trim_mat)
+                        mb.beam(p0, p1, 0.030, 0.016, trim_mat)
+                mb.cyl((cx, cy, ztop - h + 0.03), hem_r * 1.01, 0.05, trim_mat, segs=16, r2=hem_r * 0.99)
+            if lining:
+                # broad muted-purple inner lining panel exposed down the front opening, edged by narrow folded trim
+                zs = [ztop - h * (0.10 + 0.88 * i / 8.0) for i in range(9)]
+                for da in (-0.12, 0.0):
+                    ang = face_ang + da
+                    pts = [(cx + cos(ang) * (cone_r(z) + 0.017), cy + sin(ang) * (cone_r(z) + 0.017), z) for z in zs]
+                    for p0, p1 in zip(pts, pts[1:]):
+                        mb.beam(p0, p1, 0.052, 0.016, lining_mat)
+                for da, w in ((-0.22, 0.018), (0.10, 0.018)):
+                    ang = face_ang + da
+                    pts = [(cx + cos(ang) * (cone_r(z) + 0.021), cy + sin(ang) * (cone_r(z) + 0.021), z) for z in zs]
+                    for p0, p1 in zip(pts, pts[1:]):
+                        mb.beam(p0, p1, w, 0.014, trim_mat)
         cam_ang = radians(117)
-        garment(0.17, 0.08, 1.18, 1.52, 0.15, cam_ang, cloth)
-        garment(0.04, 0.14, 1.12, 1.50, 0.14, cam_ang, cloth)
-        garment(-0.07, -0.18, 1.12, 1.50, 0.13, cam_ang, blue)
-        rx, ry = -0.18, 0.04
-        garment(rx, ry, 1.24, 1.50, 0.15, cam_ang, cloth, hood_trim=True, trim=True, stripe=True)
+        # two distinct black hooded capes on the left (+x) hooks with stepped hems and separate fold silhouettes
+        garment(0.135, 0.075, 1.26, 1.54, 0.14, radians(112), cloth)
+        garment(0.035, 0.105, 1.19, 1.51, 0.125, radians(126), cloth)
+        # separate dark blue-black cloth cape behind on the back hook
+        garment(-0.045, -0.176, 1.16, 1.52, 0.13, radians(100), blue)
+        # black academic robe on the hanger at right (-x): long, with muted trim and a visible inner lining edge
+        rx, ry = -0.16, 0.025
+        garment(rx, ry, 1.32, 1.54, 0.15, cam_ang, cloth, hood_trim=True, trim=True, lining=True)
         hy = ry - 0.10
-        hx = -0.18
-        mb.beam((hx - 0.18, hy, 1.49), (hx + 0.18, hy, 1.49), 0.035, 0.050, M["wood_furn"])
-        mb.beam((hx - 0.18, hy, 1.49), (hx, hy, 1.56), 0.030, 0.035, M["wood_furn"])
-        mb.beam((hx + 0.18, hy, 1.49), (hx, hy, 1.56), 0.030, 0.035, M["wood_furn"])
+        hx = rx
+        mb.beam((hx - 0.18, hy, 1.52), (hx + 0.18, hy, 1.52), 0.035, 0.050, M["wood_furn"])
+        mb.beam((hx - 0.18, hy, 1.52), (hx, hy, 1.56), 0.030, 0.035, M["wood_furn"])
+        mb.beam((hx + 0.18, hy, 1.52), (hx, hy, 1.56), 0.030, 0.035, M["wood_furn"])
         mb.beam((hx, hy, 1.56), (hx, -0.02, 1.59), 0.018, 0.018, M["brass"])
         mb.torus((hx, 0.0, 1.60), 0.024, 0.010, M["brass"], axis='x', segs=12, sides=4)
         mb.finish(pos, yaw)
@@ -2683,14 +2716,14 @@ def build_item(it):
         if name == "chains_left_b":
             # two batten segments either side of the brick pilaster at y 8.225..8.575
             for cx, ln in ((-0.455, 0.63), (0.448, 0.344)):
-                mb.box((cx, 0, 0.02), (ln, 0.045, 0.09), M["wood_furn"])
+                mb.box((cx, 0, 0.02), (ln, 0.045, 0.09), M["wood_rail"])
             hooks = [-0.71, -0.54, -0.36, -0.20, 0.336, 0.56]
         elif name == "chains_right_b":
             # single batten below the brick pilaster at y 8.225..8.575; six hooks fit between y 7.25 and 8.04
-            mb.box((-0.16, 0, 0.02), (1.04, 0.045, 0.09), M["wood_furn"])
+            mb.box((-0.16, 0, 0.02), (1.04, 0.045, 0.09), M["wood_rail"])
             hooks = [-0.60, -0.49, -0.37, -0.20, -0.03, 0.19]
         else:
-            mb.box((0, 0, 0.02), (sy, 0.045, 0.09), M["wood_furn"])
+            mb.box((0, 0, 0.02), (sy, 0.045, 0.09), M["wood_rail"])
             hooks = [-span * 0.40 + k * span * 0.16 for k in range(6)]
         for hx in hooks:
             mb.beam((hx, ry * 0.03, 0.035), (hx, ry * 0.085, 0.045), 0.03, 0.03, M["iron"])
@@ -2703,10 +2736,10 @@ def build_item(it):
             return -0.02 - links * 0.075
 
         def plate(x, z, w, h, tail=0.0):
-            mb.sphere((x, ry * 0.055, z), w * 0.5, M["alum"], segs=10, rings=5, scale=(1.0, 0.2, h / w))
-            mb.sphere((x, ry * 0.07, z), w * 0.22, M["brass"], segs=8, rings=4, scale=(1.0, 0.3, 1.6))
+            mb.sphere((x, ry * 0.055, z), w * 0.5, M["iron"], segs=10, rings=5, scale=(1.0, 0.2, h / w))
+            mb.sphere((x, ry * 0.07, z), w * 0.22, M["iron_worn"], segs=8, rings=4, scale=(1.0, 0.3, 1.6))
             if tail:
-                mb.box((x, ry * 0.055, z - h * 0.5 - tail * 0.5), (0.022, 0.012, tail), M["alum"])
+                mb.box((x, ry * 0.055, z - h * 0.5 - tail * 0.5), (0.022, 0.012, tail), M["iron"])
 
         if name == "chains_left":
             z0 = strand(hooks[0], 6, 0.036)
@@ -2964,7 +2997,7 @@ def build_item(it):
         ry = -1.0 if (pos[0] < 0 and sin(radians(yaw)) > 0) else 1.0
         # dark wooden batten with six upturned iron hooks at 0.072 m pitch;
         # the strands and their lock hardware are separate child pieces
-        mb.box((0, 0, 0), (0.5, 0.045, 0.09), M["wood_furn"])
+        mb.box((0, 0, 0), (0.5, 0.045, 0.09), M["wood_rail"])
         for k in range(6):
             x = -0.18 + k * 0.072
             mb.beam((x, ry * 0.03, 0.015), (x, ry * 0.085, 0.03), 0.03, 0.03, M["iron"])
@@ -3216,12 +3249,37 @@ def build_item(it):
             mb.box((0, ey, sz - 0.16), (sx - 0.16, 0.03, 0.16), M["wood_furn"])
         mb.finish(pos, yaw)
     elif name == "arch_lantern":
-        # pale ivory base plate, flat-topped dark green-black case, wire ring handle on top
-        mb.box((0, 0, 0.02), (0.40, 0.30, 0.04), M["candle"])
+        # flat grey steel base plate, flat-topped dark green-black case with 4-pane divisions on all four faces,
+        # arched gothic tracery on the room face (-x), wire ring handle on top
+        mb.box((0, 0, 0.02), (0.40, 0.30, 0.04), M["steel_grey"])
         mb.box((0, 0, 0.26), (0.34, 0.26, 0.44), M["trunk_dark"])
         mb.box((0, 0, 0.485), (0.36, 0.28, 0.02), M["trunk_dark"])
         mb.torus((0, 0, 0.535), 0.048, 0.008, M["iron"], axis='x', segs=14, sides=4)
         mb.box((0, 0, 0.49), (0.03, 0.05, 0.012), M["iron"])
+        # 4-pane side division (2x2) on the two narrow end faces (y +/-0.13): dark brown fields,
+        # slim brass outer borders, central vertical mullion and horizontal transom
+        for sy_f in (-1, 1):
+            fy = sy_f * 0.136
+            for px in (-0.085, 0.085):
+                for pz in (0.155, 0.275):
+                    mb.box((px, sy_f * 0.131, pz), (0.080, 0.008, 0.110), M["wood_furn"])
+            for px in (-0.170, 0.170):
+                mb.box((px, fy, 0.26), (0.014, 0.012, 0.42), M["brass"])
+            for pz in (0.060, 0.460):
+                mb.box((0, fy, pz), (0.340, 0.012, 0.014), M["brass"])
+            mb.box((0, fy, 0.215), (0.340, 0.012, 0.012), M["brass"])
+            mb.box((0, fy, 0.260), (0.014, 0.012, 0.400), M["brass"])
+        # matching 2x2 four-pane division on the back face (+x)
+        fx_back = 0.172
+        for py in (-0.085, 0.085):
+            for pz in (0.155, 0.275):
+                mb.box((0.167, py, pz), (0.008, 0.080, 0.110), M["wood_furn"])
+        for py in (-0.125, 0.125):
+            mb.box((fx_back + 0.004, py, 0.26), (0.012, 0.014, 0.42), M["brass"])
+        for pz in (0.060, 0.460):
+            mb.box((fx_back + 0.004, 0, pz), (0.012, 0.270, 0.014), M["brass"])
+        mb.box((fx_back + 0.004, 0, 0.215), (0.012, 0.270, 0.012), M["brass"])
+        mb.box((fx_back + 0.004, 0, 0.260), (0.012, 0.014, 0.400), M["brass"])
         # arched gothic tracery panel on the room face (-x): outer arch, central keyhole niche, 2x2 side panes
         fx = -0.172
         mb.box((fx, 0, 0.255), (0.010, 0.29, 0.42), M["wood_furn"])
