@@ -63,7 +63,7 @@ The engine's asset tool turns these sources into the files that pages load: mesh
 
 <!-- manifest:start -->
 
-138 assets, 794 files, 371.43 MB. Generated from `manifest.json` by `bun scripts/manifest.ts --write`.
+139 assets, 796 files, 378.47 MB. Generated from `manifest.json` by `bun scripts/manifest.ts --write`.
 
 ### Khronos glTF sample models
 
@@ -173,6 +173,7 @@ The engine's asset tool turns these sources into the files that pages load: mesh
 | `materials/ambientcg/MetalPlates008` | [Metal Plates 008](https://ambientcg.com/a/MetalPlates008) | City material | ambientCG | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2026-10-03 | None. Kept the 1K JPG colour, OpenGL normal, roughness, ambient occlusion, metalness and emission maps that the set has; left out the DirectX normal, displacement and opacity maps and the previews. | 4, 1.62 MB |
 | `materials/ambientcg/WoodSiding009` | [Wood Siding 009](https://ambientcg.com/a/WoodSiding009) | City material | ambientCG | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2026-10-03 | None. Kept the 1K JPG colour, OpenGL normal, roughness, ambient occlusion, metalness and emission maps that the set has; left out the DirectX normal, displacement and opacity maps and the previews. | 5, 1.92 MB |
 | `materials/ambientcg/Planks039` | [Planks 039](https://ambientcg.com/a/Planks039) | City material | ambientCG | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2026-10-03 | None. Kept the 1K JPG colour, OpenGL normal, roughness, ambient occlusion, metalness and emission maps that the set has; left out the DirectX normal, displacement and opacity maps and the previews. | 4, 1.92 MB |
+| `materials/creek-ground` | [Creek ground surfaces](https://ambientcg.com/a/Moss002) | Moss, leaf-strewn soil, mossy rock and gravel in two texture arrays, which the Creek showcase scene's ground, stones and cliff share | ambientCG | [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2026-12-23 | Converted from ambientCG's Moss 002, Ground 023 (https://ambientcg.com/a/Ground023), Rock 030 (https://ambientcg.com/a/Rock030) and Gravel 041 (https://ambientcg.com/a/Gravel041), each CC0, from their 1K JPG maps, by tools/samples/surfaces/creek-ground.ts in the engine repository. One KTX2 array holds each surface's colour with its height in alpha, in ETC1S; the other holds the normal's x and y, the roughness and the occlusion, in UASTC. | 2, 7.04 MB |
 
 ### Environments
 
