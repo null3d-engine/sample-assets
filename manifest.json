@@ -5667,8 +5667,8 @@
 				"CC0-1.0"
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/creek.py",
-			"fetched": "2026-11-21",
-			"changes": "Built in Blender 5.3, with four threads, by tools/samples/blender/creek.py in the engine repository, with every texture made by the script. Each shrub is a mound of pads, each an opaque body that wears a leaf mat in windows of its own, with cut-out tufts of tiny leaves; the autumn clump is several small mounds on pale leaves, each in two tones that run into its neighbours'; the rim conifer is four drooping layers of needle sprays with golden tips, reaching further and lower on one side; the clipped shrub's leaf tips paint a yellower olive than its mat, and its cut-out tufts paint darker than the mat, so the ball does not speckle pale at a distance; the moss cushion is one low matt mound. Each part carries its sway in its second texture coordinates, and each lower level its measured surface error. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/creek.ts.",
+			"fetched": "2026-12-23",
+			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/creek.py in the engine repository, with every texture made by the script. Each shrub is a mound of pads, each an opaque body that wears a leaf mat in windows of its own, with cut-out tufts of tiny leaves; the autumn clump is several small mounds on pale leaves, each in two tones that run into its neighbours'; the azalea's and the clipped shrub's tufts stand out from the body at every angle, so leaves make their outline; the rim conifer is four layers of upright fans of separate olive needles; the moss cushion is one low matt mound. Each part carries its sway in its second texture coordinates, and each lower level its measured surface error. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/creek.ts.",
 			"dir": "sources/showcase/creek-garden-plants",
 			"origin": {
 				"kind": "blender",
@@ -5677,8 +5677,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/creek-garden-plants/garden.glb",
-					"bytes": 1105116,
-					"sha256": "22f20f09f13c84f13a4f235b546311d230071133b89ac99aa2f687133e2ed98d"
+					"bytes": 1028808,
+					"sha256": "98f5eecb5964d1265c4aa5903e5eabd53ee3ea0329207c2cfc8b0904e8c0cdcd"
 				}
 			]
 		},
