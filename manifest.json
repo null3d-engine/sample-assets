@@ -5638,8 +5638,8 @@
 				"CC-BY-NC-4.0"
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/creek.py",
-			"fetched": "2026-11-21",
-			"changes": "Built in Blender 5.3, with four threads, by tools/samples/blender/creek.py in the engine repository from the raw trunks showcase/creek-raw-pine-tall and showcase/creek-raw-pine-low (Tripo3D H3.1), whose SHA-256 the script checks; the wide and the narrow pine share the tall trunk. The script trains each tier of limbs level into a layer of needle clumps under a low dome, cuts each limb back to its last pad, drops wood that the cuts part from the trunk, keeps the trunks' own bark maps, and adds needle cards that it paints. Each part carries its sway in its second texture coordinates, and each lower level its measured surface error. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/creek.ts.",
+			"fetched": "2026-12-23",
+			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/creek.py in the engine repository from the raw trunks showcase/creek-raw-pine-tall and showcase/creek-raw-pine-low (Tripo3D H3.1), whose SHA-256 the script checks; the wide and the narrow pine share the tall trunk. The script trains each tier of limbs level into a layer of needle clumps under a low dome, cuts each limb back to its last pad, drops wood that the cuts part from the trunk, lays plates and cracks over the trunks' own bark maps, and adds cards that it paints with fans of separate needles, most of them upright. Each part carries its sway in its second texture coordinates, and each lower level its measured surface error. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/creek.ts.",
 			"dir": "sources/showcase/creek-pines",
 			"origin": {
 				"kind": "blender",
@@ -5649,8 +5649,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/creek-pines/pines.glb",
-					"bytes": 3181224,
-					"sha256": "133e6b31f8022492cdfec831dad275270b304f10f01d94fa06b216d923bc4483"
+					"bytes": 3493172,
+					"sha256": "cdf83b315f6cb55e45bbe98a5ab6b65851f716db2d3a6a708ed82c4be79cb211"
 				}
 			]
 		},
