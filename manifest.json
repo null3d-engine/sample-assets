@@ -5831,8 +5831,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/island/cypress-card-color.png",
-					"bytes": 237923,
-					"sha256": "fea6225f219b517a84ba1d42a197b83c5ecdb4a1ae0aded857f8b3ccf4ab89d9"
+					"bytes": 238829,
+					"sha256": "67440783bea9197ac416234a430b964955f969d2716591a56178385464d3b3cc"
 				},
 				{
 					"path": "sources/showcase/island/cypress-card-surface.png",
@@ -5841,8 +5841,8 @@
 				},
 				{
 					"path": "sources/showcase/island/holm-oak-card-color.png",
-					"bytes": 158994,
-					"sha256": "2197ae4e91f94840dc73e6748bf381252b3119ec5c282e8236f888b8f39518af"
+					"bytes": 158257,
+					"sha256": "e347a9d91aa967c12f956ab929558ba15132e1a04ec87b9640340a2e88f447a8"
 				},
 				{
 					"path": "sources/showcase/island/holm-oak-card-surface.png",
@@ -5861,13 +5861,13 @@
 				},
 				{
 					"path": "sources/showcase/island/olive-card-color.png",
-					"bytes": 166202,
-					"sha256": "43054c7ea35a39672c3ca7765ecc54d66e4185a69360ce389d72826d670ed0fd"
+					"bytes": 202751,
+					"sha256": "af92881a823796ed08c8c4e932d3845d88360389da090424a55a9e214d1c0a36"
 				},
 				{
 					"path": "sources/showcase/island/olive-card-surface.png",
-					"bytes": 231774,
-					"sha256": "56146b11c4bddfd5d0b91b88d7f3bab3c70eac4dd12fd4b9570799d834635732"
+					"bytes": 273038,
+					"sha256": "236ac573748e375b82424b4779b108070beac0c4d02982c4271bc3f57c64d7e2"
 				},
 				{
 					"path": "sources/showcase/island/shrubs-cards.json",
@@ -5881,8 +5881,8 @@
 				},
 				{
 					"path": "sources/showcase/island/stone-pine-card-color.png",
-					"bytes": 102185,
-					"sha256": "070fb436892208526682ba1ad26c099df784198346f923fe4f283bb1e15e30ea"
+					"bytes": 101247,
+					"sha256": "2669a7c0b24b63f692bf99333ad2d9641903f8ef871f1c0688801567b28f843d"
 				},
 				{
 					"path": "sources/showcase/island/stone-pine-card-surface.png",
@@ -5891,13 +5891,13 @@
 				},
 				{
 					"path": "sources/showcase/island/trees-cards.json",
-					"bytes": 1173,
-					"sha256": "2ea4e2906d29aecb9c71701e6fff1ae877c3e72e61fea501b7009a8d2f108a47"
+					"bytes": 1174,
+					"sha256": "b106ef8912dfeb27f7d48ff304b77fcbb92167c9ee38a0dd7c8beb258c75f813"
 				},
 				{
 					"path": "sources/showcase/island/trees.glb",
-					"bytes": 2700372,
-					"sha256": "cf6ec61db46da6d7a18c21777eedb358fc8e46e5eae6fc7caafec225cc4603f2"
+					"bytes": 2670556,
+					"sha256": "2fcf5f0fe81683a60cf89924506d9bcefc443d2c15147aba0db6d45063f2c75d"
 				}
 			]
 		},
