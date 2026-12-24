@@ -7922,8 +7922,8 @@
 			"files": [
 				{
 					"path": "sources/materials/island-town/town-color.ktx2",
-					"bytes": 3858986,
-					"sha256": "44ed67186bbf618a373ef6f17f082285a107651e877117634069830a90b712c2"
+					"bytes": 1902522,
+					"sha256": "2e14fba4d57cc80d71a84e4fec3bdd845d367d924958ff2085b1e46d90fd22ca"
 				},
 				{
 					"path": "sources/materials/island-town/town-detail.ktx2",
@@ -7934,6 +7934,11 @@
 					"path": "sources/materials/island-town/town-normal.ktx2",
 					"bytes": 3383998,
 					"sha256": "5018298e5efbda38c4865804a59912d0b546965e3a66b27c5c71a15995cf650d"
+				},
+				{
+					"path": "sources/materials/island-town/town-rough.ktx2",
+					"bytes": 742615,
+					"sha256": "1c516949b422905576ba026ac38cd5811820c317b5ff69d1134113738151cbc4"
 				}
 			]
 		},
