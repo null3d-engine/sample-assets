@@ -5924,8 +5924,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/island-town/town.glb",
-					"bytes": 646068,
-					"sha256": "a673265fcad434d8964079d8346931ccd36cd75870a622466e25828cb6f8a1fe"
+					"bytes": 933304,
+					"sha256": "d295e90cfa11fdd231a13b996abb7eb025d21f6cbc4c6644ea8d2b2bd40641ba"
 				}
 			]
 		},
@@ -7252,8 +7252,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/island-houses/houses.glb",
-					"bytes": 4785260,
-					"sha256": "792386f4988fc587eba93380549c11b90ea51eabb35e9af34261c019e4e7df28"
+					"bytes": 4252184,
+					"sha256": "837a1365b2b87d82e48c8689296f3ed43629179cc9a45af303b7ddab4facf690"
 				}
 			]
 		},
@@ -7280,8 +7280,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/island-props/props.glb",
-					"bytes": 331568,
-					"sha256": "a68084cc88bc8aaa732f7262a8e6457e8b730caabfefa18a6b3707c37bf35c6f"
+					"bytes": 332316,
+					"sha256": "3f92282cda4a1b60f2a57bd69d6ea4a2a20968de22d4ca636aa92ebebdfdf034"
 				}
 			]
 		},
@@ -8072,8 +8072,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/island-vines/vines.glb",
-					"bytes": 2901136,
-					"sha256": "5969d80385971d464576a8f0455e452ada7ba0b2a51f1dd416c53e380fe89864"
+					"bytes": 2310988,
+					"sha256": "038a6c59eac92b6c3e2b83694e0b08e8b7771856e3af9f79a6a3dc51804a94cd"
 				}
 			]
 		}
