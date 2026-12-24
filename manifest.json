@@ -7929,6 +7929,11 @@
 					"path": "sources/materials/island-town/town-detail.ktx2",
 					"bytes": 9987639,
 					"sha256": "15222cab38471d2933ca553b18f30ea9dd6a6e6a1fb524f658948b04b2fffe02"
+				},
+				{
+					"path": "sources/materials/island-town/town-normal.ktx2",
+					"bytes": 3383998,
+					"sha256": "5018298e5efbda38c4865804a59912d0b546965e3a66b27c5c71a15995cf650d"
 				}
 			]
 		},
