@@ -5649,8 +5649,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/creek-pines/pines.glb",
-					"bytes": 3431420,
-					"sha256": "c947c03c64ea7c126fa1f628f98aab017d2fed3badb350f81c80f5a9d216bec7"
+					"bytes": 3161260,
+					"sha256": "4e23fd07b7a99c6c4612103922226c52b5e764ef76d4169a35e0e35e8baf53c5"
 				}
 			]
 		},
@@ -5677,8 +5677,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/creek-garden-plants/garden.glb",
-					"bytes": 1028808,
-					"sha256": "98f5eecb5964d1265c4aa5903e5eabd53ee3ea0329207c2cfc8b0904e8c0cdcd"
+					"bytes": 990320,
+					"sha256": "ee8048e8f256386237733b627165854c02f18a1f1cc07f44117b2add2afc7f29"
 				}
 			]
 		},
@@ -5706,8 +5706,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/creek-maples/maples.glb",
-					"bytes": 2180692,
-					"sha256": "3ca0e3df79b05873491b12369bea759cdeff4349c9cd57aec639979d91a21f4d"
+					"bytes": 1933876,
+					"sha256": "6b0cf23bd1acc723ab860636fdf7b090cd647a5adb3bc1fc30724c5115d5cd31"
 				}
 			]
 		},
