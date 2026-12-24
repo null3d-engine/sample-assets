@@ -5915,7 +5915,7 @@
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/island-town.py",
 			"fetched": "2026-12-23",
-			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/island-town.py in the engine repository, with every texture painted by the script: whitewashed walls, ashlar stone, terracotta roofs, a blue dome, timber and glazing. Each part carries one or two lower levels of detail at a stated surface error. The church has round-headed windows with leading, a rose window, cornices, copings and a stone portal. The scene draws the shared surfaces of materials/island-town on it. Optimized by the engine asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-town.ts.",
+			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/island-town.py in the engine repository, with every texture painted by the script: whitewashed walls, ashlar stone, terracotta roofs, a blue dome, timber and glazing. Each part carries one or two lower levels of detail at a stated surface error. The church has round-headed windows with leading, a rose window, cornices, copings, a stone portal and worn steps. The scene draws the shared surfaces of materials/island-town on it. Optimized by the engine asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-town.ts.",
 			"dir": "sources/showcase/island-town",
 			"origin": {
 				"kind": "blender",
@@ -7243,7 +7243,7 @@
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/island-houses.py",
 			"fetched": "2026-12-23",
-			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/island-houses.py in the engine repository. The scene draws the shared surfaces of materials/island-town on it. Its own textures, which the script paints, show where those are missing. The roofs have round tiles that lap their boards on all four eaves, and the doors have planks or panels, a frame and a step. Each form carries two lower levels of detail with its measured surface error. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-houses.ts.",
+			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/island-houses.py in the engine repository. The scene draws the shared surfaces of materials/island-town on it. Its own textures, which the script paints, show where those are missing. The roofs have round tiles that lap their boards on all four eaves, the shutters have thickness, and the doors have planks with ironwork, a frame and a step. Each part carries two lower levels of detail with its own measured surface error. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-houses.ts.",
 			"dir": "sources/showcase/island-houses",
 			"origin": {
 				"kind": "blender",
@@ -7270,8 +7270,8 @@
 				"CC0-1.0"
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/island-props.py",
-			"fetched": "2026-11-22",
-			"changes": "Built in Blender 5.3 by tools/samples/blender/island-props.py in the engine repository, with every texture painted by the script: white gelcoat, golden teak planks, woven canvas, brushed metal, dark glazing and weathered stone. The yacht, the fishing boat and the three boulders carry two lower levels of detail with their measured surface error, 0.40 m and 0.80 m. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-props.ts.",
+			"fetched": "2026-12-23",
+			"changes": "Built in Blender 5.3 by tools/samples/blender/island-props.py in the engine repository, with every texture painted by the script: white gelcoat, golden teak planks with the grain along each board, woven canvas, brushed metal, dark glazing and weathered stone. The yacht, the fishing boat and the three boulders carry two lower levels of detail with their measured surface error, 0.40 m and 0.80 m. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-props.ts.",
 			"dir": "sources/showcase/island-props",
 			"origin": {
 				"kind": "blender",
@@ -7428,7 +7428,7 @@
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/island-life.py",
 			"fetched": "2026-11-22",
-			"changes": "Built in Blender 5.3 by tools/samples/blender/island-life.py in the engine repository from the raw Tripo3D models in showcase/island-life-raw, whose SHA-256 the script checks. The script turns each raw model -90 degrees about the vertical axis to the engine's forward axis, sets the villager at 1.75 m, keeps the woman at 1.70 m and the young man at 1.80 m, and sets the hatchback at 3.7 m and the minibus at 4.9 m, standing each on its feet or tyres. It cuts each mesh into the parts a scene can tint, by the colour each face samples from its own texture atlas and its height, and smooths the cut across neighbouring faces. It finds each vehicle's four wheels from the tyre-coloured faces, gives every face inside a wheel's cylinder to that wheel so the tyre, rim and hub turn together, gives the other tyre-coloured faces to the trim, and prints each wheel's radius. The clothing and the vehicle bodies carry a plain, white base colour with no texture, which a scene multiplies by each copy's colour; skin, hair, glass, wheels and trim keep the raw texture. The three walking people keep their skeletons and clips, named for each person because the engine builds one skeleton for a file and refuses two clips of one name. A skinned mesh cannot take levels of detail, so each person's standing parts are the far copy's proxy, with two levels whose surface errors the script measures. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-life.ts.",
+			"changes": "Built in Blender 5.3 by tools/samples/blender/island-life.py in the engine repository from the raw Tripo3D models in showcase/island-life-raw, whose SHA-256 the script checks. The script turns each raw model -90 degrees about the vertical axis to the engine's forward axis, sets the villager at 1.75 m, keeps the woman at 1.70 m and the young man at 1.80 m, standing each on its feet. It cuts each mesh into the parts a scene can tint, by the colour each face samples from its own texture atlas and its height, and smooths the cut across neighbouring faces. It cuts the clothing along clean borders. The hatchback and the minibus use none of the raw models: tools/samples/blender/vehicles.py models them in code. The clothing and the vehicle bodies carry a plain, white base colour with no texture, which a scene multiplies by each copy's colour; skin and hair keep the raw texture. The three walking people keep their skeletons and clips, named for each person because the engine builds one skeleton for a file and refuses two clips of one name. A skinned mesh cannot take levels of detail, so each person's standing parts are the far copy's proxy, with two levels whose surface errors the script measures. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-life.ts.",
 			"dir": "sources/showcase/island-life",
 			"origin": {
 				"kind": "blender",
@@ -7883,7 +7883,7 @@
 		{
 			"id": "materials/island-town",
 			"title": "Island town surfaces",
-			"purpose": "The ten scanned surfaces that every wall, roof, street and yard of the engine's island showcase scene shares, as two KTX2 texture arrays: color with occlusion, and normals with roughness",
+			"purpose": "The nine scanned surfaces that every wall, roof, street and yard of the engine's island showcase scene shares, as three KTX2 texture arrays: color, normals, and roughness with occlusion",
 			"authors": [
 				{
 					"name": "Amal Kumar"
@@ -7892,13 +7892,10 @@
 					"name": "Rob Tuytel"
 				},
 				{
-					"name": "Dimitrios Savva"
-				},
-				{
-					"name": "Rico Cilliers"
-				},
-				{
 					"name": "Dario Barresi"
+				},
+				{
+					"name": "Dimitrios Savva"
 				},
 				{
 					"name": "Charlotte Baglioni"
@@ -7912,23 +7909,18 @@
 			],
 			"source": "https://polyhaven.com/a/white_stucco",
 			"fetched": "2026-12-23",
-			"changes": "Packed from Poly Haven's CC0 texture sets at 1024 x 1024 by tools/samples/surfaces/island-town.ts in the engine repository, one layer each, in this order: White Stucco (https://polyhaven.com/a/white_stucco) by Amal Kumar, Medieval Blocks 05 (https://polyhaven.com/a/medieval_blocks_05) by Rob Tuytel, Clay Roof Tiles 02 (https://polyhaven.com/a/clay_roof_tiles_02) by Amal Kumar, Floor Pattern 02 (https://polyhaven.com/a/floor_pattern_02) by Rob Tuytel, Asphalt 02 (https://polyhaven.com/a/asphalt_02) by Rob Tuytel, Beige Wall 002 (https://polyhaven.com/a/beige_wall_002) by Dimitrios Savva and Rico Cilliers, Distressed Painted Planks (https://polyhaven.com/a/distressed_painted_planks) by Rob Tuytel, Weathered Planks (https://polyhaven.com/a/weathered_planks) by Dario Barresi and Dimitrios Savva, Pavement 02 (https://polyhaven.com/a/pavement_02) by Dario Barresi and Charlotte Baglioni, Forest Ground 01 (https://polyhaven.com/a/forrest_ground_01) by Rob Tuytel. The color array is ETC1S, and the detail array is UASTC.",
+			"changes": "Packed from Poly Haven's CC0 texture sets at 1024 x 1024 by tools/samples/surfaces/island-town.ts in the engine repository, one layer each, in this order: White Stucco (https://polyhaven.com/a/white_stucco) by Amal Kumar, Medieval Blocks 05 (https://polyhaven.com/a/medieval_blocks_05) by Rob Tuytel, Clay Roof Tiles 02 (https://polyhaven.com/a/clay_roof_tiles_02) by Amal Kumar, Floor Pattern 02 (https://polyhaven.com/a/floor_pattern_02) by Rob Tuytel, Asphalt 02 (https://polyhaven.com/a/asphalt_02) by Rob Tuytel, Distressed Painted Planks (https://polyhaven.com/a/distressed_painted_planks) by Rob Tuytel, Weathered Planks (https://polyhaven.com/a/weathered_planks) by Dario Barresi and Dimitrios Savva, Pavement 02 (https://polyhaven.com/a/pavement_02) by Dario Barresi and Charlotte Baglioni, Forest Ground 01 (https://polyhaven.com/a/forrest_ground_01) by Rob Tuytel. All three arrays are ETC1S. The normals keep their first part in the color planes and their second in alpha, and so do the roughness and the occlusion.",
 			"dir": "sources/materials/island-town",
 			"origin": {
 				"kind": "converted",
 				"script": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/surfaces/island-town.ts",
-				"from": "https://polyhaven.com: white_stucco, medieval_blocks_05, clay_roof_tiles_02, floor_pattern_02, asphalt_02, beige_wall_002, distressed_painted_planks, weathered_planks, pavement_02 and forrest_ground_01, 1K"
+				"from": "https://polyhaven.com: white_stucco, medieval_blocks_05, clay_roof_tiles_02, floor_pattern_02, asphalt_02, distressed_painted_planks, weathered_planks, pavement_02 and forrest_ground_01, 1K"
 			},
 			"files": [
 				{
 					"path": "sources/materials/island-town/town-color.ktx2",
 					"bytes": 1902522,
 					"sha256": "2e14fba4d57cc80d71a84e4fec3bdd845d367d924958ff2085b1e46d90fd22ca"
-				},
-				{
-					"path": "sources/materials/island-town/town-detail.ktx2",
-					"bytes": 9987639,
-					"sha256": "15222cab38471d2933ca553b18f30ea9dd6a6e6a1fb524f658948b04b2fffe02"
 				},
 				{
 					"path": "sources/materials/island-town/town-normal.ktx2",
@@ -7945,7 +7937,7 @@
 		{
 			"id": "showcase/island-objects",
 			"title": "Island town objects",
-			"purpose": "The scanned objects of the engine's island showcase scene: cafe tables and chairs, benches, potted plants, planters, street lamps, the church door, barrels, crates, flowers and a car under a cloth, each part with two lower levels of detail",
+			"purpose": "The scanned objects of the engine's island showcase scene: cafe tables and chairs, benches, potted plants, planters, street lamps, the church door, barrels, crates, flowers and a car under a cloth, each part with lower levels of detail",
 			"authors": [
 				{
 					"name": "James Ray Cock"
@@ -7980,7 +7972,7 @@
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/island-objects.py",
 			"fetched": "2026-12-23",
-			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/island-objects.py in the engine repository from Poly Haven's CC0 models: Outdoor Table Chair Set 01 (https://polyhaven.com/a/outdoor_table_chair_set_01) by James Ray Cock, Painted Wooden Chair 02 (https://polyhaven.com/a/painted_wooden_chair_02) by Kirill Sannikov, Painted Wooden Bench (https://polyhaven.com/a/painted_wooden_bench) by Kirill Sannikov, Potted Plant 01 (https://polyhaven.com/a/potted_plant_01) by Rico Cilliers, Potted Plant 02 (https://polyhaven.com/a/potted_plant_02) by Rico Cilliers, Planter Pot Clay (https://polyhaven.com/a/planter_pot_clay) by Amal Kumar, Planter Box 01 (https://polyhaven.com/a/planter_box_01) by James Ray Cock, Street Lamp 01 (https://polyhaven.com/a/street_lamp_01) by Josh Dean, Street Lamp 02 (https://polyhaven.com/a/street_lamp_02) by Josh Dean, Large Castle Door (https://polyhaven.com/a/large_castle_door) by Tina, Wine Barrel 01 (https://polyhaven.com/a/wine_barrel_01) by James Ray Cock, Wooden Crate 01 (https://polyhaven.com/a/wooden_crate_01) by James Ray Cock, Covered Car (https://polyhaven.com/a/covered_car) by MP, Flower Gazania (https://polyhaven.com/a/flower_gazania) by James Ray Cock and Jenelle van Heerden, Periwinkle Plant (https://polyhaven.com/a/periwinkle_plant) by Amal Kumar. Each part is decimated to three levels of detail, its textures are resized to 1024 texels or less, the cafe wood is grayed and the car's cloth is paled. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-objects.ts.",
+			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/island-objects.py in the engine repository from Poly Haven's CC0 models: Outdoor Table Chair Set 01 (https://polyhaven.com/a/outdoor_table_chair_set_01) by James Ray Cock, Painted Wooden Chair 02 (https://polyhaven.com/a/painted_wooden_chair_02) by Kirill Sannikov, Painted Wooden Bench (https://polyhaven.com/a/painted_wooden_bench) by Kirill Sannikov, Potted Plant 01 (https://polyhaven.com/a/potted_plant_01) by Rico Cilliers, Potted Plant 02 (https://polyhaven.com/a/potted_plant_02) by Rico Cilliers, Planter Pot Clay (https://polyhaven.com/a/planter_pot_clay) by Amal Kumar, Planter Box 01 (https://polyhaven.com/a/planter_box_01) by James Ray Cock, Street Lamp 01 (https://polyhaven.com/a/street_lamp_01) by Josh Dean, Street Lamp 02 (https://polyhaven.com/a/street_lamp_02) by Josh Dean, Large Castle Door (https://polyhaven.com/a/large_castle_door) by Tina, Wine Barrel 01 (https://polyhaven.com/a/wine_barrel_01) by James Ray Cock, Wooden Crate 01 (https://polyhaven.com/a/wooden_crate_01) by James Ray Cock, Covered Car (https://polyhaven.com/a/covered_car) by MP, Flower Gazania (https://polyhaven.com/a/flower_gazania) by James Ray Cock and Jenelle van Heerden, Periwinkle Plant (https://polyhaven.com/a/periwinkle_plant) by Amal Kumar. Each part is decimated to three levels of detail, and its loose leaves to a fourth that keeps the crown, its textures are resized to 1024 texels or less, their normals to 512, the cafe wood is grayed and the car's cloth is paled. Optimized by the engine's asset tool (meshopt, KTX2), with the textures in three texture arrays beside the file, by tools/samples/blender/island-objects.ts.",
 			"dir": "sources/showcase/island-objects",
 			"origin": {
 				"kind": "blender",
