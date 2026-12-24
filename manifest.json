@@ -7988,9 +7988,24 @@
 			},
 			"files": [
 				{
+					"path": "sources/showcase/island-objects/objects-color.ktx2",
+					"bytes": 694296,
+					"sha256": "839f4ba9f7ac1d002b9579279819b7124ab31f04879524d0ed48567c0b830b78"
+				},
+				{
+					"path": "sources/showcase/island-objects/objects-normal.ktx2",
+					"bytes": 1923444,
+					"sha256": "dcc7f005ac3cb2ffcfb6cef2bb2b7bea5a6efd52d33ad0e9818bb13338012da3"
+				},
+				{
+					"path": "sources/showcase/island-objects/objects-rough.ktx2",
+					"bytes": 200993,
+					"sha256": "18e7542a55b7ffb4f9858399adc942a0e898ef8f3ee2b9aba531e23982373d1d"
+				},
+				{
 					"path": "sources/showcase/island-objects/objects.glb",
-					"bytes": 8207008,
-					"sha256": "e84bfdb0aacf1adb7f61f1d49d629a66ca8a5f1f8f52bf244cbb14c91a59321c"
+					"bytes": 2578500,
+					"sha256": "1c191309618520e0a67d2e1b70c8ef0276c1632004c74ba209141837828e36fb"
 				}
 			]
 		},
