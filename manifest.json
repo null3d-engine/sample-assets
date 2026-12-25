@@ -5639,7 +5639,7 @@
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/creek.py",
 			"fetched": "2026-12-23",
-			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/creek.py in the engine repository from the raw trunks showcase/creek-raw-pine-tall and showcase/creek-raw-pine-low (Tripo3D H3.1), whose SHA-256 the script checks; the wide and the narrow pine share the tall trunk. The script trains each tier of limbs level into a layer of needle clumps under a low dome, cuts each limb back to its last pad, drops wood that the cuts part from the trunk, lays plates and cracks over the trunks' own bark maps, and adds cards that it paints with fans of separate needles, most of them upright. Each part carries its sway in its second texture coordinates, and each lower level its measured surface error. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/creek.ts.",
+			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/creek.py in the engine repository from the raw trunks showcase/creek-raw-pine-tall and showcase/creek-raw-pine-low (Tripo3D H3.1), whose SHA-256 the script checks; the wide and the narrow pine share the tall trunk. Its limbs wind and part into layers of needles with open air between them. The script trains each tier of limbs level into a layer of needle clumps under a low dome, cuts each limb back to its last pad, drops wood that the cuts part from the trunk, lays plates and cracks over the trunks' own bark maps, and adds cards that it paints with fans of separate needles, most of them upright. Each part carries its sway in its second texture coordinates, and each lower level its measured surface error. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/creek.ts.",
 			"dir": "sources/showcase/creek-pines",
 			"origin": {
 				"kind": "blender",
@@ -5649,8 +5649,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/creek-pines/pines.glb",
-					"bytes": 3493172,
-					"sha256": "cdf83b315f6cb55e45bbe98a5ab6b65851f716db2d3a6a708ed82c4be79cb211"
+					"bytes": 3402208,
+					"sha256": "9e9919058c2387bd1c8383de3a0801f7d8a94b467e06a1c341c674148e0c0137"
 				}
 			]
 		},
@@ -5677,8 +5677,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/creek-garden-plants/garden.glb",
-					"bytes": 1028808,
-					"sha256": "98f5eecb5964d1265c4aa5903e5eabd53ee3ea0329207c2cfc8b0904e8c0cdcd"
+					"bytes": 993300,
+					"sha256": "cfda6c4743cb787ad2214b230145bcb7940216c4d717411a4cd19f18a2e808bb"
 				}
 			]
 		},
@@ -5696,7 +5696,7 @@
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/creek.py",
 			"fetched": "2026-12-23",
-			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/creek.py in the engine repository from the raw trunk showcase/creek-raw-maple-trunk (Tripo3D H3.1), whose SHA-256 the script checks. The script cuts back the broken hanging limb and the low limbs that would stand bare, draws the limbs' blunt ends out to a point, keeps the trunk's own bark maps under a brown tint, and grows a crown of small pale palmate leaf sprays painted along every twig, in drooping tiers on small pads along the limbs, with pads set nearer the trunk and along every limb: a spray runs finer and yellower toward its outer end, so the crown fills between its layers while its inside reads darker and its rim golden. Each part carries its sway in its second texture coordinates, and each lower level its measured surface error. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/creek.ts.",
+			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/creek.py in the engine repository from the raw trunk showcase/creek-raw-maple-trunk (Tripo3D H3.1), whose SHA-256 the script checks. The script cuts back the broken hanging limb and the low limbs that would stand bare, draws the limbs' blunt ends out to a point, keeps the trunk's own bark maps under a brown tint, and grows a crown of small pale palmate leaf sprays painted along every twig, on flat pads along the limbs that settle into four layers with open air between them: a spray runs finer and yellower toward its outer end, so the crown fills between its layers while whole sprays shift from dark under and inside the crown to pale and warm at its rim. Each part carries its sway in its second texture coordinates, and each lower level its measured surface error. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/creek.ts.",
 			"dir": "sources/showcase/creek-maples",
 			"origin": {
 				"kind": "blender",
@@ -5706,8 +5706,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/creek-maples/maples.glb",
-					"bytes": 2191220,
-					"sha256": "eed33b992dd73b0a6e19588d09d4ffe8caef7581f8065554c6dc39d26c28edf5"
+					"bytes": 1744636,
+					"sha256": "a5e26e49e68a084b9633846ef35ba5b2611e9c0ef7a2b6121e251b05d161f588"
 				}
 			]
 		},
@@ -6401,8 +6401,8 @@
 				"CC-BY-NC-4.0"
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/creek_tripo.py",
-			"fetched": "2026-11-20",
-			"changes": "Finished in Blender 5.3 from the raw Tripo3D model showcase/creek-raw-boulder-1 by tools/samples/blender/creek_tripo.py in the engine repository: decimated to 1,500 triangles and laid out afresh, the raw color and relief baked onto it, the stone darkened, mottled and warmed, the white specks dimmed and the foot darkened. Two lower levels carry their measured errors. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/creek_tripo.ts, which runs Blender with four threads.",
+			"fetched": "2026-12-23",
+			"changes": "Finished in Blender 5.3 from the raw Tripo3D model showcase/creek-raw-boulder-1 by tools/samples/blender/creek_tripo.py in the engine repository: rebuilt as one closed skin with a round underside and a weathered relief, reduced to 12,000 triangles and laid out afresh, the raw color and relief baked onto it, the stone darkened, mottled and warmed, the white specks dimmed and the foot darkened. Three lower levels carry their measured errors. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/creek_tripo.ts, which runs Blender with four threads. A last step, tools/samples/blender/bare_rock.py, leaves the pictures out and keeps the marks that each vertex carries in its color (the raw stone's moss, its lichen and its hollows), since the scene draws the rock with its own scanned surface.",
 			"dir": "sources/showcase/creek-garden/boulder-1",
 			"origin": {
 				"kind": "blender",
@@ -6412,8 +6412,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/creek-garden/boulder-1/boulder-1.glb",
-					"bytes": 2077312,
-					"sha256": "9e5c85a62e66e460601b8a60c5daced3daf94ebae03c8a8ab8193a0817be2c07"
+					"bytes": 267464,
+					"sha256": "ad9489b3cbdc751e1efcf6a21136e0b7c069532f5eba497dc7f71c0c6ce95679"
 				}
 			]
 		},
@@ -6430,8 +6430,8 @@
 				"CC-BY-NC-4.0"
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/creek_tripo.py",
-			"fetched": "2026-11-20",
-			"changes": "Finished in Blender 5.3 from the raw Tripo3D model showcase/creek-raw-boulder-2 by tools/samples/blender/creek_tripo.py in the engine repository: decimated to 1,500 triangles and laid out afresh, the raw color and relief baked onto it, the stone darkened, mottled and warmed, the moss darkened, the white specks dimmed and the foot darkened. Two lower levels carry their measured errors. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/creek_tripo.ts, which runs Blender with four threads.",
+			"fetched": "2026-12-23",
+			"changes": "Finished in Blender 5.3 from the raw Tripo3D model showcase/creek-raw-boulder-2 by tools/samples/blender/creek_tripo.py in the engine repository: rebuilt as one closed skin with a round underside and a weathered relief, reduced to 12,000 triangles and laid out afresh, the raw color and relief baked onto it, the stone darkened, mottled and warmed, the moss darkened, the white specks dimmed and the foot darkened. Three lower levels carry their measured errors. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/creek_tripo.ts, which runs Blender with four threads. A last step, tools/samples/blender/bare_rock.py, leaves the pictures out and keeps the marks that each vertex carries in its color (the raw stone's moss, its lichen and its hollows), since the scene draws the rock with its own scanned surface.",
 			"dir": "sources/showcase/creek-garden/boulder-2",
 			"origin": {
 				"kind": "blender",
@@ -6441,8 +6441,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/creek-garden/boulder-2/boulder-2.glb",
-					"bytes": 2124972,
-					"sha256": "e2a15acb321260df5d3e347da3c30f279fe21011c6f22405f5974868f9d9043e"
+					"bytes": 263516,
+					"sha256": "f176b69921f4e12fc5e33c16bc44b5600f134d34e78ebb307efc68ed72853ae9"
 				}
 			]
 		},
@@ -6459,8 +6459,8 @@
 				"CC-BY-NC-4.0"
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/creek_tripo.py",
-			"fetched": "2026-11-20",
-			"changes": "Finished in Blender 5.3 from the raw Tripo3D model showcase/creek-raw-boulder-3 by tools/samples/blender/creek_tripo.py in the engine repository: the moss that Tripo3D built as spikes smoothed and lowered to a thin cover, decimated to 1,500 triangles and laid out afresh, the raw color and relief baked onto it, the stone darkened, mottled and warmed, and the moss darkened. Two lower levels carry their measured errors. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/creek_tripo.ts, which runs Blender with four threads.",
+			"fetched": "2026-12-23",
+			"changes": "Finished in Blender 5.3 from the raw Tripo3D model showcase/creek-raw-boulder-3 by tools/samples/blender/creek_tripo.py in the engine repository: the moss that Tripo3D built as spikes smoothed and lowered to a thin cover, rebuilt as one closed skin with a round underside and a weathered relief, given a leaning top, broken faces and a crack, reduced to 8,000 triangles and laid out afresh, the raw color and relief baked onto it, the stone darkened, mottled and warmed, and the moss darkened. Three lower levels carry their measured errors. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/creek_tripo.ts, which runs Blender with four threads. A last step, tools/samples/blender/bare_rock.py, leaves the pictures out and keeps the marks that each vertex carries in its color (the raw stone's moss, its lichen and its hollows), since the scene draws the rock with its own scanned surface.",
 			"dir": "sources/showcase/creek-garden/boulder-3",
 			"origin": {
 				"kind": "blender",
@@ -6470,8 +6470,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/creek-garden/boulder-3/boulder-3.glb",
-					"bytes": 526052,
-					"sha256": "1b2804a7004229b86320783b3dd3c13d647fe9c1ab2fd75837fc66f46cbde3b4"
+					"bytes": 182952,
+					"sha256": "970a041dc54d05860aa82602f844f797ea87b7eb1b3b324de6c464a5037e4499"
 				}
 			]
 		},
