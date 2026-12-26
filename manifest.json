@@ -5905,8 +5905,8 @@
 				},
 				{
 					"path": "sources/showcase/island/shrubs.glb",
-					"bytes": 420088,
-					"sha256": "14bb55bd2518d8890b94244129d5bc42a105614935145d9422d371c869d2186b"
+					"bytes": 397680,
+					"sha256": "e9d638638263a31e29158abddd7a5fec4f82505703083b2b52eb8478c338927c"
 				},
 				{
 					"path": "sources/showcase/island/stone-pine-card-color.png",
@@ -7467,8 +7467,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/island-life/life.glb",
-					"bytes": 2399136,
-					"sha256": "b3675cb7879b72c5e26cb8155390389f1632d42215197f7b48a2ed2111ac987a"
+					"bytes": 2251472,
+					"sha256": "9e5b8364b85431929f6d977efc715f78c636f132b89cf603fe942eedbc7bf5f0"
 				}
 			]
 		},
@@ -8025,8 +8025,8 @@
 				},
 				{
 					"path": "sources/showcase/island-objects/objects.glb",
-					"bytes": 2578496,
-					"sha256": "1f1e280970517a71ff08f4f078bb8d6a1cf7429608828aa96b8a59c923ffac97"
+					"bytes": 2576232,
+					"sha256": "e298a84343ac06b7544e1c05c0c678e5af2515628535f3f1b9df89d32b32d647"
 				}
 			]
 		},
@@ -8050,7 +8050,7 @@
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/island-shade-tree.py",
 			"fetched": "2026-12-23",
-			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/island-shade-tree.py in the engine repository from Poly Haven's CC0 model Island Tree 01 (https://polyhaven.com/a/island_tree_01) by Rob Tuytel and Rico Cilliers. The script decimates the trunk, bakes sprays of leaves onto cards and writes the sway. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-shade-tree.ts.",
+			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/island-shade-tree.py in the engine repository from Poly Haven's CC0 model Island Tree 01 (https://polyhaven.com/a/island_tree_01) by Rob Tuytel and Rico Cilliers. The script decimates the trunk, paints its bark again from the model's own color picture at 2K, bakes sprays of leaves onto cards and writes the sway. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-shade-tree.ts.",
 			"dir": "sources/showcase/island-shade-tree",
 			"origin": {
 				"kind": "blender",
@@ -8059,8 +8059,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/island-shade-tree/shade-tree.glb",
-					"bytes": 3949220,
-					"sha256": "684490151f985e54a4b05a6511f1c9c78ee3e8d45062265cd7d72d69fbb8558e"
+					"bytes": 4279432,
+					"sha256": "49cdad3330943aa7bda2cc804957025ae0d38346555c2a494ef7f5d025f6ba41"
 				}
 			]
 		},
