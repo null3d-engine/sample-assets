@@ -5953,8 +5953,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/island-town/town.glb",
-					"bytes": 933304,
-					"sha256": "d295e90cfa11fdd231a13b996abb7eb025d21f6cbc4c6644ea8d2b2bd40641ba"
+					"bytes": 965096,
+					"sha256": "db331c820051a13b9c5c51565258b587bf339d788e8144b2c7c7edd41c22ef4b"
 				}
 			]
 		},
@@ -7309,8 +7309,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/island-props/props.glb",
-					"bytes": 768064,
-					"sha256": "9bab2ed529b7a5c816600e2d380e3bafd1118d34e4cbfaa972589c9ec3132148"
+					"bytes": 773392,
+					"sha256": "c69a67a9dfd3a4c2e73d629c553388d59533b2f741191e159be9eb8c3c48013c"
 				}
 			]
 		},
