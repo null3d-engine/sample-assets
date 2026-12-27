@@ -5351,6 +5351,35 @@
 			]
 		},
 		{
+			"id": "materials/creek-bark",
+			"title": "Creek maple bark",
+			"purpose": "One tiled picture of smooth, flaking bark, which the Creek showcase scene's maples wear close to the camera",
+			"authors": [
+				{
+					"name": "Charlotte Baglioni"
+				}
+			],
+			"license": [
+				"CC0-1.0"
+			],
+			"source": "https://polyhaven.com/a/japanese_sycamore",
+			"fetched": "2026-12-25",
+			"changes": "Converted from Poly Haven's Japanese Sycamore, from its 1K JPG maps, by tools/samples/surfaces/maple-bark.ts in the engine repository. One KTX2 texture of 512 x 1024 texels holds the bark's colour with its height in alpha, in ETC1S.",
+			"dir": "sources/materials/creek-bark",
+			"origin": {
+				"kind": "converted",
+				"script": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/surfaces/maple-bark.ts",
+				"from": "https://polyhaven.com: Japanese Sycamore, 1K-JPG"
+			},
+			"files": [
+				{
+					"path": "sources/materials/creek-bark/maple-bark.ktx2",
+					"bytes": 188792,
+					"sha256": "61572ad0fced49172d1c03f5eded3c1a64b83715aef886a3067a93f2db819c7c"
+				}
+			]
+		},
+		{
 			"id": "materials/creek-ground",
 			"title": "Creek ground surfaces",
 			"purpose": "Moss, leaf-strewn soil, mossy rock and gravel in two texture arrays, which the Creek showcase scene's ground, stones and cliff share",
@@ -5822,7 +5851,7 @@
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/island.py",
 			"fetched": "2026-12-23",
-			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/island.py in the engine repository, with the leaves and the cypress's bark painted by the script. The bark of the stone pine, the olive and the holm oak comes from Poly Haven's CC0 sets: Pine Bark (https://polyhaven.com/a/pine_bark) by Dimitrios Savva, Bark Brown 01 (https://polyhaven.com/a/bark_brown_01) by Rob Tuytel, Bark Willow 02 (https://polyhaven.com/a/bark_willow_02) by Charlotte Baglioni. The trunks have root flares, and their limbs grow out of them. Each plant carries its sway in its second texture coordinates: the bend weight from its root to its tips, and a phase for each branch. The cypress joined the trees file as a short trunk under a tall, dense dark-green spire, its foliage and bark painted by the script. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into each file, by tools/samples/blender/island.ts. The far cards are no longer part of the models: island.ts bakes each plant's colour and surface atlases with the engine's own bakeImpostorAtlas, a five by five octahedral grid of 128-texel views, so the cards blend the views nearest the eye and light from stored normals. One card for each plant is baked at the share of the leaf cards and the texture level that the mesh shows where the plant stands 40 pixels tall, so one set serves every screen and quality preset. The figures that stand the cards are in <model>-cards.json.",
+			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/island.py in the engine repository, with the leaves and the cypress's bark painted by the script. The bark of the stone pine, the olive and the holm oak comes from Poly Haven's CC0 sets: Pine Bark (https://polyhaven.com/a/pine_bark) by Dimitrios Savva, Bark Brown 01 (https://polyhaven.com/a/bark_brown_01) by Rob Tuytel, Bark Willow 02 (https://polyhaven.com/a/bark_willow_02) by Charlotte Baglioni. The trunks have root flares, and their limbs grow out of them. Each plant carries its sway in its second texture coordinates: the bend weight from its root to its tips, and a phase for each branch. The cypress is a narrow dark-green column of short plumes on a short trunk, the stone pine carries flat pads of separate needles, and the leaf pictures keep a full body with a thin fringe so the crowns stay closed at every distance. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into each file, by tools/samples/blender/island.ts. The far cards are no longer part of the models: island.ts bakes each plant's colour and surface atlases with the engine's own bakeImpostorAtlas, a five by five octahedral grid of 128-texel views, so the cards blend the views nearest the eye and light from stored normals. One card for each plant is baked at the share of the leaf cards and the texture level that the mesh shows where the plant stands 40 pixels tall, so one set serves every screen and quality preset. The figures that stand the cards are in <model>-cards.json.",
 			"dir": "sources/showcase/island",
 			"origin": {
 				"kind": "blender",
@@ -5831,73 +5860,73 @@
 			"files": [
 				{
 					"path": "sources/showcase/island/cypress-card-color.png",
-					"bytes": 238829,
-					"sha256": "67440783bea9197ac416234a430b964955f969d2716591a56178385464d3b3cc"
+					"bytes": 369169,
+					"sha256": "e89e9653bdc93c73dd139394104ea31e65adc7f99f8e4086dc24cf2989980c43"
 				},
 				{
 					"path": "sources/showcase/island/cypress-card-surface.png",
-					"bytes": 519349,
-					"sha256": "e4b7582cec4a71b859aa96fb746301ff1d9489d09fdcc706813737a1742752b2"
+					"bytes": 459702,
+					"sha256": "1c70a60b9dea421497aa11e52f23ce3315d3d9969a4ed7659972fb6f6b032a2e"
 				},
 				{
 					"path": "sources/showcase/island/holm-oak-card-color.png",
-					"bytes": 158257,
-					"sha256": "e347a9d91aa967c12f956ab929558ba15132e1a04ec87b9640340a2e88f447a8"
+					"bytes": 249954,
+					"sha256": "ea72c48317e71f074cc7c1bfaedd150c4367850a6e584d296959dc39e1ab04bf"
 				},
 				{
 					"path": "sources/showcase/island/holm-oak-card-surface.png",
-					"bytes": 335572,
-					"sha256": "712f3379f3fcbfef0d5cc4f709e309d9acd34ec97c701f549b2fce4fe738c19b"
+					"bytes": 317718,
+					"sha256": "60edb67faad3ab943cc6a056175ea465a84b303aca286856c93602f98ae2f356"
 				},
 				{
 					"path": "sources/showcase/island/oleander-card-color.png",
-					"bytes": 291136,
-					"sha256": "9dab69b1404e0153d9eac1fcb53e09ab8cb76c5da97b6d65b44cf6946846a66d"
+					"bytes": 382552,
+					"sha256": "c0ae95f75c85282b6f5d57c97839dbdb8b99cd7363067611201bafa0c05454ae"
 				},
 				{
 					"path": "sources/showcase/island/oleander-card-surface.png",
-					"bytes": 361577,
-					"sha256": "b64009e6acf2cc94f0a47881299fd4c67e131a3cd579b5d80d8f2a63379c08bb"
+					"bytes": 399469,
+					"sha256": "9c856a47d087c14f3e80cb3864b63b3086e90d7966c9e6b8b9af671550d26620"
 				},
 				{
 					"path": "sources/showcase/island/olive-card-color.png",
-					"bytes": 202751,
-					"sha256": "af92881a823796ed08c8c4e932d3845d88360389da090424a55a9e214d1c0a36"
+					"bytes": 479274,
+					"sha256": "72151aaa99496350ce66f2ff813619f8a5b5b0830e510cb5a0650362a9212e1d"
 				},
 				{
 					"path": "sources/showcase/island/olive-card-surface.png",
-					"bytes": 273038,
-					"sha256": "236ac573748e375b82424b4779b108070beac0c4d02982c4271bc3f57c64d7e2"
+					"bytes": 607020,
+					"sha256": "dd3ad3db448829889d92c5f17d953fac1e3ab87514a32d2bf4dda32c28711282"
 				},
 				{
 					"path": "sources/showcase/island/shrubs-cards.json",
-					"bytes": 342,
-					"sha256": "a7a154a0fc4772433a9338581703daa3b1124494612a4623ba045720145aeb87"
+					"bytes": 552,
+					"sha256": "efec8f3901054c56b6d96338e828449c2991b1d970f92aaa73d5729f3f82d030"
 				},
 				{
 					"path": "sources/showcase/island/shrubs.glb",
-					"bytes": 212500,
-					"sha256": "209c3340e5820b4bc410bbf936e7fd0b5b8eb969d2774d88085133a1e54e528f"
+					"bytes": 397936,
+					"sha256": "a958a4722742a0b84c9a4ed456b134ea6d05048ed272585f7fb31dc1be162941"
 				},
 				{
 					"path": "sources/showcase/island/stone-pine-card-color.png",
-					"bytes": 101247,
-					"sha256": "2669a7c0b24b63f692bf99333ad2d9641903f8ef871f1c0688801567b28f843d"
+					"bytes": 361413,
+					"sha256": "d963b5d4af0f72f2b08f73101f149d32a59eee6c71b51aaca417859f74af0bbf"
 				},
 				{
 					"path": "sources/showcase/island/stone-pine-card-surface.png",
-					"bytes": 181017,
-					"sha256": "050ef6935ed2f046abf77057f921a7e0ee574eac6e12d63f40c4584d428210c9"
+					"bytes": 459509,
+					"sha256": "d5605f0b900ab97e3abe2de1cece43b9b0ee39246a5099bb14dc66a82cde6bba"
 				},
 				{
 					"path": "sources/showcase/island/trees-cards.json",
-					"bytes": 1174,
-					"sha256": "b106ef8912dfeb27f7d48ff304b77fcbb92167c9ee38a0dd7c8beb258c75f813"
+					"bytes": 2154,
+					"sha256": "2c93b066d6eb9e905d4975b7b914b3d14854a5c8e8f8feefd41adb6f197e2196"
 				},
 				{
 					"path": "sources/showcase/island/trees.glb",
-					"bytes": 2670556,
-					"sha256": "2fcf5f0fe81683a60cf89924506d9bcefc443d2c15147aba0db6d45063f2c75d"
+					"bytes": 3208016,
+					"sha256": "ef05f7dfe9679552669bf2d4fe0f605ce029bbd39797e1aa2fdba0faa12edc02"
 				}
 			]
 		},
@@ -5924,8 +5953,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/island-town/town.glb",
-					"bytes": 933304,
-					"sha256": "d295e90cfa11fdd231a13b996abb7eb025d21f6cbc4c6644ea8d2b2bd40641ba"
+					"bytes": 965096,
+					"sha256": "db331c820051a13b9c5c51565258b587bf339d788e8144b2c7c7edd41c22ef4b"
 				}
 			]
 		},
@@ -7252,15 +7281,15 @@
 			"files": [
 				{
 					"path": "sources/showcase/island-houses/houses.glb",
-					"bytes": 4252184,
-					"sha256": "837a1365b2b87d82e48c8689296f3ed43629179cc9a45af303b7ddab4facf690"
+					"bytes": 4252188,
+					"sha256": "671c5ff6537d0a85c4d84e327567e51c932c4c575eb4c3ab6cf71a8bc5169c67"
 				}
 			]
 		},
 		{
 			"id": "showcase/island-props",
 			"title": "Island harbour and beach props",
-			"purpose": "The harbour and beach props of the engine's island showcase scene: a sailing yacht with a coachroof, mast, boom and furled sail, an open fishing boat with thwarts and an outboard, three irregular boulders, a canvas parasol, a timber sun lounger and a harbour bench, with painted gelcoat, teak, canvas, metal, glazing and stone textures",
+			"purpose": "The harbour and beach props of the engine's island showcase scene: a sailing yacht with a coachroof, mast, boom and furled sail, an open fishing boat with thwarts and an outboard, five boulders and broken stones, canvas parasols, timber sun loungers with cushions and towels, and a harbour bench, with painted gelcoat, teak, canvas, metal, glazing and stone textures",
 			"authors": [
 				{
 					"name": "null3D contributors"
@@ -7271,7 +7300,7 @@
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/island-props.py",
 			"fetched": "2026-12-23",
-			"changes": "Built in Blender 5.3 by tools/samples/blender/island-props.py in the engine repository, with every texture painted by the script: white gelcoat, golden teak planks with the grain along each board, woven canvas, brushed metal, dark glazing and weathered stone. The yacht, the fishing boat and the three boulders carry two lower levels of detail with their measured surface error, 0.40 m and 0.80 m. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-props.ts.",
+			"changes": "Built in Blender 5.3 by tools/samples/blender/island-props.py in the engine repository, with every texture painted by the script: white gelcoat, golden teak planks with the grain along each board, woven canvas, brushed metal, dark glazing and weathered stone. The yacht, the fishing boat and the five stones carry two lower levels of detail with their measured surface error, 0.40 m and 0.80 m. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-props.ts.",
 			"dir": "sources/showcase/island-props",
 			"origin": {
 				"kind": "blender",
@@ -7280,8 +7309,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/island-props/props.glb",
-					"bytes": 332316,
-					"sha256": "3f92282cda4a1b60f2a57bd69d6ea4a2a20968de22d4ca636aa92ebebdfdf034"
+					"bytes": 773392,
+					"sha256": "c69a67a9dfd3a4c2e73d629c553388d59533b2f741191e159be9eb8c3c48013c"
 				}
 			]
 		},
@@ -7438,8 +7467,8 @@
 			"files": [
 				{
 					"path": "sources/showcase/island-life/life.glb",
-					"bytes": 2385040,
-					"sha256": "26c2e0b78a8aa8af4c07d3c33f98378b207e55591c08bf0b2403997393b0b06d"
+					"bytes": 2251472,
+					"sha256": "9e5b8364b85431929f6d977efc715f78c636f132b89cf603fe942eedbc7bf5f0"
 				}
 			]
 		},
@@ -7883,7 +7912,7 @@
 		{
 			"id": "materials/island-town",
 			"title": "Island town surfaces",
-			"purpose": "The nine scanned surfaces that every wall, roof, street and yard of the engine's island showcase scene shares, as three KTX2 texture arrays: color, normals, and roughness with occlusion",
+			"purpose": "The ten scanned surfaces that every wall, roof, street, yard and rock face of the engine's island showcase scene shares, as three KTX2 texture arrays: color, normals, and roughness with occlusion",
 			"authors": [
 				{
 					"name": "Amal Kumar"
@@ -7909,28 +7938,28 @@
 			],
 			"source": "https://polyhaven.com/a/white_stucco",
 			"fetched": "2026-12-23",
-			"changes": "Packed from Poly Haven's CC0 texture sets at 1024 x 1024 by tools/samples/surfaces/island-town.ts in the engine repository, one layer each, in this order: White Stucco (https://polyhaven.com/a/white_stucco) by Amal Kumar, Medieval Blocks 05 (https://polyhaven.com/a/medieval_blocks_05) by Rob Tuytel, Clay Roof Tiles 02 (https://polyhaven.com/a/clay_roof_tiles_02) by Amal Kumar, Floor Pattern 02 (https://polyhaven.com/a/floor_pattern_02) by Rob Tuytel, Asphalt 02 (https://polyhaven.com/a/asphalt_02) by Rob Tuytel, Distressed Painted Planks (https://polyhaven.com/a/distressed_painted_planks) by Rob Tuytel, Weathered Planks (https://polyhaven.com/a/weathered_planks) by Dario Barresi and Dimitrios Savva, Pavement 02 (https://polyhaven.com/a/pavement_02) by Dario Barresi and Charlotte Baglioni, Forest Ground 01 (https://polyhaven.com/a/forrest_ground_01) by Rob Tuytel. All three arrays are ETC1S. The normals keep their first part in the color planes and their second in alpha, and so do the roughness and the occlusion.",
+			"changes": "Packed from Poly Haven's CC0 texture sets at 1024 x 1024 by tools/samples/surfaces/island-town.ts in the engine repository, one layer each, in this order: White Stucco (https://polyhaven.com/a/white_stucco) by Amal Kumar, Medieval Blocks 05 (https://polyhaven.com/a/medieval_blocks_05) by Rob Tuytel, Clay Roof Tiles 02 (https://polyhaven.com/a/clay_roof_tiles_02) by Amal Kumar, Floor Pattern 02 (https://polyhaven.com/a/floor_pattern_02) by Rob Tuytel, Asphalt 02 (https://polyhaven.com/a/asphalt_02) by Rob Tuytel, Distressed Painted Planks (https://polyhaven.com/a/distressed_painted_planks) by Rob Tuytel, Weathered Planks (https://polyhaven.com/a/weathered_planks) by Dario Barresi and Dimitrios Savva, Pavement 02 (https://polyhaven.com/a/pavement_02) by Dario Barresi and Charlotte Baglioni, Forest Ground 01 (https://polyhaven.com/a/forrest_ground_01) by Rob Tuytel, Marble Cliff 03 (https://polyhaven.com/a/marble_cliff_03) by Amal Kumar. All three arrays are ETC1S. The normals keep their first part in the color planes and their second in alpha, and so do the roughness and the occlusion. The layers of Medieval Blocks 05 and Marble Cliff 03 hold the scan's height in place of its roughness. The occlusion of Pavement 02 and Forest Ground 01 is scaled up, so their open faces are fully lit. The stones of Floor Pattern 02 are recolored one by one, from pale sand to honey with a few gray ones, and keep the scan's grain and wear. They grow lighter and darker in turn from one arc of stones to the next.",
 			"dir": "sources/materials/island-town",
 			"origin": {
 				"kind": "converted",
 				"script": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/surfaces/island-town.ts",
-				"from": "https://polyhaven.com: white_stucco, medieval_blocks_05, clay_roof_tiles_02, floor_pattern_02, asphalt_02, distressed_painted_planks, weathered_planks, pavement_02 and forrest_ground_01, 1K"
+				"from": "https://polyhaven.com: white_stucco, medieval_blocks_05, clay_roof_tiles_02, floor_pattern_02, asphalt_02, distressed_painted_planks, weathered_planks, pavement_02, forrest_ground_01 and marble_cliff_03, 1K"
 			},
 			"files": [
 				{
 					"path": "sources/materials/island-town/town-color.ktx2",
-					"bytes": 1902522,
-					"sha256": "2e14fba4d57cc80d71a84e4fec3bdd845d367d924958ff2085b1e46d90fd22ca"
+					"bytes": 2145089,
+					"sha256": "e64e2955423aab8ebc230ca302c91551304bd4f2ba54050bf1041a8bee68f872"
 				},
 				{
 					"path": "sources/materials/island-town/town-normal.ktx2",
-					"bytes": 3383998,
-					"sha256": "5018298e5efbda38c4865804a59912d0b546965e3a66b27c5c71a15995cf650d"
+					"bytes": 3828573,
+					"sha256": "f41a53eb31189c7b34ad8165c4f9abbf115d82ad3214807a90a307dafffc002c"
 				},
 				{
 					"path": "sources/materials/island-town/town-rough.ktx2",
-					"bytes": 742615,
-					"sha256": "1c516949b422905576ba026ac38cd5811820c317b5ff69d1134113738151cbc4"
+					"bytes": 837757,
+					"sha256": "beb52f95b009772a636c294e6b7c50c302b0c74dfc63226ae134ef94ea6664fd"
 				}
 			]
 		},
@@ -7996,8 +8025,8 @@
 				},
 				{
 					"path": "sources/showcase/island-objects/objects.glb",
-					"bytes": 2578500,
-					"sha256": "1c191309618520e0a67d2e1b70c8ef0276c1632004c74ba209141837828e36fb"
+					"bytes": 2576232,
+					"sha256": "e298a84343ac06b7544e1c05c0c678e5af2515628535f3f1b9df89d32b32d647"
 				}
 			]
 		},
@@ -8021,7 +8050,7 @@
 			],
 			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/blender/island-shade-tree.py",
 			"fetched": "2026-12-23",
-			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/island-shade-tree.py in the engine repository from Poly Haven's CC0 model Island Tree 01 (https://polyhaven.com/a/island_tree_01) by Rob Tuytel and Rico Cilliers. The script decimates the trunk, bakes sprays of leaves onto cards and writes the sway. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-shade-tree.ts.",
+			"changes": "Built in Blender 5.2, with four threads, by tools/samples/blender/island-shade-tree.py in the engine repository from Poly Haven's CC0 model Island Tree 01 (https://polyhaven.com/a/island_tree_01) by Rob Tuytel and Rico Cilliers. The script decimates the trunk, paints its bark again from the model's own color picture at 2K, bakes sprays of leaves onto cards and writes the sway. Optimized by the engine's asset tool (meshopt, KTX2), with the textures packed into the file, by tools/samples/blender/island-shade-tree.ts.",
 			"dir": "sources/showcase/island-shade-tree",
 			"origin": {
 				"kind": "blender",
@@ -8030,15 +8059,15 @@
 			"files": [
 				{
 					"path": "sources/showcase/island-shade-tree/shade-tree.glb",
-					"bytes": 3949220,
-					"sha256": "684490151f985e54a4b05a6511f1c9c78ee3e8d45062265cd7d72d69fbb8558e"
+					"bytes": 4279432,
+					"sha256": "49cdad3330943aa7bda2cc804957025ae0d38346555c2a494ef7f5d025f6ba41"
 				}
 			]
 		},
 		{
 			"id": "showcase/island-vines",
 			"title": "Island bougainvillea",
-			"purpose": "The climbing and spilling plants of the engine's island showcase scene: woody bougainvillea for walls, eaves and rails, two shrubs and fallen petals, with sway in the second texture coordinates and three lower levels of detail",
+			"purpose": "The climbing and spilling plants of the engine's island showcase scene: woody bougainvillea for walls, eaves and rails, two shrubs and fallen petals, with sway in the second texture coordinates and four lower levels of detail",
 			"authors": [
 				{
 					"name": "Charlotte Baglioni"
@@ -8064,8 +8093,37 @@
 			"files": [
 				{
 					"path": "sources/showcase/island-vines/vines.glb",
-					"bytes": 2310988,
-					"sha256": "038a6c59eac92b6c3e2b83694e0b08e8b7771856e3af9f79a6a3dc51804a94cd"
+					"bytes": 2352448,
+					"sha256": "50f5828379013ddd14ec1d80368fdaf875f11a4660cfa31a6f75fd5d13a71f04"
+				}
+			]
+		},
+		{
+			"id": "showcase/island-cliffs",
+			"title": "Island cliffs",
+			"purpose": "The bare rock on the steep cuts beside the roads of the engine's island showcase scene: beds of rock with ledges between them, in square tiles with one coarser level each",
+			"authors": [
+				{
+					"name": "null3D contributors"
+				}
+			],
+			"license": [
+				"CC0-1.0"
+			],
+			"source": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/island-cliffs.ts",
+			"fetched": "2026-12-25",
+			"changes": "Built by tools/samples/island-cliffs.ts in the engine repository from the island's own ground and roads. It holds no textures: the scene draws it with the town's scanned rock. The vertex colors hold how bare the rock is and how high a point lies in its bed. Optimized by the engine's asset tool (meshopt).",
+			"dir": "sources/showcase/island-cliffs",
+			"origin": {
+				"kind": "converted",
+				"script": "https://github.com/null3d-engine/null3d/blob/main/tools/samples/island-cliffs.ts",
+				"from": "The island's own ground and roads, from examples/showcase/island in the engine repository"
+			},
+			"files": [
+				{
+					"path": "sources/showcase/island-cliffs/cliffs.glb",
+					"bytes": 2110620,
+					"sha256": "070cb50b3ebe7cee8c96c2bbe370618f685b57caf6dedbe5a974d6ca3a42f9bf"
 				}
 			]
 		}
